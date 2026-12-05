@@ -1,0 +1,828 @@
+guiTypes = {
+
+	containerWindowType = {
+		name = "claim_entry"
+		
+		buttonType = {
+			name = "claim_flag"
+			position = { x = 0 y = 0 }
+			quadTextureSprite ="GFX_flag_small"
+			Orientation = "LOWER_LEFT"
+		}	
+	}
+	
+	positionType = {
+		name = "countrystateview_weathericons_position"
+		position = { x = 452 y= -7 }
+	}
+
+	positionType = {
+		name = "countrystateview_weathericons_offset"
+		position = { x = 40 y = 0 }
+	}	
+	
+	containerWindowType = {
+		name = "countrystateview"
+		position = { x = -700 y = -757 }
+		show_position = { x = -7 y = -757 }
+		show_animation_type = decelerated
+		hide_animation_type = accelerated
+		animation_time = 300
+		orientation = lower_left
+		size = { width=375 height=700 }  
+		click_to_front = yes
+		
+		show_sound = menu_open_window
+		
+		containerWindowType = {
+			name = "state_info_window" 
+			position = { x = 1 y = 1 }
+			size = { width=600 height=757 }
+			#clipping = no
+			
+			background = {
+				name = "Background"  
+				quadTextureSprite = "GFX_stateview_bg"
+				position = { x = 5 y = 5 }
+			}
+				
+			#State buildings
+			instantTextBoxType = {
+				name = "state_name"
+				position = { x = 150 y = 5 }
+				textureFile = ""
+				font = "hoi_36header"
+				text = "STATE_NAME_TEST"
+				maxWidth = 490 #340
+				maxHeight = 36
+				format = left
+				alwaystransparent = yes
+			}
+			gridBoxType = { ## ENABLE CLIPPING = NO FOR DEBUG
+				name = "state_building_entries"
+				position = { x = 154 y = -176 } #287
+				size = { width = 580 height = 405 }
+				format = "UPPER_LEFT"
+				slotsize = { width = 60 height = 300 }
+				max_slots_horizontal = 14
+				max_slots_vertical = 3
+			}
+			# Shared buildings
+			instantTextBoxType = {
+				name = "shared_slot_count"
+				position = { x = 155 y = 162 }
+				textureFile = ""
+				font = "hoi_18mbs"
+				text = "SLOTS"
+				maxWidth = 433
+				maxHeight = 30
+				format = center
+			}
+			iconType ={
+				name ="energy_consumption_bg"
+				spriteType = "GFX_victorypoint_stateview_bg"
+				position = { x = 403 y = 129 }
+				hide = yes
+			}
+			
+			iconType = {
+				name = "energy_icon"
+				spriteType = "GFX_idea_unknown"
+				position = { x = 418 y = 126 }
+				hide = yes
+			}
+			
+			instantTextboxType = {
+				name = "energy_text"
+				position = { x = 398 y = 134 }
+				textureFile = ""
+				font = "hoi_16mbs"
+				text = ""
+				maxWidth = 30
+				maxHeight = 30
+				format = center
+				hide = yes
+			}
+			
+			gridBoxType = {
+				name = "state_shared_slot_building_entries"
+				position = { x = 156 y = 190 }
+				size = { width = 480 height = 90%% }
+				format = "UPPER_LEFT"
+				slotsize = { width = 43 height = 37 }
+				max_slots_horizontal = 10 # 5 
+			}
+			# Victory pioints
+			iconType ={
+				name ="victory_points_bg"
+				spriteType = "GFX_victorypoint_stateview_bg"
+				position = { x = 17 y = 12 }
+			}
+			instantTextBoxType = {
+				name = "victory_points"
+				position = { x = -13 y = 15 }
+				textureFile = ""
+				font = "hoi_18mbs"
+				text = ""
+				maxWidth = 70
+				maxHeight = 30
+				format = right
+			}
+			# Claims
+			instantTextBoxType = {
+				name = "claims"
+				position = { x = 15 y = 97 }
+				textureFile = ""
+				font = "hoi_18mbs"
+				text = ""
+				maxWidth = 140
+				maxHeight = 30
+				fixedsize = yes
+				format = center				
+			}
+			OverlappingElementsBoxType = {
+				name = "state_claims"
+				position = { x = 35 y = 118 }
+				size = { x = 110 y = 40 }
+				format = left
+				spacing = 1.0
+			}
+			# State owner
+			instantTextBoxType = {
+				name = "owner"
+				position = { x = 15 y = 42 }
+				textureFile = ""
+				font = "hoi_18mbs"
+				text = ""
+				maxWidth = 140
+				maxHeight = 30
+				fixedsize = yes
+				format = center
+			}
+			
+			OverlappingElementsBoxType = {
+				name = "state_owners"
+				position = { x = 35 y = 63 }
+				size = { x = 60 y = 40 }
+				format = left
+				spacing = 1.0
+			}
+
+			positionType = {
+				name = "state_owners_size_when_owner_is_controller"
+				position = { x = 110 y = 40 }
+			}
+
+			positionType = {
+				name = "state_owners_size_when_owner_is_not_controller"
+				position = { x = 60 y = 40 }
+			}
+
+			# State controller
+			buttonType = {
+				name = "controller_flag"
+				quadTextureSprite = "GFX_flag_small2"
+				position = { x= 74 y = 62 }
+			}	
+			iconType ={
+				name ="controller_flag_border"
+				quadTextureSprite = "GFX_diplo_countrylist_flag_frame"
+				position = { x= 70 y = 59 }
+				alwaystransparent = yes
+			}
+			
+			containerWindowType = {
+				name = "state_backgrounds"
+				position = { x= 0 y = 0 }
+				size = { width=135 height=63 }
+				
+				iconType = {
+					name = "population"
+					position = { x = 32 y = 165 }	   
+					spriteType = "GFX_generic_box_smallest_100"
+					scale = 1.1
+				}
+				iconType = {
+					name = "local_fuel_need"
+					position = { x = 33 y = 200 }	   
+					spriteType = "GFX_generic_box_smallest_100"
+					scale = 1.1 
+				}
+				iconType = {
+					name = "local_food_need"
+					position = { x = 33 y = 235 }	   
+					spriteType = "GFX_generic_box_smallest_100"
+					scale = 1.1 
+				}
+				
+				iconType = {
+					name = "resistance"
+					position = { x = 23 y = 354 }	        
+					spriteType = "GFX_generic_box_smallest_100"
+					scale = 1.1 
+				}
+				iconType = {
+					name = "resistance2"
+					position = { x = 33 y = 354 }	   
+					spriteType = "GFX_generic_box_smallest_100"
+					scale = 1.1 
+				}
+				
+				iconType = {
+					name = "compliance"
+					position = { x = 23 y = 389 }	   
+					spriteType = "GFX_generic_box_smallest_100"
+					scale = 1.1 
+				}
+				iconType = {
+					name = "compliance2"
+					position = { x = 33 y = 389 }	   
+					spriteType = "GFX_generic_box_smallest_100"
+					scale = 1.1 
+				} 
+
+				#iconType = { 
+				#	name = "garrison_needed"
+				#	position = { x = 33 y = 434 }	    
+				#	spriteType = "GFX_generic_box_smallest_100"
+				#	scale = 1.1 
+				#}	
+					
+			}
+			# State resources
+			containerWindowType = {
+				name = "state_resources"
+				position = { x= 148 y = 38 }
+				size = { width=450 height=63 }
+				
+				background = {
+					name = "Resources_bg"
+					quadTextureSprite = "GFX_tiled_window_transparent_transparent"
+				}
+				 
+				  
+				gridBoxType = {
+					name = "state_resources_entries"
+					position = { x = -42 y = -3 }
+					size = { width = 132 height = 60 }
+					format = "UPPER_LEFT"
+					slotsize = { width = 54 height = 30 }
+					max_slots_vertical = 1
+				}
+			} 
+			iconType ={
+				name ="population_icon"
+				spriteType = "GFX_population_icon"
+				position = { x = 30 y = 160 }
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "manpower"
+				position = { x = 65 y = 167 }
+				textureFile = ""
+				font = "hoi_20b"
+				maxWidth = 75
+				maxHeight = 30
+				format = centre 	
+			}
+			
+			containerWindowType = {
+				name = "resistance_container"
+				position = { x = 20 y = 383}	
+				size = { width = 519 height = 100 }
+				
+
+				positionType = {
+					name = "resistance_status_pos"
+					position = { x = 36 y = -60 }
+				}
+				
+				positionType = {
+					name = "compliance_status_pos"
+					position = { x = 36 y = -23 }   
+				}
+				 
+				containerWindowType = {
+					name = "law_and_template_container"
+					position = { x = 0 y = 89 }	
+					size = { width = 0 height = 0 }
+					
+					iconType = { 
+						name = "garrison_needed"
+						position = { x = 10 y = -39 }	    
+						spriteType = "GFX_generic_box_smallest_100"
+						scale = 1.1 
+						pdx_tooltip = "LOCAL_GARRISON_NEED_TT" 
+					}	
+					buttonType = {
+						name = "select_law_button"
+						position = { x = 10 y = -41 }
+						quadTextureSprite = "GFX_occupation_state_select_law_button"
+						buttonFont = "hoi_18mbs"
+						Orientation = "UPPER_LEFT"
+						scale = 1
+					}
+
+					iconType = {
+						name ="select_law_icon"
+						spriteType = "GFX_occupation_policy_icon_strip"
+						position = { x = 12 y = -39 }
+						alwaystransparent = yes
+					}
+
+					buttonType = {
+						name = "template_garrison_button"	
+						position = { x = 36 y = -2 }	 
+						spriteType = "GFX_garrison_template_background"
+						scale = 1
+					}
+
+					instantTextBoxType = {
+						name ="template_need_text"
+						position = { x = 47 y = -35 } 
+						font = "hoi_18mbs"  
+						text = "42"
+						maxWidth = 75 
+						format = centre 
+						maxHeight = 16
+						alwaystransparent = yes
+					}
+
+					iconType = {
+						name = "template_garrison"
+						position = { x = 30 y = -4 }
+						scale = 1.1
+						spriteType = "GFX_locked_icon" # Will be replaced by the current template
+						alwaystransparent = yes
+					}
+				}
+			}
+		}
+		
+		containerWindowType = {
+			name = "province_info_window"
+			position = { x = 7 y = 613 }
+			size = { width=480 height=29%% }
+			
+			containerWindowType = {
+				name = "modifiers_bg"
+				position = { x = 437 y = -30 }
+				size = { width=147 height=80 }
+					
+				background = {
+					name = "bg"
+					spriteType = GFX_tiled_plain_bg_no_corner
+				}
+			}
+			
+			iconType = {
+				name = "terrain_picture"
+				position = { x = 10 y= -27 }
+				spriteType = "GFX_terrain_default"
+				Orientation = "UPPER_LEFT"
+			}
+			
+			iconType = {
+				name = "province_header"
+				position = { x = 6 y= -34 }
+				spriteType = "GFX_province_header"
+				Orientation = "UPPER_LEFT"
+				alwaystransparent = yes
+			}			
+
+			instantTextboxType = {
+				name = "province"
+				position = { x = 15 y= -29 }
+				font = "hoi_18mbs"
+				maxWidth = 200
+				maxHeight = 30
+				format = left
+				multiline = no
+			}
+			
+			iconType = {
+				name = "province_required_rule"
+				position = { x = 100 y = -3 }
+				spriteType = "GFX_required_rule"
+				Orientation = "UPPER_LEFT"
+			}	
+			
+			iconType = {
+				name = "building_modifiers_icon"
+				position = { x = 502 y= -80 }
+				spriteType = "GFX_buildings_strip"
+				Orientation = "UPPER_LEFT"
+				frame = 39
+				scale = 0.8
+				hide = yes
+			}
+			### Positioning of these are controlled by the positionType "countrystateview_weathericons_position" and "countrystateview_weathericons_offset" above
+			iconType = {
+				name = "modifiers_mud_icon"
+				position = { x = 0 y= 0 }
+				spriteType = "GFX_modifiers_mud_icon"
+				Orientation = "UPPER_LEFT"
+			}
+			iconType = {
+				name = "modifiers_snow_icons"
+				position = { x = 0 y= 0 }
+				spriteType = "GFX_modifiers_snow_icons"
+				Orientation = "UPPER_LEFT"
+				frame = 1
+			}
+			iconType = {
+				name = "modifiers_weather_icons"
+				position = { x = 0 y= 0 }
+				spriteType = "GFX_modifiers_weather_icons"
+				Orientation = "UPPER_LEFT"
+				frame = 1
+			}
+			iconType = {
+				name = "temperature_icons"
+				position = { x = 0 y= 0 }
+				spriteType = "GFX_temperature_icons"
+				Orientation = "UPPER_LEFT"
+				frame = 1				
+			}
+
+			iconType = {
+				name = "impassability_icon"
+				position = { x = 0 y= 0 }
+				spriteType = "GFX_impassable_icon"
+				Orientation = "UPPER_LEFT"
+			}
+			
+			instantTextboxType = {
+				name = "state_modifiers"
+				text = "Province Modifiers"
+				position = { x = 437 y= -25 }
+				font = "hoi_16mbs"
+				maxWidth = 147
+				maxHeight = 30
+				format = centre
+				alwaystransparent = yes
+			}
+			
+			gridBoxType = {
+				name = "dynamic_modifiers_grid"
+				position = { x = 25 y= -30 }
+				size = { width = 0 height = 0 }
+				format = "LOWER_LEFT"
+				slotsize = { width = 35 height = 47 }
+				max_slots_vertical = 1 
+			}
+			
+			gridBoxType = {
+				name = "strategic_locations_grid"
+				position = { x = -5 y = 30 }
+				size = { width = 0 height = 0 }
+				format = "LOWER_LEFT"
+				slotsize = { width = 33 height = 33 }
+				max_slots_vertical = 1
+			}
+			
+			containerWindowType = {
+				name = "custom_icon_container" #for real?
+				size = { width=100% height=100% }
+				position = { x = 0 y= 0 }
+
+				iconType = {
+					name = "flooded_icon"
+					spriteType = "GFX_modifiers_flooded_icon"
+					position = { x = 0 y = 0 }  
+					Orientation = "UPPER_LEFT"			
+				}	
+				iconType = {
+					name = "unplanned_offensive_icon"
+					spriteType = "GFX_modifiers_unplanned_offensive_icon"
+					position = { x = 0 y = 0 }
+					Orientation = "UPPER_LEFT"			
+				}
+				
+			}
+			
+			gridBoxType = {
+				name = "province_custom_icon_building_entries"
+				position = { x = 498 y = 50}
+				size = { width = 480 height = 40 }
+				format = "UPPER_LEFT"
+				slotsize = { width = 61 height = 84}
+				max_slots_vertical = 1
+			}
+			
+			gridBoxType = {
+				name = "province_building_entries"
+				position = { x = 10 y = 50 }
+				size = { width = 480 height = 90%% }
+				format = "UPPER_LEFT"
+				slotsize = { width = 61 height = 54 }
+				max_slots_horizontal = 8
+			}			
+		}	
+		
+		buttonType = {
+			name = "close_button"
+			position = { x = 195 y = 11 }
+			quadTextureSprite ="GFX_closebutton_small"
+			buttonFont = "Main_14_black"
+			shortcut = "ESCAPE"
+			Orientation = "UPPER_RIGHT"
+			clicksound = click_close
+			pdx_tooltip = "CLOSE"
+		} 
+		
+		buttonType = {  
+			name = "scorched_earth_state_button" 
+			position = { x = 550 y = 533 }
+			quadTextureSprite ="GFX_scorched_earth_state"
+			shortcut = s
+		}
+	}
+	
+	windowType = {
+		name = "state_stakeholder_entry"
+		position = { x = 0 y = 0}	
+		size = { x = 40 y = 26 }
+
+		guibuttonType = {
+			name = "stakeholder_country_flag"
+			quadTextureSprite ="GFX_flag_small2"
+			position = { x= 0 y = 1 }
+			#Orientation = "UPPER_LEFT"
+		}
+		
+		iconType = {
+			name = "flag_border_thin"
+			quadTextureSprite = "GFX_small_flag_frame_thin"
+			position = { x= -3 y = -1 }
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "flag_border_thick"
+			quadTextureSprite = "GFX_diplo_countrylist_flag_frame"
+			position = { x= -5 y = -4 }
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "flag_exclamation_mark"
+			spriteType = "GFX_alerts_category"
+			position = {x = 0 y = 0}
+			frame = 2
+			alwaystransparent = yes
+			scale = 0.8
+		}
+	}
+	
+	containerWindowType = {
+		name = "state_building_entry"
+		position = { x=0 y=-50 }
+		size = { width=61 height= 70 }
+		clipping = no
+		
+		background = {
+			name = "Background"
+			spriteType ="GFX_building_standing_entry_stateview"
+		}
+		
+		iconType = {
+			name = "level_bg"
+			position = { x=6 y=52 }	
+			spriteType = "GFX_generic_text_bg_50"
+		}
+		
+		instantTextboxType = {
+			name = "level"
+			position = { x = 6 y = 55 }
+			font = "hoi_20b"
+			maxWidth = 50
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+		
+		buttonType = {
+			name = "building_picture"
+			position = { x = 12 y = 5 }
+			quadTextureSprite ="GFX_buildings_strip"
+		}
+		
+		iconType = {
+			name = "damage_bar"
+			spriteType = "GFX_damage_bar"
+			position = { x=10 y=43 }
+			rotation = 1.5708		
+		}		
+	}
+	
+	containerWindowType = {
+		name = "state_shared_slot_building_entry"
+		position = { x=0 y=0 }
+		size = { width=70 height= 70 }
+		clipping = no
+		verticalScrollbar = "right_vertical_slider"
+
+		buttonType = {
+			name = "remove"
+			position = { x = 10 y = 10 }
+			spriteType = "GFX_cancel_conversion_button"
+		}
+		iconType = {
+			name = "build_slot_bg"
+			position = { x=0 y=0 }	
+			spriteType = "GFX_build_slot_bg"
+			alwaystransparent = yes
+			scale = 0.8
+		}
+		
+		buttonType = {
+			name = "building_picture"
+			position = { x = 8 y = 2 }
+			quadTextureSprite = "GFX_buildings_strip"
+			scale = 0.68
+		}
+		iconType = {
+			name = "building_status_overlay"
+			position = { x = 10 y = 0 }
+			quadTextureSprite = "GFX_building_status_overlay"
+			alwaystransparent = yes
+			scale = 0.8
+		}
+		iconType = {
+			name = "damage_bar"
+			spriteType = "GFX_shared_building_damage_bar"
+			position = { x=6 y=27 }
+			rotation = 1.5708
+			#scale = 0.7
+		}	
+	}
+	
+	containerWindowType = {
+		name = "province_building_entry"
+		position = { x=0 y=0 }
+		size = { width=61 height= 70 }
+		clipping = no
+		
+		background = {
+			name = "Background"
+			spriteType ="GFX_building_standing_entry_stateview"
+		}
+		
+		iconType = {
+			name = "level_bg"
+			position = { x=6 y=52 }	
+			spriteType = "GFX_generic_text_bg_50"
+		}
+		
+		instantTextboxType = {
+			name = "level"
+			position = { x = 6 y = 55 }
+			font = "hoi_20b"
+			maxWidth = 50
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+		
+		buttonType = {
+			name = "building_picture"
+			position = { x = 12 y = 5 }
+			quadTextureSprite ="GFX_buildings_strip"
+		}
+		
+		iconType = {
+			name = "damage_bar"
+			spriteType = "GFX_damage_bar"
+			position = { x=10 y=41 }
+			rotation = 1.5708		
+		}		
+	}
+	
+	containerWindowType = {
+		name = "province_building_special_icon_entry"
+		position = { x=0 y=0 }
+		size = { width=76 height= 76 }
+		clipping = no
+
+		background = {
+			name = "Background"
+			spriteType ="GFX_building_standing_entry_stateview_wide"
+		}
+		
+		# Since the province building and facility icons are not the same size.
+		# For now use the position type X value as a scale, where 1 = 0.1 scale.
+		positionType = {
+			name = "facility_building_button_scale"
+			position = { x = 9 y = 0}
+		}
+
+		buttonType = {
+			name = "building_button"
+			quadTextureSprite = "GFX_placeholder_bg"
+			position = { x = 12 y = 7 }
+			scale = 1.0
+		}
+		
+		iconType = {
+			name = "damage_bar"
+			spriteType = "GFX_damage_bar"
+			position = { x=10 y=41 }
+			rotation = 1.5708		
+		}
+	}
+	
+	containerWindowType = {
+		name = "state_resource_entry"
+		position = { x=0 y=0 }
+		size = { width=54 height= 27 }
+		 
+		 
+		iconType = {
+			name = "resource"
+			position = { x=49 y=10 }	
+			spriteType = "GFX_resources_strip"
+		}
+		
+		instantTextboxType = {
+			name = "amount"
+			position = { x = 63 y = 13 }
+			font = "hoi_20b"
+			maxWidth = 44  
+			maxHeight = 18
+			format = centre
+		}
+	}
+	
+	containerWindowType = {
+		name = "state_compliance_status_container"
+		position = { x = 300 y = 38 }	
+		size = { width = 45 height = 31 }
+		
+		#iconType = {
+		#	name = "bg"
+		#	spriteType = "GFX_occupation_state_compliance_bar_bg"
+		#	position = { x = 0 y = 0 }
+		#}
+		
+		iconType = {
+			name = "progress"
+			spriteType = "GFX_occupation_state_compliance_bar"
+			position = { x = 3 y = 32 }
+			frame = 100
+		}
+		
+	}
+	containerWindowType = {
+		name = "state_resistance_status_container"
+		position = { x = 300 y = 40 }	
+		size = { width = 45 height = 31 }
+		
+		#iconType = {
+		#	name = "bg"
+		#	spriteType = "GFX_occupation_state_resistance_bar_bg"
+		#	position = { x = 0 y = 0 }
+		#}
+		
+		iconType = { 
+			name = "progress"
+			spriteType = "GFX_occupation_state_resistance_bar"
+			position = { x = 1 y = 34 }
+			frame = 100
+		}
+		  
+	}
+	
+	containerWindowType = {
+		name = "state_view_dynamic_modifier_entry"
+		size = { width = 40 height = 47 }
+		clipping = no
+		
+		iconType = {
+			name = "icon"
+			quadTextureSprite ="GFX_idea_unknown"
+		}
+		
+		iconType = {
+			name = "flag"
+			position = { x = 18 y = 45 }
+			quadTextureSprite ="GFX_mapicon_unit_flag_stripe"
+			orientation = "UPPER_LEFT"
+		}
+	}
+	
+	containerWindowType = {
+		name = "province_view_strategic_location_entry"
+		size = { width = 40 height = 47 }
+		position = { x = 0 y = -4 }
+		clipping = no
+		
+		iconType = {
+			name = "icon"
+			quadTextureSprite ="GFX_idea_unknown"
+		}
+	}
+	
+	
+}
+### EOF ###

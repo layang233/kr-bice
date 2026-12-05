@@ -1,0 +1,1174 @@
+equipments = {
+	#moving equipment artillery horse, truck or tractor
+	artyhorse_equipment = {
+		year = 1918
+
+		is_archetype = yes
+		picture = archetype_artyhorse_equipment
+
+		is_buildable = no
+		type = {
+			infantry
+			motorized
+		}
+		
+		group_by = archetype
+		
+		interface_category = interface_category_land
+
+		##BASE stats
+		reliability = 0.60
+		maximum_speed = 5
+		
+		##OTHER
+		build_cost_ic = 1.3
+		resources = {
+			steel = 1
+		}
+		
+	}
+	# Horse Equipment
+	artyhorse_equipment_0 = {
+		year = 1934
+
+		archetype = artyhorse_equipment
+		priority = 190
+		visual_level = 0
+		
+		##BASE stats
+		maximum_speed = 6
+		#fuel_capacity = 0.2
+		
+	}
+	# Truck pulled
+	artytruck_equipment = {
+		year = 1934
+
+		is_archetype = yes
+		picture = archetype_artytruck_equipment
+
+		is_buildable = no
+		type = {
+			motorized
+		}
+		upgrades = {
+			truck_armor_upgrade
+			truck_mobility_upgrade
+			truck_carry_upgrade
+		}
+		group_by = archetype
+		
+		interface_category = interface_category_land
+		
+		##BASE stats
+		reliability = 0.70
+		maximum_speed = 10
+		armor_value = 0.05
+		hardness = 0.02
+		
+		##OTHER
+		build_cost_ic = 5.5
+		resources = {
+			#oil = 1
+			engine_production = 2
+			rubber = 1
+			steel = 3
+		}
+		fuel_consumption = 0.5 #standardized for 20 equipment
+		fuel_capacity = 30
+		supply_truck = yes
+	}
+	artytruck_equipment_0 = {
+		year = 1936
+
+		archetype = artytruck_equipment
+		priority = 240
+		visual_level = 0
+	}
+	# Tractor pulled
+	artytractor_equipment = {
+		year = 1934
+
+		is_archetype = yes
+		picture = archetype_artytractor_equipment
+		is_buildable = no
+		type = {
+			mechanized
+		}
+		group_by = archetype
+		upgrades = {
+			truck_armor_upgrade
+			truck_mobility_upgrade
+			truck_carry_upgrade
+		}
+		interface_category = interface_category_land
+
+		#Misc Abilities
+		reliability = 0.70
+		maximum_speed = 8.5
+		armor_value = 0.05
+		hardness = 0.02
+	
+		build_cost_ic = 6
+		resources = {
+			#oil = 1
+			engine_production = 2
+			rubber = 1
+			steel = 3
+		}
+		fuel_consumption = 0.6 #standardized for 20 equipment
+		fuel_capacity = 24
+	}
+	artytractor_equipment_0 = {
+		year = 1936
+
+		archetype = artytractor_equipment
+		priority = 250
+		visual_level = 0
+	}
+	# Artillery
+	artillery_equipment = {
+		year = 1930
+
+		is_archetype = yes
+		picture = archetype_artillery_equipment	
+		type = {
+			artillery
+			infantry
+		}
+		group_by = archetype
+		
+		interface_category = interface_category_land
+		upgrades = {
+			propellant_charge
+			range_finder
+			artillery_carriage_upgrade
+			AT_ammunition
+		}
+		
+		#BASE stats
+		reliability = 0.35
+		
+		##COMBAT stats
+		#Defensive Abilities					# everything divided by 3 due to move from 36 to 12 guns
+		defense = 1				# was 12
+		breakthrough = 2.5		# was 5
+		hardness = 0			# no change
+		armor_value = 0			# no change
+		#Offensive Abilities
+		soft_attack = 8.5			# was 30
+		hard_attack = 0.425			# was 2
+		ap_attack = 5			# no change
+		air_attack = 0.1		# no change
+		
+		##OTHER stats
+		#Space taken in convoy
+		lend_lease_cost = 0.8	# no change
+		
+		build_cost_ic = 5.5		# no change
+		resources = {
+			artillery_production = 2
+			#tungsten = 1
+			steel = 3
+		}
+	}
+	artillery_equipment_0 = {
+		year = 1936
+		archetype = artillery_equipment
+		priority = 120
+		visual_level = 0
+		
+		reliability = 0.35
+
+		#Defensive Abilities
+		defense = 1	# 16
+		breakthrough = 2.5	# 6
+		hardness = 0
+		armor_value = 0
+
+		#Offensive Abilities
+		soft_attack = 8.5	# 40
+		hard_attack = 0.425	# 6
+		ap_attack = 2
+		#air_attack = 0.2
+		additional_collateral_damage = 85
+
+		#Space taken in convoy
+		lend_lease_cost = 0.9
+		
+		build_cost_ic = 5.5
+		resources = {
+			artillery_production = 2
+			#tungsten = 1
+			steel = 3
+		}
+	}
+	artillery_equipment_1 = {
+		year = 1936
+		archetype = artillery_equipment
+		parent = artillery_equipment_0
+		priority = 121
+		visual_level = 0
+		
+		reliability = 0.35
+
+		#Defensive Abilities
+		defense = 1.5	# 16
+		breakthrough = 3	# 6
+		hardness = 0
+		armor_value = 0
+
+		#Offensive Abilities
+		soft_attack = 10.5	# 40
+		hard_attack = 0.525	# 6
+		ap_attack = 2
+		#air_attack = 0.2
+		additional_collateral_damage = 105
+
+		#Space taken in convoy
+		lend_lease_cost = 0.9
+		
+		build_cost_ic = 6
+		resources = {
+			artillery_production = 2
+			#tungsten = 1
+			steel = 3
+		}
+	}
+	artillery_equipment_2 = {
+		year = 1939
+
+		archetype = artillery_equipment
+		parent = artillery_equipment_1
+		priority = 122
+		visual_level = 0
+		
+		
+		reliability = 0.40
+		
+		##BASE stats
+		
+		##COMBAT stats
+		#Defensive Abilities
+		defense = 2		# 18
+		breakthrough = 3.5	# 6
+		hardness = 0
+		armor_value = 0
+		#Offensive Abilities
+		soft_attack = 12		#50
+		hard_attack = 0.6		# 6
+		ap_attack = 2.5
+		#air_attack = 0.3
+		additional_collateral_damage = 120
+
+		#Space taken in convoy
+		lend_lease_cost = 0.9
+		
+		build_cost_ic = 6.5
+		resources = {
+			artillery_production = 2
+			#tungsten = 1
+			steel = 3
+		}
+	}
+	artillery_equipment_3 = {
+		year = 1942
+
+		archetype = artillery_equipment
+		parent = artillery_equipment_2
+		priority = 123
+		visual_level = 1
+
+		#Misc Abilities
+		reliability = 0.4
+		
+		#Defensive Abilities
+		defense = 2.5		# 21
+		breakthrough = 4		# 7
+		hardness = 0
+		armor_value = 0
+
+		#Offensive Abilities
+		soft_attack = 13.5		#58
+		hard_attack = 0.675		#8
+		ap_attack = 3
+		#air_attack = 0.3
+		additional_collateral_damage = 135
+
+		#Space taken in convoy
+		lend_lease_cost = 0.9
+		
+		build_cost_ic = 7
+		resources = {
+			artillery_production = 2
+			#tungsten = 1
+			steel = 3
+		}
+	}
+	artillery_equipment_4 = {
+		year = 1943
+
+		archetype = artillery_equipment
+		parent = artillery_equipment_3
+		priority = 124
+		visual_level = 2
+		
+		#Misc Abilities
+		reliability = 0.4
+		
+		#Defensive Abilities
+		defense = 3		# 24
+		breakthrough = 4.5		# 6
+		hardness = 0
+		armor_value = 0
+
+		#Offensive Abilities
+		soft_attack = 15		# 65
+		hard_attack = 0.75			# 8
+		ap_attack = 3.5
+		#air_attack = 0.4
+		additional_collateral_damage = 150
+
+		#Space taken in convoy
+		lend_lease_cost = 0.9
+		
+		build_cost_ic = 8
+		resources = {
+			artillery_production = 2
+			#tungsten = 1
+			steel = 4
+		}
+	}
+	#Mountain artillery
+	mountain_artillery_equipment = {
+		year = 1930
+
+		is_archetype = yes
+		picture = archetype_mountain_artillery_equipment
+		type = {
+			artillery
+			infantry
+		}
+		group_by = archetype
+		
+		interface_category = interface_category_land
+		upgrades = {
+			propellant_charge
+			range_finder
+			artillery_carriage_upgrade
+		}
+		#Misc Abilities
+		reliability = 0.45
+		maximum_speed = 4
+
+		#Defensive Abilities
+		defense = 1			# 12
+		breakthrough = 3		# 5
+		hardness = 0
+		armor_value = 0
+
+		#Offensive Abilities
+		soft_attack = 8			# 25
+		hard_attack = 0.6			# 2
+		ap_attack = 2.5
+		air_attack = 0.1
+
+		#Space taken in convoy
+		lend_lease_cost = 0.7
+		
+		build_cost_ic = 6.5
+		resources = {
+			artillery_production = 2
+			#tungsten = 1
+			steel = 3
+		}
+	}
+	mountain_artillery_equipment_0 = {
+		year = 1934
+
+		archetype = mountain_artillery_equipment
+		priority = 110
+		visual_level = 0
+		additional_collateral_damage = 80
+	}
+	mountain_artillery_equipment_1 = {
+		year = 1938
+
+		archetype = mountain_artillery_equipment
+		parent = mountain_artillery_equipment_0
+		priority = 111
+		visual_level = 1
+		#Misc Abilities
+		reliability = 0.55
+
+		#Defensive Abilities
+		defense = 1.5			# 12
+		breakthrough = 3.5		# 5
+
+		#Offensive Abilities
+		soft_attack = 11		# 25
+		hard_attack = 0.825			# 2
+		ap_attack = 2.8
+		air_attack = 0.1
+		additional_collateral_damage = 110
+
+		#Space taken in convoy
+		lend_lease_cost = 0.7
+		
+		build_cost_ic = 7.5
+		resources = {
+			artillery_production = 2
+			#tungsten = 1
+			steel = 3
+		}
+	}
+	# Medium Artillery									# size increased from 8 to 12, but I'll try half the values anyway (instead of 1/3 as with regular art)
+	medartillery_equipment = {
+		year = 1934
+
+		is_archetype = yes
+		picture = archetype_medartillery_equipment
+		type = {
+			artillery
+			infantry
+		}
+		group_by = archetype
+		
+		interface_category = interface_category_land
+		upgrades = {
+			propellant_charge_hv
+			range_finder
+			artillery_carriage_upgrade_hv
+			AT_ammunition_hv
+		}
+		
+		#Misc Abilities
+		reliability = 0.35
+
+		#Defensive Abilities
+		defense = 3.5				# 18
+		breakthrough = 3.5		# 7
+		hardness = 0
+		armor_value = 0
+
+		#Offensive Abilities
+		soft_attack = 13		# 50
+		hard_attack = 0.65			# 4
+		ap_attack = 2.5
+		air_attack = 0.1
+		additional_collateral_damage = 130
+
+		#Space taken in convoy
+		lend_lease_cost = 1.6
+		
+		build_cost_ic = 14
+		resources = {
+			artillery_production = 3
+			#tungsten = 2
+			steel = 4
+		}
+	}
+	medartillery_equipment_0 = {
+		year = 1934
+
+		archetype = medartillery_equipment
+		priority = 130
+		visual_level = 1
+
+		#Defensive Abilities
+		defense = 3.5			# 20
+		breakthrough = 3.5		# 7
+		hardness = 0
+		armor_value = 0
+
+		#Offensive Abilities
+		soft_attack = 13		# 55
+		hard_attack = 0.65			# 6
+		ap_attack = 2.5
+		#air_attack = 0.3
+		additional_collateral_damage = 130
+
+		#Space taken in convoy
+		lend_lease_cost = 1.6
+		
+		build_cost_ic = 14.5
+		resources = {
+			artillery_production = 3
+			#tungsten = 1
+			steel = 4
+		}
+	}
+	# Early war
+	medartillery_equipment_1 = {
+		year = 1936
+
+		archetype = medartillery_equipment
+		parent = medartillery_equipment_0
+		priority = 131
+		visual_level = 1
+
+		#Defensive Abilities
+		defense = 4				# 20
+		breakthrough = 4		# 7
+		hardness = 0
+		armor_value = 0
+
+		#Offensive Abilities
+		soft_attack = 15		# 55
+		hard_attack = 0.75			# 6
+		ap_attack = 2.5
+		#air_attack = 0.3
+		additional_collateral_damage = 150
+
+		#Space taken in convoy
+		lend_lease_cost = 1.6
+		
+		build_cost_ic = 15.25
+		resources = {
+			artillery_production = 3
+			#tungsten = 1
+			steel = 4
+		}
+	}
+	# Mid war
+	medartillery_equipment_2 = {
+		year = 1939
+
+		archetype = medartillery_equipment
+		parent = medartillery_equipment_1
+		priority = 132
+		visual_level = 2
+		
+		#Misc Abilities
+		reliability = 0.35
+		
+		#Defensive Abilities
+		defense = 4.5			# 22
+		breakthrough = 4.5	# 8
+		hardness = 0
+		armor_value = 0
+
+		#Offensive Abilities
+		soft_attack = 16.5		# 60
+		hard_attack = 0.825		# 8
+		ap_attack = 3
+		#air_attack = 0.3
+		additional_collateral_damage = 165
+
+		#Space taken in convoy
+		lend_lease_cost = 1.6
+		
+		build_cost_ic = 16
+		resources = {
+			artillery_production = 3
+			#tungsten = 1
+			steel = 4
+		}
+	}
+	medartillery_equipment_3 = {
+		year = 1942
+
+		archetype = medartillery_equipment
+		parent = medartillery_equipment_2
+		priority = 133
+		visual_level = 2
+		
+		#Misc Abilities
+		reliability = 0.35
+		
+		#Defensive Abilities
+		defense = 5				# 25
+		breakthrough = 5		# 8
+		hardness = 0
+		armor_value = 0
+
+		#Offensive Abilities
+		soft_attack = 18		# 70
+		hard_attack = 0.9			# 8
+		ap_attack = 3.5
+		#air_attack = 0.3
+		additional_collateral_damage = 180
+
+		#Space taken in convoy
+		lend_lease_cost = 1.6
+		
+		build_cost_ic = 16.75
+		resources = {
+			artillery_production = 3
+			#tungsten = 1
+			steel = 4
+		}
+	}
+	medartillery_equipment_4 = {
+		year = 1943
+
+		archetype = medartillery_equipment
+		parent = medartillery_equipment_3
+		priority = 134
+		visual_level = 2
+		
+		#Misc Abilities
+		reliability = 0.35
+		
+		#Defensive Abilities
+		defense = 6				# 28
+		breakthrough = 5.5		# 9
+		hardness = 0
+		armor_value = 0
+
+		#Offensive Abilities
+		soft_attack = 19.5	# 75
+		hard_attack = 0.975		# 9
+		ap_attack = 4
+		#air_attack = 0.4
+		additional_collateral_damage = 195
+
+		#Space taken in convoy
+		lend_lease_cost = 1.6
+		
+		build_cost_ic = 17.5
+		resources = {
+			artillery_production = 3
+			#tungsten = 1
+			steel = 5
+		}
+	}
+##### Heavy Artillery
+	Hvartillery_equipment = {
+		year = 1918
+
+		is_archetype = yes
+		picture = archetype_Hvartillery_equipment	
+		type = {
+			artillery
+			infantry
+		}
+		group_by = archetype
+		
+		interface_category = interface_category_land
+		upgrades = {
+			propellant_charge_hv
+			range_finder
+			artillery_carriage_upgrade_hv
+			AT_ammunition_hv
+		}
+		
+		#BASE stats
+		reliability = 0.4
+
+		##COMBAT stats
+		# size increased from 4 to 6 guns, but I'll try half the values anyway (instead of 1/3 as with regular art)
+		soft_attack = 18		# 65
+		hard_attack = 0.45		# 2
+		air_attack = 0.1
+		defense = 5			# 24
+		breakthrough = 4		# 8
+		armor_value = 0
+		ap_attack = 3
+		hardness = 0
+		additional_collateral_damage = 180
+		
+		##OTHER
+		#Space taken in convoy
+		lend_lease_cost = 2
+		build_cost_ic = 25
+		resources = {
+			artillery_production = 4
+			#tungsten = 1
+			steel = 5
+		}
+	}
+	Hvartillery_equipment_0 = {
+		year = 1934
+		archetype = Hvartillery_equipment
+		priority = 140
+		visual_level = 0
+		
+		##BASE stats
+		
+		##COMBAT stats
+		soft_attack = 18		# 70
+		hard_attack = 0.45			# 4
+		defense = 5			# 26
+		breakthrough = 4		# 8
+		additional_collateral_damage = 180
+		
+		##OTHER
+		#Space taken in convoy
+		lend_lease_cost = 2
+		build_cost_ic = 25
+		resources = {
+			artillery_production = 4
+			#tungsten = 1
+			steel = 5
+		}
+	}
+	Hvartillery_equipment_1 = {
+		year = 1934
+		archetype = Hvartillery_equipment
+		priority = 141
+		parent = Hvartillery_equipment_0
+		visual_level = 0
+		
+		##BASE stats
+		
+		##COMBAT stats
+		soft_attack = 20		# 70
+		hard_attack = 0.5			# 4
+		defense = 5.5			# 26
+		breakthrough = 4.5		# 8
+		additional_collateral_damage = 200
+		
+		##OTHER
+		#Space taken in convoy
+		lend_lease_cost = 2
+		build_cost_ic = 26.5
+		resources = {
+			artillery_production = 4
+			#tungsten = 1
+			steel = 5
+		}
+	}
+	Hvartillery_equipment_2 = {
+		year = 1939
+		archetype = Hvartillery_equipment
+		parent = Hvartillery_equipment_1
+		priority = 142
+		visual_level = 0
+		
+		##BASE stats
+		reliability = 0.4
+		
+		##COMBAT stats
+		soft_attack = 22		# 75
+		hard_attack = 0.55			# 8
+		#air_attack = 0.3
+		defense = 6				# 28
+		breakthrough = 5			# 9
+		armor_value = 0
+		ap_attack = 3.5
+		hardness = 0
+		additional_collateral_damage = 220
+		
+		##OTHER
+		#Space taken in convoy
+		lend_lease_cost = 2
+		build_cost_ic = 28
+		resources = {
+			artillery_production = 4
+			#tungsten = 2
+			steel = 5
+		}
+	}
+	Hvartillery_equipment_3 = {
+		year = 1942
+		archetype = Hvartillery_equipment
+		parent = Hvartillery_equipment_2
+		priority = 143
+		visual_level = 1
+		
+		##BASE stats
+		
+		##COMBAT stats
+		soft_attack = 24		# 80
+		hard_attack = 0.6		# 10
+		#air_attack = 0.3
+		defense = 6.5			# 30
+		breakthrough = 6		# 9
+		armor_value = 0
+		ap_attack = 4
+		hardness = 0
+		additional_collateral_damage = 240
+		
+		##OTHER
+		#Space taken in convoy
+		lend_lease_cost = 2
+		build_cost_ic = 29.5
+		resources = {
+			artillery_production = 4
+			#tungsten = 2
+			steel = 6
+		}
+	}
+	Hvartillery_equipment_4 = {
+		year = 1943
+		archetype = Hvartillery_equipment
+		parent = Hvartillery_equipment_3
+		priority = 144
+		visual_level = 2
+		
+		##BASE stats
+		reliability = 0.4
+		
+		##COMBAT stats
+		soft_attack = 26			# 85
+		hard_attack = 0.65			# 10
+		#air_attack = 0.4
+		defense = 7			# 32
+		breakthrough = 7		# 10
+		armor_value = 0
+		ap_attack = 4.5
+		hardness = 0
+		additional_collateral_damage = 260
+		
+		##OTHER
+		#Space taken in convoy
+		lend_lease_cost = 2
+		build_cost_ic = 31
+		resources = {
+			artillery_production = 4
+			#tungsten = 2
+			steel = 6
+		}
+	}
+	railartillery_equipment = {											# no changes yet
+		year = 1934
+
+		is_archetype = yes
+		picture = archetype_railartillery_equipment
+		type = {
+			artillery
+			infantry
+		}
+		group_by = archetype
+  
+		interface_category = interface_category_land
+
+		#Misc Abilities
+		reliability = 0.5
+		maximum_speed = 2.5
+
+		#Defensive Abilities
+		defense = 4
+		breakthrough = 12
+		hardness = 0
+		armor_value = 2
+
+		#Offensive Abilities
+		soft_attack = 25
+		hard_attack = 5
+		ap_attack = 2.5
+		#air_attack = 0
+		additional_collateral_damage = 250
+
+		#Space taken in convoy
+		lend_lease_cost = 6
+  
+		build_cost_ic = 80
+		resources = {
+			artillery_production = 6
+			chromium = 1
+			steel = 8
+		}
+	}
+	# Railway Artillery											# no changes yet
+		railartillery_equipment_0 = {
+		year = 1939
+
+		archetype = railartillery_equipment
+		priority = 160
+		visual_level = 2
+  
+		#Misc Abilities
+		reliability = 0.5
+		maximum_speed = 2.5
+
+		#Defensive Abilities
+		defense = 3
+		breakthrough = 6
+		hardness = 0
+		armor_value = 2
+
+		#Offensive Abilities
+		soft_attack = 15
+		hard_attack = 3
+		ap_attack = 2.5
+		#air_attack = 0.5
+		additional_collateral_damage = 150
+
+		#Space taken in convoy
+		lend_lease_cost = 6
+  
+		build_cost_ic = 120
+		resources = {
+			artillery_production = 6
+			chromium = 1
+			steel = 8
+		}
+	}
+	# Rocket Artillery  Nebelwerfers!
+	rocket_artillery_equipment = {
+		year = 1940
+
+		is_archetype = yes
+		picture = archetype_rocket_artillery_equipment		
+		type = { 
+			artillery
+			infantry
+			rocket
+		}
+		group_by = archetype
+		
+		interface_category = interface_category_land
+		
+		#Misc Abilities
+		reliability = 0.6
+
+		#Defensive Abilities
+		defense = 2.5
+		breakthrough = 11
+		hardness = 0
+		armor_value = 0
+
+		#Offensive Abilities
+		soft_attack = 10
+		hard_attack = 0.5
+		ap_attack = 1
+		#air_attack = 0
+		additional_collateral_damage = 100
+		
+		lend_lease_cost = 0.8
+		
+		build_cost_ic = 6
+		resources = {
+			artillery_production = 1
+			#tungsten = 2
+			steel = 3
+		}
+	}
+	rocket_artillery_equipment_1 = {
+		year = 1940
+
+		archetype = rocket_artillery_equipment
+		priority = 151
+		visual_level = 0
+		
+		breakthrough = 11
+		soft_attack = 10
+		additional_collateral_damage = 100
+
+	}
+	rocket_artillery_equipment_2 = {
+		year = 1943
+
+		archetype = rocket_artillery_equipment
+		parent = rocket_artillery_equipment_1
+		priority = 152
+		visual_level = 1
+		
+		defense = 3
+		breakthrough = 12
+		soft_attack = 12.5
+		hard_attack = 0.625
+		additional_collateral_damage = 125
+		
+		build_cost_ic = 7.5
+		resources = {
+			artillery_production = 1
+			#tungsten = 2
+			steel = 3
+		}
+	}
+	# Motorized rocket Artillery  Katyusha 
+	motorized_rocket_equipment = {
+		year = 1941
+
+		is_archetype = yes
+		picture = archetype_motorized_rocket_equipment	
+		type = { 
+			artillery
+			motorized
+			rocket
+		}
+		group_by = archetype
+		
+		interface_category = interface_category_land
+		
+		#Misc Abilities
+		reliability = 0.6
+		fuel_consumption = 0.8 #standardized for 20 equipment (to match arty truck)
+
+		#Defensive Abilities
+		defense = 2.5
+		breakthrough = 14
+		hardness = 0
+		armor_value = 0
+
+		#Offensive Abilities
+		soft_attack = 11
+		hard_attack = 0.55
+		ap_attack = 1
+		#air_attack = 0
+		additional_collateral_damage = 110
+		
+		lend_lease_cost = 1
+		
+		build_cost_ic = 10
+		resources = {
+			engine_production = 2
+			artillery_production = 1
+			rubber = 1
+			steel = 3
+		}
+	}
+	motorized_rocket_equipment_1 = {
+		year = 1941
+
+		archetype = motorized_rocket_equipment
+		priority = 153
+		visual_level = 0
+	}
+	## Infantry Guns
+	infantrygun_equipment = {
+		year = 1918
+
+		is_archetype = yes
+		picture = archetype_infantrygun_equipment	
+		type = {
+			artillery
+			infantry
+		}
+		group_by = archetype
+		
+		interface_category = interface_category_land
+		upgrades = {
+			propellant_charge
+			range_finder
+			artillery_carriage_upgrade
+			#AT_ammunition
+		}
+		
+		##BASE stats
+		reliability = 0.5
+
+		##COMBAT stats
+		soft_attack = 1.0		# 25
+		hard_attack = 0.2		# 2
+		#air_attack = 0.2
+		defense = 1.5			# 12
+		breakthrough = 1.2		# 5
+		armor_value = 0
+		ap_attack = 2.5
+		hardness = 0
+		#additional_collateral_damage = 50
+		
+		##OTHER
+		#Space taken in convoy
+		lend_lease_cost = 0.6
+		build_cost_ic = 4
+		resources = {
+			artillery_production = 1
+			steel = 3
+		}
+	}
+	infantrygun_equipment_0 = {
+		year = 1918
+
+		archetype = infantrygun_equipment
+		priority = 55
+		visual_level = 0
+		
+		soft_attack = 1.5		# 25
+		hard_attack = 0.8		# 2
+		defense = 1				# 12
+		breakthrough = 2		# 5
+		armor_value = 0
+		ap_attack = 1.5
+		hardness = 0
+		#additional_collateral_damage = 50
+	}
+	infantrygun_equipment_1 = {
+		year = 1939
+		archetype = infantrygun_equipment
+		parent =  infantrygun_equipment_0
+		priority = 56
+		visual_level = 0
+
+		##BASE stats
+		reliability = 0.65
+
+		##COMBAT stats
+		soft_attack = 2.5		# 25
+		hard_attack = 1.5		# 2
+		defense = 1.5 			# 12
+		breakthrough = 3		# 5
+		armor_value = 0
+		ap_attack = 3
+		hardness = 0
+		#additional_collateral_damage = 80
+		
+		##OTHER
+		build_cost_ic = 5.25
+	}
+	###NOT IN USE###
+	infantrygun_equipment_2 = {
+		year = 1942
+
+		archetype = infantrygun_equipment
+		parent = infantrygun_equipment_1
+		priority = 57
+		visual_level = 0
+
+		##BASE stats
+		reliability = 0.55
+
+		##COMBAT stats
+		soft_attack = 1.8		# 25
+		hard_attack = 0.4	# 2
+		#air_attack = 0.4
+		defense = 2.1			# 12
+		breakthrough = 2		# 5
+		armor_value = 0
+		ap_attack = 3.5
+		hardness = 0
+		#additional_collateral_damage = 90
+		
+		##OTHER
+		build_cost_ic = 6.5
+		resources = {
+			artillery_production = 1
+			steel = 3
+		}
+	}
+##############################################
+	# Artillery spotter planes
+#################################################
+	spotter_planes_equipment = {
+		year = 1937
+
+		is_archetype = yes
+		picture = archetype_spotter_planes_equipment	
+		type = { 
+			artillery
+			infantry
+		}
+		group_by = archetype
+		
+		interface_category = interface_category_land
+		
+		#BASE stats
+		reliability = 0.7
+
+		##COMBAT stats
+		#soft_attack = 2
+		#defense = 1.2
+		#breakthrough = 0.8
+		
+		##OTHER
+		build_cost_ic = 18
+		resources = {
+			#oil = 1
+			engine_production = 1
+			air_production = 2
+			aluminium = 2
+		}
+		fuel_consumption = 0.30
+	}
+	spotter_planes_equipment_0 = {
+		year = 1938
+
+		archetype = spotter_planes_equipment
+		priority = 170
+		visual_level = 0
+	}
+}

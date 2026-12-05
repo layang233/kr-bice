@@ -1,0 +1,949 @@
+guiTypes = {
+	
+	
+	containerWindowType = {    
+		name = "MTG_treaty_container" 
+		position = { x = 0 y = 0 }    
+		clipping = no 
+		      
+		containerWindowType = {    
+			name = "naval_treaty_participant_entry" 
+			position = { x = 0 y = -67 }       
+			size = { width = 200 height = 100 }	     
+			#verticalScrollbar = "left_vertical_slider"
+				   
+			background = {   
+				name = "Background"	
+				quadTextureSprite ="GFX_tiled_window_transparent"
+			}
+			
+			
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "treaty_participants_list"  
+				position = { x = 3 y = 0 }
+				size = { width = 26 height = 21 } 
+				slotsize = { width = 29 height = 23    } #if width or height is 1, it will use slot element's dimension
+  
+				max_slots_horizontal = 4
+			}  
+			 
+		}
+	}
+	containerWindowType = {    
+		name = "naval_treaty_participant_entry" 
+		position = { x = 0 y = 0 }      
+		size = { width = 26 height = 21 }  
+		
+		iconType = {
+			name = "flag"
+			quadTextureSprite = "GFX_flag_small"   
+			position = { x = 0 y = 0 }    
+			Orientation = "UPPER_LEFT"
+			pdx_tooltip = "GET_NAME"    
+			pdx_tooltip_delayed = "BI_SELECT_COUNTRY_DELAYED_TT"
+		}	
+	}
+	containerWindowType = {    
+		name = "ENG_league_of_nations_container" 
+		position = { x = 0 y = 0 }    
+		size = { width = 600 height = 100 }	   
+		clipping = no 
+		
+		instantTextboxType = {
+			name = "voters"
+			position = { x = 0 y = -15 }
+			textureFile = "" 
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = ENG_lon_decision_text
+			maxWidth = 505
+			maxHeight = 100
+			format = centre
+			pdx_tooltip = ENG_vote_lon_decision_tt
+		}
+		 
+		containerWindowType = {    
+			name = "naval_treaty_participant_entry" 
+			position = { x = 0 y = 5 }       
+			size = { width = 600 height = 100 }	     
+			#verticalScrollbar = "left_vertical_slider"
+				   
+			background = {   
+				name = "Background"	
+				quadTextureSprite ="GFX_tiled_window_transparent"
+			}
+			
+			
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "treaty_participants_list"  
+				position = { x = 5 y = 0 }
+				size = { width = 26 height = 21 } 
+				slotsize = { width = 29 height = 23    } #if width or height is 1, it will use slot element's dimension
+  
+				max_slots_horizontal = 17
+			}  
+			 
+		}
+	}
+	containerWindowType = {    
+		name = "FRA_battle_of_france_container" 
+		position = { x = 0 y = 0 }    
+		size = { width = 600 height = 70 }	   
+		clipping = no 
+		
+		instantTextboxType = {
+			name = "phoney_decrease"
+			position = { x = 100 y = 10 }
+			textureFile = "" 
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = FRA_phoney_decrease
+			maxWidth = 400
+			maxHeight = 100
+			format = left
+		}
+		instantTextboxType = {
+			name = "phoney_increase"
+			position = { x = 100 y = 10 }
+			textureFile = "" 
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = FRA_phoney_improve
+			maxWidth = 400
+			maxHeight = 100
+			format = left
+		}
+		       
+		iconType = {
+			name = "idea"
+			quadTextureSprite = "GFX_idea_generic_victors_of_ww1"   
+			position = { x = 20 y = 5 }
+			pdx_tooltip = "FRA_PHONEY_IDEA_TOOLTIP"
+		}
+	}
+	containerWindowType = {    
+		name = "government_in_exiles_decision_container" 
+		position = { x = 0 y = 0 }    
+		size = { width = 500 height = 30 }	    
+		clipping = no 
+		      
+		containerWindowType = {    
+			name = "flag_medium_entry" 
+			position = { x = 120 y = -36 }       
+			size = { width = 100%% height = 60 }	     
+			#verticalScrollbar = "left_vertical_slider"  
+			
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "exile_list"  
+				position = { x = 3 y = 0 }
+				size = { width = 47 height = 21 } 
+				slotsize = { width = 50 height = 34    } #if width or height is 1, it will use slot element's dimension
+  
+				max_slots_horizontal = 7
+			}  
+			 
+		}   
+		instantTextboxType = {
+			name = "legitimacy"
+			position = { x = 15 y = 5 }
+			textureFile = "" 
+			font = "hoi_20bs"
+			borderSize = { x = 0 y = 0 }
+			text = "[GetExiledLegitimacy]"
+			maxWidth = 400
+			maxHeight = 100
+			format = left
+		}
+		
+	}
+	containerWindowType = {    
+		name = "CW_the_plan_container" 
+		position = { x = 0 y = 0 }    
+		size = { width = 200 height = 150 }	  
+		clipping = no 
+		  
+		instantTextboxType = {
+			name = "text_1"
+			position = { x = 20 y = 10 }
+			textureFile = "" 
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "CW_AIR_PLAN_TEXT_1" 
+			maxWidth = 360
+			maxHeight = 54
+			format = left
+			pdx_tooltip = CW_PILOT_BREAKDOWN
+			pdx_tooltip_delayed = CW_PILOT_BREAKDOWN_DELAYED
+		}
+		instantTextboxType = {
+			name = "text_2"
+			position = { x = 265 y = 10 }
+			textureFile = "" 
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "CW_AIR_PLAN_TEXT_2" 
+			maxWidth = 360
+			maxHeight = 54
+			format = left
+			pdx_tooltip = CW_PLANE_BREAKDOWN
+			pdx_tooltip_delayed = CW_PLANE_BREAKDOWN_DELAYED
+		}
+		       
+		iconType = {
+			name = "cost"
+			quadTextureSprite = "GFX_idea_generic_production_bonus_fire"   
+			position = { x = 10 y = 70 }
+			pdx_tooltip = "CW_COST_TT"
+		}
+		iconType = {
+			name = "bonus_glow"
+			position = { x = 408 y = 54 }
+			spriteType = "GFX_ongoing_generic_glow_yellow"
+			alwaystransparent = yes
+			scale = 0.7
+			hide = no
+		}	  
+		iconType = {
+			name = "bonus"
+			quadTextureSprite = "GFX_idea_generic_air_bonus"   
+			position = { x = 426 y = 69 }
+			pdx_tooltip = "CW_BONUS_TT"
+		}	
+		   
+		instantTextboxType = {
+			name = "text_3"
+			position = { x = 87 y = 91 }
+			textureFile = "" 
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "CW_AIR_PLAN_TEXT_3" 
+			maxWidth = 319
+			maxHeight = 100
+			format = centre
+			pdx_tooltip = CW_DAILY_BREAKDOWN
+		}
+		iconType = {
+			name = "progress_bg"
+			quadTextureSprite = "GFX_progressbar_with_icons"   
+			position = { x = 80 y = 67 }
+			alwaystransparent = yes
+		}	
+		iconType = {
+			name = "progress"
+			spriteType = "GFX_generic_progressbar_320"
+			position = { x = 87 y = 103 }
+			frame = 100
+			alwaystransparent = yes
+		}  
+		iconType = {
+			name = "daily_breakdown"
+			quadTextureSprite = "GFX_progressbar_with_icons"   
+			position = { x = 80 y = 67 }
+			alwaystransparent = yes
+			hide = yes
+		}
+		
+		iconType = {
+			name = "progress_1"
+			spriteType = "GFX_progress_dot_filled"
+			position = { x = 121 y = 73 }
+			scale = 1.08
+			pdx_tooltip = CW_AIR_PLAN_LEVEL_1
+		} 
+		iconType = {
+			name = "progress_2"
+			spriteType = "GFX_progress_dot_filled"
+			position = { x = 174 y = 73 }
+			scale = 1.08
+			pdx_tooltip = CW_AIR_PLAN_LEVEL_2
+		}  
+		iconType = {
+			name = "progress_3"
+			spriteType = "GFX_progress_dot_filled"
+			position = { x = 227 y = 73 }
+			scale = 1.08
+			pdx_tooltip = CW_AIR_PLAN_LEVEL_3
+		}  
+		iconType = {
+			name = "progress_4"
+			spriteType = "GFX_progress_dot_filled"
+			position = { x = 280 y = 73 }
+			scale = 1.08
+			pdx_tooltip = CW_AIR_PLAN_LEVEL_4
+		} 
+		iconType = {
+			name = "progress_5"
+			spriteType = "GFX_progress_dot_filled"
+			position = { x = 333 y = 73 }
+			scale = 1.08
+			pdx_tooltip = CW_AIR_PLAN_LEVEL_5
+		} 
+		iconType = {
+			name = "progress_6"
+			spriteType = "GFX_progress_dot_filled"
+			position = { x = 386 y = 73 }
+			scale = 1.08
+			pdx_tooltip = CW_AIR_PLAN_LEVEL_6
+		} 
+		
+	}
+	containerWindowType = {    
+		name = "spanish_civil_war_container" 
+		position = { x = 0 y = 0 }    
+		size = { width = 200 height = 80 }	  
+		clipping = no 
+		      
+		iconType = { 
+			name = "spr_flag"
+			quadTextureSprite = "GFX_flag_small2"   
+			position = { x = 450 y = -10 }    
+			Orientation = "UPPER_LEFT"
+			pdx_tooltip_delayed = "BI_SELECT_COUNTRY_DELAYED_TT"
+		}		     
+		iconType = {
+			name = "spr_frame"
+			quadTextureSprite = "GFX_major_country_flag_overlay"   
+			position = { x = 450 y = -10 }    
+			Orientation = "UPPER_LEFT"
+			pdx_tooltip_delayed = "BI_SELECT_COUNTRY_DELAYED_TT"
+		}	 
+		
+		iconType = { 
+			name = "spa_flag"
+			quadTextureSprite = "GFX_flag_small2"   
+			position = { x = 10 y = -10 }    
+			Orientation = "UPPER_LEFT"
+			pdx_tooltip_delayed = "BI_SELECT_COUNTRY_DELAYED_TT"
+		}		     
+		iconType = {
+			name = "spa_frame"
+			quadTextureSprite = "GFX_major_country_flag_overlay"   
+			position = { x = 10 y = -10 }    
+			Orientation = "UPPER_LEFT" 
+			pdx_tooltip_delayed = "BI_SELECT_COUNTRY_DELAYED_TT"
+		}		     
+		iconType = {
+			name = "progress"
+			quadTextureSprite = "GFX_navalcombat_bar_progress_attacker"   
+			frame = 30
+			position = { x = 70 y = -10 } 
+		}	
+		
+		containerWindowType = {    
+			name = "spa" 
+			position = { x = -6 y = 0 } 
+				
+			containerWindowType = {    
+				name = "spa_cic" 
+				position = { x = 6 y = 20 }       
+				size = { width = 60 height = 36 }	     
+				#verticalScrollbar = "left_vertical_slider"
+						   
+				background = {   
+					name = "Background"	
+					quadTextureSprite ="GFX_tiled_decisions_bg_small"
+				}		     
+				iconType = {
+					name = "icon" 
+					position = { x = 6 y = 6 } 
+					quadTextureSprite = "GFX_non_available_factory_icon"  
+				}	
+				instantTextboxType = {
+					name = "value"
+					position = { x = 3 y = 8 }
+					textureFile = "" 
+					font = "hoi_18mbs"
+					borderSize = { x = 0 y = 0 }
+					text = "[?SPA.civil_war_ic|=+0]"
+					maxWidth = 50
+					maxHeight = 100
+					format = right
+				}
+			}
+			containerWindowType = {    
+				name = "spa_mic" 
+				position = { x = 66 y = 20 }       
+				size = { width = 60 height = 36 }	     
+				#verticalScrollbar = "left_vertical_slider"
+						   
+				background = {   
+					name = "Background"	
+					quadTextureSprite ="GFX_tiled_decisions_bg_small"
+				}		     
+				iconType = {
+					name = "icon" 
+					position = { x = 6 y = 6 } 
+					quadTextureSprite = "GFX_military_factory_icon"  
+				}	
+				instantTextboxType = {
+					name = "value"
+					position = { x = 3 y = 8 }
+					textureFile = "" 
+					font = "hoi_18mbs"
+					borderSize = { x = 0 y = 0 }
+					text = "[?SPA.civil_war_mic|=+0]"
+					maxWidth = 50
+					maxHeight = 100
+					format = right
+				}
+			}
+			containerWindowType = {    
+				name = "spa_str" 
+				position = { x = 126 y = 20 }       
+				size = { width = 50 height = 36 }	     
+				#verticalScrollbar = "left_vertical_slider"
+						   
+				background = {   
+					name = "Background"	
+					quadTextureSprite ="GFX_tiled_decisions_bg_small"
+				}		     
+				iconType = {
+					name = "icon" 
+					position = { x = 6 y = 6 } 
+					quadTextureSprite = "GFX_topbar_army_strength"  
+				}	
+				instantTextboxType = {
+					name = "value"
+					position = { x = 0 y = 8 }
+					textureFile = "" 
+					font = "hoi_18mbs"
+					borderSize = { x = 0 y = 0 }
+					text = "[SPA.GetSpainNumVols]"
+					maxWidth = 40
+					maxHeight = 100
+					format = right
+				}
+			}
+			containerWindowType = {    
+				name = "spa_casual" 
+				position = { x = 176 y = 20 }       
+				size = { width = 161 height = 36 }	     
+				#verticalScrollbar = "left_vertical_slider"
+						   
+				background = {   
+					name = "Background"	
+					quadTextureSprite ="GFX_tiled_decisions_bg_small"
+				}		     
+				iconType = {
+					name = "icon" 
+					position = { x = 6 y = 6 } 
+					quadTextureSprite = "GFX_topbar_casualties"  
+				}	
+				instantTextboxType = {
+					name = "value"
+					position = { x = 0 y = 8 }
+					textureFile = "" 
+					font = "hoi_18mbs"
+					borderSize = { x = 0 y = 0 }
+					text = "[?SPA.casualties_k|0]K - [?SPR.casualties_k|0]K"
+					maxWidth = 161
+					maxHeight = 100
+					format = center
+				}	     
+				iconType = {
+					name = "right_icon" 
+					position = { x = -30 y = 6 } 
+					quadTextureSprite = "GFX_topbar_casualties"  
+					orientation = UPPER_RIGHT
+				}
+			}
+		}
+		containerWindowType = {    
+			name = "spr" 
+			position = { x = 250 y = 0 } 
+			
+			containerWindowType = {    
+				name = "spr_str" 
+				position = { x = 81 y = 20 }       
+				size = { width = 50 height = 36 }	     
+				#verticalScrollbar = "left_vertical_slider"
+						   
+				background = {   
+					name = "Background"	
+					quadTextureSprite ="GFX_tiled_decisions_bg_small"
+				}		     
+				iconType = {
+					name = "icon" 
+					position = { x = 6 y = 6 } 
+					quadTextureSprite = "GFX_topbar_army_strength"  
+				}	
+				instantTextboxType = {
+					name = "value"
+					position = { x = 0 y = 8 }
+					textureFile = "" 
+					font = "hoi_18mbs"
+					borderSize = { x = 0 y = 0 }
+					text = "[SPR.GetSpainNumVols]"
+					maxWidth = 40
+					maxHeight = 100
+					format = right
+				}
+			}	
+			containerWindowType = {    
+				name = "spr_mic" 
+				position = { x = 131 y = 20 }       
+				size = { width = 60 height = 36 }	     
+				#verticalScrollbar = "left_vertical_slider"
+						   
+				background = {   
+					name = "Background"	
+					quadTextureSprite ="GFX_tiled_decisions_bg_small"
+				}		     
+				iconType = {
+					name = "icon" 
+					position = { x = 6 y = 6 } 
+					quadTextureSprite = "GFX_military_factory_icon"  
+				}	
+				instantTextboxType = {
+					name = "value"
+					position = { x = 3 y = 8 }
+					textureFile = "" 
+					font = "hoi_18mbs"
+					borderSize = { x = 0 y = 0 }
+					text = "[?SPR.civil_war_mic|=+0]"
+					maxWidth = 50
+					maxHeight = 100
+					format = right
+				}
+			}
+			containerWindowType = {    
+				name = "spr_cic" 
+				position = { x = 191 y = 20 }       
+				size = { width = 60 height = 36 }	     
+				#verticalScrollbar = "left_vertical_slider"
+						   
+				background = {   
+					name = "Background"	
+					quadTextureSprite ="GFX_tiled_decisions_bg_small"
+				}		     
+				iconType = {
+					name = "icon" 
+					position = { x = 6 y = 6 } 
+					quadTextureSprite = "GFX_non_available_factory_icon"  
+				}	
+				instantTextboxType = {
+					name = "value"
+					position = { x = 3 y = 8 }
+					textureFile = "" 
+					font = "hoi_18mbs"
+					borderSize = { x = 0 y = 0 }
+					text = "[?SPR.civil_war_ic|=+0]"
+					maxWidth = 50
+					maxHeight = 100
+					format = right
+				}
+			}
+		}
+		containerWindowType = {    
+			name = "naval_treaty_participant_entry" 
+			position = { x = 473 y = 56 }       
+			size = { width = 200 height = 100 }	     
+			#verticalScrollbar = "left_vertical_slider"
+				    
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "treaty_participants_list"  
+				position = { x = 3 y = 0 }
+				size = { width = 26 height = 21 } 
+				slotsize = { width = 29 height = 23    } #if width or height is 1, it will use slot element's dimension
+				format = "UPPER_RIGHT"
+  
+				max_slots_horizontal = 7
+			}  
+			
+		}
+		containerWindowType = {    
+			name = "nationalist_entry" 
+			position = { x = 0 y = 56 }       
+			size = { width = 200 height = 100 }	     
+			
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "nationalist_list"  
+				position = { x = 3 y = 0 }
+				size = { width = 26 height = 21 } 
+				slotsize = { width = 29 height = 23    } #if width or height is 1, it will use slot element's dimension
+				max_slots_horizontal = 7
+			}  
+			
+		}
+	}
+	  
+	containerWindowType = {    
+		name = "nationalist_entry" 
+		position = { x = 0 y = 0 }      
+		size = { width = 26 height = 21 } 
+		
+		iconType = {
+			name = "flag"
+			quadTextureSprite = "GFX_flag_small"   
+			position = { x = 0 y = 0 }    
+			Orientation = "UPPER_LEFT"
+			pdx_tooltip = "GET_NAME"    
+			pdx_tooltip_delayed = "BI_SELECT_COUNTRY_DELAYED_TT"
+		}	
+	}
+	
+	containerWindowType = {    
+		name = "SOV_tractors_container" 
+		position = { x = 0 y = 500 }    
+		size = { width = 200 height = 2 }	  
+		clipping = no 
+		 
+		iconType = {
+			name = "tractor_factories_icon"
+			position = {x=150 y=-57}	
+			spriteType = "GFX_decision_generic_factory"
+			pdx_tooltip = SOV_tractor_factories_tt
+		}	
+		instantTextboxType = {
+			name = "tractor_factories_text"
+			position = { x = 150 y = -30 }
+			textureFile = "" 
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = SOV_tractor_factories
+			maxWidth = 27
+			maxHeight = 54
+			format = centre
+			pdx_tooltip = SOV_tractor_factories_tt
+		}
+		
+		iconType = {
+			name = "tractor_production_icon"
+			position = {x=250 y=-60}	
+			spriteType = "GFX_idea_generic_production_bonus"
+			pdx_tooltip = SOV_tractor_production_tt
+			scale = 0.55
+		}
+		instantTextboxType = {
+			name = "tractor_production_text"
+			position = { x = 240 y = -30 }
+			textureFile = "" 
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = SOV_tractor_production
+			maxWidth = 50
+			maxHeight = 54
+			format = centre
+			pdx_tooltip = SOV_tractor_production_tt
+		}
+		
+		iconType = {
+			name = "tractor_current"
+			position = {x=350 y=-56}	
+			spriteType = "GFX_SOV_artillery_tractor_komintern"
+			pdx_tooltip = SOV_tractor_stockpile_tt
+			scale = 0.5
+		}	
+		instantTextboxType = {
+			name = "tractor_current_text"
+			position = { x = 350 y = -30 }
+			textureFile = "" 
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = SOV_tractor_stockpile
+			maxWidth = 60
+			maxHeight = 54
+			format = centre
+			pdx_tooltip = SOV_tractor_stockpile_tt
+		}	
+		instantTextboxType = {
+			name = "tractor_total_text"
+			position = { x = 420 y = -50 }
+			textureFile = "" 
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = SOV_tractor_total_production
+			maxWidth = 60
+			maxHeight = 24
+			format = left
+			pdx_tooltip = SOV_tractor_total_production_tt
+		}
+		
+	}
+	containerWindowType = {    
+		name = "SOV_four_year_plan_container" 
+		position = { x = 0 y = 500 }    
+		size = { width = 200 height = 50 }	  
+		clipping = no 
+		 
+		instantTextboxType = {
+			name = "failures"
+			position = { x = 50 y = -40 }
+			font = "hoi_20b"
+			text = SOV_2nd_year_plan_failures_text
+			maxWidth = 400
+			maxHeight = 21
+			format = centre
+		}
+		
+		containerWindowType = {
+			name = "frame" 
+			position = { x = 1 y = 8 }  
+			size = { width = 498 height = 25 }
+			
+			background = {
+				name ="bg"
+				spriteType = "GFX_tiled_black_sharp_bg"
+				alwaystransparent = yes
+			}
+		}
+		iconType = {
+			name = "success"
+			position = {x=2 y=10}	
+			spriteType = "GFX_progress_bar_color_5"
+		}
+		instantTextboxType = {
+			name = "red"
+			position = { x = 2 y = 10 }
+			font = "hoi_20b"
+			maxWidth = 99
+			maxHeight = 21
+			format = left
+			pdx_tooltip = SOV_2nd_year_plan_result_red 
+		}
+		iconType = {
+			name = "red_pointer"
+			position = { x = 40 y = 5 } 
+			spriteType = "GFX_lack_of_food_pointers"
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "orange"
+			position = { x = 101 y = 10 }
+			font = "hoi_20b"
+			maxWidth = 99
+			maxHeight = 21
+			format = left
+			pdx_tooltip = SOV_2nd_year_plan_result_orange
+		}
+		iconType = {
+			name = "orange_pointer"
+			position = { x = 139 y = 5 } 
+			spriteType = "GFX_lack_of_food_pointers"
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "yellow"
+			position = { x = 200 y = 10 }
+			font = "hoi_20b"
+			maxWidth = 99
+			maxHeight = 21
+			format = left
+			pdx_tooltip = SOV_2nd_year_plan_result_yellow 
+		}
+		iconType = {
+			name = "yellow_pointer"
+			position = { x = 238 y = 5 } 
+			spriteType = "GFX_lack_of_food_pointers"
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "green"
+			position = { x = 299 y = 10 }
+			font = "hoi_20b"
+			maxWidth = 99
+			maxHeight = 21
+			format = left
+			pdx_tooltip = SOV_2nd_year_plan_result_green 
+		}
+		iconType = {
+			name = "green_pointer"
+			position = { x = 337 y = 5 } 
+			spriteType = "GFX_lack_of_food_pointers"
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "super_green"
+			position = { x = 398 y = 10 }
+			font = "hoi_20b"
+			maxWidth = 99
+			maxHeight = 21
+			format = left
+			pdx_tooltip = SOV_2nd_year_plan_result_super_green 
+		}
+	}
+	
+	containerWindowType = {    
+		name = "JAP_pearl_harbor_container" 
+		position = { x = 0 y = 500 }    
+		size = { width = 200 height = 50 }	  
+		clipping = no 
+		 
+		instantTextboxType = {
+			name = "advantages"
+			position = { x = 50 y = -10 }
+			font = "hoi_20b"
+			text = JAP_pearl_advantages
+			maxWidth = 400
+			maxHeight = 21
+			format = centre
+		}
+		
+		containerWindowType = {
+			name = "frame" 
+			position = { x = 1 y = 18 }  
+			size = { width = 498 height = 25 }
+			
+			background = {
+				name ="bg"
+				spriteType = "GFX_tiled_black_sharp_bg"
+				alwaystransparent = yes
+			}
+		}
+		iconType = {
+			name = "success"
+			position = {x=2 y=20}	
+			spriteType = "GFX_progress_bar_color_5"
+		}
+		instantTextboxType = {
+			name = "red"
+			position = { x = 2 y = 20 }
+			font = "hoi_20b"
+			maxWidth = 99
+			maxHeight = 21
+			format = left
+			pdx_tooltip = SOV_2nd_year_plan_result_red 
+		}
+		iconType = {
+			name = "red_pointer"
+			position = { x = 40 y = 15 } 
+			spriteType = "GFX_lack_of_food_pointers"
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "orange"
+			position = { x = 101 y = 20 }
+			font = "hoi_20b"
+			maxWidth = 99
+			maxHeight = 21
+			format = left
+			pdx_tooltip = SOV_2nd_year_plan_result_orange
+		}
+		iconType = {
+			name = "orange_pointer"
+			position = { x = 139 y = 15 } 
+			spriteType = "GFX_lack_of_food_pointers"
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "yellow"
+			position = { x = 200 y = 20 }
+			font = "hoi_20b"
+			maxWidth = 99
+			maxHeight = 21
+			format = left
+			pdx_tooltip = SOV_2nd_year_plan_result_yellow 
+		}
+		iconType = {
+			name = "yellow_pointer"
+			position = { x = 238 y = 15 } 
+			spriteType = "GFX_lack_of_food_pointers"
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "green"
+			position = { x = 299 y = 20 }
+			font = "hoi_20b"
+			maxWidth = 99
+			maxHeight = 21
+			format = left
+			pdx_tooltip = SOV_2nd_year_plan_result_green 
+		}
+		iconType = {
+			name = "green_pointer"
+			position = { x = 337 y = 15 } 
+			spriteType = "GFX_lack_of_food_pointers"
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "super_green"
+			position = { x = 398 y = 20 }
+			font = "hoi_20b"
+			maxWidth = 99
+			maxHeight = 21
+			format = left
+			pdx_tooltip = SOV_2nd_year_plan_result_super_green 
+		}
+		iconType = {
+			name = "super_green_pointer"
+			position = { x = 436 y = 15 } 
+			spriteType = "GFX_lack_of_food_pointers"
+			alwaystransparent = yes
+		}
+	}
+	containerWindowType = {    
+		name = "SOV_industry_evac_container" 
+		position = { x = 0 y = 500 }    
+		size = { width = 200 height = 150 }	  
+		clipping = no 
+
+		containerWindowType = {  
+			name = "evac_building_container"
+			position = {x = 0 y = 5 }    
+			size = {width = 315 height = 410 }   
+            #margin = { top = 10 bottom = 10 }
+			Orientation = upper_left
+  
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "evac_building_list"  
+				position = { x = 0 y = 0 }
+				size = { width = 100 height = 26 }
+				slotsize = { width = 45 height = 26 } #if width or height is 1, it will use slot element's dimension
+				  
+				max_slots_vertical = 1
+				max_slots_horizontal = 20
+			}  
+		}
+		
+		iconType = {
+			name = "highest"
+			position = { x = 10 y = 15 } 
+			spriteType = "GFX_increase_texticon"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "lowest"
+			position = { x = 480 y = 65 } 
+			spriteType = "GFX_decrease_texticon"
+			alwaystransparent = yes
+		}
+		
+		instantTextboxType = {
+			name = "urals_speed"
+			position = { x = 0 y = 120 }
+			font = "hoi_18mbs"
+			text = industry_evacuation_target_build_speed
+			maxWidth = 500
+			maxHeight = 21
+			format = centre
+		}
+	}
+	containerWindowType = {  
+		name = "evac_building_container"
+		position = {x = 0 y = 0 }    
+
+		buttonType = {
+			name = "building"
+			position = { x = 0 y = 0 } 
+			spriteType = "GFX_buildings_strip"
+			scale = 1
+			pdx_tooltip = ie_building_priority_tooltip
+		}
+		instantTextboxType = {
+			name = "evacuated"
+			position = { x = 0 y = 50 }
+			font = "hoi_18mbs"
+			text = "[?relocated_industry@var:v]"
+			maxWidth = 47
+			maxHeight = 21
+			format = centre
+		}
+	}
+}
+### EOF ###

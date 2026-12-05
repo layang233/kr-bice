@@ -1,0 +1,39 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			# zz_ki_bice_law_arrays uses country scope (set_variable / add_to_array),
+			# so it must run inside every_country, not at root scope.
+			every_country = {
+				limit = { is_ai = no }
+				zz_ki_bice_law_arrays = yes
+				set_country_law_default = yes
+			}
+		}
+	}
+	on_daily = {
+		effect = {
+			if = {
+				limit = { is_ai = no }
+				# Always rebuild: old saves may hold arrays filled with BICE's
+				# un-prefixed idea names (tax_average / age_19 / KMT_*), which
+				# spams "has_idea: var:law is not A valid Idea" (~10,900 lines).
+				# The rebuild only writes global arrays, so it is cheap and safe.
+				zz_ki_bice_law_arrays = yes
+				if = {
+					limit = { NOT = { has_country_flag = ki_laws_default_applied } }
+					set_country_flag = ki_laws_default_applied
+					set_country_law_default = yes
+				}
+			}
+			if = {
+				limit = { is_ai = no }
+				update_law_changes = yes
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			every_country = { update_law_changes = yes }
+		}
+	}
+}

@@ -1,0 +1,43 @@
+# [ki] 顶栏 / 政治页数值导出。
+#
+# 黑冰的这几个界面数字不是引擎自动填的，而是本地化去读「国家变量」：
+#   interface/_bi_dynamic_topbar_scripted_gui.gui  text = "TOPBAR_POLITICAL_CURRENT"
+#     -> localisation/english/Bi_topbar_l_english.yml  "[GetTopbarPoliticalDecimals]"
+#     -> common/scripted_localisation/...            politicalpower2190
+#     -> localisation/...                            "[?political_power|2]"
+#   interface/allied_anger.gui  (政治页右侧数据条)
+#     population_value -> "[Root.GetPopulationValue2]"  -> 读变量 core_population_k
+#   顶栏人力 -> GetTopbarManpowerDecimals -> 读变量 manpower_k（单位：千人）
+#
+# 1.19 上黑冰从不给这些变量赋值：
+#   - political_power 只在 BI_topbar.txt:304 以 `dirty = political_power #TODO_DESYNC` 出现；
+#   - core_population_k 由 _BI_on_startup.txt:465 的 `every_controlled_state = { state_count_population = yes }`
+#     以及 pulse_effect 维护，而这两个调用点我们都没有移植。
+# 于是这些格子只有图标没有数字。
+#
+# 这里按黑冰自己的做法补上：
+#   - 人口用黑冰已经移植过来的 state_count_population 效果（它自己写 Root.core_population_k）；
+#   - 其余四项直接取同名数值。
+#
+# 由 common/on_actions/zz_ki_topbar_on_actions.txt 在开局与每天各调一次。
+# 只写变量供界面显示，不改任何游戏数值。
+
+ki_export_topbar_values = {
+	# --- 顶栏四项 ---
+	set_variable = { political_power = political_power }
+	set_variable = { has_stability = has_stability }
+	set_variable = { has_war_support = has_war_support }
+	set_variable = { command_power = command_power }
+
+	# --- 顶栏人力：manpower_k 单位是「千人」（黑冰 getter 里 >10000 才再除一次 1000） ---
+	set_variable = { manpower_k = manpower }
+	divide_variable = { manpower_k = 1000 }
+
+	# --- 政治页右侧人口：照黑冰 _BI_on_startup.txt:465 的写法 ---
+	clear_variable = core_population_k
+	clear_variable = num_controlled_core_states
+	clear_variable = num_owned_core_states
+	every_controlled_state = {
+		state_count_population = yes
+	}
+}

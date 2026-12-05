@@ -1,0 +1,139 @@
+ideas = {
+	## Diet Laws
+	hidden_ideas = { 		
+		subsistence_diet_CHI = {
+			allowed = { always = no }
+			allowed_civil_war = {
+			}
+			modifier = {
+				base_food_need_civilian = 0.016
+				production_speed_buildings_factor = -0.1
+				industrial_capacity_factory = -0.1
+				industrial_capacity_dockyard = -0.1
+				production_factory_start_efficiency_factor = -0.05
+				monthly_population = -0.02
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:diet_laws 
+					}
+					remove_ideas = var:global.law@token:diet_laws^law_level@token:diet_laws 
+				}
+				set_variable = { law_level@token:diet_laws = 5 }
+				subsistence_diet_data=yes
+			}
+		}		
+		subsistence_diet = {
+			allowed = { always = no }
+			allowed_civil_war = {
+			}
+			modifier = {
+				base_food_need_civilian = 0.026
+				production_speed_buildings_factor = -0.1
+				industrial_capacity_factory = -0.1
+				industrial_capacity_dockyard = -0.1
+				production_factory_start_efficiency_factor = -0.05
+				monthly_population = -0.02
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:diet_laws 
+					}
+					remove_ideas = var:global.law@token:diet_laws^law_level@token:diet_laws 
+				}
+				set_variable = { law_level@token:diet_laws = 0 }
+				subsistence_diet_data=yes
+			}
+		}	
+		poor_diet = {
+			allowed = { always = no }
+			allowed_civil_war = {
+			}
+			modifier = {
+				base_food_need_civilian = 0.035
+				production_speed_buildings_factor = -0.05
+				industrial_capacity_factory = -0.05
+				industrial_capacity_dockyard = -0.05
+				production_factory_start_efficiency_factor = -0.02
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:diet_laws 
+					}
+					remove_ideas = var:global.law@token:diet_laws^law_level@token:diet_laws 
+				}
+				set_variable = { law_level@token:diet_laws = 1 }
+				poor_diet_data=yes
+			}
+		}	
+		basic_diet = {
+			allowed = { always = no }
+			allowed_civil_war = {
+			}
+			modifier = {
+				base_food_need_civilian = 0.044
+				monthly_population = 0.01
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:diet_laws 
+					}
+					remove_ideas = var:global.law@token:diet_laws^law_level@token:diet_laws 
+				}
+				set_variable = { law_level@token:diet_laws = 2 }
+				basic_diet_data=yes
+			}
+		}		
+		modern_diet = {
+			allowed = { always = no }
+			allowed_civil_war = {
+			}
+			modifier = {
+				base_food_need_civilian = 0.048
+				surrender_limit = 0.025
+				monthly_population = 0.03
+				political_power_gain = 0.01
+				stability_factor = 0.05
+				army_morale_factor = 0.01
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:diet_laws 
+					}
+					remove_ideas = var:global.law@token:diet_laws^law_level@token:diet_laws 
+				}
+				set_variable = { law_level@token:diet_laws = 3 }
+				modern_diet_data=yes
+			}
+		}	
+		extravagant_diet = {
+			allowed = { always = no }
+			allowed_civil_war = {
+			}
+			modifier = {
+				base_food_need_civilian = 0.058
+				surrender_limit = 0.05
+				monthly_population = 0.05
+				political_power_gain = 0.02
+				stability_factor = 0.1
+				army_morale_factor = 0.03
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:diet_laws 
+					}
+					remove_ideas = var:global.law@token:diet_laws^law_level@token:diet_laws 
+				}
+				set_variable = { law_level@token:diet_laws = 4 }
+				extravagant_diet_data=yes
+			}
+		}
+	}
+}
+### EOF ###

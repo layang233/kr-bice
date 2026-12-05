@@ -1,0 +1,76 @@
+ideas = {
+	#Designers
+	#Aircraft
+	aircraft_manufacturer = {
+		designer = yes
+		
+		vef = {
+			picture = generic_air_manufacturer_1
+			
+			allowed = {
+				original_tag = LAT
+			}
+			
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			
+			traits = { light_aircraft_manufacturer  aircraft_manufacturer_trait }
+			
+			equipment_bonus = {
+				# made light bombers, fighters and trainers
+			}
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_vef } }
+					set_country_flag = has_research_idea_vef
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_vef }
+					clr_country_flag = has_research_idea_vef
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+	}
+	#Naval
+	naval_manufacturer = {
+		designer = yes
+		
+		lkod = {
+			picture = generic_naval_manufacturer_2
+			
+			allowed = {
+				original_tag = LAT
+			}
+			
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+			
+			equipment_bonus = {
+				# mer research
+			}
+			traits = { ships_manufacturer  naval_manufacturers_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_lkod } }
+					set_country_flag = has_research_idea_lkod
+					add_to_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_lkod }
+					clr_country_flag = has_research_idea_lkod
+					subtract_from_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+		}
+	}
+}
+### EOF ###

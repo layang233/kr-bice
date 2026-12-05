@@ -1,0 +1,232 @@
+# 黑冰的部队主官特性（unit_leader 注册表合法写法）
+# 由 _analysis/394_port_unit_leader_traits.py 生成；来源：BICE common/unit_leader/{00_traits,naval_traits}.txt
+# 用途：让 KR 的将领/舰队司令可以直接使用黑冰的特质 id（motorized_leader / spotter / seawolf / operative_discover_* / panzer_leader 等）
+
+leader_traits = {
+	motorized_leader = {
+ 		type = corps_commander
+		gain_xp = {
+			check_variable = { motorized_ratio > 0.299 tooltip = motorized_ratio_over_30 }
+		}
+		
+		cost = 1400
+
+		modifier = {
+			motorized_attack_factor = 0.05
+			motorized_defence_factor = 0.05
+		}
+
+		gui_row = 4
+	}
+
+	motorized_leader_II = { 
+		type = corps_commander
+		trait_type = assignable_trait
+		any_parent = { motorized_leader }
+		
+		modifier = {
+			motorized_attack_factor = 0.06
+			mechanized_attack_factor = 0.04
+			motorized_defence_factor = 0.06
+			mechanized_defence_factor = 0.04
+		}
+		
+		ai_will_do = {
+			base = 1
+		}
+		
+		gui_row = 4
+	}
+
+	spearhead_specialist = { 
+		type = corps_commander
+		trait_type = assignable_trait
+		any_parent = { panzer_leader }
+		
+		modifier = {
+			combat_width_factor = -0.03
+			org_loss_when_moving = -0.1
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+		
+		gui_row = 7
+	}
+
+	spotter_II = { 
+		type = navy
+		trait_type = assignable_trait
+		
+		gain_xp_on_spotting = 10
+		
+		cost = 3750
+		
+		modifier = {
+			spotting_chance = 0.1							
+			convoy_escort_efficiency = 0.05
+			convoy_raiding_efficiency_factor = 0.05			
+			naval_retreat_chance = 0.05					
+			ships_at_battle_start = 0.05				
+		}
+		
+		any_parent = { spotter }
+		
+		ai_will_do = {
+			base = 1
+		}
+		
+		gui_row = 7
+		gui_column = 1
+	}
+
+	spotter_III = { 
+		type = navy
+		trait_type = assignable_trait
+		
+		gain_xp_on_spotting = 10 
+		
+		cost = 5000
+		
+		modifier = {
+			spotting_chance = 0.1							
+			convoy_escort_efficiency = 0.05
+			convoy_raiding_efficiency_factor = 0.05
+			naval_retreat_chance = 0.05						
+			ships_at_battle_start = 0.05			
+		}
+		
+		any_parent = { spotter_II }
+		
+		ai_will_do = {
+			base = 1
+		}
+		
+		gui_row = 7
+		gui_column = 2
+	}
+
+	seawolf_II = {
+		type = navy
+		trait_type = assignable_trait
+		
+		modifier = {
+			navy_submarine_attack_factor = 0.1 # +X% stronger sub damage				
+			convoy_raiding_efficiency_factor = 0.15
+			naval_torpedo_reveal_chance_factor = -0.02
+			spotting_chance = 0.1 											
+			naval_hit_chance = 0.05
+			sub_retreat_speed = 0.02		
+		}
+		
+		any_parent = { seawolf }
+		
+		ai_will_do = {
+			base = 1
+		}
+		gui_row = 0
+		gui_column = 1
+	}
+
+	seawolf_III = { 
+		type = navy
+		trait_type = assignable_trait
+		
+		modifier = {
+			navy_submarine_attack_factor = 0.1
+			convoy_raiding_efficiency_factor = 0.15
+			naval_torpedo_reveal_chance_factor = -0.03
+			spotting_chance = 0.1 							
+			naval_hit_chance = 0.05
+			sub_retreat_speed = 0.03
+		}
+		
+		any_parent = { seawolf_II }
+		
+		ai_will_do = {
+			base = 1
+		}
+		
+		gui_row = 0
+		gui_column = 2
+	}
+
+	operative_discover_army_asset = {
+		type = operative
+		trait_type = personality_trait
+
+		new_commander_weight = {
+			factor = 0
+		}
+
+		daily_effect = {
+			roll_army_asset_dice = yes
+		}
+
+	}
+
+	operative_discover_air_asset = {
+		type = operative
+		trait_type = personality_trait
+
+		new_commander_weight = {
+			factor = 0
+		}
+
+		daily_effect = {
+			roll_air_asset_dice = yes
+		}
+
+	}
+
+	operative_discover_navy_asset = {
+		type = operative
+		trait_type = personality_trait
+
+		new_commander_weight = {
+			factor = 0
+		}
+
+		daily_effect = {
+			roll_navy_asset_dice = yes
+		}
+
+	}
+
+	operative_discover_civilian_asset = {
+		type = operative
+		trait_type = personality_trait
+
+		new_commander_weight = {
+			factor = 0
+		}
+
+		daily_effect = {
+			roll_civilian_asset_dice = yes
+		}
+
+	}
+
+	panzer_leader = {
+ 		type = corps_commander
+		gain_xp = {
+			hardness > 0.25
+		}
+
+		cost = 1400
+
+		modifier = {
+			army_armor_attack_factor = 0.04
+			army_armor_defence_factor = 0.04
+		}
+		
+		non_shared_modifier = {
+			army_attack_skill_chance = 0.2
+			planning_skill_chance = 0.2
+		}
+		
+		gui_row = 6
+	}
+
+}

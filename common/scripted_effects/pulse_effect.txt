@@ -1,0 +1,1620 @@
+
+@DAILY_TRAIN_FUEL_USE = 0
+@DAILY_TRUCK_FUEL_USE = 0
+
+update_lack_of_fuel = {
+
+	set_variable = {
+		fuel_min = {
+			value = civilian_fuel_use
+			multiply = 24
+			multiply = 90
+			divide = 1000
+			clamp = { min = 0 max = max_fuel_k }
+		}
+	}
+		
+	if = {
+		limit = {
+			OR = {
+				check_variable = { fuel_min > fuel_k }
+				check_variable = { lack_of_fuel > 0 }
+			}
+		}
+	
+		if = {
+			limit = {
+				NOT = { is_in_array = { alerts = token:alert_fuel_deficit } }
+			}
+			add_to_array = { alerts = token:alert_fuel_deficit }
+			add_to_array = { alerts_sender = THIS }
+		}
+
+		set_temp_variable = { t = fuel_k }
+		divide_temp_variable = { t = fuel_min }
+		
+		set_variable = { lack_of_fuel_target = 1 }
+		subtract_from_variable = { lack_of_fuel_target = t }
+		clamp_variable = { var = lack_of_fuel_target min = 0 }
+		
+		if = { #growth
+			limit = {
+				check_variable = { lack_of_fuel_target > lack_of_fuel }
+			}
+			
+			set_temp_variable = { growth = 0.01 }
+			
+			add_to_variable = { lack_of_fuel = growth }
+			clamp_variable = { var = lack_of_fuel max = lack_of_fuel_target }
+		}
+		else = { #decay
+			limit = {
+				check_variable = { lack_of_fuel_target < lack_of_fuel }
+			}
+			set_temp_variable = { decay = 0.02 }
+			
+			subtract_from_variable = { lack_of_fuel = decay }
+			clamp_variable = { var = lack_of_fuel min = lack_of_fuel_target }
+		}
+		
+		clamp_variable = { var = lack_of_fuel min = 0 max = 1 }
+		
+		#################################
+		# update modifiers 
+	
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = lack_of_fuel } } }
+			add_dynamic_modifier = { modifier = lack_of_fuel }
+		}
+		
+		if = {
+			limit = {
+				check_variable = { lack_of_fuel < 0.333 }
+			}
+			
+			set_temp_variable = { scale = lack_of_fuel }
+			divide_temp_variable = { scale = 0.333 }
+			
+			lack_of_fuel_1 = yes
+		}
+		else_if = {
+			limit = {
+				check_variable = { lack_of_fuel > 0.666 }
+			}
+			
+			set_temp_variable = { scale = lack_of_fuel }
+			subtract_from_temp_variable = { scale = 0.666 }
+			divide_temp_variable = { scale = 0.333 }
+			
+			lack_of_fuel_3 = yes
+		}
+		else = {
+			set_temp_variable = { scale = lack_of_fuel }
+			subtract_from_temp_variable = { scale = 0.333 }
+			divide_temp_variable = { scale = 0.333 }
+			
+			lack_of_fuel_2 = yes
+		}
+	}
+	else_if = {
+		limit = {
+			has_dynamic_modifier = { modifier = lack_of_fuel }
+		}
+		remove_dynamic_modifier = { modifier = lack_of_fuel }
+		clear_variable = lofu_stab
+		clear_variable = lofu_drift
+		clear_variable = lofu_prod
+		clear_variable = lofu_prodn
+		for_each_loop = {
+			array = alerts
+			value = alert_v
+			index = alert_i
+			
+			if = {
+				limit = {
+					check_variable = { alert_v = token:alert_fuel_deficit }
+				}
+				remove_from_array = { array = alerts_sender index = alert_i }
+			}
+		}
+		remove_from_array = { alerts = token:alert_fuel_deficit }
+	
+	}
+}
+		
+state_count_population = {
+	if = { 
+		limit = {
+			is_core_of = ROOT
+		}
+		add_to_variable = { Root.num_controlled_core_states = 1 }
+		if = {
+			limit = {
+				is_owned_by = ROOT
+			}
+			add_to_variable = { Root.num_owned_core_states = 1 }
+		}
+		add_to_variable = { Root.core_population_k = state_population_k }
+	}			
+}
+
+calculate_equipment_supplied_ratio = {
+	
+	for_each_loop = {
+		array = global.archetypes_infantry
+		
+		if = {
+			limit = {
+				check_variable = { num_target_equipment_in_armies_k@var:v > 0 }
+			}
+				
+			set_temp_variable = { t = num_equipment_in_armies_k@var:v }
+			clamp_temp_variable = { var = t max = num_target_equipment_in_armies_k@var:v }
+			
+			add_to_temp_variable = { equipment_fielded = t }
+			add_to_temp_variable = { equipment_stock = num_equipment@var:v }
+			add_to_temp_variable = { equipment_fielded_target = num_target_equipment_in_armies_k@var:v }
+			
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { num_armor > 0 }
+		}
+		for_each_loop = {
+			array = global.archetypes_armor
+			
+			if = {
+				limit = {
+					check_variable = { num_target_equipment_in_armies_k@var:v > 0 }
+				}
+					
+				set_temp_variable = { t = num_equipment_in_armies_k@var:v }
+				clamp_temp_variable = { var = t max = num_target_equipment_in_armies_k@var:v }
+				
+				add_to_temp_variable = { equipment_fielded = t }
+				add_to_temp_variable = { equipment_stock = num_equipment@var:v }
+				add_to_temp_variable = { equipment_fielded_target = num_target_equipment_in_armies_k@var:v }
+				
+			}
+		}
+	}
+
+	divide_temp_variable = { equipment_stock = 1000 }
+	divide_temp_variable = { equipment_stock = equipment_fielded }
+	
+	divide_temp_variable = { equipment_fielded = equipment_fielded_target }
+	
+	if = {
+		limit = {
+			check_variable = { equipment_stock = 0 }
+		}
+		clear_variable = stock_ratio
+	}
+	else = {
+		set_variable = { stock_ratio = equipment_stock }
+	}
+	set_variable = { field_strength = equipment_fielded }
+	
+}
+
+@CIV_FUEL_USE_PER_K_POP = 0.5
+
+@CIV_FUEL_POP_SCALE_DIV = 10
+
+@CIV_FUEL_USE_SCALE_DIV = 10
+
+state_check_civilian_fuel_use = {
+	add_to_variable = { 
+		PREV.civilian_fuel_use = {
+			value = state_population_k
+			multiply = @CIV_FUEL_USE_PER_K_POP
+			multiply = {
+				value = building_level@industrial_complex
+				multiply = 0.4
+				multiply = {
+					value = modifier@local_factories
+					add = 1
+				}
+				divide = {
+					value = state_population_k
+					divide = @CIV_FUEL_POP_SCALE_DIV
+				}
+			}
+			divide = @CIV_FUEL_USE_SCALE_DIV
+			multiply = {
+				value = modifier@local_fuel_use
+				add = 1
+			}
+			clamp = { min = 0 max = 999999 }
+		}
+	}
+}
+
+adjust_civilian_fuel_use = {
+	add_to_variable = { civilian_fuel_use = modifier@civilian_fuel_use }
+	multiply_variable = {
+		civilian_fuel_use = {
+			value = modifier@civilian_fuel_use_factor
+			add = 1
+		}
+	}
+	
+	#get_supply_vehicles_temp = { 
+	#	var = num_supply_trucks #variable to set
+	#	type = truck #can be truck or train 
+	#	need = yes #default no. If yes, gets the number of needed vehicles # lol why does this exist, but not type=convoy
+	#} 
+	#get_supply_vehicles_temp = { 
+	#	var = num_supply_trains
+	#	type = train
+	#	need = yes
+	#} 
+	#
+	#if = {
+	#	limit = { check_variable = { num_supply_trucks > 0 } }
+	#		
+	#	multiply_temp_variable = { num_supply_trucks = @DAILY_TRUCK_FUEL_USE }
+	#	divide_temp_variable = { num_supply_trucks = 24 }
+	#}
+	#if = {
+	#	limit = { check_variable = { num_supply_trains > 0 } }
+	#		
+	#	multiply_temp_variable = { num_supply_trains = @DAILY_TRAIN_FUEL_USE }
+	#	divide_temp_variable = { num_supply_trains = 24 }
+	#}
+	#
+	#add_to_variable = { civilian_fuel_use = num_supply_trucks }
+	#add_to_variable = { civilian_fuel_use = num_supply_trains }
+	
+	#log = "[?num_supply_trains] num_supply_trains"
+	#log = "[?num_supply_trucks] num_supply_trucks"
+	
+	clamp_variable = { var = civilian_fuel_use min = 0 }
+	
+	if = {
+		limit = { is_ai = yes }
+		
+		set_temp_variable = { ai_civ_fuel_temp = civilian_fuel_use }
+		divide_temp_variable = { ai_civ_fuel_temp = 4 }
+		round_temp_variable = ai_civ_fuel_temp
+		
+		if = {
+			limit = {
+				NOT = { check_variable = { ai_civ_fuel_idea = ai_civ_fuel_temp } }
+				OR = {
+					check_variable = { ai_civ_fuel_idea > 0 }
+					check_variable = { ai_civ_fuel_temp > 0 }
+				}
+			}
+			
+			if = {
+				limit = {
+					check_variable = { ai_civ_fuel_idea > 0 }
+				}
+				meta_effect = {
+					text = {
+						remove_ideas = ai_civ_fuel_[ID]
+					}
+					ID = "[?ai_civ_fuel_idea]"
+				}
+			}
+			
+			set_variable = { ai_civ_fuel_idea = ai_civ_fuel_temp }
+			if = {
+				limit = {
+					check_variable = { ai_civ_fuel_idea > 0 }
+				}
+				meta_effect = {
+					text = {
+						add_ideas = ai_civ_fuel_[ID]
+					}
+					ID = "[?ai_civ_fuel_idea]"
+				}
+			}
+		}	
+	}
+}
+	
+update_state_changed_debuff = {
+	for_each_scope_loop = {
+		array = global.state_change_resource
+		
+		add_to_variable = { resource_state_change = 0.02 } #uhm for some reason 0.0375 bugs out the game
+		if = {
+			limit = {
+				check_variable = { 
+					var = resource_state_change 
+					value = 0 
+					compare = greater_than_or_equals
+				}
+			}
+			clear_variable = resource_state_change
+			add_to_temp_array = { remove_array = THIS.id }
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = recent_state_change
+					}
+				}
+				remove_dynamic_modifier = {
+					modifier = recent_state_change
+				}
+			}
+		}
+	}	
+	
+	for_each_scope_loop = {
+		array = remove_array
+		
+		remove_from_array = { global.state_change_resource = THIS.id }
+	}
+}
+
+update_military_size = {
+	#Army and Naval
+	check_army_strength = yes
+	check_air_strength = yes
+	check_navy_strength = yes
+	
+	if = { limit = { is_player = yes }
+		add_to_variable = { ui_sidebar_update = 1 }
+		#clear_variable = ui_sidebar_update
+	}
+}
+
+update_ship_subyard = {
+	round_variable = num_subyard 
+	round_variable = num_shipyard
+	
+#SHIPYARD
+	add_to_variable = { num_shipyard = offsite/shipyard }
+	if = { limit = { check_variable = { num_shipyard > 0 } }
+
+	set_variable = { num_shipyard_total = num_shipyard }
+	subtract_from_variable = { num_shipyard = num_shipyard_damaged }
+	round_variable = num_shipyard
+
+	set_temp_variable = {
+		max_level = {
+			value = 5
+			add = modifier@max_shipyard
+			round = yes
+			clamp = { min = 0 max = 20 }
+		}
+	}
+	
+	clamp_variable = { var = num_shipyard min = 0 max = max_level }
+		
+		if = {
+			limit = {
+				NOT = {
+					meta_trigger = {
+						text = {
+							has_idea = shipyardfactory[X]
+						}
+						X = num_shipyard
+					}
+				}
+			}
+			meta_effect = {
+				text = {
+					add_ideas = shipyardfactory[X]
+				}
+				X = num_shipyard
+			}
+		}
+	}
+	else = {
+		if = { limit = { NOT = { has_idea = shipyardfactory0 } }
+			add_ideas = shipyardfactory0
+		}
+		clear_variable = num_shipyard
+		clear_variable = num_shipyard_damaged
+		clear_variable = num_shipyard_total
+	}
+#SUBYARD
+	add_to_variable = { num_subyard = offsite/subyard }
+	if = { limit = { check_variable = { num_subyard > 0 } }
+
+	set_variable = { num_subyard_total = num_subyard }
+	subtract_from_variable = { num_subyard = num_subyard_damaged }
+	round_variable = num_subyard 
+
+	set_temp_variable = {
+		max_level = {
+			value = 5
+			add = modifier@max_shipyard
+			round = yes
+			clamp = { min = 0 max = 20 }
+		}
+	}
+	
+	clamp_variable = { var = num_subyard min = 0 max = max_level }
+	
+		if = {
+			limit = {
+				NOT = {
+					meta_trigger = {
+						text = {
+							has_idea = subyardfactory[X]
+						}
+						X = num_subyard
+					}
+				}
+			}
+			meta_effect = {
+				text = {
+					add_ideas = subyardfactory[X]
+				}
+				X = num_subyard
+			}
+		}
+	}
+	else = {
+		if = { limit = { NOT = { has_idea = subyardfactory0 } }
+			add_ideas = subyardfactory0
+		}
+		clear_variable = num_subyard
+		clear_variable = num_subyard_damaged
+		clear_variable = num_subyard_total
+	}
+}
+storage_on_startup = {
+	for_each_loop = {
+		array = global.resources
+		
+		set_variable = { global.storage_capacity_mult@var:v = global.resource_cost@var:v }
+		multiply_variable = { global.storage_capacity_mult@var:v = constant:resource_storage.storage_mult }
+		
+		set_variable = { global.storage_output_mult@var:v = global.resource_cost@var:v }
+		multiply_variable = { global.storage_output_mult@var:v = constant:resource_storage.storage_output_mult }
+	}
+}
+set_storage_flags = {
+	#set_temp_variable = { base_storage = num_owned_civilian_factories }
+	#multiply_temp_variable = { base_storage = constant:resource_storage.storage_per_civ }
+	#round_temp_variable = base_storage 
+	
+	set_temp_variable = {
+		base_storage = {
+			value = num_owned_civilian_factories
+			multiply = constant:resource_storage.storage_per_civ
+			round = yes
+		}
+	}
+	
+	if = {
+		limit = {
+			capital_scope = {
+				is_controlled_by = ROOT
+			}
+		}
+		add_to_temp_variable = { base_storage = 250 }
+		set_variable = { storage_base = 250 }
+	}
+	else = {
+		clear_variable = storage_base
+	}
+	
+	for_each_loop = {
+		array = global.storage
+			
+		set_variable = {
+			max_storage@var:v = {
+				value = num_storage@var:v
+				multiply = {
+					value = ROOT.modifier@max_resource_storage_factor
+					add = 1
+					multiply = global.storage_capacity_mult@var:v
+				}
+				add = base_storage
+			}
+		}
+		
+		#set_temp_variable = { max_storage_resource@var:v = resource_produced@var:v }
+		#subtract_from_temp_variable = { max_storage_resource@var:v = storage_output@var:v }
+		#add_to_temp_variable = { max_storage_resource@var:v = export_offset@var:v }
+		#multiply_temp_variable = { max_storage_resource@var:v = 3 }
+		#add_to_variable = { max_storage@var:v = max_storage_resource@var:v }
+		
+		add_to_variable = {
+			max_storage@var:v = {
+				value = resource_produced@var:v
+				subtract = storage_output@var:v
+				add = export_offset@var:v
+				multiply = 3
+			}
+		}
+		
+		if = {
+			limit = {
+				check_variable = { storage_output@var:v > 0 }
+			}
+			set_variable = {
+				storage_output@var:v = {
+					value = global.storage_output_mult@var:v
+					multiply = {
+						value = modifier@storage_output_factor
+						add = 1
+					}
+				}
+			}
+			
+			set_temp_variable = { t = storage_output@var:v }
+			multiply_variable = { storage_output@var:v = num_storage@var:v }
+			add_to_variable = { storage_output@var:v = t }
+		}
+	}
+
+}
+state_count_storage_buildings = {
+	if = {
+		limit = {
+			check_variable = { building_level@storage > 0 }
+		}
+		
+		set_temp_variable = { check = 0 }
+		for_each_loop = {
+			array = global.storage
+			 
+			add_to_variable = { ROOT.num_storage@var:v = storage@var:v }
+			add_to_temp_variable = { check = storage@var:v }
+		}
+		
+		if = {
+			limit = {
+				check_variable = { building_level@storage > check }
+			}
+			set_variable = { assign_storage = building_level@storage }
+			subtract_from_variable = { assign_storage = check }
+			
+			add_to_array = { ROOT.assign_storage_state = THIS }
+			
+			add_to_variable = { ROOT.assign_storage = assign_storage }
+		}
+		else = {
+			log = "Warning! There is more assigned storage than actual storage in [This.GetName]"
+		}
+	}
+}
+
+set_up_war_with_major_flag = {
+	clr_country_flag = war_with_major
+	
+	if = {
+		limit = {
+			any_of_scopes = {
+				array = global.majors 
+				
+				has_war_with = ROOT 
+			}
+		}
+		set_country_flag = war_with_major
+	}
+}
+set_up_war_with_player_flag = {
+	clr_country_flag = war_with_player
+	
+	if = {
+		limit = {
+			any_of_scopes = {
+				array = global.players 
+				
+				has_war_with = ROOT 
+			}
+		}
+		set_country_flag = war_with_player
+	}
+}
+	
+set_up_num_armor_units_variable = {
+	clear_variable = num_armor
+	
+	set_variable = {
+		num_light_armor = {
+			value = num_battalions_with_type@trm_tankette_armor
+			add = num_battalions_with_type@trm_tankette_amphibious_armor
+			add = num_battalions_with_type@trm_tankette_cs_armor
+			add = num_battalions_with_type@trm_tankette_tank_destroyer
+			add = num_battalions_with_type@trm_tankette_assault_gun
+			add = num_battalions_with_type@trm_tankette_sp_artillery
+			add = num_battalions_with_type@trm_tankette_sp_anti_air_support
+			
+			add = num_battalions_with_type@trm_light_armor
+			add = num_battalions_with_type@trm_light_amphibious_armor
+			add = num_battalions_with_type@trm_light_cs_armor
+			add = num_battalions_with_type@trm_light_tank_destroyer
+			add = num_battalions_with_type@trm_light_assault_gun
+			add = num_battalions_with_type@trm_light_sp_artillery
+			add = num_battalions_with_type@trm_light_sp_anti_air_support
+			
+			add = num_battalions_with_type@trm_para_armor
+			add = num_battalions_with_type@trm_para_airborne_armor
+			add = num_battalions_with_type@trm_amphibious_armor
+		}
+	}
+	
+	set_variable = {
+		num_medium_armor = {
+			value = num_battalions_with_type@trm_medium_armor
+			add = num_battalions_with_type@trm_medium_amphibious_armor
+			add = num_battalions_with_type@trm_medium_cs_armor
+			add = num_battalions_with_type@trm_medium_tank_destroyer
+			add = num_battalions_with_type@trm_medium_assault_gun
+			add = num_battalions_with_type@trm_medium_sp_artillery
+			add = num_battalions_with_type@trm_medium_sp_anti_air_support
+			
+			add = num_battalions_with_type@trm_medium_advanced_armor
+			add = num_battalions_with_type@trm_medium_advanced_amphibious_armor
+			add = num_battalions_with_type@trm_medium_advanced_cs_armor
+			add = num_battalions_with_type@trm_medium_advanced_tank_destroyer
+			add = num_battalions_with_type@trm_medium_advanced_assault_gun
+			add = num_battalions_with_type@trm_medium_advanced_sp_artillery
+			add = num_battalions_with_type@trm_medium_advanced_sp_anti_air_support
+			
+			add = num_battalions_with_type@trm_cavalry_armor
+			add = num_battalions_with_type@trm_cavalry_amphibious_armor
+			add = num_battalions_with_type@trm_cavalry_cs_armor
+			add = num_battalions_with_type@trm_cavalry_tank_destroyer
+			add = num_battalions_with_type@trm_cavalry_assault_gun
+			add = num_battalions_with_type@trm_cavalry_sp_artillery
+			add = num_battalions_with_type@trm_cavalry_sp_anti_air_support
+			
+			add = num_battalions_with_type@trm_infantry_armor
+			add = num_battalions_with_type@trm_infantry_amphibious_armor
+			add = num_battalions_with_type@trm_infantry_cs_armor
+			add = num_battalions_with_type@trm_infantry_tank_destroyer
+			add = num_battalions_with_type@trm_infantry_assault_gun
+			add = num_battalions_with_type@trm_infantry_sp_artillery
+			add = num_battalions_with_type@trm_infantry_sp_anti_air_support
+		}
+	}
+	
+	set_variable = {
+		num_heavy_armor = {
+			value = num_battalions_with_type@trm_heavy_armor
+			add = num_battalions_with_type@trm_heavy_amphibious_armor
+			add = num_battalions_with_type@trm_heavy_cs_armor
+			add = num_battalions_with_type@trm_heavy_tank_destroyer
+			add = num_battalions_with_type@trm_heavy_assault_gun
+			add = num_battalions_with_type@trm_heavy_sp_artillery
+			add = num_battalions_with_type@trm_heavy_sp_anti_air_support
+			
+			add = num_battalions_with_type@trm_superheavy_armor
+			add = num_battalions_with_type@trm_superheavy_cs_armor
+			add = num_battalions_with_type@trm_superheavy_tank_destroyer
+			add = num_battalions_with_type@trm_superheavy_assault_gun
+			add = num_battalions_with_type@trm_superheavy_sp_artillery
+			add = num_battalions_with_type@trm_superheavy_sp_anti_air_support
+		}
+	}
+	
+	set_variable = {
+		num_armor = {
+			value = num_light_armor
+			add = num_medium_armor
+			add = num_heavy_armor
+		}
+	}
+			
+	if = { limit = { check_variable = { num_armor = 0 } }
+		clear_variable = num_armor
+	}
+	if = { limit = { check_variable = { num_light_armor = 0 } }
+		clear_variable = num_light_armor
+	}
+	if = { limit = { check_variable = { num_medium_armor = 0 } }
+		clear_variable = num_medium_armor
+	}
+	if = { limit = { check_variable = { num_heavy_armor = 0 } }
+		clear_variable = num_heavy_armor
+	}
+
+}
+	
+set_up_faction_neighbors_array = {
+	clear_array = faction_neighbors
+	for_each_scope_loop = {
+		array = faction_members 
+		
+		for_each_scope_loop = {
+			array = neighbors 
+			
+			if = {
+				limit = { NOT = { is_in_array = { array = Root.faction_neighbors value = This.id } } }
+				add_to_array = { Root.faction_neighbors = This.id }
+			}
+		}
+	}
+}
+update_unit_leader_average = {
+	clear_variable = skill_average
+	clear_variable = upper_average
+	every_army_leader = {
+		add_to_variable = { Root.skill_average = skill }
+	}
+	every_navy_leader  = {
+		add_to_variable = { Root.skill_average = skill }
+	}
+	
+	set_temp_variable = { total_num = army_leaders^num }
+	add_to_temp_variable = { total_num = navy_leaders^num }
+	divide_variable = {
+		skill_average = {
+			value = army_leaders^num
+			add = navy_leaders^num
+		}
+	}
+	
+	every_army_leader = {
+		limit = {
+			check_variable = { skill > Root.skill_average }
+		}
+		add_to_variable = { Root.upper_average = skill }
+		add_to_temp_variable = { upper_average_num = 1 }
+	}
+	every_navy_leader = {
+		limit = {
+			check_variable = { skill > Root.skill_average }
+		}
+		add_to_variable = { Root.upper_average = skill }
+		add_to_temp_variable = { upper_average_num = 1 }
+	}
+	
+	divide_variable = { upper_average = upper_average_num }
+	
+}
+clean_up_unit_leader_traits = {
+
+	if = {
+		limit = { 
+			has_trait = infantry_officer  
+			has_trait = infantry_leader
+		}
+		#log = "[This.GetName] / infantry_officer" 
+		remove_unit_leader_trait = infantry_officer
+	}
+	if = {
+		limit = { 
+			has_trait = cavalry_officer  
+			has_trait = cavalry_leader
+		}
+		
+		#log = "[This.GetName] / cavalry_officer" 
+		remove_unit_leader_trait = cavalry_officer
+	}
+	if = {
+		limit = { 
+			has_trait = armor_officer  
+			has_trait = panzer_leader
+		}
+		
+		#log = "[This.GetName] / armor_officer" 
+		remove_unit_leader_trait = armor_officer
+	}
+	if = {
+		limit = { 
+			has_trait = engineer_officer  
+			has_trait = trait_engineer
+		}
+		
+		#log = "[This.GetName] / engineer_officer" 
+		remove_unit_leader_trait = engineer_officer
+	}
+		
+}
+update_unit_leader_skill_num = {
+	clear_variable = num_skill_2
+	clear_variable = num_skill_3
+	clear_variable = num_skill_4
+	clear_variable = num_skill_5
+	every_army_leader = {
+		set_variable = { player = 1 }
+		set_unit_leader_flag = player 
+		
+		clean_up_unit_leader_traits = yes
+		if = {
+			limit = {
+				check_variable = { skill = 2 }
+			}
+			add_to_variable = { Root.num_skill_2 = 1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { skill = 3 }
+			}
+			add_to_variable = { Root.num_skill_2 = 1 }
+			add_to_variable = { Root.num_skill_3 = 1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { skill = 4 }
+			}
+			add_to_variable = { Root.num_skill_2 = 1 }
+			add_to_variable = { Root.num_skill_3 = 1 }
+			add_to_variable = { Root.num_skill_4 = 1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { skill > 4 }
+			}
+			add_to_variable = { Root.num_skill_2 = 1 }
+			add_to_variable = { Root.num_skill_3 = 1 }
+			add_to_variable = { Root.num_skill_4 = 1 }
+			add_to_variable = { Root.num_skill_5 = 1 }
+		}
+	}
+	every_navy_leader = {
+		if = {
+			limit = {
+				check_variable = { skill = 2 }
+			}
+			add_to_variable = { Root.num_skill_2 = 1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { skill = 3 }
+			}
+			add_to_variable = { Root.num_skill_2 = 1 }
+			add_to_variable = { Root.num_skill_3 = 1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { skill = 4 }
+			}
+			add_to_variable = { Root.num_skill_2 = 1 }
+			add_to_variable = { Root.num_skill_3 = 1 }
+			add_to_variable = { Root.num_skill_4 = 1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { skill > 4 }
+			}
+			add_to_variable = { Root.num_skill_2 = 1 }
+			add_to_variable = { Root.num_skill_3 = 1 }
+			add_to_variable = { Root.num_skill_4 = 1 }
+			add_to_variable = { Root.num_skill_5 = 1 }
+		}
+	}
+}
+	
+update_BI_common_modifiers = {
+	if = {
+		limit = { 
+			is_major = yes 
+			NOT = { has_idea = major_country }
+		}
+		
+		add_ideas = major_country
+	}
+	
+	if = {
+		limit = { 
+			is_subject = yes 
+			NOT = { has_idea = subject_country }
+		}
+		
+		add_ideas = subject_country
+	}
+	else_if = {
+		limit = {
+			has_idea = subject_country
+			is_subject = no 
+		}
+		
+		remove_ideas = subject_country
+		every_other_country = {
+			PREV = {
+				clr_country_flag = applied_overlord_opinion@PREV
+			}
+			remove_opinion_modifier = {
+				target = PREV
+				modifier = overlord_opinion
+			}   
+			PREV = {
+				remove_opinion_modifier = {
+					target = PREV
+					modifier = overlord_opinion_trade
+				}
+			}
+		}
+	}
+	
+	if = {
+		limit = { 
+			has_civil_war = yes 
+			#is_ai = yes
+			NOT = { has_idea = civil_war }
+		}
+		
+		add_ideas = civil_war
+	}
+	else_if = {
+		limit = { 
+			has_idea = civil_war
+			has_civil_war = no 
+		}
+		
+		remove_ideas = civil_war 
+	}
+	
+	if = {
+		limit = {
+			is_subject = yes 
+			NOT = { 
+				OVERLORD = {
+					PREV = {
+						has_country_flag = applied_overlord_opinion@PREV
+					}
+				}
+			}
+		}
+        OVERLORD = {
+			PREV = {
+				set_country_flag = applied_overlord_opinion@PREV
+			}
+            add_opinion_modifier = {
+                target = PREV
+                modifier = overlord_opinion
+            }
+			PREV = {
+				add_opinion_modifier = {
+					target = PREV
+					modifier = overlord_opinion_trade
+				}
+			}
+        }
+	}
+	
+	if = {
+		limit = {
+			NOT = { check_variable = { modifier@import_cost_return = 0 } }
+		}
+		set_temp_variable = { t = resource_imported@tungsten }
+		add_to_temp_variable = { t = resource_imported@chromium }
+		add_to_temp_variable = { t = resource_imported@rubber }
+		multiply_temp_variable = { t = 0.1 }
+		add_to_temp_variable = { ic_for_imports = t }
+		
+		set_temp_variable = { t = resource_imported@aluminium }
+		add_to_temp_variable = { t = resource_imported@oil }
+		multiply_temp_variable = { t = 0.0625 }
+		add_to_temp_variable = { ic_for_imports = t }
+		
+		set_temp_variable = { t = resource_imported@steel }
+		multiply_temp_variable = { t = 0.0625 }
+		add_to_temp_variable = { ic_for_imports = t }
+		
+		set_temp_variable = { t = resource_imported@bauxite }
+		add_to_temp_variable = { t = resource_imported@iron }
+		multiply_temp_variable = { t = 0.03125 }
+		add_to_temp_variable = { ic_for_imports = t }
+		
+		set_temp_variable = { t = resource_imported@coal }
+		multiply_temp_variable = { t = 0.025 }
+		add_to_temp_variable = { ic_for_imports = t }
+		
+		set_temp_variable = { t = resource_imported@food }
+		multiply_temp_variable = { t = 0.04 }
+		add_to_temp_variable = { ic_for_imports = t }
+		
+		multiply_temp_variable = { ic_for_imports = modifier@import_cost_return }
+		add_to_temp_variable = { ic_for_imports = 0.5 }
+		clamp_temp_variable = { var = ic_for_imports max = modifier@max_import_cost_return }
+		round_temp_variable = ic_for_imports
+		
+		subtract_from_temp_variable = { ic_for_imports = import_return }
+		add_to_variable = { import_return = ic_for_imports }
+		
+		add_offsite_building = { 
+			type = industrial_complex 
+			level = var:ic_for_imports 
+		}
+		
+	}
+	else_if = {
+		limit = {
+			has_variable = import_return
+		}
+		multiply_variable = { import_return = -1 }
+		add_offsite_building = { 
+			type = industrial_complex 
+			level = var:import_return
+		}
+		clear_variable = import_return
+	}
+	
+	if = {
+		limit = {
+			NOT = { has_idea = has_intel_minister }
+			amount_taken_ideas = {
+				amount > 0
+				slots = { political_advisor }
+			}
+		}
+		add_ideas = has_intel_minister
+	}
+	else_if = {
+		limit = {
+			has_idea = has_intel_minister
+			NOT = { 
+				amount_taken_ideas = {
+					amount > 0
+					slots = { political_advisor }
+				}
+			}
+		}
+		remove_ideas = has_intel_minister
+	}
+}
+
+update_industrial_output_factor = {
+	
+	set_variable = {
+		factory_output_factor = {
+			value = modifier@industrial_capacity_factory
+			subtract = factory_output_factor
+			add = 1
+			multiply = {
+				value = modifier@industrial_capacity_factory_factor
+				add = 1
+				clamp = { min = 0.01 max = 999999 }
+			}
+			subtract = modifier@industrial_capacity_factory
+			add = factory_output_factor
+			subtract = 1
+		}
+	}
+
+	set_variable = {
+		dockyard_output_factor = {
+			value = modifier@industrial_capacity_dockyard
+			subtract = dockyard_output_factor
+			add = 1
+			multiply = {
+				value = modifier@industrial_capacity_dockyard_factor
+				add = 1
+				clamp = { min = 0.01 max = 999999 }
+			}
+			subtract = modifier@industrial_capacity_dockyard
+			add = dockyard_output_factor
+			subtract = 1
+		}
+	}
+	
+}
+get_offensive_or_defensive_war_status = {
+	for_each_scope_loop = {
+		array = enemies 
+		
+		if = { limit = { PREV = { has_offensive_war_with = PREV } }
+			add_to_temp_variable = { num_offensive_war = 1 }
+		}
+		else_if = { limit = { PREV = { has_defensive_war_with = PREV } }
+			add_to_temp_variable = { num_defensive_war = 1 }
+		}
+	}
+	if = { 
+		limit = {
+			has_war = yes 
+		}
+		if = {
+			limit = { 
+				check_variable = { num_offensive_war > num_defensive_war } 
+				NOT = { has_idea = offensive_war }
+			}
+			
+			if = { limit = { has_idea = defensive_war }
+				remove_ideas = defensive_war
+			}
+			
+			add_ideas = offensive_war
+		}
+		else_if = {
+			limit = { 
+				#check_variable = { num_defensive_war > num_offensive_war } 
+				NOT = { has_idea = defensive_war }
+			}
+			
+			if = { limit = { has_idea = offensive_war }
+				remove_ideas = offensive_war
+			}
+			
+			add_ideas = defensive_war
+		}
+	}
+}		
+
+update_max_experience = {
+
+	#XP cap
+	if = {
+		limit = {
+			set_temp_variable = {
+				t1 = {
+					value = modifier@max_experience
+					add = modifier@max_army_experience
+					add = modifier@max_air_experience
+					add = modifier@max_navy_experience
+					add = modifier@max_army_experience_factor
+					add = modifier@max_air_experience_factor
+					add = modifier@max_navy_experience_factor
+				}
+			}
+			NOT = { check_variable = { ui_update_xp = t1 } }
+		}
+		set_variable = { ui_update_xp = t1 }
+		
+		set_variable = {
+			max_army_experience = {
+				value = modifier@max_experience
+				add = modifier@max_army_experience
+				multiply = {
+					value = modifier@max_army_experience_factor
+					add = 1
+				}
+				add = 0.01
+			}
+		}
+		
+		set_variable = {
+			max_air_experience = {
+				value = modifier@max_experience
+				add = modifier@max_air_experience
+				multiply = {
+					value = modifier@max_air_experience_factor
+					add = 1
+				}
+				add = 0.01
+			}
+		}
+		
+		set_variable = {
+			max_navy_experience = {
+				value = modifier@max_experience
+				add = modifier@max_navy_experience
+				multiply = {
+					value = modifier@max_navy_experience_factor
+					add = 1
+				}
+				add = 0.01
+			}
+		}
+		
+	}
+	
+	if = {
+		limit = {
+			has_army_experience > max_army_experience 
+		}
+		set_temp_variable = { 
+			t = {
+				value = max_army_experience
+				divide = {
+					value = modifier@experience_gain_army_factor
+					add = 1
+				}
+			}
+		}
+		
+		army_experience = -1000
+		army_experience = t
+	}
+	if = {
+		limit = {
+			has_air_experience > max_air_experience 
+		}
+		set_temp_variable = { 
+			t = {
+				value = max_air_experience
+				divide = {
+					value = modifier@experience_gain_air_factor
+					add = 1
+				}
+			}
+		}
+		
+		air_experience = -1000
+		air_experience = t
+	}
+	if = {
+		limit = {
+			has_navy_experience > max_navy_experience 
+		}
+		set_temp_variable = { 
+			t = {
+				value = max_navy_experience
+				divide = {
+					value = modifier@experience_gain_navy_factor
+					add = 1
+				}
+			}
+		}
+		
+		navy_experience = -1000
+		navy_experience = t
+	}
+	
+}	
+
+update_min_consumer_goods = {
+
+	#set_temp_variable = { cons_goods_temp = modifier@consumer_goods_expected_value }
+	#set_temp_variable = { factor = 1 }
+	#add_to_temp_variable = { factor = modifier@consumer_goods_factor }
+	#multiply_temp_variable = { cons_goods_temp = factor }
+	#subtract_from_temp_variable = { cons_goods_temp = min_cons_goods_value }
+	
+	set_temp_variable = {
+		cons_goods_temp = {
+			value = modifier@consumer_goods_expected_value
+			multiply = {
+				value = modifier@consumer_goods_factor
+				add = 1
+			}
+			subtract = min_cons_goods_value
+		}
+	}
+	
+	clear_variable = min_cons_goods_value
+	if = {
+		limit = {
+			check_variable = { modifier@min_consumer_goods_factor > cons_goods_temp }
+		}
+		
+		set_variable = { min_cons_goods_value = modifier@min_consumer_goods_factor }
+		
+		subtract_from_variable = { min_cons_goods_value = cons_goods_temp }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = min_consumer_goods } } }
+		add_dynamic_modifier = {
+			modifier = min_consumer_goods
+		} }
+	}
+	
+}
+
+add_war_support_weekly_tiered = {
+	hidden_effect = {
+		country_event = { id = BI_on_action.451 hours = 1 }
+	}
+}
+			
+
+update_war_support_weekly_tiered = {
+	if = {
+		limit = {
+			check_variable = { modifier@war_support_weekly_tiered > 0 }
+		}
+	
+		set_temp_variable = { minimum = modifier@war_support_weekly_tiered }
+		multiply_temp_variable = { minimum = -1 }
+		
+		if = {
+			limit = {
+				OR = {
+					check_variable = { has_casualties_war_support < minimum }
+					check_variable = { has_convoys_war_support < minimum }
+					check_variable = { has_bombing_war_support < minimum }
+				}
+			}
+			clear_variable = war_support_weekly
+			
+			if = {
+				limit = {
+					check_variable = { has_casualties_war_support < minimum }
+					check_variable = { has_casualties_war_support < has_convoys_war_support }
+					check_variable = { has_casualties_war_support < has_bombing_war_support }
+				}
+				set_variable = { weekly_casualties_war_support = modifier@war_support_weekly_tiered }
+				clear_variable = weekly_bombing_war_support
+				clear_variable = weekly_convoys_war_support
+			}
+			else_if = {
+				limit = {
+					check_variable = { has_convoys_war_support < minimum }
+					check_variable = { has_convoys_war_support < has_casualties_war_support }
+					check_variable = { has_convoys_war_support < has_bombing_war_support }
+				}
+				set_variable = { weekly_convoys_war_support = modifier@war_support_weekly_tiered }
+				clear_variable = weekly_bombing_war_support
+				clear_variable = weekly_casualties_war_support
+			}
+			else_if = {
+				limit = {
+					check_variable = { has_bombing_war_support < minimum }
+					check_variable = { has_bombing_war_support < has_casualties_war_support }
+					check_variable = { has_bombing_war_support < has_convoys_war_support }
+				}
+				set_variable = { weekly_bombing_war_support = modifier@war_support_weekly_tiered }
+				clear_variable = weekly_convoys_war_support
+				clear_variable = weekly_casualties_war_support
+			}
+			else = {
+				clear_variable = weekly_bombing_war_support
+				clear_variable = weekly_convoys_war_support
+				clear_variable = weekly_casualties_war_support
+				set_variable = { war_support_weekly = modifier@war_support_weekly_tiered }
+			}
+		}
+		else = {
+			clear_variable = weekly_bombing_war_support
+			clear_variable = weekly_convoys_war_support
+			clear_variable = weekly_casualties_war_support
+			set_variable = { war_support_weekly = modifier@war_support_weekly_tiered }
+		}
+	}
+	else = {
+		clear_variable = weekly_bombing_war_support
+		clear_variable = weekly_convoys_war_support
+		clear_variable = weekly_casualties_war_support
+		clear_variable = war_support_weekly
+	}
+}
+
+kill_character = { #removes advisor and unit leader roles
+	custom_effect_tooltip = "will not be available anymore"
+	hidden_effect = {
+		if = {
+			limit = {
+				is_advisor = yes
+			}
+		
+			if = {
+				limit = {
+					is_character_slot = head_of_state
+				}
+				remove_advisor_role = { slot = head_of_state }
+			}
+			if = {
+				limit = {
+					is_character_slot = foreign_minister
+				}
+				remove_advisor_role = { slot = foreign_minister }
+			}
+			if = {
+				limit = {
+					is_character_slot = interior_minister
+				}
+				remove_advisor_role = { slot = interior_minister }
+			}
+			if = {
+				limit = {
+					is_character_slot = political_advisor
+				}
+				remove_advisor_role = { slot = political_advisor }
+			}
+			if = {
+				limit = {
+					is_character_slot = economic_minister
+				}
+				remove_advisor_role = { slot = economic_minister }
+			}
+			if = {
+				limit = {
+					is_character_slot = political_minister
+				}
+				remove_advisor_role = { slot = political_minister }
+			}
+			if = {
+				limit = {
+					is_character_slot = domestic_minister
+				}
+				remove_advisor_role = { slot = domestic_minister }
+			}
+			if = {
+				limit = {
+					is_character_slot = influence_minister
+				}
+				remove_advisor_role = { slot = influence_minister }
+			}
+			if = {
+				limit = {
+					is_character_slot = supreme_commander
+				}
+				remove_advisor_role = { slot = supreme_commander }
+			}
+			if = {
+				limit = {
+					is_character_slot = army_chief
+				}
+				remove_advisor_role = { slot = army_chief }
+			}
+			if = {
+				limit = {
+					is_character_slot = air_chief
+				}
+				remove_advisor_role = { slot = air_chief }
+			}
+			if = {
+				limit = {
+					is_character_slot = navy_chief
+				}
+				remove_advisor_role = { slot = navy_chief }
+			}
+			if = {
+				limit = {
+					is_character_slot = high_command
+				}
+				remove_advisor_role = { slot = high_command }
+			}
+			if = {
+				limit = {
+					is_character_slot = theorist
+				}
+				remove_advisor_role = { slot = theorist }
+			}
+		}
+		
+		if = {
+			limit = {
+				is_unit_leader = yes 
+			}
+			remove_unit_leader_role = yes
+		}
+			
+		retire = yes
+	}
+}
+
+remove_advisor_roles = {
+	if = {
+		limit = {
+			is_advisor = yes
+		}
+	
+		if = {
+			limit = {
+				is_character_slot = head_of_state
+			}
+			remove_advisor_role = { slot = head_of_state }
+		}
+		if = {
+			limit = {
+				is_character_slot = foreign_minister
+			}
+			remove_advisor_role = { slot = foreign_minister }
+		}
+		if = {
+			limit = {
+				is_character_slot = interior_minister
+			}
+			remove_advisor_role = { slot = interior_minister }
+		}
+		if = {
+			limit = {
+				is_character_slot = political_advisor
+			}
+			remove_advisor_role = { slot = political_advisor }
+		}
+		if = {
+			limit = {
+				is_character_slot = economic_minister
+			}
+			remove_advisor_role = { slot = economic_minister }
+		}
+		if = {
+			limit = {
+				is_character_slot = political_minister
+			}
+			remove_advisor_role = { slot = political_minister }
+		}
+		if = {
+			limit = {
+				is_character_slot = domestic_minister
+			}
+			remove_advisor_role = { slot = domestic_minister }
+		}
+		if = {
+			limit = {
+				is_character_slot = influence_minister
+			}
+			remove_advisor_role = { slot = influence_minister }
+		}
+		if = {
+			limit = {
+				is_character_slot = supreme_commander
+			}
+			remove_advisor_role = { slot = supreme_commander }
+		}
+		if = {
+			limit = {
+				is_character_slot = army_chief
+			}
+			remove_advisor_role = { slot = army_chief }
+		}
+		if = {
+			limit = {
+				is_character_slot = air_chief
+			}
+			remove_advisor_role = { slot = air_chief }
+		}
+		if = {
+			limit = {
+				is_character_slot = navy_chief
+			}
+			remove_advisor_role = { slot = navy_chief }
+		}
+		if = {
+			limit = {
+				is_character_slot = high_command
+			}
+			remove_advisor_role = { slot = high_command }
+		}
+		if = {
+			limit = {
+				is_character_slot = theorist
+			}
+			remove_advisor_role = { slot = theorist }
+		}
+	}
+	
+}
+
+remove_advisor_role_or_kill = { #if character only had an advisor he gets retired
+	remove_advisor_roles = yes 
+	if = {
+		limit = {
+			is_advisor = no 
+			is_country_leader = no 
+			is_unit_leader = no 
+		}
+		retire = yes 
+	}
+}
+
+remove_unit_leader_role_or_kill = { #if character only had an unit leader he gets retired
+	if = {
+		limit = {
+			is_unit_leader = yes 
+		}
+		remove_unit_leader_role = yes 
+		if = {
+			limit = {
+				is_advisor = no 
+				is_country_leader = no 
+				is_unit_leader = no 
+			}
+			retire = yes 
+		}
+	}
+}
+
+update_industry_tungsten = {
+	if = {
+		limit = {
+			check_expr = {
+				value = num_of_civilian_factories
+				add = num_of_military_factories
+				add = num_of_naval_factories
+				
+				greater_than = 0
+			}
+		}
+		set_variable = {
+			tungsten_factor = {
+				value = num_tank_assembly
+				add = num_engine_assembly
+				add = num_air_assembly
+				add = num_artillery_assembly
+				add = num_shipyard
+				add = num_subyard
+				divide = {
+					value = num_of_civilian_factories
+					add = num_of_military_factories
+					add = num_of_naval_factories
+				}
+			}
+		}
+	}
+	else = { clear_variable = tungsten_factor }
+	
+	if = {
+		limit = {
+			NOT = { has_dynamic_modifier = assembly_tungsten }
+		}
+		add_dynamic_modifier = {
+			modifier = assembly_tungsten
+		}
+	}
+}
+### EOF ###

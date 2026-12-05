@@ -1,0 +1,138 @@
+#Add to scripted triggers if more levels of hyper inflation is added
+ITA_improve_leadership = {
+	if = {
+		limit = {
+			has_idea = italian_leadership_proud
+		}
+		swap_ideas = {
+			remove_idea = italian_leadership_proud
+			add_idea = italian_leadership_old
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = italian_leadership
+		}
+		swap_ideas = {
+			remove_idea = italian_leadership
+			add_idea = italian_leadership_proud
+		}
+	}
+}
+
+ITA_reform_leadership = {
+	if = {
+        limit = {
+            has_idea = italian_leadership_proud
+        }
+        swap_ideas = {
+            remove_idea = italian_leadership_proud
+            add_idea = italian_leadership_improved
+        }
+    }
+    else_if = {
+        limit = {
+            has_idea = italian_leadership_old
+        }
+        swap_ideas = {
+            remove_idea = italian_leadership_old
+            add_idea = italian_leadership_improved
+        }
+    }
+    else_if = {
+        limit = {
+            has_idea = italian_leadership
+        }
+        swap_ideas = {
+            remove_idea = italian_leadership
+            add_idea = italian_leadership_improved
+        }
+    }
+    else = {
+        add_ideas = italian_leadership_improved
+    }
+} 
+
+ITA_industrial_disorganization_down = {
+	if = {
+		limit = { has_idea = ITA_industrial_disorganization_idea_3 }
+		remove_ideas = ITA_industrial_disorganization_idea_3
+	}
+	else_if = {
+		limit = { has_idea = ITA_industrial_disorganization_idea_2 }
+		swap_ideas = {
+			remove_idea = ITA_industrial_disorganization_idea_2
+			add_idea = ITA_industrial_disorganization_idea_3
+		}
+	}
+	else_if = {
+		limit = { has_idea = ITA_industrial_disorganization_idea }
+		swap_ideas = {
+			remove_idea = ITA_industrial_disorganization_idea
+			add_idea = ITA_industrial_disorganization_idea_2
+		}
+	}
+	if = {
+		limit = {
+			ETH = {
+				is_subject_of = ITA
+			}
+		}
+		ETH = {
+			if = {
+				limit = { has_idea = ITA_industrial_disorganization_idea_3 }
+				remove_ideas = ITA_industrial_disorganization_idea_3
+			}
+			else_if = {
+				limit = { has_idea = ITA_industrial_disorganization_idea_2 }
+				swap_ideas = {
+					remove_idea = ITA_industrial_disorganization_idea_2
+					add_idea = ITA_industrial_disorganization_idea_3
+				}
+			}
+			else_if = {
+				limit = { has_idea = ITA_industrial_disorganization_idea }
+				swap_ideas = {
+					remove_idea = ITA_industrial_disorganization_idea
+					add_idea = ITA_industrial_disorganization_idea_2
+				}
+			}
+		}
+	}
+}
+
+IEA_improve_kings_men = {
+	if = {
+		limit = {
+			has_idea = IEA_kings_men
+		}
+		swap_ideas = {
+			remove_idea = IEA_kings_men
+			add_idea = IEA_kings_men2
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = IEA_kings_men2
+		}
+		swap_ideas = { 
+			remove_idea = IEA_kings_men2
+			add_idea = IEA_kings_men3
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = IEA_kings_men3
+		}
+		swap_ideas = { 
+			remove_idea = IEA_kings_men3
+			add_idea = IEA_kings_men4
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = IEA_kings_men4
+		}
+		remove_ideas = IEA_kings_men4
+	}
+}

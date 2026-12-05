@@ -1,0 +1,6105 @@
+technologies = {
+
+	@VERT_0 = 0
+	@VERT_1 = 2
+	@VERT_2 = 5
+	@VERT_3 = 7
+	@VERT_4 = 9
+	@VERT_5 = 11
+	@VERT_6 = 13
+	@VERT_6h = 14
+	@VERT_7 = 15
+	@VERT_7h = 16
+	@VERT_8 = 17
+	@VERT_8h = 18
+	@VERT_9 = 19
+	@VERT_9h = 20
+	@VERT_10 = 21
+	@VERT_10h = 22
+	@VERT_11 = 23
+	@VERT_11h = 24
+	@VERT_12 = 25
+	@VERT_12h = 26
+	
+	@START = 10
+	@SPLIT1 = 7
+	@SPLIT2 = 13
+	@SPLIT3 = 30
+	@BB_TREE = 5
+	@CA_TREE = 10
+	@CA_TREE_L1 = 9
+	@CA_TREE_R1 = 11
+	@DD_TREE = 22
+	@DD_TREE_L1 = 21
+	@DD_TREE_R1 = 23
+	@SS_TREE = 30
+	@SS_TREE_L1 = 29
+	@SS_TREE_R1 = 31
+	@CV_TREE = -2
+	@CV_TREE_L2 = -4
+	@CV_TREE_L1 = -3
+	@CV_TREE_R1 = -1
+	@CV_TREE_R2 = 0
+	@CV_TREE_L3 = -5
+	@MINE_TREE = 15
+	@CONVOY_TREE = 26
+	@FLEETTRAIN_TREE = 3
+	@DECBAT_TREE = 7
+	@DECBAT_TREE_L1 = 6
+	@DECBAT_TREE_R1 = 8
+	@FIB_TREE = 12
+	@FIB_TREE_L1 = 11
+	@FIB_TREE_R1 = 13
+	@TI_TREE = 17
+	
+	@BASE_PRIORITY = 250
+	@CAPITAL_PRIORITY = 200
+	@CRUISER_PRIORITY = 150
+	@CARRIER_PRIORITY = 250
+	@MINE_PRIORITY = 25
+	@DESTROYER_PRIORITY = 200
+	@CONVOY_PRIORITY = 200
+	@SUBMARINE_PRIORITY = 250
+	@FLEET_LOGISTICS_PRIORITY = 150
+	@DECISIVE_BATTLE_PRIORITY = 250
+	@FLEET_IN_BEING_PRIORITY = 250
+	@TRADE_INTERDICTION_PRIORITY = 250
+
+	nrm_pre_ww1_naval_doctrine = { 
+		custom_modifier_tooltip = nrm_pre_ww1_naval_doctrine_tooltip
+		
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 3
+			#default_morale = -0.05
+		}
+		category_all_cruiser = {
+			max_organisation = 2
+			#default_morale = -0.05
+		}
+		category_all_destroyer = {
+			max_organisation = 2
+			#default_morale = -0.05
+		}
+		category_all_carrier = {
+			#default_morale = -0.05
+			carrier_size = -0.15
+		}
+		category_all_subs = {
+			#default_morale = -0.05
+			sub_visibility = 0.05
+		}
+		
+		naval_torpedo_screen_penetration_factor = 0.02
+		navy_capital_ship_defence_factor = -0.05
+		navy_screen_defence_factor = -0.05
+		navy_carrier_air_agility_factor = -0.25
+		navy_carrier_air_targetting_factor = -0.8
+		navy_carrier_air_attack_factor = -0.8
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 15
+		xp_research_bonus = 1.0
+		
+		path = {
+			leads_to_tech = nrm_mahanian_concepts 
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_jeune_ecole_concepts 
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.0
+		start_year = 1890
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_ww1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_pre_ww1_naval_doctrine }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @START y = @VERT_0 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @BASE_PRIORITY 
+				
+				ai_base_naval_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	
+	#WW1 Capital/Cruiser Branch Precursor
+	nrm_mahanian_concepts = { 
+		custom_modifier_tooltip = nrm_mahanian_concepts_tooltip
+		
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 3
+		}
+		category_all_cruiser = {
+			max_organisation = 1
+		}
+		
+		navy_capital_ship_attack_factor = 0.02
+		navy_capital_ship_defence_factor = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 15
+		xp_research_bonus = 1.0
+		
+		path = {
+			leads_to_tech = nrm_battlefleet_concentration 
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_cruiser_warfare
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1900
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_ww1
+			naval_doctrine_capital
+			naval_doctrine_cruiser
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_mahanian_concepts }
+			on_navy_doctrine_research_complete = yes
+		}
+		
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @SPLIT1 y = @VERT_1 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @BASE_PRIORITY 
+				
+				ai_base_naval_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	
+	#WW1 Cruiser/Destroyer/Submarine Branch Precursor
+	nrm_jeune_ecole_concepts = { 
+		custom_modifier_tooltip = nrm_jeune_ecole_concepts_tooltip
+		
+		# EFFECT #############
+		category_all_cruiser = {
+			max_organisation = 1
+		}
+		category_all_destroyer = {
+			max_organisation = 2
+		}
+		
+		navy_screen_attack_factor = 0.02
+		navy_screen_defence_factor = 0.01
+		naval_torpedo_screen_penetration_factor = 0.02
+		spotting_chance = 0.01
+		convoy_raiding_efficiency_factor = 0.02
+		naval_retreat_speed = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 15
+		xp_research_bonus = 1.0
+		
+		path = {
+			leads_to_tech = nrm_cruiser_warfare
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_destroyer_support
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_mine_warfare
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_commerce_warfare
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1900
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_ww1
+			naval_doctrine_cruiser
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_jeune_ecole_concepts }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @SPLIT2 y = @VERT_1 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @BASE_PRIORITY 
+				
+				ai_base_naval_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	
+	#WW1 Submarine Branch Precursor
+	nrm_commerce_warfare = { 
+		custom_modifier_tooltip = nrm_commerce_warfare_tooltip
+		
+		# EFFECT #############
+		category_all_cruiser = {
+			surface_visibility = -0.01
+			convoy_raiding_coordination = 0.05
+		}
+		
+		spotting_chance = 0.01
+		convoy_raiding_efficiency_factor = 0.03
+		naval_retreat_speed = 0.03
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 10
+		xp_research_bonus = 1.0
+		
+		path = {
+			leads_to_tech = nrm_submarine_tactics_early
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.0
+		start_year = 1900
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_ww1
+			naval_doctrine_cruiser
+			naval_doctrine_submarine
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_commerce_warfare }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @SPLIT3 y = @VERT_1 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @SUBMARINE_PRIORITY }
+				ai_submarine_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	
+	#WW1 Capital Branch
+	nrm_battlefleet_concentration = { 
+		custom_modifier_tooltip = nrm_battlefleet_concentration_tooltip
+		
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 3
+			#default_morale = 0.01
+		}
+		
+		navy_capital_ship_attack_factor = 0.02
+		navy_capital_ship_defence_factor = 0.02
+		naval_hit_chance = 0.01
+		positioning = 0.01
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 10
+		xp_research_bonus = 1.0
+		
+		path = {
+			leads_to_tech = nrm_scouting_force
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.0
+		start_year = 1905
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_ww1
+			naval_doctrine_capital
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_battlefleet_concentration }
+			on_navy_doctrine_research_complete = yes
+		}
+		
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @BB_TREE y = @VERT_2 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CAPITAL_PRIORITY }
+				ai_capital_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_scouting_force = { 
+		custom_modifier_tooltip = nrm_scouting_force_tooltip
+		
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 1
+			surface_detection = 0.1
+		}
+		
+		navy_capital_ship_attack_factor = 0.01
+		navy_capital_ship_defence_factor = 0.01
+		spotting_chance = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 20
+		xp_research_bonus = 1.0
+		
+		path = {
+			leads_to_tech = nrm_fleet_formation
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = nrm_naval_aviation
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.0
+		start_year = 1910
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_ww1
+			naval_doctrine_capital
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_scouting_force }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @BB_TREE y = @VERT_3 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CAPITAL_PRIORITY }
+				ai_capital_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_fleet_formation = { 
+		custom_modifier_tooltip = nrm_fleet_formation_tooltip
+		
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 4
+			surface_visibility = -0.01
+		}
+		
+		navy_capital_ship_attack_factor = 0.02
+		navy_capital_ship_defence_factor = 0.02
+		naval_hit_chance = 0.01
+		positioning = 0.01
+		naval_retreat_speed = 0.02
+		screening_efficiency = 0.03
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 30
+		xp_research_bonus = 1.0
+		
+		path = {
+			leads_to_tech = nrm_fleet_coordination
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.5
+		start_year = 1915
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_ww1
+			naval_doctrine_capital
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_fleet_formation }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @BB_TREE y = @VERT_4 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CAPITAL_PRIORITY }
+				ai_capital_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_fleet_coordination = { 
+		custom_modifier_tooltip = nrm_fleet_coordination_tooltip
+		
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 6
+			#default_morale = 0.01
+		}
+		
+		navy_capital_ship_attack_factor = 0.01
+		navy_capital_ship_defence_factor = 0.01
+		naval_hit_chance = 0.01
+		positioning = 0.02
+		screening_efficiency = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 50
+		xp_research_bonus = 0.75
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1920
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_capital
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_fleet_coordination }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @BB_TREE y = @VERT_5 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CAPITAL_PRIORITY }
+				ai_capital_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	
+	#WW1 Cruiser Branch
+	nrm_cruiser_warfare = { 
+		custom_modifier_tooltip = nrm_cruiser_warfare_tooltip
+		
+		# EFFECT #############
+		category_all_cruiser = {
+			max_organisation = 2
+		}
+		
+		navy_capital_ship_attack_factor = 0.01
+		navy_capital_ship_defence_factor = 0.01
+		navy_screen_attack_factor = 0.01
+		navy_screen_defence_factor = 0.01
+		naval_hit_chance = 0.01
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 10
+		xp_research_bonus = 1.0
+		
+		path = {
+			leads_to_tech = nrm_cruiser_battleline_support
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_cruiser_flotilla_leader
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.0
+		start_year = 1905
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_ww1
+			naval_doctrine_cruiser
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_cruiser_warfare }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CA_TREE y = @VERT_2 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CRUISER_PRIORITY }
+				ai_cruiser_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_cruiser_battleline_support = { 
+		custom_modifier_tooltip = nrm_cruiser_battleline_support_tooltip
+		
+		# EFFECT #############
+		category_all_cruiser = {
+			max_organisation = 3
+		}
+		
+		navy_capital_ship_attack_factor = 0.015
+		navy_capital_ship_defence_factor = 0.015
+		naval_hit_chance = 0.01
+		positioning = 0.005
+		screening_efficiency = 0.01
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 20
+		xp_research_bonus = 1.0
+		
+		path = {
+			leads_to_tech = nrm_independent_cruiser_operation
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.0
+		start_year = 1910
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_ww1
+			naval_doctrine_cruiser
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_cruiser_battleline_support }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CA_TREE_L1 y = @VERT_3 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CRUISER_PRIORITY }
+				ai_cruiser_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_cruiser_flotilla_leader = { 
+		custom_modifier_tooltip = nrm_cruiser_flotilla_leader_tooltip
+		
+		# EFFECT #############
+		category_all_cruiser = {
+			max_organisation = 1
+			surface_detection = 0.05
+		}
+		category_all_destroyer = {
+			surface_detection = 0.1
+		}
+		
+		navy_screen_attack_factor = 0.015
+		navy_screen_defence_factor = 0.015
+		positioning = 0.005
+		naval_torpedo_screen_penetration_factor = 0.02
+		screening_efficiency = 0.01
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 20
+		xp_research_bonus = 1.0
+		
+		path = {
+			leads_to_tech = nrm_independent_cruiser_operation
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.0
+		start_year = 1910
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_ww1
+			naval_doctrine_cruiser
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_cruiser_flotilla_leader }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CA_TREE_R1 y = @VERT_3 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CRUISER_PRIORITY }
+				ai_cruiser_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_independent_cruiser_operation = { 
+		custom_modifier_tooltip = nrm_independent_cruiser_operation_tooltip
+		
+		# EFFECT #############
+		category_all_cruiser = {
+			max_organisation = 2
+			surface_detection = 0.05
+			convoy_raiding_coordination = 0.1
+			#default_morale = 0.01
+			surface_visibility = -0.01
+		}
+		
+		navy_capital_ship_attack_factor = 0.01
+		navy_capital_ship_defence_factor = 0.01
+		navy_screen_attack_factor = 0.01
+		navy_screen_defence_factor = 0.01
+		convoy_escort_efficiency = 0.01
+		convoy_raiding_efficiency_factor = 0.03
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 30
+		xp_research_bonus = 1.0
+		
+		path = {
+			leads_to_tech = nrm_cruiser_patrols
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.5
+		start_year = 1915
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_ww1
+			naval_doctrine_cruiser
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_independent_cruiser_operation }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CA_TREE y = @VERT_4 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CRUISER_PRIORITY }
+				ai_cruiser_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_cruiser_patrols = { 
+		custom_modifier_tooltip = nrm_cruiser_patrols_tooltip
+		
+		# EFFECT #############
+		category_all_cruiser = {
+			max_organisation = 2
+			surface_detection = 0.05
+			#default_morale = 0.01
+		}
+		
+		navy_capital_ship_attack_factor = 0.01
+		navy_capital_ship_defence_factor = 0.01
+		navy_screen_attack_factor = 0.01
+		navy_screen_defence_factor = 0.01
+		spotting_chance = 0.02
+		convoy_escort_efficiency = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 50
+		xp_research_bonus = 0.75
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1920
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_cruiser
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_cruiser_patrols }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CA_TREE y = @VERT_5 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CRUISER_PRIORITY }
+				ai_cruiser_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	
+	#WW1 Destroyer Branch
+	nrm_destroyer_support = { 
+		custom_modifier_tooltip = nrm_destroyer_support_tooltip
+		
+		# EFFECT #############
+		category_all_destroyer = {
+			max_organisation = 3
+			torpedo_attack = 0.03
+		}
+		
+		navy_screen_attack_factor = 0.01
+		naval_torpedo_screen_penetration_factor = 0.02
+		convoy_escort_efficiency = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 10
+		xp_research_bonus = 1.0
+		
+		path = {
+			leads_to_tech = nrm_destroyer_screen
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.0
+		start_year = 1905
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_ww1
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_destroyer_support }
+			on_navy_doctrine_research_complete = yes
+		}
+		
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DD_TREE y = @VERT_2 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DESTROYER_PRIORITY }
+				ai_destroyer_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_destroyer_screen = { 
+		custom_modifier_tooltip = nrm_destroyer_screen_tooltip
+		
+		# EFFECT #############
+		category_all_destroyer = {
+			max_organisation = 2
+			torpedo_attack = 0.02
+			#default_morale = 0.01
+			surface_detection = 0.05
+		}
+		escort = {
+			max_organisation = 3
+			surface_detection = 0.05
+		}
+		
+		night_spotting_chance = 0.02
+		naval_night_attack = 0.02
+		naval_torpedo_screen_penetration_factor = 0.02
+		screening_efficiency = 0.03
+		convoy_escort_efficiency = 0.02
+		naval_retreat_speed = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 20
+		xp_research_bonus = 1.0
+		
+		path = {
+			leads_to_tech = nrm_destroyer_torpedo_tactics
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_trade_protection
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.0
+		start_year = 1910
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_ww1
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_destroyer_screen }
+			on_navy_doctrine_research_complete = yes
+		}
+		
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DD_TREE y = @VERT_3 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DESTROYER_PRIORITY }
+				ai_destroyer_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_destroyer_torpedo_tactics = { 
+		custom_modifier_tooltip = nrm_destroyer_torpedo_tactics_tooltip
+		
+		# EFFECT #############
+		category_all_destroyer = {
+			max_organisation = 3
+			torpedo_attack = 0.05
+		}
+		
+		navy_screen_attack_factor = 0.01
+		naval_torpedo_screen_penetration_factor = 0.04
+		naval_torpedo_hit_chance_factor = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 30
+		xp_research_bonus = 1.0
+		
+		path = {
+			leads_to_tech = nrm_independent_destroyer_operation
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.5
+		start_year = 1915
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_destroyer_torpedo_tactics }
+			on_navy_doctrine_research_complete = yes
+		}
+		
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DD_TREE y = @VERT_4 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DESTROYER_PRIORITY }
+				ai_destroyer_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_independent_destroyer_operation = { 
+		custom_modifier_tooltip = nrm_independent_destroyer_operation_tooltip
+		
+		# EFFECT #############
+		category_all_destroyer = {
+			max_organisation = 2
+			#default_morale = 0.01
+			surface_detection = 0.1
+			sub_detection = 0.05
+			surface_visibility = -0.02
+		}
+		escort = {
+			max_organisation = 2
+			surface_detection = 0.1
+			sub_detection = 0.05
+			surface_visibility = -0.02
+		}
+		
+		navy_screen_attack_factor = 0.01
+		naval_torpedo_screen_penetration_factor = 0.02
+		screening_efficiency = 0.02
+		convoy_escort_efficiency = 0.03
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 50
+		xp_research_bonus = 0.75
+		
+		path = {
+			leads_to_tech = nrm_destroyer_fleet_operations
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_destroyer_patrol_operations
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1920
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_independent_destroyer_operation }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DD_TREE y = @VERT_5 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DESTROYER_PRIORITY }
+				ai_destroyer_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	
+	#Destroyer Branch
+	nrm_destroyer_fleet_operations = {
+		custom_modifier_tooltip = nrm_destroyer_fleet_operations_tooltip
+		
+		# EFFECT #############
+		category_all_destroyer = {
+			max_organisation = 4
+			torpedo_attack = 0.02
+			surface_detection = 0.05
+		}
+		
+		navy_screen_attack_factor = 0.01
+		navy_screen_defence_factor = 0.01
+		naval_torpedo_screen_penetration_factor = 0.02
+		screening_efficiency = 0.02
+		navy_anti_air_attack_factor = 0.01
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 75
+		xp_research_bonus = 0.5
+		
+		xor = { nrm_destroyer_patrol_operations }
+		
+		path = {
+			leads_to_tech = nrm_destroyer_screen_improved
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1930
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_destroyer_fleet_operations }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DD_TREE_L1 y = @VERT_6 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DESTROYER_PRIORITY }
+				ai_destroyer_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0 
+				
+				ai_nrm_destroyer_fleet_operations_pick = no 
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+		allow = { NOT = { has_tech = nrm_destroyer_patrol_operations } }
+	}
+	nrm_destroyer_patrol_operations = {
+		custom_modifier_tooltip = nrm_destroyer_patrol_operations_tooltip
+		
+		# EFFECT #############
+		category_all_destroyer = {
+			max_organisation = 2
+			sub_detection = 0.05
+			sub_attack = 0.05
+		}
+		escort = {
+			max_organisation = 2
+			sub_detection = 0.05
+			sub_attack = 0.05
+		}
+		
+		convoy_escort_efficiency = 0.05
+		spotting_chance = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 75
+		xp_research_bonus = 0.5
+		
+		xor = { nrm_destroyer_fleet_operations }
+		
+		path = {
+			leads_to_tech = nrm_destroyer_screen_improved
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1930
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_destroyer_patrol_operations }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DD_TREE_R1 y = @VERT_6 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DESTROYER_PRIORITY }
+				ai_destroyer_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0 
+				
+				ai_nrm_destroyer_patrol_operations_pick = no 
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+		allow = { NOT = { has_tech = nrm_destroyer_fleet_operations } }
+	}
+	nrm_destroyer_screen_improved = { 
+		custom_modifier_tooltip = nrm_destroyer_screen_improved_tooltip
+		
+		# EFFECT #############
+		category_all_destroyer = {
+			max_organisation = 3
+			torpedo_attack = 0.02
+			#default_morale = 0.01
+		}
+		escort = {
+			max_organisation = 3
+			#default_morale = 0.01
+		}
+		
+		night_spotting_chance = 0.02
+		naval_night_attack = 0.02
+		navy_screen_attack_factor = 0.01
+		naval_torpedo_screen_penetration_factor = 0.02
+		screening_efficiency = 0.03
+		naval_retreat_speed = 0.02
+		positioning = 0.01
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_destroyer_asw_tactics
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1936
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_destroyer_screen_improved }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DD_TREE y = @VERT_7 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DESTROYER_PRIORITY }
+				ai_destroyer_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_destroyer_asw_tactics = { 
+		custom_modifier_tooltip = nrm_destroyer_asw_tactics_tooltip
+		
+		# EFFECT #############
+		category_all_destroyer = {
+			max_organisation = 3
+			sub_detection = 0.1
+			sub_attack = 0.05
+		}
+		escort = {
+			max_organisation = 3
+			sub_detection = 0.1
+			sub_attack = 0.05
+		}
+		
+		convoy_escort_efficiency = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_destroyer_torpedo_advanced
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1938
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_destroyer_asw_tactics }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DD_TREE y = @VERT_8 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DESTROYER_PRIORITY }
+				ai_destroyer_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_destroyer_torpedo_advanced = { 
+		custom_modifier_tooltip = nrm_destroyer_torpedo_advanced_tooltip
+		
+		# EFFECT #############
+		category_all_destroyer = {
+			max_organisation = 3
+			torpedo_attack = 0.05
+		}
+		
+		navy_screen_attack_factor = 0.01
+		naval_torpedo_screen_penetration_factor = 0.04
+		naval_torpedo_hit_chance_factor = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_destroyer_aa_escort
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_destroyer_hunter_killer
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1940
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_destroyer_torpedo_advanced }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DD_TREE y = @VERT_9 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DESTROYER_PRIORITY }
+				ai_destroyer_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_destroyer_aa_escort = { 
+		custom_modifier_tooltip = nrm_destroyer_aa_escort_tooltip
+		
+		# EFFECT #############
+		category_all_destroyer = {
+			max_organisation = 3
+			anti_air_attack = 0.1
+		}
+		
+		navy_screen_attack_factor = 0.01
+		navy_anti_air_attack_factor = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_destroyer_advanced_tactics
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1942
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_destroyer_aa_escort }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DD_TREE_L1 y = @VERT_10 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DESTROYER_PRIORITY }
+				ai_destroyer_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_destroyer_hunter_killer = { 
+		custom_modifier_tooltip = nrm_destroyer_hunter_killer_tooltip
+		
+		# EFFECT #############
+		category_all_destroyer = {
+			max_organisation = 2
+			sub_detection = 0.2
+			sub_attack = 0.1
+		}
+		escort = {
+			max_organisation = 2
+			sub_detection = 0.2
+			sub_attack = 0.1
+		}
+		
+		convoy_escort_efficiency = 0.10
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_destroyer_advanced_tactics
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1942
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_destroyer_hunter_killer }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DD_TREE_R1 y = @VERT_10 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DESTROYER_PRIORITY }
+				ai_destroyer_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_destroyer_advanced_tactics = { 
+		custom_modifier_tooltip = nrm_destroyer_advanced_tactics_tooltip
+		
+		# EFFECT #############
+		category_all_destroyer = {
+			max_organisation = 5
+			#default_morale = 0.01
+			torpedo_attack = 0.05
+			anti_air_attack = 0.02
+			sub_detection = 0.1
+			surface_detection = 0.05
+			surface_visibility = -0.01
+		}
+		escort = {
+			max_organisation = 5
+			anti_air_attack = 0.02
+			sub_detection = 0.1
+			surface_detection = 0.05
+			surface_visibility = -0.01
+		}
+		
+		night_spotting_chance = 0.02
+		naval_night_attack = 0.02
+		navy_screen_attack_factor = 0.01
+		navy_screen_defence_factor = 0.01
+		naval_torpedo_screen_penetration_factor = 0.02
+		screening_efficiency = 0.02
+		convoy_escort_efficiency = 0.02
+		naval_retreat_speed = 0.02
+		positioning = 0.01
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1944
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_destroyer_advanced_tactics }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DD_TREE y = @VERT_11 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DESTROYER_PRIORITY }
+				ai_destroyer_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	
+	#Convoy Branch
+	nrm_trade_protection = { 
+		custom_modifier_tooltip = nrm_trade_protection_tooltip
+		
+		# EFFECT #############
+		convoy_escort_efficiency = 0.10
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 50
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_escort_patrols
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.5
+		start_year = 1910
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_convoy
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_trade_protection }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CONVOY_TREE y = @VERT_3 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CONVOY_PRIORITY }
+				ai_convoy_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_escort_patrols = { 
+		custom_modifier_tooltip = nrm_escort_patrols_tooltip
+		
+		# EFFECT #############
+		category_all_cruiser = {
+			sub_detection = 0.02
+			sub_attack = 0.02
+		}
+		category_all_destroyer = {
+			sub_detection = 0.02
+			sub_attack = 0.02
+		}
+		escort = {
+			sub_detection = 0.02
+			sub_attack = 0.02
+		}
+		convoy_escort_efficiency = 0.10
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 75
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_convoy_sailing
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1920
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_convoy
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_escort_patrols }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CONVOY_TREE y = @VERT_5 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CONVOY_PRIORITY }
+				ai_convoy_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_convoy_sailing = { 
+		custom_modifier_tooltip = nrm_convoy_sailing_tooltip
+		
+		# EFFECT #############
+		category_all_cruiser = {
+			sub_detection = 0.03
+			sub_attack = 0.03
+		}
+		category_all_destroyer = {
+			sub_detection = 0.03
+			sub_attack = 0.03
+		}
+		escort = {
+			sub_detection = 0.03
+			sub_attack = 0.03
+		}
+		convoy_escort_efficiency = 0.15
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_carrier_convoy
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1936
+		
+		dependencies = {
+			nrm_destroyer_screen_improved = 1
+		}
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_convoy
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_convoy_sailing }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CONVOY_TREE y = @VERT_7 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CONVOY_PRIORITY }
+				ai_convoy_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_carrier_convoy = { 
+		custom_modifier_tooltip = nrm_carrier_convoy_tooltip
+		
+		# EFFECT #############
+		category_all_carrier = {
+			sub_detection = 0.1
+		}
+
+		convoy_escort_efficiency = 0.20
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_integrated_convoy_defence
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1940
+		
+		dependencies = {
+			nrm_carrier_development = 1
+		}
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_convoy
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_carrier_convoy }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CONVOY_TREE y = @VERT_9 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CONVOY_PRIORITY }
+				ai_convoy_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_integrated_convoy_defence = { 
+		custom_modifier_tooltip = nrm_integrated_convoy_defence_tooltip
+		
+		# EFFECT #############
+		category_all_carrier = {
+			sub_detection = 0.05
+		}
+		category_all_cruiser = {
+			sub_detection = 0.05
+			sub_attack = 0.05
+		}
+		category_all_destroyer = {
+			sub_detection = 0.05
+			sub_attack = 0.05
+		}
+		escort = {
+			sub_detection = 0.05
+			sub_attack = 0.05
+		}
+		convoy_escort_efficiency = 0.25
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1944
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_convoy
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_integrated_convoy_defence }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CONVOY_TREE y = @VERT_11 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CONVOY_PRIORITY }
+				ai_convoy_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	
+	#WW1 Submarine Branch
+	nrm_submarine_tactics_early = { 
+		custom_modifier_tooltip = nrm_submarine_tactics_early_tooltip
+		
+		# EFFECT #############
+		category_all_subs = {
+			max_organisation = 1
+			torpedo_attack = 0.03
+			sub_visibility = -0.01
+			#default_morale = 0.01
+		}
+		
+		sub_retreat_speed = 0.03
+		naval_torpedo_reveal_chance_factor = -0.01
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 10
+		xp_research_bonus = 1.0
+		
+		path = {
+			leads_to_tech = nrm_submarine_raiding
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.0
+		start_year = 1905
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_ww1
+			naval_doctrine_submarine
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_submarine_tactics_early }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @SS_TREE y = @VERT_2 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @SUBMARINE_PRIORITY }
+				ai_submarine_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_submarine_raiding = { 
+		custom_modifier_tooltip = nrm_submarine_raiding_tooltip
+		
+		# EFFECT #############
+		category_all_subs = {
+			max_organisation = 1
+			torpedo_attack = 0.02
+			surface_detection = 0.05
+			convoy_raiding_coordination = 0.05
+			sub_visibility = -0.01
+		}
+		
+		sub_retreat_speed = 0.02
+		naval_torpedo_reveal_chance_factor = -0.01
+		navy_submarine_attack_factor = 0.01
+		navy_submarine_defence_factor = 0.01
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 20
+		xp_research_bonus = 1.0
+		
+		path = {
+			leads_to_tech = nrm_submarine_torpedo_tactics
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.0
+		start_year = 1910
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_ww1
+			naval_doctrine_submarine
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_submarine_raiding }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @SS_TREE y = @VERT_3 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @SUBMARINE_PRIORITY }
+				ai_submarine_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_submarine_torpedo_tactics = { 
+		custom_modifier_tooltip = nrm_submarine_torpedo_tactics_tooltip
+		
+		# EFFECT #############
+		category_all_subs = {
+			max_organisation = 1
+			torpedo_attack = 0.05
+			sub_visibility = -0.01
+		}
+		
+		sub_retreat_speed = 0.02
+		naval_torpedo_reveal_chance_factor = -0.01
+		naval_torpedo_screen_penetration_factor = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 30
+		xp_research_bonus = 1.0
+		
+		path = {
+			leads_to_tech = nrm_submarine_offensive_operations
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_submarine_fleet_operations
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.5
+		start_year = 1915
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_ww1
+			naval_doctrine_submarine
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_submarine_torpedo_tactics }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @SS_TREE y = @VERT_4 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @SUBMARINE_PRIORITY }
+				ai_submarine_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	
+	#Submarine Branch
+	nrm_submarine_offensive_operations = {
+		custom_modifier_tooltip = nrm_submarine_offensive_operations_tooltip
+		
+		# EFFECT #############
+		category_all_subs = {
+			torpedo_attack = 0.05
+		}
+		
+		sub_retreat_speed = 0.02
+		naval_torpedo_reveal_chance_factor = -0.01
+		navy_submarine_attack_factor = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 50
+		xp_research_bonus = 0.75
+		
+		xor = { nrm_submarine_fleet_operations }
+		
+		path = {
+			leads_to_tech = nrm_submarine_raiding_improved
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1920
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_submarine
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_submarine_offensive_operations }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @SS_TREE_L1 y = @VERT_5 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @SUBMARINE_PRIORITY }
+				ai_submarine_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0 
+				
+				ai_submarine_offensive_operations_pick = no 
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+		allow = { NOT = { has_tech = nrm_submarine_fleet_operations } }
+	}
+	nrm_submarine_fleet_operations = {
+		custom_modifier_tooltip = nrm_submarine_fleet_operations_tooltip
+		
+		# EFFECT #############
+		category_all_subs = {
+			max_organisation = 1
+			surface_detection = 0.05
+		}
+		
+		sub_retreat_speed = 0.02
+		spotting_chance = 0.01
+		naval_torpedo_reveal_chance_factor = -0.01
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 50
+		xp_research_bonus = 0.75
+		
+		xor = { nrm_submarine_offensive_operations }
+		
+		path = {
+			leads_to_tech = nrm_submarine_scouting
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1920
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_submarine
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_submarine_fleet_operations }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @SS_TREE_R1 y = @VERT_5 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @SUBMARINE_PRIORITY }
+				ai_submarine_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0 
+				
+				ai_nrm_submarine_fleet_operations_pick = no 
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+		allow = { NOT = { has_tech = nrm_submarine_offensive_operations } }
+	}
+	nrm_submarine_raiding_improved = { 
+		custom_modifier_tooltip = nrm_submarine_raiding_improved_tooltip
+		
+		# EFFECT #############
+		category_all_subs = {
+			max_organisation = 1
+			convoy_raiding_coordination = 0.05
+			surface_detection = 0.05
+			sub_visibility = -0.01
+			#default_morale = 0.01
+		}
+		
+		sub_retreat_speed = 0.02
+		naval_torpedo_reveal_chance_factor = -0.01
+		convoy_raiding_efficiency_factor = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 75
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_submarine_tactics_improved
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1930
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_submarine
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_submarine_raiding_improved }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @SS_TREE_L1 y = @VERT_6 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @SUBMARINE_PRIORITY }
+				ai_submarine_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_submarine_scouting = { 
+		custom_modifier_tooltip = nrm_submarine_scouting_tooltip
+		
+		# EFFECT #############
+		category_all_subs = {
+			max_organisation = 1
+			surface_detection = 0.05
+			sub_visibility = -0.01
+			#default_morale = 0.01
+		}
+		
+		sub_retreat_speed = 0.02
+		spotting_chance = 0.01
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 75
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_submarine_tactics_improved
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1930
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_submarine
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_submarine_scouting }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @SS_TREE_R1 y = @VERT_6 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @SUBMARINE_PRIORITY }
+				ai_submarine_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_submarine_tactics_improved = { 
+		custom_modifier_tooltip = nrm_submarine_tactics_improved_tooltip
+		
+		# EFFECT #############
+		category_all_subs = {
+			max_organisation = 1
+			surface_detection = 0.05
+			convoy_raiding_coordination = 0.05
+			sub_visibility = -0.02
+			#default_morale = 0.01
+		}
+		
+		sub_retreat_speed = 0.02
+		navy_submarine_attack_factor = 0.02
+		navy_submarine_defence_factor = 0.02
+		naval_torpedo_reveal_chance_factor = -0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_submarine_torpedo_improved
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_submarine_unrestricted
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes
+		research_cost = 2.0
+		start_year = 1936
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_submarine
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_submarine_tactics_improved }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @SS_TREE y = @VERT_7 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @SUBMARINE_PRIORITY }
+				ai_submarine_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_submarine_torpedo_improved = { 
+		custom_modifier_tooltip = nrm_submarine_torpedo_improved_tooltip
+		
+		# EFFECT #############
+		category_all_subs = {
+			max_organisation = 1
+			torpedo_attack = 0.05
+		}
+		
+		sub_retreat_speed = 0.02
+		navy_submarine_attack_factor = 0.02
+		naval_torpedo_reveal_chance_factor = -0.02
+		naval_torpedo_screen_penetration_factor = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_submarine_long_range
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_submarine_evasion
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1938
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_submarine
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_submarine_torpedo_improved }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @SS_TREE_R1 y = @VERT_8 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @SUBMARINE_PRIORITY }
+				ai_submarine_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_submarine_unrestricted = { 
+		custom_modifier_tooltip = nrm_submarine_unrestricted_tooltip
+		
+		# EFFECT #############
+		category_all_subs = {
+			torpedo_attack = 0.05
+			surface_detection = 0.1
+			convoy_raiding_coordination = 0.1
+			sub_visibility = -0.01
+		}
+		
+		sub_retreat_speed = 0.01
+		navy_submarine_attack_factor = 0.01
+		navy_submarine_defence_factor = 0.01
+		naval_torpedo_reveal_chance_factor = -0.01
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_submarine_wolfpack
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1938
+		
+		dependencies = {
+			nrm_trade_interdiction = 1
+		}
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_submarine
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_submarine_unrestricted }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @SS_TREE_L1 y = @VERT_8 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @SUBMARINE_PRIORITY }
+				ai_submarine_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_submarine_long_range = { 
+		custom_modifier_tooltip = nrm_submarine_long_range_tooltip
+		
+		# EFFECT #############
+		category_all_subs = {
+			naval_range = 0.1
+			#default_morale = 0.01
+		}
+		
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		#doctrine = yes	
+		research_cost = 1.0
+		start_year = 1942
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_submarine
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_submarine_long_range }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @SS_TREE_R1 y = @VERT_10 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @SUBMARINE_PRIORITY }
+				ai_submarine_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_submarine_evasion = { 
+		custom_modifier_tooltip = nrm_submarine_evasion_tooltip
+		
+		# EFFECT #############
+		category_all_subs = {
+			max_organisation = 1
+			sub_visibility = -0.03
+			#default_morale = 0.01
+		}
+		
+		sub_retreat_speed = 0.02
+		navy_submarine_defence_factor = 0.02
+		naval_torpedo_reveal_chance_factor = -0.01
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_submarine_tactics_advanced
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes
+		research_cost = 2.0
+		start_year = 1940
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_submarine
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_submarine_evasion }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @SS_TREE y = @VERT_9 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @SUBMARINE_PRIORITY }
+				ai_submarine_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_submarine_wolfpack = { 
+		custom_modifier_tooltip = nrm_submarine_wolfpack_tooltip
+		
+		# EFFECT #############
+		category_all_subs = {
+			max_organisation = 2
+			surface_detection = 0.1
+			convoy_raiding_coordination = 0.3
+		}
+		
+		sub_retreat_speed = 0.02
+		navy_submarine_attack_factor = 0.02
+		navy_submarine_defence_factor = 0.02
+		naval_torpedo_reveal_chance_factor = -0.01
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1942
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_submarine
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_submarine_wolfpack }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @SS_TREE_L1 y = @VERT_10 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @SUBMARINE_PRIORITY }
+				ai_submarine_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_submarine_tactics_advanced = { 
+		custom_modifier_tooltip = nrm_submarine_tactics_advanced_tooltip
+		
+		# EFFECT #############
+		category_all_subs = {
+			max_organisation = 2
+			torpedo_attack = 0.05
+			surface_detection = 0.05
+			sub_visibility = -0.03
+			convoy_raiding_coordination = 0.1
+			#default_morale = 0.01
+		}
+		
+		sub_retreat_speed = 0.03
+		navy_submarine_attack_factor = 0.02
+		navy_submarine_defence_factor = 0.02
+		naval_torpedo_reveal_chance_factor = -0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1944
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_submarine
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_submarine_tactics_advanced }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @SS_TREE y = @VERT_11 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @SUBMARINE_PRIORITY }
+				ai_submarine_doctrine_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	
+	#Decisive Battle Branch
+	nrm_decisive_battle = {
+		custom_modifier_tooltip = nrm_decisive_battle_tooltip
+		 
+		max_navy_experience = 50
+		
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 6
+			surface_detection = 0.05
+		}
+		category_all_cruiser = {
+			max_organisation = 5
+			surface_detection = 0.05
+		}
+		
+		navy_capital_ship_attack_factor = 0.02
+		navy_capital_ship_defence_factor = -0.01
+		navy_screen_attack_factor = 0.02
+		navy_screen_defence_factor = -0.01
+		naval_hit_chance = 0.02
+		naval_torpedo_screen_penetration_factor = 0.02
+		positioning = 0.01
+		naval_retreat_chance = -0.02
+		convoy_escort_efficiency = -0.03
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 75
+		xp_research_bonus = 0.5
+		
+		xor = { nrm_fleet_in_being nrm_trade_interdiction }
+		
+		path = {
+			leads_to_tech = nrm_db_offensive_tactics
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1935
+		
+		dependencies = {
+			nrm_fleet_coordination = 1
+			nrm_independent_cruiser_operation = 1
+			nrm_cruiser_flotilla_leader = 1
+			nrm_destroyer_torpedo_tactics = 1
+		}
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_decisive_battle
+			naval_doctrine_capital
+			naval_doctrine_cruiser
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_decisive_battle }
+			on_navy_doctrine_research_complete = yes
+		
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DECBAT_TREE y = @VERT_6h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DECISIVE_BATTLE_PRIORITY }
+				ai_decisive_battle_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0 
+				
+				ai_decisive_battle_pick = no 
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+		allow = { NOT = { has_tech = nrm_fleet_in_being } NOT = { has_tech = nrm_trade_interdiction } }
+	}
+	nrm_db_offensive_tactics = { 
+		custom_modifier_tooltip = nrm_db_offensive_tactics_tooltip
+		
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 3
+		}
+		category_all_cruiser = {
+			max_organisation = 3
+		}
+		category_all_destroyer = {
+			max_organisation = 2
+			torpedo_attack = 0.05
+		}
+		
+		navy_capital_ship_attack_factor = 0.03
+		navy_screen_attack_factor = 0.03
+		naval_hit_chance = 0.02
+		naval_torpedo_screen_penetration_factor = 0.02
+		naval_retreat_chance = -0.01
+		screening_efficiency = -0.01
+		convoy_escort_efficiency = -0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_db_battleline_tactics
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_db_cruiser_torpedo
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1937
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_decisive_battle
+			naval_doctrine_capital
+			naval_doctrine_cruiser
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_db_offensive_tactics }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DECBAT_TREE y = @VERT_7h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DECISIVE_BATTLE_PRIORITY }
+				ai_decisive_battle_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_db_battleline_tactics = { 
+		custom_modifier_tooltip = nrm_db_battleline_tactics_tooltip
+		
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 6
+			#default_morale = 0.01
+		}
+		category_all_cruiser = {
+			max_organisation = 2
+		}
+		
+		navy_capital_ship_attack_factor = 0.02
+		navy_capital_ship_defence_factor = 0.02
+		naval_hit_chance = 0.01
+		screening_efficiency = 0.01
+		positioning = 0.01
+		naval_retreat_chance = -0.01
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_db_combined_carrier
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1939
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_decisive_battle
+			naval_doctrine_capital
+			naval_doctrine_cruiser
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_db_battleline_tactics }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DECBAT_TREE_L1 y = @VERT_8h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DECISIVE_BATTLE_PRIORITY }
+				ai_decisive_battle_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_db_cruiser_torpedo = { 
+		custom_modifier_tooltip = nrm_db_cruiser_torpedo_tooltip
+		
+		# EFFECT #############
+		category_all_cruiser = {
+			max_organisation = 3
+			torpedo_attack = 0.1
+		}
+		category_all_destroyer = {
+			max_organisation = 2
+			torpedo_attack = 0.05
+		}
+		
+		naval_night_attack = 0.05
+		navy_screen_attack_factor = 0.02
+		navy_screen_defence_factor = 0.02
+		naval_torpedo_screen_penetration_factor = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_db_heavy_scouting
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1939
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_decisive_battle
+			naval_doctrine_cruiser
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_db_cruiser_torpedo }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DECBAT_TREE_R1 y = @VERT_8h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DECISIVE_BATTLE_PRIORITY }
+				ai_decisive_battle_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_db_combined_carrier = { 
+		custom_modifier_tooltip = nrm_db_combined_carrier_tooltip
+		
+		# EFFECT #############
+		category_all_carrier = {
+			max_organisation = 3
+			#default_morale = 0.01
+		}
+		category_all_battleship = {
+			max_organisation = 2
+		}
+		category_all_cruiser = {
+			max_organisation = 2
+		}
+		
+		sortie_efficiency = 0.05
+		navy_carrier_air_agility_factor = 0.05
+		navy_carrier_air_targetting_factor = 0.05
+		navy_carrier_air_attack_factor = 0.1
+		#port_strike = 0.15
+		positioning = 0.01
+		screening_efficiency = 0.02
+		navy_anti_air_attack_factor = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_db_forward_operations
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1941
+		
+		dependencies = {
+			nrm_carrier_development = 1
+		}
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_decisive_battle
+			naval_doctrine_carrier
+			naval_doctrine_capital
+			naval_doctrine_cruiser
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_db_combined_carrier }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DECBAT_TREE_L1 y = @VERT_9h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DECISIVE_BATTLE_PRIORITY }
+				ai_decisive_battle_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_db_heavy_scouting = { 
+		custom_modifier_tooltip = nrm_db_heavy_scouting_tooltip
+		
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 5
+			surface_detection = 0.1
+			surface_visibility = -0.01
+		}
+		category_all_cruiser = {
+			max_organisation = 3
+			surface_detection = 0.05
+			#default_morale = 0.01
+			surface_visibility = -0.01
+		}
+		category_all_destroyer = {
+			max_organisation = 1
+			surface_detection = 0.05
+			#default_morale = 0.01
+			surface_visibility = -0.01
+		}
+		
+		naval_night_attack = 0.05
+		spotting_chance = 0.02
+		positioning = 0.01
+		naval_torpedo_screen_penetration_factor = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_db_forward_operations
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1941
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_decisive_battle
+			naval_doctrine_capital
+			naval_doctrine_cruiser
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_db_heavy_scouting }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DECBAT_TREE_R1 y = @VERT_9h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DECISIVE_BATTLE_PRIORITY }
+				ai_decisive_battle_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_db_forward_operations = { 
+		custom_modifier_tooltip = nrm_db_forward_operations_tooltip
+		
+		# EFFECT #############
+		category_all_surface_ship = {
+			naval_range = 0.05
+			max_organisation = 2
+			surface_detection = 0.05
+			#default_morale = 0.01
+		}
+		
+		naval_coordination = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_db_grand_battlefleet
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1943
+		
+		dependencies = {
+			nrm_db_combined_carrier = 1
+			nrm_db_heavy_scouting = 1
+		}
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_decisive_battle
+			naval_doctrine_capital
+			naval_doctrine_cruiser
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_db_forward_operations }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DECBAT_TREE y = @VERT_10h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DECISIVE_BATTLE_PRIORITY }
+				ai_decisive_battle_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_db_grand_battlefleet = { 
+		custom_modifier_tooltip = nrm_db_grand_battlefleet_tooltip
+		
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 3
+		}
+		category_all_cruiser = {
+			max_organisation = 3
+		}
+		category_all_destroyer = {
+			max_organisation = 3
+		}
+		
+		navy_capital_ship_attack_factor = 0.03
+		navy_capital_ship_defence_factor = 0.02
+		navy_screen_attack_factor = 0.03
+		navy_screen_defence_factor = 0.02
+		naval_hit_chance = 0.01
+		naval_torpedo_screen_penetration_factor = 0.02
+		positioning = 0.01
+		naval_retreat_chance = -0.01
+		navy_anti_air_attack_factor = 0.03
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1945
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_decisive_battle
+			naval_doctrine_capital
+			naval_doctrine_cruiser
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_db_grand_battlefleet }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @DECBAT_TREE y = @VERT_11h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @DECISIVE_BATTLE_PRIORITY }
+				ai_decisive_battle_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	
+	#Fleet in Being Branch
+	nrm_fleet_in_being = {
+		custom_modifier_tooltip = nrm_fleet_in_being_tooltip
+		
+		max_navy_experience = 50
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 5
+		}
+		category_all_cruiser = {
+			max_organisation = 4
+		}
+		category_all_destroyer = {
+			max_organisation = 4
+		}
+		
+		navy_capital_ship_attack_factor = 0.01
+		navy_capital_ship_defence_factor = 0.02
+		navy_screen_attack_factor = 0.01
+		navy_screen_defence_factor = 0.02
+		naval_hit_chance = 0.01
+		positioning = 0.01
+		naval_retreat_speed = 0.01
+		screening_efficiency = 0.02
+		convoy_escort_efficiency = 0.02
+		repair_speed_factor = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 75
+		xp_research_bonus = 0.5
+		
+		xor = { nrm_decisive_battle nrm_trade_interdiction }
+		
+		path = {
+			leads_to_tech = nrm_fib_power_projection
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_fib_sealane_defence
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1935
+		
+		dependencies = {
+			nrm_fleet_formation = 1
+			nrm_independent_cruiser_operation = 1
+			nrm_independent_destroyer_operation = 1
+		}
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_fleet_in_being
+			naval_doctrine_capital
+			naval_doctrine_cruiser
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_fleet_in_being }
+			on_navy_doctrine_research_complete = yes
+			
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @FIB_TREE y = @VERT_6h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @FLEET_IN_BEING_PRIORITY }
+				ai_fleet_in_being_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0
+				
+				ai_fleet_in_being_pick = no 
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+		allow = { NOT = { has_tech = nrm_decisive_battle } NOT = { has_tech = nrm_trade_interdiction } }
+	}
+	nrm_fib_power_projection = {
+		custom_modifier_tooltip = nrm_fib_power_projection_tooltip
+		
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 6
+			surface_detection = 0.05
+		}
+		category_all_cruiser = {
+			max_organisation = 6
+			surface_detection = 0.05
+		}
+		
+		navy_capital_ship_attack_factor = 0.03
+		navy_screen_attack_factor = 0.02
+		naval_hit_chance = 0.02
+		naval_torpedo_screen_penetration_factor = 0.02
+		screening_efficiency = 0.02
+		positioning = 0.01
+		shore_bombardment_bonus = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		xor = { nrm_fib_sealane_defence }
+		
+		path = {
+			leads_to_tech = nrm_fib_forward_basing
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1937
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_fleet_in_being
+			naval_doctrine_capital
+			naval_doctrine_cruiser
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_fib_power_projection }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @FIB_TREE_L1 y = @VERT_7h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @FLEET_IN_BEING_PRIORITY }
+				ai_fleet_in_being_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0
+				
+				ai_nrm_fib_power_projection_pick = no 
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+		allow = { NOT = { has_tech = nrm_fib_sealane_defence } }
+	}
+	nrm_fib_sealane_defence = {
+		custom_modifier_tooltip = nrm_fib_sealane_defence_tooltip
+		
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 2
+		}
+		category_all_cruiser = {
+			max_organisation = 4
+			surface_detection = 0.05
+			sub_detection = 0.05
+			#default_morale = 0.01
+		}
+		category_all_destroyer = {
+			max_organisation = 4
+			surface_detection = 0.05
+			sub_detection = 0.05
+			sub_attack = 0.05
+			#default_morale = 0.01
+		}
+		escort = {
+			sub_detection = 0.05
+			sub_attack = 0.05
+		}
+		
+		naval_hit_chance = 0.01
+		screening_efficiency = 0.01
+		convoy_escort_efficiency = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		xor = { nrm_fib_power_projection }
+		
+		path = {
+			leads_to_tech = nrm_fib_patrol_operation
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1937
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_fleet_in_being
+			naval_doctrine_capital
+			naval_doctrine_cruiser
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_fib_sealane_defence }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @FIB_TREE_R1 y = @VERT_7h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @FLEET_IN_BEING_PRIORITY }
+				ai_fleet_in_being_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0
+				
+				ai_nrm_fib_sealane_defence_pick = no 
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+		allow = { NOT = { has_tech = nrm_fib_power_projection } }
+	}
+	nrm_fib_forward_basing = { 
+		custom_modifier_tooltip = nrm_fib_forward_basing_tooltip
+		
+		# EFFECT #############
+		category_all_surface_ship = {
+			max_organisation = 2
+			naval_range = 0.06
+			#default_morale = 0.01
+		}
+		
+		spotting_chance = 0.01
+		naval_coordination = 0.05
+		screening_efficiency = 0.01
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_fib_fast_carrier_tf
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1939
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_fleet_in_being
+			naval_doctrine_capital
+			naval_doctrine_cruiser
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_fib_forward_basing }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @FIB_TREE_L1 y = @VERT_8h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @FLEET_IN_BEING_PRIORITY }
+				ai_fleet_in_being_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_fib_patrol_operation = { 
+		custom_modifier_tooltip = nrm_fib_patrol_operation_tooltip
+		
+		# EFFECT #############
+		category_all_cruiser = {
+			max_organisation = 4
+			surface_detection = 0.05
+		}
+		category_all_destroyer = {
+			max_organisation = 2
+			surface_detection = 0.05
+		}
+		
+		night_spotting_chance = 0.05
+		naval_night_attack = 0.02
+		navy_screen_attack_factor = 0.02
+		navy_screen_defence_factor = 0.01
+		naval_hit_chance = 0.01
+		naval_torpedo_screen_penetration_factor = 0.02
+		positioning = 0.01
+		spotting_chance = 0.02
+		screening_efficiency = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_fib_floating_fortress
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1939
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_fleet_in_being
+			naval_doctrine_cruiser
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_fib_patrol_operation }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @FIB_TREE_R1 y = @VERT_8h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @FLEET_IN_BEING_PRIORITY }
+				ai_fleet_in_being_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_fib_fast_carrier_tf = { 
+		custom_modifier_tooltip = nrm_fib_fast_carrier_tf_tooltip
+		
+		# EFFECT #############
+		category_all_carrier = {
+			max_organisation = 3
+			anti_air_attack = 0.05
+			#default_morale = 0.01
+			surface_detection = 0.1
+			surface_visibility = -0.01
+		}
+		category_all_battleship = {
+			max_organisation = 3
+			anti_air_attack = 0.05
+		}
+		category_all_cruiser = {
+			max_organisation = 2
+			anti_air_attack = 0.05
+		}
+		category_all_destroyer = {
+			max_organisation = 3
+			anti_air_attack = 0.05
+		}
+		
+		navy_capital_ship_attack_factor = 0.01
+		sortie_efficiency = 0.05
+		navy_carrier_air_agility_factor = 0.05
+		navy_carrier_air_targetting_factor = 0.05
+		navy_carrier_air_attack_factor = 0.05
+		#port_strike = 0.05
+		positioning = 0.01
+		screening_efficiency = 0.01
+		navy_anti_air_attack_factor = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_fib_defensive_formation
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1941
+		
+		dependencies = {
+			nrm_carrier_development = 1
+		}
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_fleet_in_being
+			naval_doctrine_carrier
+			naval_doctrine_capital
+			naval_doctrine_cruiser
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_fib_fast_carrier_tf }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @FIB_TREE_L1 y = @VERT_9h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @FLEET_IN_BEING_PRIORITY }
+				ai_fleet_in_being_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_fib_floating_fortress = { 
+		custom_modifier_tooltip = nrm_fib_floating_fortress_tooltip
+		
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 10
+			#default_morale = 0.01
+		}
+		category_all_cruiser = {
+			max_organisation = 3
+		}
+		
+		navy_capital_ship_attack_factor = 0.02
+		navy_capital_ship_defence_factor = 0.04
+		naval_hit_chance = 0.02
+		positioning = 0.01
+		spotting_chance = 0.02
+		screening_efficiency = 0.05
+		navy_anti_air_attack_factor = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_fib_defensive_formation
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1941
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_fleet_in_being
+			naval_doctrine_capital
+			naval_doctrine_cruiser
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_fib_floating_fortress }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @FIB_TREE_R1 y = @VERT_9h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @FLEET_IN_BEING_PRIORITY }
+				ai_fleet_in_being_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_fib_defensive_formation = { 
+		custom_modifier_tooltip = nrm_fib_defensive_formation_tooltip
+		
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 5
+			#default_morale = 0.01
+			surface_detection = 0.05
+		}
+		category_all_cruiser = {
+			max_organisation = 5
+			surface_detection = 0.05
+		}
+		category_all_destroyer = {
+			max_organisation = 2
+			surface_detection = 0.05
+			sub_detection = 0.05
+		}
+		
+		navy_capital_ship_attack_factor = 0.01
+		navy_capital_ship_defence_factor = 0.02
+		navy_screen_attack_factor = 0.01
+		navy_screen_defence_factor = 0.02
+		naval_hit_chance = 0.02
+		positioning = 0.01
+		screening_efficiency = 0.05
+		convoy_escort_efficiency = 0.03
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_fib_flexible_operations
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_fib_modern_battlefleet
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1943
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_fleet_in_being
+			naval_doctrine_capital
+			naval_doctrine_cruiser
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_fib_defensive_formation }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @FIB_TREE y = @VERT_10h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @FLEET_IN_BEING_PRIORITY }
+				ai_fleet_in_being_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_fib_flexible_operations = { 
+		custom_modifier_tooltip = nrm_fib_flexible_operations_tooltip
+		
+		# EFFECT #############
+		category_all_surface_ship = {
+			naval_range = 0.04
+		}
+		category_all_cruiser = {
+			max_organisation = 3
+			surface_detection = 0.05
+			surface_visibility = -0.01
+			sub_detection = 0.05
+			sub_attack = 0.05
+			#default_morale = 0.01
+		}
+		category_all_destroyer = {
+			max_organisation = 3
+			surface_detection = 0.05
+			surface_visibility = -0.01
+			sub_detection = 0.05
+			sub_attack = 0.05
+			#default_morale = 0.01
+		}
+		escort = {
+			sub_detection = 0.05
+			sub_attack = 0.05
+		}
+		
+		night_spotting_chance = 0.05
+		naval_night_attack = 0.03
+		navy_screen_attack_factor = 0.02
+		navy_screen_defence_factor = 0.02
+		naval_torpedo_screen_penetration_factor = 0.02
+		screening_efficiency = 0.02
+		convoy_escort_efficiency = 0.05
+		spotting_chance = 0.01
+		naval_coordination = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1945
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_fleet_in_being
+			naval_doctrine_cruiser
+			naval_doctrine_destroyer
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_fib_flexible_operations }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @FIB_TREE_L1 y = @VERT_11h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @FLEET_IN_BEING_PRIORITY }
+				ai_fleet_in_being_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_fib_modern_battlefleet = { 
+		custom_modifier_tooltip = nrm_fib_modern_battlefleet_tooltip
+		
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 5
+			surface_detection = 0.05
+			surface_visibility = -0.01
+			#default_morale = 0.01
+		}
+		category_all_cruiser = {
+			max_organisation = 2
+		}
+		
+		navy_capital_ship_attack_factor = 0.02
+		navy_capital_ship_defence_factor = 0.02
+		naval_hit_chance = 0.02
+		screening_efficiency = 0.02
+		positioning = 0.01
+		navy_anti_air_attack_factor = 0.03
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1945
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_fleet_in_being
+			naval_doctrine_capital
+			naval_doctrine_cruiser
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_fib_modern_battlefleet }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @FIB_TREE_R1 y = @VERT_11h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @FLEET_IN_BEING_PRIORITY }
+				ai_fleet_in_being_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	
+	#Trade Interdiction Branch
+	nrm_trade_interdiction = {
+		custom_modifier_tooltip = nrm_trade_interdiction_tooltip
+		
+		max_navy_experience = 50
+		# EFFECT #############
+		category_all_cruiser = {
+			max_organisation = 2
+			surface_detection = 0.05
+			surface_visibility = -0.01
+			convoy_raiding_coordination = 0.05
+		}
+		category_all_subs = {
+			max_organisation = 2
+			torpedo_attack = 0.05
+			surface_detection = 0.02
+			sub_visibility = -0.02
+		}
+		
+		convoy_raiding_efficiency_factor = 0.1
+		naval_hit_chance = 0.02
+		naval_torpedo_screen_penetration_factor = 0.02
+		naval_retreat_chance = 0.03
+		naval_retreat_speed = 0.03
+		naval_enemy_fleet_size_ratio_penalty_factor = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 75
+		xp_research_bonus = 0.5
+		
+		xor = { nrm_fleet_in_being nrm_decisive_battle }
+		
+		path = {
+			leads_to_tech = nrm_ti_raider_patrols
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1935
+		
+		dependencies = {
+			nrm_scouting_force = 1
+			nrm_independent_cruiser_operation = 1
+			nrm_destroyer_torpedo_tactics = 1
+			nrm_submarine_torpedo_tactics = 1
+		}
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_trade_interdiction
+			naval_doctrine_cruiser
+			naval_doctrine_submarine
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_trade_interdiction }
+			on_navy_doctrine_research_complete = yes
+			
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @TI_TREE y = @VERT_6h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @TRADE_INTERDICTION_PRIORITY }
+				ai_trade_interdiction_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0 
+				
+				ai_trade_interdiction_pick = no 
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+		allow = { NOT = { has_tech = nrm_fleet_in_being } NOT = { has_tech = nrm_decisive_battle } }
+	}
+	nrm_ti_raider_patrols = { 
+		custom_modifier_tooltip = nrm_ti_raider_patrols_tooltip
+		
+		# EFFECT #############
+		category_all_cruiser = {
+			max_organisation = 3
+			surface_detection = 0.05
+			surface_visibility = -0.01
+			convoy_raiding_coordination = 0.1
+			torpedo_attack = 0.05
+			#default_morale = 0.01
+		}
+		
+		navy_screen_attack_factor = 0.02
+		navy_screen_defence_factor = 0.02
+		naval_torpedo_screen_penetration_factor = 0.02
+		naval_retreat_chance = 0.02
+		positioning = 0.01
+		screening_efficiency = 0.01
+		naval_enemy_fleet_size_ratio_penalty_factor = 0.02
+		screening_without_screens = 0.1
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_ti_capital_raiders
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes
+		research_cost = 2.0
+		start_year = 1937
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_trade_interdiction
+			naval_doctrine_cruiser
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_ti_raider_patrols }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @TI_TREE y = @VERT_7h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @TRADE_INTERDICTION_PRIORITY }
+				ai_trade_interdiction_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_ti_capital_raiders = { 
+		custom_modifier_tooltip = nrm_ti_capital_raiders_tooltip
+		
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 6
+			surface_detection = 0.05
+			surface_visibility = -0.01
+			convoy_raiding_coordination = 0.15
+			torpedo_attack = 0.05
+			#default_morale = 0.01
+		}
+		
+		navy_capital_ship_attack_factor = 0.02
+		navy_capital_ship_defence_factor = 0.02
+		naval_hit_chance = 0.02
+		positioning = 0.01
+		screening_efficiency = 0.01
+		naval_enemy_fleet_size_ratio_penalty_factor = 0.03
+		screening_without_screens = 0.1
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_ti_extended_range
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes
+		research_cost = 2.0
+		start_year = 1939
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_trade_interdiction
+			naval_doctrine_capital
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_ti_capital_raiders }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @TI_TREE y = @VERT_8h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @TRADE_INTERDICTION_PRIORITY }
+				ai_trade_interdiction_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_ti_extended_range = { 
+		custom_modifier_tooltip = nrm_ti_extended_range_tooltip
+		
+		# EFFECT #############
+		category_all_surface_ship = {
+			max_organisation = 2
+			naval_range = 0.1
+			#default_morale = 0.01
+		}
+		category_all_subs = {
+			naval_range = 0.05
+			#default_morale = 0.01
+		}
+		
+		convoy_raiding_efficiency_factor = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_ti_combined_raiding
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes
+		research_cost = 2.0
+		start_year = 1941
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_trade_interdiction
+			naval_doctrine_capital
+			naval_doctrine_cruiser
+			naval_doctrine_submarine
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_ti_extended_range }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @TI_TREE y = @VERT_9h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @TRADE_INTERDICTION_PRIORITY }
+				ai_trade_interdiction_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_ti_combined_raiding = { 
+		custom_modifier_tooltip = nrm_ti_combined_raiding_tooltip
+		
+		# EFFECT #############
+		category_all_battleship = {
+			max_organisation = 6
+			surface_detection = 0.05
+			convoy_raiding_coordination = 0.15
+			surface_visibility = -0.01
+		}
+		category_all_cruiser = {
+			max_organisation = 5
+			surface_detection = 0.05
+			convoy_raiding_coordination = 0.15
+		}
+		category_all_subs = {
+			max_organisation = 3
+			torpedo_attack = 0.05
+			surface_detection = 0.05
+			sub_visibility = -0.01
+			convoy_raiding_coordination = 0.1
+		}
+		
+		convoy_raiding_efficiency_factor = 0.05
+		night_spotting_chance = 0.05
+		naval_night_attack = 0.05
+		navy_screen_attack_factor = 0.01
+		navy_screen_defence_factor = 0.01
+		navy_capital_ship_attack_factor = 0.01
+		navy_capital_ship_defence_factor = 0.01
+		naval_torpedo_screen_penetration_factor = 0.02
+		naval_retreat_speed = 0.02
+		positioning = 0.01
+		screening_efficiency = 0.02
+		naval_enemy_fleet_size_ratio_penalty_factor = 0.03
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_ti_carrier_raiding
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes
+		research_cost = 2.0
+		start_year = 1943
+		
+		dependencies = {
+			nrm_fleet_coordination = 1
+			nrm_submarine_tactics_improved = 1
+		}
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_trade_interdiction
+			naval_doctrine_capital
+			naval_doctrine_cruiser
+			naval_doctrine_submarine
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_ti_combined_raiding }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @TI_TREE y = @VERT_10h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @TRADE_INTERDICTION_PRIORITY }
+				ai_trade_interdiction_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_ti_carrier_raiding = { 
+		custom_modifier_tooltip = nrm_ti_carrier_raiding_tooltip
+		
+		# EFFECT #############
+		category_all_carrier = {
+			surface_detection = 0.1
+			convoy_raiding_coordination = 0.3
+			surface_visibility = -0.02
+		}
+		
+		navy_carrier_air_targetting_factor = 0.05
+		navy_carrier_air_attack_factor = 0.05
+		#port_strike = 0.05
+		screening_efficiency = 0.01
+		navy_anti_air_attack_factor = 0.02
+		convoy_raiding_efficiency_factor = 0.05
+		naval_retreat_speed = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		#doctrine = yes
+		research_cost = 2.0
+		start_year = 1945
+		
+		dependencies = {
+			nrm_carrier_development = 1
+		}
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_trade_interdiction
+			naval_doctrine_carrier
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_ti_carrier_raiding }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @TI_TREE y = @VERT_11h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @TRADE_INTERDICTION_PRIORITY }
+				ai_trade_interdiction_tech = yes 
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	
+	#Mine Warfare Branch
+	nrm_mine_warfare = { 
+		custom_modifier_tooltip = nrm_mine_warfare_tooltip
+		
+		# EFFECT #############
+		mines_planting_by_fleets_factor = 0.2
+		mines_sweeping_by_fleets_factor = 0.2
+		naval_mines_effect_reduction = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 20
+		xp_research_bonus = 1.0
+		
+		path = {
+			leads_to_tech = nrm_mine_warfare_2
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.0
+		start_year = 1905
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_ww1
+			naval_doctrine_mine_warfare
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_mine_warfare }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @MINE_TREE y = @VERT_2 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @MINE_PRIORITY
+				
+				ai_mine_warfare_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_mine_warfare_2 = { 
+		custom_modifier_tooltip = nrm_mine_warfare_2_tooltip
+		
+		# EFFECT #############
+		mines_planting_by_fleets_factor = 0.3
+		mines_sweeping_by_fleets_factor = 0.3
+		naval_mines_effect_reduction = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 50
+		xp_research_bonus = 0.5
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1920
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_mine_warfare
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_mine_warfare_2 }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @MINE_TREE y = @VERT_5 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @MINE_PRIORITY
+				
+				ai_mine_warfare_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	
+	#Fleet Train Branch
+	nrm_fleet_train = { 
+		custom_modifier_tooltip = nrm_fleet_train_tooltip
+		
+		# EFFECT #############
+		category_all_surface_ship = {
+			naval_range = 0.08
+		}
+		
+		repair_speed_factor = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_replenishment_sea
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = sp_multi_product_supply_ships
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1935
+		
+		dependencies = {
+			nrm_fleet_coordination = 1
+		}
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_fleet_train
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_fleet_train }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @FLEETTRAIN_TREE y = @VERT_6h }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @FLEET_LOGISTICS_PRIORITY
+				
+				ai_fleet_logistics_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_replenishment_sea = { 
+		custom_modifier_tooltip = nrm_replenishment_sea_tooltip
+		
+		# EFFECT #############
+		category_all_surface_ship = {
+			naval_range = 0.11
+			#default_morale = 0.01
+		}
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_replenishment_underway
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1940
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_fleet_train
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_replenishment_sea }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @FLEETTRAIN_TREE y = @VERT_9 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @FLEET_LOGISTICS_PRIORITY
+				
+				ai_fleet_logistics_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_replenishment_underway = { 
+		custom_modifier_tooltip = nrm_replenishment_underway_tooltip
+		
+		# EFFECT #############
+		category_all_surface_ship = {
+			naval_range = 0.11
+			#default_morale = 0.02
+		}
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1944
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_fleet_train
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_replenishment_underway }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @FLEETTRAIN_TREE y = @VERT_11 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @FLEET_LOGISTICS_PRIORITY
+				
+				ai_fleet_logistics_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	
+	#Carrier Branch
+	nrm_naval_aviation = { 
+		custom_modifier_tooltip = nrm_naval_aviation_tooltip
+		
+		# EFFECT #############
+		navy_carrier_air_agility_factor = 0.05
+		navy_carrier_air_targetting_factor = 0.05
+		navy_carrier_air_attack_factor = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 50
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_carrier_experiments
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.0
+		start_year = 1915
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_carrier
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_naval_aviation }
+			on_navy_doctrine_research_complete = yes
+		}
+		
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CV_TREE_R2 y = @VERT_4 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CARRIER_PRIORITY }
+				ai_carrier_doctrine_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_carrier_experiments = { 
+		custom_modifier_tooltip = nrm_carrier_experiments_tooltip
+		
+		# EFFECT #############
+		category_all_carrier = {
+			max_organisation = 2
+			carrier_size = 0.05
+		}
+		
+		sortie_efficiency = 0.05
+		navy_carrier_air_agility_factor = 0.05
+		navy_carrier_air_targetting_factor = 0.1
+		navy_carrier_air_attack_factor = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 75
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_carrier_independent
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_carrier_integrated
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.5
+		start_year = 1915
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_carrier
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_carrier_experiments }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CV_TREE y = @VERT_4 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CARRIER_PRIORITY }
+				ai_carrier_doctrine_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_carrier_independent = {
+		custom_modifier_tooltip = nrm_carrier_independent_tooltip
+		allow = {
+			has_navy_size = { type = carrier size > 0 }
+			NOT = { has_tech = nrm_carrier_integrated }
+		} 
+		
+		# EFFECT #############
+		category_all_carrier = {
+			surface_detection = 0.05
+			#default_morale = 0.01
+		}
+		
+		sortie_efficiency = 0.06
+		#port_strike = 0.1
+		navy_carrier_air_targetting_factor = 0.10
+		navy_carrier_air_attack_factor = 0.10
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		xor = { nrm_carrier_integrated }
+		
+		path = {
+			leads_to_tech = nrm_carrier_development
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1920
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_carrier
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_carrier_independent }
+			on_navy_doctrine_research_complete = yes
+		}
+		
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CV_TREE_L1 y = @VERT_5 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CARRIER_PRIORITY }
+				ai_carrier_doctrine_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0 
+				
+				ai_nrm_carrier_independent_pick = no 
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_carrier_integrated = {
+		custom_modifier_tooltip = nrm_carrier_integrated_tooltip
+		allow = {
+			has_navy_size = { type = carrier size > 0 }
+			NOT = { has_tech = nrm_carrier_independent }
+		} 
+		
+		# EFFECT #############
+		category_all_carrier = {
+			max_organisation = 5
+		}
+		
+		sortie_efficiency = 0.03
+		fighter_sortie_efficiency = 0.02
+		navy_carrier_air_agility_factor = 0.05
+		navy_carrier_air_targetting_factor = 0.05
+		navy_carrier_air_attack_factor = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		xor = { nrm_carrier_independent }
+		
+		path = {
+			leads_to_tech = nrm_carrier_development
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.0
+		start_year = 1920
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_carrier
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_carrier_integrated }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CV_TREE_R1 y = @VERT_5 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CARRIER_PRIORITY }
+				ai_carrier_doctrine_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0 
+				
+				ai_nrm_carrier_integrated_pick = no 
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_carrier_development = {
+		custom_modifier_tooltip = nrm_carrier_development_tooltip
+		allow = {
+			has_navy_size = { type = carrier size > 0 }
+		} 
+		
+		# EFFECT #############
+		category_all_carrier = {
+			max_organisation = 3
+			#default_morale = 0.01
+			carrier_size = 0.05
+		}
+		
+		sortie_efficiency = 0.04
+		navy_carrier_air_agility_factor = 0.05
+		navy_carrier_air_targetting_factor = 0.15
+		navy_carrier_air_attack_factor = 0.15
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_carrier_deck_operations
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_carrier_offensive
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_carrier_scouting
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_carrier_defensive
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1930
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_carrier
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_carrier_development }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CV_TREE y = @VERT_6 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CARRIER_PRIORITY }
+				ai_carrier_doctrine_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_carrier_offensive = {
+		custom_modifier_tooltip = nrm_carrier_offensive_tooltip
+		allow = {
+			has_navy_size = { type = carrier size > 0 }
+			NOT = { has_tech = nrm_carrier_scouting }
+			NOT = { has_tech = nrm_carrier_defensive }
+		} 
+		
+		# EFFECT #############
+		category_all_carrier = {
+			max_organisation = 5
+			surface_detection = 0.05
+			#default_morale = 0.01
+		}
+		
+		sortie_efficiency = 0.05
+		#port_strike = 0.2
+		navy_carrier_air_targetting_factor = 0.1
+		navy_carrier_air_attack_factor = 0.15
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		xor = { nrm_carrier_scouting nrm_carrier_defensive }
+		
+		path = {
+			leads_to_tech = nrm_carrier_operations
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1936
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_carrier
+		}
+		
+		dependencies = {
+			nrm_carrier_independent = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_carrier_offensive }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CV_TREE_L2 y = @VERT_7 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CARRIER_PRIORITY }
+				ai_carrier_doctrine_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_carrier_scouting = {
+		custom_modifier_tooltip = nrm_carrier_scouting_tooltip
+		allow = {
+			has_navy_size = { type = carrier size > 0 }
+			NOT = { has_tech = nrm_carrier_offensive }
+			NOT = { has_tech = nrm_carrier_defensive }
+		} 
+		
+		# EFFECT #############
+		category_all_carrier = {
+			max_organisation = 5
+			surface_detection = 0.1
+			sub_detection = 0.05
+			#default_morale = 0.01
+			surface_visibility = -0.02
+		}
+		
+		sortie_efficiency = 0.05
+		#port_strike = 0.05
+		navy_carrier_air_agility_factor = 0.05
+		navy_carrier_air_targetting_factor = 0.1
+		navy_carrier_air_attack_factor = 0.1
+		positioning = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		xor = { nrm_carrier_offensive nrm_carrier_defensive }
+		
+		path = {
+			leads_to_tech = nrm_carrier_operations
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1936
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_carrier
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_carrier_scouting }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CV_TREE y = @VERT_7 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CARRIER_PRIORITY }
+				ai_carrier_doctrine_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_carrier_defensive = {
+		custom_modifier_tooltip = nrm_carrier_defensive_tooltip
+		allow = {
+			has_navy_size = { type = carrier size > 0 }
+			NOT = { has_tech = nrm_carrier_offensive }
+			NOT = { has_tech = nrm_carrier_scouting }
+		} 
+		
+		# EFFECT #############
+		category_all_carrier = {
+			max_organisation = 5
+			surface_detection = 0.05
+			sub_detection = 0.10
+			#default_morale = 0.02
+		}
+		
+		sortie_efficiency = 0.03
+		fighter_sortie_efficiency = 0.03
+		navy_carrier_air_agility_factor = 0.1
+		navy_carrier_air_targetting_factor = 0.1
+		navy_carrier_air_attack_factor = 0.05
+		convoy_escort_efficiency = 0.04
+		navy_anti_air_attack_factor = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		xor = { nrm_carrier_offensive nrm_carrier_scouting }
+		
+		path = {
+			leads_to_tech = nrm_carrier_operations
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1936
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_carrier
+		}
+		
+		dependencies = {
+			nrm_carrier_integrated = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_carrier_defensive }
+			on_navy_doctrine_research_complete = yes
+		}
+		
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CV_TREE_R2 y = @VERT_7 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CARRIER_PRIORITY }
+				ai_carrier_doctrine_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_carrier_operations = {
+		custom_modifier_tooltip = nrm_carrier_operations_tooltip
+		allow = {
+			has_navy_size = { type = carrier size > 0 }
+		} 
+		
+		# EFFECT #############
+		category_all_carrier = {
+			max_organisation = 5
+			#default_morale = 0.01
+		}
+		
+		sortie_efficiency = 0.05
+		navy_carrier_air_agility_factor = 0.05
+		navy_carrier_air_targetting_factor = 0.1
+		navy_carrier_air_attack_factor = 0.1
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_carrier_taskforce
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_carrier_support
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1938
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_carrier
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_carrier_operations }
+			on_navy_doctrine_research_complete = yes
+		}
+		
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CV_TREE y = @VERT_8 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CARRIER_PRIORITY }
+				ai_carrier_doctrine_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_carrier_taskforce = {
+		custom_modifier_tooltip = nrm_carrier_taskforce_tooltip
+		allow = {
+			has_navy_size = { type = carrier size > 0 }
+			NOT = { has_tech = nrm_carrier_support }
+		}
+		
+		# EFFECT #############
+		category_all_carrier = {
+			max_organisation = 10
+			surface_detection = 0.05
+			sub_detection = 0.05
+			#default_morale = 0.01
+		}
+		
+		sortie_efficiency = 0.1
+		#port_strike = 0.2
+		navy_carrier_air_agility_factor = 0.025
+		navy_carrier_air_targetting_factor = 0.125
+		navy_carrier_air_attack_factor = 0.125
+		navy_anti_air_attack_factor = 0.05
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		xor = { nrm_carrier_support }
+		
+		path = {
+			leads_to_tech = nrm_carrier_strike
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_carrier_defence
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1940
+		
+		dependencies = {
+			nrm_carrier_independent = 1
+		}
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_carrier
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_carrier_taskforce }
+			on_navy_doctrine_research_complete = yes
+		}
+		
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CV_TREE_L1 y = @VERT_9 }
+		}
+		
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CARRIER_PRIORITY }
+				ai_carrier_doctrine_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0
+				
+				ai_nrm_carrier_taskforce_pick = no 
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_carrier_support = {
+		custom_modifier_tooltip = nrm_carrier_support_tooltip
+		allow = {
+			has_navy_size = { type = carrier size > 0 }
+			NOT = { has_tech = nrm_carrier_taskforce }
+		}
+		
+		# EFFECT #############
+		category_all_carrier = {
+			max_organisation = 15
+			surface_detection = 0.05
+			sub_detection = 0.1
+			#default_morale = 0.01
+		}
+		
+		sortie_efficiency = 0.05
+		navy_carrier_air_agility_factor = 0.05
+		navy_carrier_air_targetting_factor = 0.1
+		navy_carrier_air_attack_factor = 0.1
+		navy_anti_air_attack_factor = 0.05
+		convoy_escort_efficiency = 0.03
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		xor = { nrm_carrier_taskforce }
+		
+		path = {
+			leads_to_tech = nrm_carrier_strike
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = nrm_carrier_defence
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1940
+		
+		dependencies = {
+			nrm_carrier_integrated = 1
+		}
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_carrier
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_carrier_support }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CV_TREE_R1 y = @VERT_9 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CARRIER_PRIORITY }
+				ai_carrier_doctrine_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0
+				
+				ai_nrm_carrier_support_pick = no 
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_carrier_strike = {
+		custom_modifier_tooltip = nrm_carrier_strike_tooltip
+		allow = {
+			has_navy_size = { type = carrier size > 0 }
+		}
+		
+		# EFFECT #############
+		category_all_carrier = {
+			max_organisation = 2
+			surface_detection = 0.05
+		}
+		
+		sortie_efficiency = 0.05
+		#port_strike = 0.1
+		navy_carrier_air_targetting_factor = 0.2
+		navy_carrier_air_attack_factor = 0.25
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_carrier_operations_advanced
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1942
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_carrier
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_carrier_strike }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CV_TREE_L1 y = @VERT_10 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CARRIER_PRIORITY }
+				ai_carrier_doctrine_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_carrier_defence = {
+		custom_modifier_tooltip = nrm_carrier_defence_tooltip
+		allow = {
+			has_navy_size = { type = carrier size > 0 }
+		}
+		
+		# EFFECT #############
+		category_all_carrier = {
+			max_organisation = 8
+			#default_morale = 0.01
+			sub_detection = 0.05
+			surface_visibility = -0.02
+		}
+		
+		fighter_sortie_efficiency = 0.05
+		navy_carrier_air_agility_factor = 0.1
+		navy_anti_air_attack_factor = 0.05
+		convoy_escort_efficiency = 0.03
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_carrier_operations_advanced
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1942
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_carrier
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_carrier_defence }
+			on_navy_doctrine_research_complete = yes
+		}
+
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CV_TREE_R1 y = @VERT_10 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CARRIER_PRIORITY }
+				ai_carrier_doctrine_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}	
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_carrier_operations_advanced = {
+		custom_modifier_tooltip = nrm_carrier_operations_advanced_tooltip
+		allow = {
+			has_navy_size = { type = carrier size > 0 }
+		}
+		
+		# EFFECT #############
+		category_all_carrier = {
+			max_organisation = 5
+			#default_morale = 0.01
+			surface_detection = 0.05
+			sub_detection = 0.05
+			surface_visibility = -0.01
+		}
+		
+		sortie_efficiency = 0.05
+		fighter_sortie_efficiency = 0.05
+		navy_carrier_air_agility_factor = 0.05
+		navy_carrier_air_targetting_factor = 0.15
+		navy_carrier_air_attack_factor = 0.2
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 100
+		xp_research_bonus = 0.5
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1944
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_carrier
+		}
+		
+		dependencies = {
+			nrm_carrier_defence = 1
+			nrm_carrier_strike = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_carrier_operations_advanced }
+			on_navy_doctrine_research_complete = yes
+		}
+		
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CV_TREE y = @VERT_11 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CARRIER_PRIORITY }
+				ai_carrier_doctrine_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	
+	#Carrier Handling/Deck Branch
+	nrm_carrier_deck_operations = { 
+		custom_modifier_tooltip = nrm_carrier_deck_operations_tooltip
+		
+		# EFFECT #############
+		category_all_carrier = {
+			carrier_size = 0.05
+		}
+		
+		sortie_efficiency = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 50
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_carrier_deck_park
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.0
+		start_year = 1930
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_carrier
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_carrier_deck_operations }
+			on_navy_doctrine_research_complete = yes
+		}
+		
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CV_TREE_L3 y = @VERT_6 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CARRIER_PRIORITY }
+				ai_carrier_doctrine_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_carrier_deck_park = { 
+		custom_modifier_tooltip = nrm_carrier_deck_park_tooltip
+		
+		# EFFECT #############
+		category_all_carrier = {
+			carrier_size = 0.1
+		}
+		
+		sortie_efficiency = 0.01
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 50
+		xp_research_bonus = 0.5
+		
+		path = {
+			leads_to_tech = nrm_carrier_deck_advanced
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 3.0
+		start_year = 1942
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_carrier
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_carrier_deck_park }
+			on_navy_doctrine_research_complete = yes
+		}
+		
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CV_TREE_L3 y = @VERT_10 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CARRIER_PRIORITY }
+				ai_carrier_doctrine_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	nrm_carrier_deck_advanced = { 
+		custom_modifier_tooltip = nrm_carrier_deck_advanced_tooltip
+		
+		# EFFECT #############
+		category_all_carrier = {
+			carrier_size = 0.05
+		}
+		
+		sortie_efficiency = 0.02
+		#####
+		xp_research_type = navy
+		xp_boost_cost = 50
+		xp_research_bonus = 0.5
+		
+		#doctrine = yes	
+		research_cost = 3.0
+		start_year = 1944
+		
+		categories = {
+			naval_doctrine
+			naval_doctrine_carrier
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:nrm_carrier_deck_park }
+			on_navy_doctrine_research_complete = yes
+		}
+		
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = @CV_TREE_L3 y = @VERT_11 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base
+				
+				set_temp_variable = { ai_base = @CARRIER_PRIORITY }
+				ai_carrier_doctrine_tech = yes
+			}
+			modifier = {
+				factor = ai_naval_doctrine_tech_need
+			}
+		}
+
+		
+		
+		hidden_modifier = { navy_doctrine_level = 1 }
+	}
+	
+	### SPECIAL PROJECTS ###
+
+	sp_multi_product_supply_ships = {
+
+		allow_branch = {
+			 has_dlc = "Gotterdammerung"
+		}
+
+		allow = {
+	 		is_special_project_completed = sp:sp_naval_underway_replenishment
+		}
+
+		show_effect_as_desc = yes
+		on_research_complete = {
+			effect_tooltip = {
+				set_rule = {
+					can_use_underway_replenishment = yes
+				}
+			}
+		}
+		path = {
+			leads_to_tech = sp_standard_tenshioned_replenishment_alongside_method
+			research_cost_coeff = 1
+		}
+		force_use_small_tech_layout = yes
+		is_special_project_tech = yes	
+		research_cost = 2.0
+		start_year = 1938
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = 4 y = @VERT_8 }
+		}
+
+		special_project_specialization = { specialization_naval }
+	}
+
+
+	sp_standard_tenshioned_replenishment_alongside_method = {
+		custom_modifier_tooltip = sp_standard_tenshioned_replenishment_alongside_method_tooltip
+
+		underway_replenishment_range = 0.1
+		underway_replenishment_convoy_cost = -0.15
+		
+		force_use_small_tech_layout = yes
+		xp_research_type = navy
+		xp_boost_cost = 75
+		xp_research_bonus = 1.5
+		research_cost = 2.5
+		start_year = 1943
+		folder = {
+			name = naval_doctrine_folder
+			position = { x = 4 y = @VERT_10 }
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:sp_standard_tenshioned_replenishment_alongside_method }
+			on_naval_tech_research_complete = yes
+		}	
+		categories = {
+			naval_equipment
+			tp_tech
+		}
+		special_project_specialization = { specialization_naval }	
+	}
+
+}
+### EOF ###

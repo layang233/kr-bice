@@ -1,0 +1,511 @@
+#	Example:
+# 
+#	example_effect = {
+#		add_political_power = 66
+#		add_popularity = {
+#			ideology = national_populist
+#			popularity = 0.33
+#		}
+#	}
+#
+#
+#	In a script file:
+#
+#	effect = {
+#		example_effect = yes
+#	}
+#
+
+update_political_party_change = {
+	for_each_loop = {
+		array = global.ideology_groups
+		
+	
+		set_variable = { last_change@var:v = party_popularity_100@var:v }
+		subtract_from_variable = { last_change@var:v = last_popularity@var:v }
+		set_variable = { last_popularity@var:v = party_popularity_100@var:v }
+	}
+	
+	#d_check_assigned_advisors = yes
+}
+
+calculate_ruling_and_opposition_party_drift = {
+
+	if = {
+		limit = { 
+			tag = USA #USA is 2-party state
+		} 
+		
+		set_temp_variable = { drift_divisor@conservatism = 1 }
+		set_temp_variable = { drift_divisor@liberalism = 1 }
+	}
+	else_if = {
+		limit = { 
+			tag = ROM #iron guard is important
+			NOT = { has_government = national_populist }
+		} 
+		set_temp_variable = { drift_divisor@fascism = 1 }
+	}
+	
+	if = {
+		limit = {
+			democratic_govt = yes
+		}
+		set_temp_variable = { drift_divisor@conservatism = 3 }
+		set_temp_variable = { drift_divisor@liberalism = 3 }
+		set_temp_variable = { drift_divisor@socialism = 3 }
+		set_temp_variable = { drift_divisor@agrarianism = 4 }
+	}
+	
+	if = { limit = { NOT = { has_dynamic_modifier = { 
+		modifier = ruling_party_modifier } } }
+		add_dynamic_modifier = {
+			modifier = ruling_party_modifier
+		}
+	}
+
+	#set_temp_variable = { opposition_drift = modifier@opposition_party_drift }
+	#add_to_temp_variable = { opposition_drift = num_advisor_apolitical }
+	#
+	#set_temp_variable = { mod = modifier@opposition_party_drift_factor }
+	#add_to_temp_variable = { mod = 1 }
+	#multiply_temp_variable = { opposition_drift = mod }
+
+	set_temp_variable = {
+		opposition_drift = {
+			value = modifier@opposition_party_drift
+			add = num_advisor_apolitical
+			multiply = {
+				value = modifier@opposition_party_drift_factor
+				add = 1
+			}
+		}
+	}
+	
+	for_each_loop = {
+		array = global.ideology_groups
+		
+		#set_variable = { drift@var:v = party_popularity@var:v }
+		#clamp_variable = {
+		#	var = drift@var:v
+		#	min = 0.1
+		#	max = 0.5
+		#}
+		#divide_variable = { drift@var:v = drift_divisor@var:v?5 }
+		#multiply_variable = { drift@var:v = opposition_drift }
+		
+		set_variable = {
+			drift@var:v = {
+				value = party_popularity@var:v
+				clamp = { min = 0.1 max = 0.5 }
+				divide = drift_divisor@var:v?5
+				multiply = opposition_drift
+			}
+		}
+	}
+	
+	#set_temp_variable = { ruling_drift = modifier@ruling_party_drift }
+	#
+	#set_temp_variable = { mod = modifier@ruling_party_drift_factor }
+	#add_to_temp_variable = { mod = 1 }
+	#
+	#multiply_temp_variable = { ruling_drift = mod }
+	#set_variable = { drift@var:current_party_ideology_group = ruling_drift }
+	
+	set_variable = {
+		drift@var:current_party_ideology_group = {
+			value = modifier@ruling_party_drift
+			multiply = {
+				value = modifier@ruling_party_drift_factor
+				add = 1
+			}
+		}
+	}
+
+	add_to_variable = { drift@fascism = num_advisor@fascism }
+	add_to_variable = { drift@communism = num_advisor@communism }
+	add_to_variable = { drift@conservatism = num_advisor@conservatism }
+	add_to_variable = { drift@liberalism = num_advisor@liberalism }
+	add_to_variable = { drift@socialism = num_advisor@socialism }
+	add_to_variable = { drift@agrarianism = num_advisor@agrarianism }
+	add_to_variable = { drift@neutrality = num_advisor@neutrality }
+	add_to_variable = { drift@monarchism = num_advisor@monarchism }
+
+	for_each_loop = {
+		array = party_banned
+		
+		#set_temp_variable = { value_from_factor = -0.5 }
+		#multiply_temp_variable = { value_from_factor = drift@var:v }
+		#clamp_temp_variable = { var = value_from_factor max = 0 }
+		#
+		#set_variable = { banned_drift@var:v = value_from_factor }
+		
+		set_variable = {
+			banned_drift@var:v = {
+				value = -0.5
+				multiply = drift@var:v
+				clamp = { min = -100 max = 0 }
+			}
+		}
+	}
+}
+
+warn_for_mobilization = {
+	if = {
+		limit = {
+			NOT = { has_idea = mob_general }
+			NOT = { is_in_array = { notification = token:notif_mobilization } }
+			NOT = { has_country_flag = notif_disable_mob_warning }
+			NOT = { has_country_flag = mobilization_warning }
+			NOT = { has_variable = law_change_days@token:mobilization_laws }
+			
+			### MOB GENERAL TRIGGER 
+			can_take_mob_general =  yes
+		}
+
+		if = {
+			limit = {
+				has_variable = law_category
+			}
+			set_temp_variable = { save_category = law_category }
+		}
+		set_variable = { law_category = token:mobilization_laws }
+		ui_open_selected_laws = yes
+		for_each_loop = {
+			array = selected_laws
+			
+			set_variable = { mob_cost@var:v = selected_laws_cost^i }
+		}
+		
+		if = {
+			limit = {
+				check_variable = { save_category > 0 }
+			}
+			set_variable = { law_category = save_category }
+			ui_open_selected_laws = yes
+			add_to_variable = { ui_selected_law = 1 }
+		}
+		
+		add_to_array = { notification = token:notif_mobilization }
+		add_to_array = { notification_sender = 0 }
+		add_to_array = { notification_target = 0 }
+	}
+}
+keep_current_politics = {
+	hidden_effect = {
+		set_variable = { save_fascism = party_popularity_100@fascism }
+		set_variable = { save_monarchism = party_popularity_100@monarchism }
+		set_variable = { save_agrarianism = party_popularity_100@agrarianism }
+		set_variable = { save_socialism = party_popularity_100@socialism }
+		set_variable = { save_liberalism = party_popularity_100@liberalism }
+		set_variable = { save_conservatism = party_popularity_100@conservatism }
+		set_variable = { save_neutrality = party_popularity_100@neutrality }
+		set_variable = { save_communism = party_popularity_100@communism }
+		
+		if = {
+			limit = { has_government = social_conservative }
+			set_country_flag = {
+				flag = was_conservatism
+				value = 1
+				days = 1
+			}
+		}
+		else_if = {
+			limit = { has_government = social_conservative }
+			set_country_flag = {
+				flag = was_agrarianism
+				value = 1
+				days = 1
+			}
+		}
+		else_if = {
+			limit = { has_government = social_liberal }
+			set_country_flag = {
+				flag = was_liberalism
+				value = 1
+				days = 1
+			}
+		}
+		else_if = {
+			limit = { has_government = syndicalist }
+			set_country_flag = {
+				flag = was_socialism
+				value = 1
+				days = 1
+			}
+		}
+		else_if = {
+			limit = { has_government = paternal_autocrat }
+			set_country_flag = {
+				flag = was_monarchism
+				value = 1
+				days = 1
+			}
+		}
+		else_if = {
+			limit = { has_government = national_populist }
+			set_country_flag = {
+				flag = was_fascism
+				value = 1
+				days = 1
+			}
+		}
+		else_if = {
+			limit = { has_government = totalist }
+			set_country_flag = {
+				flag = was_communism
+				value = 1
+				days = 1
+			}
+		}
+		else_if = {
+			limit = { has_government = paternal_autocrat }
+			set_country_flag = {
+				flag = was_neutrality
+				value = 1
+				days = 1
+			}
+		}
+		
+		country_event = { id = BI_on_action.30 hours = 1 }
+	}
+}
+
+##### Ruling Popularity Gain/Lose #####
+#Gain Popularity
+#Conservatism
+party_pop_change = {
+	if = {
+		limit = {
+			check_variable = { party_pop_change_ideology = "conservatism" }
+		}
+		add_popularity = {
+			ideology = social_conservative
+			popularity = var:party_pop_change_value
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { party_pop_change_ideology = "liberalism" }
+		}
+		add_popularity = {
+			ideology = social_liberal
+			popularity = var:party_pop_change_value
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { party_pop_change_ideology = "socialism" }
+		}
+		add_popularity = {
+			ideology = syndicalist
+			popularity = var:party_pop_change_value
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { party_pop_change_ideology = "fascism" }
+		}
+		add_popularity = {
+			ideology = national_populist
+			popularity = var:party_pop_change_value
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { party_pop_change_ideology = "communism" }
+		}
+		add_popularity = {
+			ideology = totalist
+			popularity = var:party_pop_change_value
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { party_pop_change_ideology = "monarchism" }
+		}
+		add_popularity = {
+			ideology = paternal_autocrat
+			popularity = var:party_pop_change_value
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { party_pop_change_ideology = "agrarianism" }
+		}
+		add_popularity = {
+			ideology = social_conservative
+			popularity = var:party_pop_change_value
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { party_pop_change_ideology = "neutrality" }
+		}
+		add_popularity = {
+			ideology = paternal_autocrat
+			popularity = var:party_pop_change_value
+		}
+	}
+}
+
+
+democratic_bloc_pop_plus_5 = {
+	set_temp_variable = { liberalism_portion = party_popularity@liberalism }
+	set_temp_variable = { socialism_portion = party_popularity@socialism }
+	set_temp_variable = { conservatism_portion = party_popularity@conservatism }
+	#how much of the democratic bloc is made up of each party
+	divide_temp_variable = { liberalism_portion = democratic_bloc_popularity }
+	divide_temp_variable = { socialism_portion = democratic_bloc_popularity }
+	divide_temp_variable = { conservatism_portion = democratic_bloc_popularity }
+	#each ideology takes a portion of the 5%
+	multiply_temp_variable = { liberalism_portion = 0.05 }
+	multiply_temp_variable = { socialism_portion = 0.05 }
+	multiply_temp_variable = { conservatism_portion = 0.05 }
+
+	add_popularity = { ideology = social_liberal popularity = liberalism_portion }
+	add_popularity = { ideology = syndicalist popularity = socialism_portion }
+	add_popularity = { ideology = social_conservative popularity = conservatism_portion }
+}
+democratic_bloc_pop_plus_10 = {
+	set_temp_variable = { liberalism_portion = party_popularity@liberalism }
+	set_temp_variable = { socialism_portion = party_popularity@socialism }
+	set_temp_variable = { conservatism_portion = party_popularity@conservatism }
+	#how much of the democratic bloc is made up of each party
+	divide_temp_variable = { liberalism_portion = democratic_bloc_popularity }
+	divide_temp_variable = { socialism_portion = democratic_bloc_popularity }
+	divide_temp_variable = { conservatism_portion = democratic_bloc_popularity }
+	#each ideology takes a portion of the 10%
+	multiply_temp_variable = { liberalism_portion = 0.1 }
+	multiply_temp_variable = { socialism_portion = 0.1 }
+	multiply_temp_variable = { conservatism_portion = 0.1 }
+
+	add_popularity = { ideology = social_liberal popularity = liberalism_portion }
+	add_popularity = { ideology = syndicalist popularity = socialism_portion }
+	add_popularity = { ideology = social_conservative popularity = conservatism_portion }
+}
+democratic_bloc_pop_minus_5 = {
+	set_temp_variable = { liberalism_portion = party_popularity@liberalism }
+	set_temp_variable = { socialism_portion = party_popularity@socialism }
+	set_temp_variable = { conservatism_portion = party_popularity@conservatism }
+	#how much of the democratic bloc is made up of each party
+	divide_temp_variable = { liberalism_portion = democratic_bloc_popularity }
+	divide_temp_variable = { socialism_portion = democratic_bloc_popularity }
+	divide_temp_variable = { conservatism_portion = democratic_bloc_popularity }
+	#each ideology takes a portion of the 5%
+	multiply_temp_variable = { liberalism_portion = 0.05 }
+	multiply_temp_variable = { socialism_portion = 0.05 }
+	multiply_temp_variable = { conservatism_portion = 0.05 }
+
+	multiply_temp_variable = { liberalism_portion = -1}
+	multiply_temp_variable = { socialism_portion = -1 }
+	multiply_temp_variable = { conservatism_portion = -1 }
+
+	add_popularity = { ideology = social_liberal popularity = liberalism_portion }
+	add_popularity = { ideology = syndicalist popularity = socialism_portion }
+	add_popularity = { ideology = social_conservative popularity = conservatism_portion }
+}
+democratic_bloc_pop_minus_10 = {
+	set_temp_variable = { liberalism_portion = party_popularity@liberalism }
+	set_temp_variable = { socialism_portion = party_popularity@socialism }
+	set_temp_variable = { conservatism_portion = party_popularity@conservatism }
+	#how much of the democratic bloc is made up of each party
+	divide_temp_variable = { liberalism_portion = democratic_bloc_popularity }
+	divide_temp_variable = { socialism_portion = democratic_bloc_popularity }
+	divide_temp_variable = { conservatism_portion = democratic_bloc_popularity }
+	#each ideology takes a portion of the 10%
+	multiply_temp_variable = { liberalism_portion = 0.1 }
+	multiply_temp_variable = { socialism_portion = 0.1 }
+	multiply_temp_variable = { conservatism_portion = 0.1 }
+
+	multiply_temp_variable = { liberalism_portion = -1}
+	multiply_temp_variable = { socialism_portion = -1 }
+	multiply_temp_variable = { conservatism_portion = -1 }
+
+	add_popularity = { ideology = social_liberal popularity = liberalism_portion }
+	add_popularity = { ideology = syndicalist popularity = socialism_portion }
+	add_popularity = { ideology = social_conservative popularity = conservatism_portion }
+}
+democratic_bloc_pop_minus_15 = {
+	set_temp_variable = { liberalism_portion = party_popularity@liberalism }
+	set_temp_variable = { socialism_portion = party_popularity@socialism }
+	set_temp_variable = { conservatism_portion = party_popularity@conservatism }
+	#how much of the democratic bloc is made up of each party
+	divide_temp_variable = { liberalism_portion = democratic_bloc_popularity }
+	divide_temp_variable = { socialism_portion = democratic_bloc_popularity }
+	divide_temp_variable = { conservatism_portion = democratic_bloc_popularity }
+	#each ideology takes a portion of the 15%
+	multiply_temp_variable = { liberalism_portion = 0.15 }
+	multiply_temp_variable = { socialism_portion = 0.15 }
+	multiply_temp_variable = { conservatism_portion = 0.15 }
+
+	multiply_temp_variable = { liberalism_portion = -1}
+	multiply_temp_variable = { socialism_portion = -1 }
+	multiply_temp_variable = { conservatism_portion = -1 }
+
+	add_popularity = { ideology = social_liberal popularity = liberalism_portion }
+	add_popularity = { ideology = syndicalist popularity = socialism_portion }
+	add_popularity = { ideology = social_conservative popularity = conservatism_portion }
+}
+		
+reduce_agrarian_society_malus = {
+	if = {
+		limit = {
+			has_idea = agrarian_society_1
+		}
+		swap_ideas = {
+			remove_idea = agrarian_society_1
+			add_idea = agrarian_society_2
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = agrarian_society_2
+		}
+		swap_ideas = {
+			remove_idea = agrarian_society_2
+			add_idea = agrarian_society_3
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = agrarian_society_3
+		}
+		swap_ideas = {
+			remove_idea = agrarian_society_3
+			add_idea = agrarian_society_4
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = agrarian_society_4
+		}
+		swap_ideas = {
+			remove_idea = agrarian_society_4
+			add_idea = agrarian_society_5
+		}
+	}
+}
+
+add_ruling_pop = {
+	add_popularity = {
+		ideology = var:current_party_ideology_group
+		popularity = var:pop
+	}
+}
+add_sale_relations = {
+	FROM = {
+		add_opinion_modifier = {
+			target = ROOT
+			modifier = past_sale
+		}
+	}	
+}
+reverse_add_sale_relations = {
+	ROOT = {
+		add_opinion_modifier = {
+			target = FROM
+			modifier = past_sale
+		}
+	}	
+}

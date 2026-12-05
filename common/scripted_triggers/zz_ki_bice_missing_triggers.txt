@@ -1,0 +1,4053 @@
+# 由 _analysis/90_port_missing_effects.py 生成，勿手改
+# 来源：BICE 1851181613/common/scripted_triggers/，按名字差集抠块（不整文件覆盖）
+# 目的：消除 error.log 中 Invalid trigger 'X' 报错
+# 注意：本文件**不能**套 `scripted_effects = { }` 包裹——
+#       引擎会把包裹内的 name = { } 当成 effect 调用并报 Invalid effect（实测 240 条全中）。
+#       1.19 的 vanilla 文件（如 AFG_scripted_effects.txt）就是顶层平铺写法。
+
+################ 来自 common\scripted_triggers\00_scripted_triggers.txt ################
+HTD_army_can_unlock = {
+	
+	if = {
+		limit = {
+			meta_trigger = {
+				text = {    
+					has_country_flag = HTD_[X]_[Y]
+				}
+				X = "[?HTD_target.GetTag]"
+				Y = "[?v.GetTokenKey]" 
+			}  
+		}
+		set_temp_variable = { tech_status = 3 }
+		if = {
+			limit = {
+				meta_trigger = {
+					text = {   
+						HTD_[X]_[Y] = yes
+					}
+					X = "[?HTD_target.GetTag]"
+					Y = "[?v.GetTokenKey]"
+				}
+			}
+		} 
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = HTD_skip_trigger } }
+		clear_temp_array = tech_trigger
+		clear_temp_array = tech_trigger_done
+		meta_trigger = {
+			text = {   
+				HTD_[X]_[Y] = yes
+			}
+			X = "[?HTD_target.GetTag]"
+			Y = "[?v.GetTokenKey]"
+		}
+		
+		custom_trigger_tooltip = {
+			tooltip = HTD_xp_requirement_tooltip
+			
+			has_army_experience > xp_cost 
+		}
+		set_temp_variable = { iteration = 1 }
+		set_temp_variable = { entry = -1 }
+		if = {
+			limit = {
+				all_of = {
+					array = tech_trigger
+					value = tech_needed
+					index = tech_index
+					
+					if = {
+						limit = {
+							meta_trigger = {
+								text = {
+									has_tech = [V]
+								}
+								V = "[?tech_needed.GetTokenKey]"
+							}
+						}
+						add_to_temp_array = { tech_trigger_done = tech_needed }
+					}
+				}
+				all_of = {
+					array = tech_trigger_done
+					value = tech_no_needed
+					index = tech_no_index
+					
+					remove_from_temp_array = { tech_trigger = tech_no_needed }
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { tech_trigger^num > 0 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = HTD_tech_requirement_tooltip
+				
+				all_of = {
+					array = tech_trigger
+					value = tech_needed
+					index = tech_index
+					
+					meta_trigger = {
+						text = {
+							has_tech = [V]
+						}
+						V = "[?tech_needed.GetTokenKey]"
+					}
+				}
+			}
+		}
+		set_temp_variable = { tech_status = 2 }
+	}
+	else = {
+		set_temp_variable = { tech_status = 2 }
+	}
+	
+	if = { #if enough xp the xp text becomes green
+		limit = {
+			check_variable = { army_experience > xp_cost }
+		}
+		set_temp_variable = { xp_true = 1 } 
+	}		
+	
+}
+
+HTD_navy_can_unlock = {
+
+	if = {
+		limit = {
+			meta_trigger = {
+				text = {    
+					has_country_flag = HSD_[X]_[Y]
+				}
+				X = "[?HTD_target.GetTag]"
+				Y = "[?v.GetTokenKey]" 
+			}
+		}
+		set_temp_variable = { tech_status = 3 }
+		if = {
+			limit = {
+				meta_trigger = {
+					text = {   
+						HSD_[X]_[Y]_button_trigger = yes
+					}
+					X = "[?HTD_target.GetTag]"
+					Y = "[?v.GetTokenKey]"
+				}
+			}
+		}
+	} 
+	else_if = {
+		limit = { NOT = { has_country_flag = HTD_skip_trigger } }
+		clear_temp_array = tech_trigger
+		clear_temp_array = tech_trigger_done
+		meta_trigger = {
+			text = {   
+				HSD_[X]_[Y]_button_trigger = yes
+			}
+			X = "[?HTD_target.GetTag]"
+			Y = "[?v.GetTokenKey]"
+		}
+		custom_trigger_tooltip = {
+			tooltip = HSD_xp_requirement_tooltip
+			
+			has_navy_experience > xp_cost 
+		}
+		set_temp_variable = { iteration = 1 }
+		set_temp_variable = { entry = -1 }
+		if = {
+			limit = {
+				all_of = {
+					array = tech_trigger
+					value = tech_needed
+					index = tech_index
+					
+					if = {
+						limit = {
+							meta_trigger = {
+								text = {
+									has_tech = [V]
+								}
+								V = "[?tech_needed.GetTokenKey]"
+							}
+						}
+						add_to_temp_array = { tech_trigger_done = tech_needed }
+					}
+				}
+				all_of = {
+					array = tech_trigger_done
+					value = tech_no_needed
+					index = tech_no_index
+					
+					remove_from_temp_array = { tech_trigger = tech_no_needed }
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { tech_trigger^num > 0 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = HTD_tech_requirement_tooltip
+				
+				all_of = {
+					array = tech_trigger
+					value = tech_needed
+					index = tech_index
+					
+					meta_trigger = {
+						text = {
+							has_tech = [V]
+						}
+						V = "[?tech_needed.GetTokenKey]"
+					}
+				}
+			}
+		}
+		set_temp_variable = { tech_status = 2 }
+	}
+	else = {
+		set_temp_variable = { tech_status = 2 }
+	}
+	
+	if = { #if enough xp the xp text becomes green
+		limit = {
+			check_variable = { navy_experience > xp_cost }
+		}
+		set_temp_variable = { xp_true = 1 } 
+	}		
+}
+
+display_targeted_trade_cost = {
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = ui_hide_subject_trade }
+		}
+			
+		all_of_scopes = {
+			array = subjects
+		
+			if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:overseas_territory }
+			}
+			else_if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:autonomy_colony }
+			}
+			else_if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:autonomy_dominion }
+			}
+			else_if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:autonomy_integrated_puppet }
+			}
+			else_if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:autonomy_puppet }
+			}
+			else_if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:autonomy_collaboration_government }
+			}
+			else_if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:autonomy_supervised_state }
+			}
+			else_if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:autonomy_wtt_imperial_associate }
+			}
+			else_if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:autonomy_wtt_imperial_protectorate }
+			}
+			else_if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:autonomy_wtt_imperial_subject }
+			}
+			
+			if = {
+				limit = {
+					always = no # [ki] always = no 不在 KR 的 ideologies 表里
+				}
+				
+				if = {
+					limit = {
+						always = no
+					}
+					set_temp_variable = { autonomy = token:autonomy_reichskommissariat }
+				}
+				else_if = {
+					limit = {
+						always = no
+					}
+					set_temp_variable = { autonomy = token:autonomy_reichsprotectorate }
+				}
+				else_if = {
+					limit = {
+						always = no
+					}
+					set_temp_variable = { autonomy = token:autonomy_satellite }
+				}
+			
+			}
+			if = {
+				limit = {
+					is_chinese = yes
+					OVERLORD = { is_chinese = yes }
+				}
+				if = {
+					limit = {
+						always = no
+					}
+					set_temp_variable = { autonomy = token:autonomy_major_warlord }
+				}
+				else_if = {
+					limit = {
+						always = no
+					}
+					set_temp_variable = { autonomy = token:autonomy_minor_warlord }
+				}
+				else_if = {
+					limit = {
+						always = no
+					}
+					set_temp_variable = { autonomy = token:autonomy_warlord }
+				}
+			}
+			
+			all_of = { array = trade_bonus
+
+				var:v = {
+					if = { 
+						limit = { 
+							check_variable = {
+								var = PREV.modifier@overlord_trade_cost_factor
+								value = modifier@overlord_trade_cost_factor
+								compare = less_than_or_equals
+							}
+							NOT = { is_in_array = { trade_bonus = PREV } }
+						}
+
+						add_to_temp_array = { array = trade_bonus index = i value = PREV.id }
+						add_to_temp_array = { array = trade_bonus_value index = i value = PREV.modifier@overlord_trade_cost_factor }
+						add_to_temp_array = { array = trade_bonus_token index = i value = autonomy }
+						set_temp_variable = { break = 1 }
+					}
+				}
+			}
+
+			if = { limit = { check_variable = { break = 0 } }
+				
+				add_to_temp_array = { array = trade_bonus value = THIS.id }
+				add_to_temp_array = { array = trade_bonus_value value = modifier@overlord_trade_cost_factor }
+				add_to_temp_array = { array = trade_bonus_token value = autonomy }
+			}
+			else = { set_temp_variable = { break = 0 } }
+		}
+	}
+	
+	if = {
+		limit = {
+			tag = GER
+		}
+		
+		if = {
+			limit = {
+				country_exists = VIC
+				# [ki] VIC 不是 KR 的 tag
+				always = no
+			}
+			add_to_temp_array = { array = trade_bonus value = VIC index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.5 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:vichy_payments_germany index = 0 }
+		}
+		
+		if = {
+			limit = {
+				CHI = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = CHI index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.5 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:KMT_sino_german_joint_research index = 0 }
+		}
+		if = {
+			limit = {
+				CHI = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = CHI index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.35 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:german_advisors index = 0 }
+		}
+		
+		if = {
+			limit = {
+				always = no  # [ki] SOV 在 KR 不存在
+				always = no  # [ki] SOV 在 KR 不存在
+				BUL = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = BUL index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.5 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:BUL_trade_agreement index = 0 }
+		}
+		
+		if = {
+			limit = {
+				SWE = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = SWE index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.5 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:german_pressure index = 0 }
+		}
+		
+		if = {
+			limit = {
+				ROM = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = ROM index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = 0.33 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:ROM_german_price_hike index = 0 }
+		}
+	}
+	else_if = {
+		limit = {
+			tag = SOV
+		}
+		
+		if = {
+			limit = {
+				USA = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = USA index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.5 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:USA_lend_lease_act_idea_sov index = 0 }
+		}
+		
+		if = {
+			limit = {
+				SIK = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = SIK index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.1 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:SIK_soviet_tribute index = 0 }
+		}
+		
+		if = {
+			limit = {
+				GER = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = GER index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.1 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:GER_soviet_credit_agreement index = 0 }
+		}
+		if = {
+			limit = {
+				GER = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = GER index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.1 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:GER_soviet_border_commercial_agreement index = 0 }
+		}
+		if = {
+			limit = {
+				always = no
+			}
+			add_to_temp_array = { array = trade_bonus value = CHI index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.2 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:SOV_sino_soviet_credit_agreement index = 0 }
+		}
+		
+		if = {
+			limit = {
+				always = no  # [ki] PRC 在 KR 不存在
+				always = no  # [ki] PRC 在 KR 不存在
+				always = no  # [ki] PRC 在 KR 不存在
+				always = no  # [ki] PRC 在 KR 不存在
+				always = no  # [ki] PRC 在 KR 不存在
+				always = no  # [ki] PRC 在 KR 不存在
+				JAP = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = JAP index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.2 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:JAP_usa_commercial_treaty index = 0 }
+		}
+		
+	}
+	else_if = {
+		limit = {
+			tag = CHI
+		}
+		
+		if = {
+			limit = {
+				USA = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = USA index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.5 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:USA_lend_lease_act_idea_chi index = 0 }
+		}
+		
+	}
+	else_if = {
+		limit = {
+			tag = ENG
+		}
+		
+		if = {
+			limit = {
+				NOR = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = NOR index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.1 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:NOR_british_bonus index = 0 }
+		}
+		
+		if = {
+			limit = {
+				USA = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = USA index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.5 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:USA_lend_lease_act_idea_eng index = 0 }
+		}
+		if = {
+			limit = {
+				always = no
+			}
+			add_to_temp_array = { array = trade_bonus value = ARG index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.1 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:ARG_roca_runciman_treaty index = 0 }
+		}
+		else_if = {
+			limit = {
+				always = no
+			}
+			add_to_temp_array = { array = trade_bonus value = ARG index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.15 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:ARG_eden_malbran_treaty index = 0 }
+		}		
+		
+	}
+	else_if = {
+		limit = {
+			tag = ARG
+		}
+		if = {
+			limit = {
+				OR = {
+					always = no
+					always = no
+				}
+			}
+			add_to_temp_array = { array = trade_bonus value = ENG index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.15 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:ARG_roca_runciman_treaty index = 0 }
+		}
+	}
+	else_if = {
+		limit = {
+			tag = JAP
+		}
+		if = {
+			limit = {
+				SIA = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = SIA index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.4 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:SIA_japanese_treaty_sia index = 0 }
+		}
+	}
+	else_if = {
+		limit = {
+			tag = SIA
+		}
+		if = {
+			limit = {
+				JAP = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = JAP index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.4 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:SIA_japanese_treaty_jap index = 0 }
+		}
+	}
+	else_if = {
+		limit = {
+			OR = { tag = RAJ tag = AST tag = NZL tag = SAF tag = CAN }
+		}
+		
+		if = {
+			limit = {
+				USA = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = USA index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.5 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:USA_lend_lease_act_idea_eng index = 0 }
+		}
+		
+	}
+	
+	if = {
+		limit = {
+			has_variable = favour@token:diplo_trade_bonus
+		}
+		add_to_temp_array = { array = trade_bonus value = favour@token:diplo_trade_bonus index = 0 }
+		add_to_temp_array = { array = trade_bonus_value value = -0.3 index = 0 }
+		add_to_temp_array = { array = trade_bonus_token value = token:diplo_trade_bonus index = 0 }
+	}
+}
+
+equipment_intro_alert = {
+	#################
+	# HMG Equipment #
+	#################
+	if = {
+		limit = {
+			# [ki] BICE 科技 hmg 未移植
+			always = no
+			NOT = { has_country_flag = HMG_equipment_intro/complete }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = HMG_equipment_intro/infantry_group }
+				check_variable = { notification_block_HMG_equipment@infantry_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = HMG_equipment_intro/mobile_group }
+				check_variable = { notification_block_HMG_equipment@mobile_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = HMG_equipment_intro/special_forces_group }
+				check_variable = { notification_block_HMG_equipment@special_forces_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+		
+		
+	}
+
+	####################
+	# Mortar Equipment #
+	####################
+	if = {
+		limit = {
+			# [ki] BICE 科技 mortars 未移植
+			always = no
+			NOT = { has_country_flag = mortar_equipment_intro/complete }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = mortar_equipment_intro/infantry_group }
+				check_variable = { notification_block_mortar_equipment@infantry_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = mortar_equipment_intro/mobile_group }
+				check_variable = { notification_block_mortar_equipment@mobile_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = mortar_equipment_intro/special_forces_group }
+				check_variable = { notification_block_mortar_equipment@special_forces_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+		
+	}
+	
+	###################
+	# Radio Equipment #
+	###################
+	if = {
+		limit = {
+			# [ki] BICE 科技 radio_technology 未移植
+			always = no
+			NOT = { has_country_flag = radio_equipment_intro/complete }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = radio_equipment_intro/support_group }
+				check_variable = { notification_block_radio_equipment@support_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+		if = {
+			limit = {
+				# [ki] BICE 科技 infantry_radio 未移植
+				always = no
+				NOT = { has_country_flag = radio_equipment_intro/special_forces_group }
+				check_variable = { notification_block_radio_equipment@special_forces_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+		if = {
+			limit = {
+				# [ki] BICE 科技 vehicle_radio 未移植
+				always = no
+				NOT = { has_country_flag = radio_equipment_intro/mobile_group }
+				check_variable = { notification_block_radio_equipment@mobile_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+		if = {
+			limit = {
+				# [ki] BICE 科技 infantry_radio 未移植
+				always = no
+				NOT = { has_country_flag = radio_equipment_intro/infantry_group }
+				check_variable = { notification_block_radio_equipment@infantry_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+
+		
+		
+	}
+	
+	
+	#########################
+	# handheld_at_equipment #
+	#########################
+	if = {
+		limit = {
+			has_tech = infantry_at
+			NOT = { has_country_flag = handheld_at_equipment_intro/complete }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = handheld_at_equipment_intro/infantry_group }
+				check_variable = { notification_block_handheld_at_equipment@infantry_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = handheld_at_equipment_intro/mobile_group }
+				check_variable = { notification_block_handheld_at_equipment@mobile_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = handheld_at_equipment_intro/special_forces_group }
+				check_variable = { notification_block_handheld_at_equipment@special_forces_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+		
+	}
+
+	##########################
+	# Infantry Gun Equipment #
+	##########################
+	if = {
+		limit = {
+			# [ki] BICE 科技 infantry_guns 未移植
+			always = no
+			NOT = { has_country_flag = infantrygun_equipment_intro/complete }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = infantrygun_equipment_intro/infantry_group }
+				check_variable = { notification_block_infantrygun_equipment@infantry_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+		
+		if = {
+			limit = {
+				NOT = { has_country_flag = infantrygun_equipment_intro/mobile_group }
+				check_variable = { notification_block_infantrygun_equipment@mobile_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+		
+		
+	}
+
+	##################
+	# Mechanized HMG #
+	##################
+	if = {
+		limit = {
+			# [ki] BICE 科技 mechanized_hmg_tech 未移植
+			always = no
+			NOT = { has_country_flag = mechanized_hmg_intro/complete }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = mechanized_hmg_intro/mobile_group }
+				check_variable = { notification_block_mechanized_hmg@mobile_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+		
+	}
+
+	#####################
+	# Mechanized Mortar #
+	#####################
+	if = {
+		limit = {
+			# [ki] BICE 科技 mechanized_mortar_tech 未移植
+			always = no
+			NOT = { has_country_flag = mechanized_mortar_intro/complete }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = mechanized_mortar_intro/mobile_group }
+				check_variable = { notification_block_mechanized_mortar@mobile_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+		
+	}
+	
+	#################
+	# Mechanized AA #
+	#################
+	if = {
+		limit = {
+			# [ki] BICE 科技 mechanized_aa_tech 未移植
+			always = no
+			NOT = { has_country_flag = mechanized_aa_intro/complete }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = mechanized_aa_intro/mobile_group }
+				check_variable = { notification_block_mechanized_aa@mobile_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+		
+	}
+	
+	#################
+	# Mechanized AT #
+	#################
+	if = {
+		limit = {
+			# [ki] BICE 科技 mechanized_at_tech 未移植
+			always = no
+			NOT = { has_country_flag = mechanized_at_intro/complete }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = mechanized_at_intro/mobile_group }
+				check_variable = { notification_block_mechanized_at@mobile_group = 0 }
+			}
+			add_to_temp_variable = { num_alerts = 1 }
+		}
+		
+		
+	}
+}
+
+get_target_conscription = {
+	#conscription_ratio > 0.731
+	
+	set_temp_variable = { target = 0 }
+
+	set_temp_variable = { temp = 1024}
+	add_to_temp_variable = { temp = target}
+	if = { 
+		limit = { 
+			set_temp_variable = { precision = temp }
+			multiply_temp_variable = { precision = 0.001 }
+			meta_trigger = {
+				text = {
+					conscription_ratio > [X]
+				}
+				X = "[?precision]"
+			}
+		}
+		add_to_temp_variable = { target = 1024 }
+	} 
+
+	set_temp_variable = { temp = 512}
+	add_to_temp_variable = { temp = target}
+	if = { 
+		limit = { 
+			set_temp_variable = { precision = temp }
+			multiply_temp_variable = { precision = 0.001 }
+			meta_trigger = {
+				text = {
+					conscription_ratio > [X]
+				}
+				X = "[?precision]"
+			}
+		}
+		add_to_temp_variable = { target = 512 }
+	} 
+	
+	set_temp_variable = { temp = 256}
+	add_to_temp_variable = { temp = target}
+	if = { 
+		limit = { 
+			set_temp_variable = { precision = temp }
+			multiply_temp_variable = { precision = 0.001 }
+			meta_trigger = {
+				text = {
+					conscription_ratio > [X]
+				}
+				X = "[?precision]"
+			}
+		}
+		add_to_temp_variable = { target = 256 }
+	} 
+	
+	set_temp_variable = { temp = 128}
+	add_to_temp_variable = { temp = target}
+	if = { 
+		limit = { 
+			set_temp_variable = { precision = temp }
+			multiply_temp_variable = { precision = 0.001 }
+			meta_trigger = {
+				text = {
+					conscription_ratio > [X]
+				}
+				X = "[?precision]"
+			}
+		}
+		add_to_temp_variable = { target = 128 }
+	} 
+	
+	set_temp_variable = { temp = 64}
+	add_to_temp_variable = { temp = target}
+	if = { 
+		limit = { 
+			set_temp_variable = { precision = temp }
+			multiply_temp_variable = { precision = 0.001 }
+			meta_trigger = {
+				text = {
+					conscription_ratio > [X]
+				}
+				X = "[?precision]"
+			}
+		}
+		add_to_temp_variable = { target = 64 }
+	} 
+	
+	set_temp_variable = { temp = 32}
+	add_to_temp_variable = { temp = target}
+	if = { 
+		limit = { 
+			set_temp_variable = { precision = temp }
+			multiply_temp_variable = { precision = 0.001 }
+			meta_trigger = {
+				text = {
+					conscription_ratio > [X]
+				}
+				X = "[?precision]"
+			}
+		}
+		add_to_temp_variable = { target = 32 }
+	} 
+	
+	set_temp_variable = { temp = 16}
+	add_to_temp_variable = { temp = target}
+	if = { 
+		limit = { 
+			set_temp_variable = { precision = temp }
+			multiply_temp_variable = { precision = 0.001 }
+			meta_trigger = {
+				text = {
+					conscription_ratio > [X]
+				}
+				X = "[?precision]"
+			}
+		}
+		add_to_temp_variable = { target = 16 }
+	} 
+	
+	set_temp_variable = { temp = 8}
+	add_to_temp_variable = { temp = target}
+	if = { 
+		limit = { 
+			set_temp_variable = { precision = temp }
+			multiply_temp_variable = { precision = 0.001 }
+			meta_trigger = {
+				text = {
+					conscription_ratio > [X]
+				}
+				X = "[?precision]"
+			}
+		}
+		add_to_temp_variable = { target = 8 }
+	} 
+	
+	set_temp_variable = { temp = 4}
+	add_to_temp_variable = { temp = target}
+	if = { 
+		limit = { 
+			set_temp_variable = { precision = temp }
+			multiply_temp_variable = { precision = 0.001 }
+			meta_trigger = {
+				text = {
+					conscription_ratio > [X]
+				}
+				X = "[?precision]"
+			}
+		}
+		add_to_temp_variable = { target = 4 }
+	} 
+	
+	set_temp_variable = { temp = 2}
+	add_to_temp_variable = { temp = target}
+	if = { 
+		limit = { 
+			set_temp_variable = { precision = temp }
+			multiply_temp_variable = { precision = 0.001 }
+			meta_trigger = {
+				text = {
+					conscription_ratio > [X]
+				}
+				X = "[?precision]"
+			}
+		}
+		add_to_temp_variable = { target = 2 }
+	} 
+	
+	set_temp_variable = { temp = 1}
+	add_to_temp_variable = { temp = target}
+	if = { 
+		limit = { 
+			set_temp_variable = { precision = temp }
+			multiply_temp_variable = { precision = 0.001 }
+			meta_trigger = {
+				text = {
+					conscription_ratio > [X]
+				}
+				X = "[?precision]"
+			}
+		}
+		add_to_temp_variable = { target = 1 }
+	} 
+	
+	set_temp_variable = { mobilization_ratio = target }
+	divide_temp_variable = { mobilization_ratio = 1000 }
+  
+	##log = "[?target|3] RATIO"
+	#log = "[?mobilization_ratio|3] RATIO"
+  
+}
+
+is_border_state = { # this one is a bit more performance friendly than no_border
+	any_neighbor_state = {
+		NOT = { 
+			CONTROLLER = {
+				OR = {
+					tag = ROOT
+					is_in_faction_with = ROOT 
+					is_subject_of = ROOT
+				}
+			} 
+		}
+	}
+}
+
+major_country = { # true majors in the game
+	has_country_flag = original_major_country
+}
+
+no_border = {
+	NOT = { 
+		any_neighbor_state = { 
+			NOT = { 
+				CONTROLLER = {
+					OR = {
+						tag = ROOT
+						is_in_faction_with = ROOT 
+						is_subject_of = ROOT
+					}
+				} 
+			}
+		}
+	}
+}
+
+ui_fill_unit_leader_list = {
+
+	if = {
+		limit = {
+			check_variable = { unit_leader_selection_target = token:army }
+		}
+		all_army_leader = {
+			if = {
+				limit = {
+					if = {
+						limit = {
+							ROOT = { has_country_flag = ui_show_assigned_leader }
+						}
+						is_assigned = yes
+					}
+					ui_fill_unit_leader_list_trigger = yes
+				}
+				add_to_temp_array = { unit_leader_available = THIS }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { unit_leader_selection_target = token:navy }
+		}
+		all_navy_leader = {
+			if = {
+				limit = {
+					if = {
+						limit = {
+							ROOT = { has_country_flag = ui_show_assigned_leader }
+						}
+						is_assigned = yes
+					}
+					ui_fill_unit_leader_list_trigger = yes
+				}
+				add_to_temp_array = { unit_leader_available = THIS }
+			}
+		}
+	}
+	#else = {
+	#	all_unit_leader = {
+	#		if = {
+	#			limit = {
+	#				if = {
+	#					limit = {
+	#						ROOT = { has_country_flag = ui_show_assigned_leader }
+	#					}
+	#					is_assigned = yes
+	#				}
+	#				ui_fill_unit_leader_list_trigger = yes
+	#			}
+	#			add_to_temp_array = { unit_leader_available = THIS }
+	#		}
+	#	}
+	#}
+}
+
+ui_fill_unit_leader_list_trigger = {
+	if = {
+		limit = {
+			check_variable = { ROOT.unit_leader_selection_type = token:unit_leader_assign_trait }
+		}
+		NOT = { 
+			meta_trigger = {
+				text = {
+					has_trait = [X]
+				}
+				X = "[?ROOT.unit_leader_selection_value.GetTokenKey]"
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { ROOT.unit_leader_selection_type = token:unit_leader_infantry_assign_logistics }
+		}
+		OR = {
+			has_trait = infantry_officer
+			has_trait = infantry_leader
+			has_trait = infantry_expert
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { ROOT.unit_leader_selection_type = token:unit_leader_armor_assign_attack }
+		}
+		OR = {
+			has_trait = armor_officer
+			has_trait = panzer_leader
+			has_trait = panzer_expert
+		}
+	}
+	else = {
+		always = yes
+	}
+	
+}
+
+ui_sort_damaged_buildings = {
+	all_of = {
+		array = damage_list
+		
+		if = {
+			limit = {
+				check_variable = { damage@var:v < damage@var:t }
+				check_variable = { break = 0 }
+			}
+			add_to_temp_array = { array = damage_list value = t index = i }
+			set_temp_variable = { break = 1 }
+		}
+	}
+	if = { limit = { check_variable = { break = 0 } }
+		add_to_temp_array = { damage_list = t }
+	}
+	else = { set_temp_variable = { break = 0 } }
+}
+
+ui_sort_unit_leaders = {
+	
+	# none = skill
+	# 1 = attack
+	# 2 = defence
+	# 3 = planning, maneuvering
+	# 4 = logistics, coordination
+	
+	if = {
+		limit = {
+			has_country_flag = {
+				flag = ui_sort_army_leader
+				value = 1
+			}
+		}
+		all_of_scopes = {
+			array = unit_leader_available
+		
+			all_of = {
+				array = unit_leader_list
+				
+				if = {
+					limit = {
+						var:v = { check_variable = { attack_level < PREV.attack_level } }
+						check_variable = { break = 0 }
+					}
+					add_to_temp_array = { array = unit_leader_list value = THIS index = i }
+					set_temp_variable = { break = 1 }
+				}
+			}
+			if = { limit = { check_variable = { break = 0 } }
+				add_to_temp_array = { unit_leader_list = THIS }
+			}
+			else = { set_temp_variable = { break = 0 } }
+			
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_flag = {
+				flag = ui_sort_army_leader
+				value = 2
+			}
+		}
+		all_of_scopes = {
+			array = unit_leader_available
+		
+			all_of = {
+				array = unit_leader_list
+				
+				if = {
+					limit = {
+						var:v = { check_variable = { defense_level < PREV.defense_level } }
+						check_variable = { break = 0 }
+					}
+					add_to_temp_array = { array = unit_leader_list value = THIS index = i }
+					set_temp_variable = { break = 1 }
+				}
+			}
+			if = { limit = { check_variable = { break = 0 } }
+				add_to_temp_array = { unit_leader_list = THIS }
+			}
+			else = { set_temp_variable = { break = 0 } }
+			
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_flag = {
+				flag = ui_sort_army_leader
+				value = 3
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { unit_leader_selection_target = token:army }
+			}
+			all_of_scopes = {
+				array = unit_leader_available
+			
+				all_of = {
+					array = unit_leader_list
+					
+					if = {
+						limit = {
+							var:v = { check_variable = { planning_level < PREV.planning_level } }
+							check_variable = { break = 0 }
+						}
+						add_to_temp_array = { array = unit_leader_list value = THIS index = i }
+						set_temp_variable = { break = 1 }
+					}
+				}
+				if = { limit = { check_variable = { break = 0 } }
+					add_to_temp_array = { unit_leader_list = THIS }
+				}
+				else = { set_temp_variable = { break = 0 } }
+				
+			}
+		}
+		else = {
+			all_of_scopes = {
+				array = unit_leader_available
+			
+				all_of = {
+					array = unit_leader_list
+					
+					if = {
+						limit = {
+							var:v = { check_variable = { maneuvering_level < PREV.maneuvering_level } }
+							check_variable = { break = 0 }
+						}
+						add_to_temp_array = { array = unit_leader_list value = THIS index = i }
+						set_temp_variable = { break = 1 }
+					}
+				}
+				if = { limit = { check_variable = { break = 0 } }
+					add_to_temp_array = { unit_leader_list = THIS }
+				}
+				else = { set_temp_variable = { break = 0 } }
+				
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_flag = {
+				flag = ui_sort_army_leader
+				value = 4
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { unit_leader_selection_target = token:army }
+			}
+			all_of_scopes = {
+				array = unit_leader_available
+			
+				all_of = {
+					array = unit_leader_list
+					
+					if = {
+						limit = {
+							var:v = { check_variable = { logistics_level < PREV.logistics_level } }
+							check_variable = { break = 0 }
+						}
+						add_to_temp_array = { array = unit_leader_list value = THIS index = i }
+						set_temp_variable = { break = 1 }
+					}
+				}
+				if = { limit = { check_variable = { break = 0 } }
+					add_to_temp_array = { unit_leader_list = THIS }
+				}
+				else = { set_temp_variable = { break = 0 } }
+				
+			}
+		}
+		else = {
+			all_of_scopes = {
+				array = unit_leader_available
+			
+				all_of = {
+					array = unit_leader_list
+					
+					if = {
+						limit = {
+							var:v = { check_variable = { coordination_level < PREV.coordination_level } }
+							check_variable = { break = 0 }
+						}
+						add_to_temp_array = { array = unit_leader_list value = THIS index = i }
+						set_temp_variable = { break = 1 }
+					}
+				}
+				if = { limit = { check_variable = { break = 0 } }
+					add_to_temp_array = { unit_leader_list = THIS }
+				}
+				else = { set_temp_variable = { break = 0 } }
+				
+			}
+		}
+	}
+	else = {
+		all_of_scopes = {
+			array = unit_leader_available
+		
+			all_of = {
+				array = unit_leader_list
+				
+				if = {
+					limit = {
+						var:v = { check_variable = { skill_level < PREV.skill_level } }
+						check_variable = { break = 0 }
+					}
+					add_to_temp_array = { array = unit_leader_list value = THIS index = i }
+					set_temp_variable = { break = 1 }
+				}
+			}
+			if = { limit = { check_variable = { break = 0 } }
+				add_to_temp_array = { unit_leader_list = THIS }
+			}
+			else = { set_temp_variable = { break = 0 } }
+			
+		}
+	}
+}
+
+################ 来自 common\scripted_triggers\BI_country_group_scripted_triggers.txt ################
+is_chinese_allowed = {
+	OR = {
+		original_tag = CHI
+		original_tag = PRC
+		original_tag = GXC
+		original_tag = YUN
+		original_tag = SHX
+		original_tag = XSM
+		original_tag = YUT
+		original_tag = XIA
+		original_tag = SCC
+		original_tag = ZXL
+		original_tag = SDC
+		original_tag = SIK
+		original_tag = SKC
+		original_tag = PGR
+	}
+}
+
+################ 来自 common\scripted_triggers\BI_politics_scripted_triggers.txt ################
+democratic_govt = {
+	has_country_flag = democratic_govt
+	#custom_trigger_tooltip = {
+	#	tooltip = "democratic_govt_tt"
+	#	OR = {
+	#		always = no
+	#		always = no
+	#		always = no
+	#	}
+	#}
+}
+
+has_same_government_as_PREV = {
+	if = {
+		limit = {
+			democratic_govt = yes 
+		}
+		PREV = { democratic_govt = yes }
+	}
+	else = {
+		always = no # [ki] always = no 不在 KR 的 ideologies 表里
+	}
+}
+
+################ 来自 common\scripted_triggers\_ai_DIPLOMACY_scripted_triggers.txt ################
+is_player = {
+	has_country_flag = player 
+}
+
+################ 来自 common\scripted_triggers\_ai_PRODUCTION_scripted_triggers.txt ################
+ai_air_ignore_ratio = {
+	major_country = yes
+	NOT = { 
+		has_country_flag = { flag = ai_production/fighter_equipment value = 1 days > 150 } 
+	}
+}
+
+ai_production/CAS_equipment = { #GER ENG
+	NOT = { has_country_flag = ai_fighter_production_focus }
+
+	has_country_flag = ai_tech/CAS_equipment
+	
+	#NOT = { tag = ENG } ?
+	
+	### CONDITIONS
+	OR = {
+		num_of_military_factories > 50 
+		has_country_flag = ai_skip/CAS_equipment 
+	}
+	
+	OR = {
+		ai_air_ignore_ratio = yes
+		check_variable = { ai_fighter_buffer_ratio > trigger }
+	}
+	
+	### MAX VALUE 
+	set_temp_variable = { current = num_equipment@CAS_equipment }
+	add_to_temp_variable = { current = num_deployed_planes_with_type@CAS_equipment }
+	
+	if = { limit = { tag = SOV } check_variable = { current < 5000 } }
+	else = { check_variable = { current < 3000 } }
+	
+}
+
+ai_production/cv_CAS_equipment = {
+	NOT = { has_country_flag = ai_fighter_production_focus }
+
+	has_country_flag = ai_tech/cv_CAS_equipment
+	
+	### CONDITIONS
+	num_of_military_factories > 60 
+	has_navy_size = { type = carrier size > 0 }
+	
+	### MAX VALUE 
+	
+	#if = {
+	#	limit = {
+	#		check_variable = { num_deployed_planes_with_type@cv_CAS_equipment > 0 }
+	#		set_temp_variable = { ratio = num_equipment@cv_CAS_equipment }
+	#		divide_temp_variable = { ratio = num_deployed_planes_with_type@cv_CAS_equipment }
+	#	}
+	#	check_variable = { ratio < 0.25 }
+	#}
+	
+}
+
+ai_production/cv_fighter_equipment = { #ENG
+	NOT = { has_country_flag = ai_fighter_production_focus }
+
+	has_country_flag = ai_tech/cv_fighter_equipment
+	
+	### CONDITIONS
+	num_of_military_factories > 60 
+	has_navy_size = { type = carrier size > 0 }
+	
+	### MAX VALUE 
+	
+	#if = {
+	#	limit = {
+	#		check_variable = { num_deployed_planes_with_type@cv_fighter_equipment > 0 }
+	#		set_temp_variable = { ratio = num_equipment@cv_fighter_equipment }
+	#		divide_temp_variable = { ratio = num_deployed_planes_with_type@cv_fighter_equipment }
+	#	}
+	#	check_variable = { ratio < 0.25 }
+	#}
+	
+}
+
+ai_production/cv_nav_bomber_equipment = { #ENG
+	NOT = { has_country_flag = ai_fighter_production_focus }
+
+	has_country_flag = ai_tech/cv_nav_bomber_equipment
+	
+	### CONDITIONS
+	num_of_military_factories > 60 
+	has_navy_size = { type = carrier size > 0 }
+	
+	### MAX VALUE 
+	
+	#if = {
+	#	limit = {
+	#		check_variable = { num_deployed_planes_with_type@cv_nav_bomber_equipment > 0 }
+	#		set_temp_variable = { ratio = num_equipment@cv_nav_bomber_equipment }
+	#		divide_temp_variable = { ratio = num_deployed_planes_with_type@cv_nav_bomber_equipment }
+	#	}
+	#	check_variable = { ratio < 0.25 }
+	#}
+	
+	### RUBBER COST
+	#if = {
+	#	limit = {
+	#		OR = {
+	#			tag = ENG
+	#		}
+	#	}
+	#	add_to_temp_array = { ai_rubber = token:cv_nav_bomber_equipment }
+	#	
+	#	if = { #trigger for the first time starting production
+	#		limit = {
+	#			NOT = { has_country_flag = ai_production/cv_nav_bomber_equipment }
+	#		}
+	#		check_variable = { resource@rubber > min_rubber } #only produce a new equipment if we got rubber
+	#	}
+	#}
+}
+
+ai_production/fast_bomber_equipment = { #GER
+	NOT = { has_country_flag = ai_fighter_production_focus }
+
+	has_country_flag = ai_tech/fast_bomber_equipment
+	
+	### CONDITIONS
+	num_of_military_factories > 60 
+	
+	OR = {
+		ai_air_ignore_ratio = yes
+		check_variable = { ai_fighter_buffer_ratio > trigger }
+	}
+	
+	### MAX VALUE 
+	set_temp_variable = { current = num_equipment@fast_bomber_equipment }
+	add_to_temp_variable = { current = num_deployed_planes_with_type@fast_bomber_equipment }
+	
+	check_variable = { current < 3000 }
+	
+	### RUBBER COST
+	if = {
+		limit = {
+			tag = GER 
+		}
+		add_to_temp_array = { ai_rubber = token:fast_bomber_equipment }
+		
+		if = { #trigger for the first time starting production
+			limit = {
+				NOT = { has_country_flag = ai_production/fast_bomber_equipment }
+			}
+			check_variable = { resource@rubber > min_rubber } #only produce a new equipment if we got rubber
+		}
+	}
+}
+
+ai_production/fighter_alt_equipment = { #SOV JAP ITA
+
+	has_country_flag = ai_tech/fighter_alt_equipment
+	
+	### CONDITIONS
+	num_of_military_factories > 60 
+		
+	### MAX VALUE 
+	set_temp_variable = { current = num_equipment@fighter_alt_equipment }
+	add_to_temp_variable = { current = num_deployed_planes_with_type@fighter_alt_equipment }
+	
+	check_variable = { current < 6000 }
+	
+}
+
+ai_production/fighter_equipment = { #GER ENG
+
+	has_country_flag = ai_tech/fighter_equipment
+	
+	### CONDITIONS
+	OR = {
+		num_of_military_factories > 50 
+		has_country_flag = ai_skip/fighter_equipment
+		major_country = no
+	}
+	
+	### MAX VALUE 
+	set_temp_variable = { current = num_equipment@fighter_equipment }
+	add_to_temp_variable = { current = num_deployed_planes_with_type@fighter_equipment }
+	
+	check_variable = { current < 6000 }
+	
+}
+
+ai_production/flying_boat_equipment = { #GER ENG
+	NOT = { has_country_flag = ai_fighter_production_focus }
+
+	has_country_flag = ai_tech/flying_boat_equipment
+	
+	### CONDITIONS
+	num_of_military_factories > 60 
+	
+	OR = {
+		ai_air_ignore_ratio = yes
+		check_variable = { ai_fighter_buffer_ratio > trigger }
+	}
+	
+	### MAX VALUE 
+	set_temp_variable = { current = num_equipment@flying_boat_equipment }
+	add_to_temp_variable = { current = num_deployed_planes_with_type@flying_boat_equipment }
+	
+	check_variable = { current < 2500 }
+	
+	### RUBBER COST
+	if = {
+		limit = {
+			always = no
+			
+		}
+		add_to_temp_array = { ai_rubber = token:flying_boat_equipment }
+		
+		if = { #trigger for the first time starting production
+			limit = {
+				NOT = { has_country_flag = ai_production/flying_boat_equipment }
+			}
+			check_variable = { resource@rubber > min_rubber } #only produce a new equipment if we got rubber
+		}
+	}
+}
+
+ai_production/heavy_fighter_equipment = { #GER
+
+	has_country_flag = ai_tech/heavy_fighter_equipment
+	
+	### CONDITIONS
+	num_of_military_factories > 70
+	
+	OR = {
+		ai_air_ignore_ratio = yes
+		check_variable = { ai_fighter_buffer_ratio > trigger }
+	}
+	
+	### MAX VALUE 
+	set_temp_variable = { current = num_equipment@heavy_fighter_equipment }
+	add_to_temp_variable = { current = num_deployed_planes_with_type@heavy_fighter_equipment }
+	
+	check_variable = { current < 3500 }
+	
+}
+
+ai_production/interceptor_equipment = { #GER
+
+	has_country_flag = ai_tech/interceptor_equipment
+	
+	### CONDITIONS
+	num_of_military_factories > 60 
+	
+	check_variable = { ai_fighter_buffer_ratio > trigger }
+	
+	### MAX VALUE 
+	set_temp_variable = { current = num_equipment@interceptor_equipment }
+	add_to_temp_variable = { current = num_deployed_planes_with_type@interceptor_equipment }
+	
+	check_variable = { current < 4000 }
+	
+}
+
+ai_production/jet_fighter_equipment = { #GER
+	NOT = { has_country_flag = ai_fighter_production_focus }
+
+	has_country_flag = ai_tech/jet_fighter_equipment
+	
+	### CONDITIONS
+	num_of_military_factories > 60 
+	
+	### MAX VALUE 
+	set_temp_variable = { current = num_equipment@jet_fighter_equipment }
+	add_to_temp_variable = { current = num_deployed_planes_with_type@jet_fighter_equipment }
+	
+	check_variable = { current < 4000 }
+	
+	### TUNGSTEN COST
+	if = {
+		limit = {
+			OR = {
+				tag = GER
+				tag = ITA 
+				tag = JAP 
+				tag = ENG 
+				tag = SOV 
+			}
+		}
+		add_to_temp_array = { ai_tungsten = token:jet_fighter_equipment }
+		
+		if = { #trigger for the first time starting production
+			limit = {
+				NOT = { has_country_flag = ai_production/jet_fighter_equipment }
+			}
+			check_variable = { resource@tungsten > min_tungsten } #only produce a new equipment if we got rubber
+		}
+	}
+}
+
+ai_production/jet_mr_fighter_equipment = { #GER
+	NOT = { has_country_flag = ai_fighter_production_focus }
+
+	has_country_flag = ai_tech/jet_mr_fighter_equipment
+	
+	### CONDITIONS
+	num_of_military_factories > 60 
+	
+	### MAX VALUE 
+	set_temp_variable = { current = num_equipment@jet_mr_fighter_equipment }
+	add_to_temp_variable = { current = num_deployed_planes_with_type@jet_mr_fighter_equipment }
+	
+	check_variable = { current < 4000 }
+	
+	### TUNGSTEN COST
+	if = {
+		limit = {
+			OR = {
+				tag = GER
+				tag = JAP 
+				tag = USA
+				tag = ENG 
+			}
+		}
+		add_to_temp_array = { ai_tungsten = token:jet_mr_fighter_equipment }
+		
+		if = { #trigger for the first time starting production
+			limit = {
+				NOT = { has_country_flag = ai_production/jet_mr_fighter_equipment }
+			}
+			check_variable = { resource@tungsten > min_tungsten } #only produce a new equipment if we got rubber
+		}
+	}
+}
+
+ai_production/jet_strat_bomber_equipment = {
+	NOT = { has_country_flag = ai_fighter_production_focus }
+
+	has_country_flag = ai_tech/jet_strat_bomber_equipment
+	
+	### CONDITIONS
+	num_of_military_factories > 60 
+	
+	### MAX VALUE 
+	set_temp_variable = { current = num_equipment@jet_strat_bomber_equipment }
+	add_to_temp_variable = { current = num_deployed_planes_with_type@jet_strat_bomber_equipment }
+	
+	check_variable = { current < 4000 }
+	
+	### TUNGSTEN COST
+	if = {
+		limit = {
+			
+		}
+		add_to_temp_array = { ai_tungsten = token:jet_strat_bomber_equipment }
+		
+		if = { #trigger for the first time starting production
+			limit = {
+				NOT = { has_country_flag = ai_production/jet_strat_bomber_equipment }
+			}
+			check_variable = { resource@tungsten > min_tungsten } #only produce a new equipment if we got rubber
+		}
+	}
+}
+
+ai_production/jet_tac_bomber_equipment = {
+	NOT = { has_country_flag = ai_fighter_production_focus }
+
+	has_country_flag = ai_tech/jet_tac_bomber_equipment
+	
+	### CONDITIONS
+	num_of_military_factories > 60 
+	
+	### MAX VALUE 
+	set_temp_variable = { current = num_equipment@jet_tac_bomber_equipment }
+	add_to_temp_variable = { current = num_deployed_planes_with_type@jet_tac_bomber_equipment }
+	
+	check_variable = { current < 4000 }
+	
+	### TUNGSTEN COST
+	if = {
+		limit = {
+			tag = GER
+		}
+		add_to_temp_array = { ai_tungsten = token:jet_tac_bomber_equipment }
+		
+		if = { #trigger for the first time starting production
+			limit = {
+				NOT = { has_country_flag = ai_production/jet_tac_bomber_equipment }
+			}
+			check_variable = { resource@tungsten > min_tungsten } #only produce a new equipment if we got rubber
+		}
+	}
+}
+
+ai_production/light_bomber_equipment = { #GER
+	NOT = { has_country_flag = ai_fighter_production_focus }
+
+	has_country_flag = ai_tech/light_bomber_equipment
+	
+	### CONDITIONS
+	num_of_military_factories > 60 
+	
+	OR = {
+		ai_air_ignore_ratio = yes
+		check_variable = { ai_fighter_buffer_ratio > trigger }
+	}
+	
+	### MAX VALUE 
+	set_temp_variable = { current = num_equipment@light_bomber_equipment }
+	add_to_temp_variable = { current = num_deployed_planes_with_type@light_bomber_equipment }
+	
+	check_variable = { current < 3000 }
+	
+	### RUBBER COST
+	if = {
+		limit = {
+			tag = ITA 
+		}
+		add_to_temp_array = { ai_rubber = token:light_bomber_equipment }
+		
+		if = { #trigger for the first time starting production
+			limit = {
+				NOT = { has_country_flag = ai_production/light_bomber_equipment }
+			}
+			check_variable = { resource@rubber > min_rubber } #only produce a new equipment if we got rubber
+		}
+	}
+}
+
+ai_production/mr_fighter_equipment = { #GER ENG
+	NOT = { has_country_flag = ai_fighter_production_focus }
+	
+	has_country_flag = ai_tech/mr_fighter_equipment
+	
+	### CONDITIONS
+	OR = {
+		has_country_flag = ai_skip/mr_fighter_equipment
+		num_of_military_factories > 60 
+	}
+
+	check_variable = { ai_fighter_buffer_ratio > trigger }
+	
+	### MAX VALUE 
+	set_temp_variable = { current = num_equipment@mr_fighter_equipment }
+	add_to_temp_variable = { current = num_deployed_planes_with_type@mr_fighter_equipment }
+	
+	check_variable = { current < 4000 }
+	
+}
+
+ai_production/nav_bomber_equipment = { #GER ENG
+	NOT = { has_country_flag = ai_fighter_production_focus }
+
+	has_country_flag = ai_tech/nav_bomber_equipment
+	
+	### CONDITIONS
+	num_of_military_factories > 60 
+	
+	OR = {
+		ai_air_ignore_ratio = yes
+		check_variable = { ai_fighter_buffer_ratio > trigger }
+	}
+	
+	if = {
+		limit = {
+			tag = ENG 
+		}
+		OR = {
+			has_deployed_air_force_size = {
+				size > 200
+				type = tactical_bomber
+			}
+			has_deployed_air_force_size = {
+				size > 150
+				type = strategic_bomber
+			}
+		}
+	}
+	### MAX VALUE 
+	set_temp_variable = { current = num_equipment@nav_bomber_equipment }
+	add_to_temp_variable = { current = num_deployed_planes_with_type@nav_bomber_equipment }
+	
+	check_variable = { current < 2500 }
+	
+	### RUBBER COST
+	if = {
+		limit = {
+			OR = {
+				tag = GER 
+				tag = ENG
+				tag = ITA
+			}
+		}
+		add_to_temp_array = { ai_rubber = token:nav_bomber_equipment }
+		
+		if = { #trigger for the first time starting production
+			limit = {
+				NOT = { has_country_flag = ai_production/nav_bomber_equipment }
+			}
+			check_variable = { resource@rubber > min_rubber } #only produce a new equipment if we got rubber
+		}
+	}
+}
+
+ai_production/quad_engine_bomber_equipment = { #GER ENG
+	NOT = { has_country_flag = ai_fighter_production_focus }
+
+	has_country_flag = ai_tech/quad_engine_bomber_equipment
+	
+	### CONDITIONS
+	num_of_military_factories > 70 
+	
+	check_variable = { ai_fighter_buffer_ratio > trigger }
+	
+	### MAX VALUE 
+	set_temp_variable = { current = num_equipment@quad_engine_bomber_equipment }
+	add_to_temp_variable = { current = num_deployed_planes_with_type@quad_engine_bomber_equipment }
+	
+	check_variable = { current < 3000 }
+	
+	### RUBBER COST
+	if = {
+		limit = {
+			OR = {
+				tag = GER 
+				tag = ENG
+			}
+		}
+		add_to_temp_array = { ai_rubber = token:quad_engine_bomber_equipment }
+		
+		if = { #trigger for the first time starting production
+			limit = {
+				NOT = { has_country_flag = ai_production/quad_engine_bomber_equipment }
+			}
+			check_variable = { resource@rubber > min_rubber } #only produce a new equipment if we got rubber
+		}
+	}
+	
+}
+
+ai_production/tac_bomber_equipment = { #GER ENG
+	NOT = { has_country_flag = ai_fighter_production_focus }
+
+	has_country_flag = ai_tech/tac_bomber_equipment
+	
+	### CONDITIONS
+	OR = {
+		num_of_military_factories > 60 
+		has_country_flag = ai_skip/tac_bomber_equipment
+	}
+	OR = {
+		ai_air_ignore_ratio = yes
+		check_variable = { ai_fighter_buffer_ratio > trigger }
+	}
+	
+	### MAX VALUE 
+	set_temp_variable = { current = num_equipment@tac_bomber_equipment }
+	add_to_temp_variable = { current = num_deployed_planes_with_type@tac_bomber_equipment }
+	
+	check_variable = { current < 3000 }
+	
+	### RUBBER COST
+	if = {
+		limit = {
+			OR = {
+				tag = GER 
+				tag = ENG
+			}
+		}
+		add_to_temp_array = { ai_rubber = token:tac_bomber_equipment }
+		
+		if = { #trigger for the first time starting production
+			limit = {
+				NOT = { has_country_flag = ai_production/tac_bomber_equipment }
+			}
+			check_variable = { resource@rubber > min_rubber } #only produce a new equipment if we got rubber
+		}
+	}
+	
+	
+}
+
+ai_production/twin_cas_equipment = {
+	NOT = { has_country_flag = ai_fighter_production_focus }
+
+	has_country_flag = ai_tech/twin_cas_equipment
+	
+	### CONDITIONS
+	num_of_military_factories > 60
+	
+	check_variable = { ai_fighter_buffer_ratio > trigger }
+	
+	### MAX VALUE 
+	set_temp_variable = { current = num_equipment@twin_cas_equipment }
+	add_to_temp_variable = { current = num_deployed_planes_with_type@twin_cas_equipment }
+	
+	check_variable = { current < 3000 }
+	
+}
+
+ai_start_air_production = {
+	
+	if = {
+		limit = {
+			tag = CHI
+		}
+		NOT = { 
+			always = no
+			always = no
+			always = no
+			always = no
+		}
+		num_of_military_factories > 140
+		num_of_civilian_factories > 100
+	}
+	else_if = {
+		limit = {
+			tag = RAJ
+		}
+		check_variable = { mtth:ai_num_of_military_factories > 100 }
+	}
+	else_if = {
+		limit = {
+			OR = { tag = HOL tag = BEL }
+		}
+		date > 1939.6.1
+		OR = {
+			check_variable = { stock_ratio > 0.1 }
+			date > 1939.12.1
+		}
+	}
+	else = {
+		check_variable = { num_of_military_factories > 30 }
+		OR = {
+			check_variable = { mtth:ai_num_of_military_factories > 50 }
+			check_variable = { num_air_assembly > 0 }
+			check_variable = { stock_ratio > 0.175 }
+		}
+	}
+	
+	check_variable = { ai_division_limit_ratio > 0.5 }
+	
+	check_variable = { field_strength > 0.9 }
+}
+
+################ 来自 common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt ################
+ai_has_DIV_HQ = {
+	add_to_temp_array = { unit_techs = token:tech_Headquarters }
+	add_to_temp_array = { unit_techs_year = 1936 }
+	
+	# [ki] BICE 科技 tech_Headquarters 未移植
+	always = no
+	
+	remove_from_temp_array = { unit_techs = token:tech_Headquarters }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+ai_has_anti_tank_brigade = {
+	add_to_temp_array = { unit_techs = token:interwar_antitank }
+	add_to_temp_array = { unit_techs_year = 1936 }
+	
+	has_tech = interwar_antitank
+	
+	remove_from_temp_array = { unit_techs = token:interwar_antitank }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+ai_has_anti_tank_brigade_med = {
+	add_to_temp_array = { unit_techs = token:antitank2 }
+	add_to_temp_array = { unit_techs_year = 1940 }
+	
+	has_tech = antitank2
+	
+	remove_from_temp_array = { unit_techs = token:antitank2 }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+ai_has_artillery_brigade = {
+	add_to_temp_array = { unit_techs = token:gw_artillery }
+	add_to_temp_array = { unit_techs_year = 1936 }
+	
+	has_tech = gw_artillery
+	
+	remove_from_temp_array = { unit_techs = token:gw_artillery }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+ai_has_engineer = {
+	add_to_temp_array = { unit_techs = token:tech_engineers }
+	add_to_temp_array = { unit_techs_year = 1936 }
+	
+	has_tech = tech_engineers
+	
+	remove_from_temp_array = { unit_techs = token:tech_engineers }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+ai_has_mountain_artillery_brigade = {
+	add_to_temp_array = { unit_techs = token:gw_artillery }
+	add_to_temp_array = { unit_techs_year = 1936 }
+	
+	has_tech = gw_artillery
+	
+	remove_from_temp_array = { unit_techs = token:gw_artillery }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+ai_has_recon_cav = {
+	add_to_temp_array = { unit_techs = token:tech_recon }
+	add_to_temp_array = { unit_techs_year = 1936 }
+	
+	has_tech = tech_recon
+	
+	remove_from_temp_array = { unit_techs = token:tech_recon }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+ai_has_signal_company = {
+	add_to_temp_array = { unit_techs = token:tech_signal_company }
+	add_to_temp_array = { unit_techs_year = 1937 }
+	
+	has_tech = tech_signal_company
+	
+	remove_from_temp_array = { unit_techs = token:tech_signal_company }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+template_bypass = { 
+	# this trigger gets checked if ai_skip_template is 1, meaning the triggers for a template already get bypassed
+	# now it checks if it should bypass the templates themselves as well
+	
+	#log = "TEMPLATE BYPASS"
+	if = {
+		limit = {
+			check_variable = { ai_template_skip@var:current_role_token = 0 }
+		}
+		always = no #if the triggers dont get skipped for the current role, then dont load ANY template of this role
+	}
+	
+
+}
+
+################ 来自 common\scripted_triggers\dedicated_research_triggers.txt ################
+ui_research_bonus = {
+	OR = {
+		has_variable = research_best_speed_bonus@var:v
+		has_variable = research_best_aot_bonus@var:v
+	}
+
+	set_temp_variable = { bonus = 0 }
+	set_temp_variable = { aot = 0 }
+
+	if = {
+		limit = {
+			has_variable = research_best_speed_bonus@var:v
+		}
+		set_temp_variable = { bonus = research_bonus_amount@var:research_best_speed_bonus@var:v }
+		
+		set_temp_variable = { bf = 2 }
+	}
+
+	if = {
+		limit = {
+			has_variable = research_best_aot_bonus@var:v
+		}
+		set_temp_variable = { aot = research_bonus_aot@var:research_best_aot_bonus@var:v }
+		
+		if = {
+			limit = {
+				check_variable = { global.tech_date@var:v < global.year }
+				has_variable = research_best_speed_bonus@var:v
+			}
+			set_temp_variable = { bf = 2 }
+		}
+		else = {
+			set_temp_variable = { bf = 3 }
+		}
+	}
+	if = {
+		limit = {
+			has_variable = global.tech_unlocks@var:v^num
+		}
+		set_temp_variable = {
+			by = {
+				value = global.tech_y@var:v
+				add = -100
+			}
+		}
+	}
+	else = {
+		set_temp_variable = {
+			by = {
+				value = global.tech_y@var:v
+				add = -88
+			}
+		}
+	}
+	
+}
+
+ui_xp_research_bonus = {
+	if = {
+		limit = {
+			OR = {
+				has_variable = research_best_speed_bonus@var:v
+				has_variable = research_best_aot_bonus@var:v
+			}
+			NOT = { has_variable = ROOT.research_linked_slot@var:v }
+		}
+		
+		if = {
+			limit = {
+				has_variable = global.tech_unlocks@var:v^num
+			}
+			set_temp_variable = {
+				xy = {
+					value = global.tech_y@var:v
+					add = -123
+				}
+			}
+		}
+		else = {
+			set_temp_variable = {
+				xy = {
+					value = global.tech_y@var:v
+					add = -111
+				}
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_variable = global.tech_unlocks@var:v^num
+			}
+			set_temp_variable = {
+				xy = {
+					value = global.tech_y@var:v
+					add = -103
+				}
+			}
+		}
+		else = {
+			set_temp_variable = {
+				xy = {
+					value = global.tech_y@var:v
+					add = -91
+				}
+			}
+		}
+	}
+				
+}
+
+################ 来自 common\scripted_triggers\diplomacy_scripted_triggers.txt ################
+can_propose_favour = { #ROOT = proposer; THIS = target
+	if = {
+		limit = {
+			OR = { tag = USA ROOT = { tag = USA } }
+			OR = {
+				check_variable = { favour_v = token:diplo_law_bonus }
+				check_variable = { favour_v = token:diplo_production_bonus }
+				check_variable = { favour_v = token:diplo_naval_bonus }
+			}
+		}
+		USA = { always = no }
+	}
+	if = {
+		limit = {
+			tag = SOV 
+		}
+        custom_trigger_tooltip = {
+			tooltip = stalin_the_jerk_tt
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			ROOT = { tag = SOV }
+		}
+		if = {
+			limit = {
+				OR = {
+					check_variable = { favour_v = token:diplo_law_bonus }
+				}
+			}
+			OR = {
+                THIS = { is_ally_with = SOV }
+                AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = mex_reciever_tt
+                        tag = MEX 
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = spain_reciever_tt
+                        tag = SPR 
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}				
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					check_variable = { favour_v = token:diplo_research_bonus }
+					check_variable = { favour_v = token:diplo_intelligence_bonus }
+				}
+			}
+			OR = {
+				THIS = { is_ally_with = SOV }
+                AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = mex_reciever_tt
+                        tag = MEX 
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = spain_reciever_tt
+                        tag = SPR 
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}	
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = china_reciever_tt
+						OR = { 
+							tag = CHI 
+							tag = PRC
+						}
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = allied_reciever_tt
+						OR = { 
+							tag = ENG
+							THIS = { is_ally_with = ENG }
+						}
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}	
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = german_reciever_tt
+						tag = GER
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}				
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					check_variable = { favour_v = token:diplo_command_bonus }
+					check_variable = { favour_v = token:diplo_trade_bonus }
+				}
+			}
+			OR = {
+				THIS = { is_ally_with = SOV }
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = spain_reciever_tt
+                        tag = SPR 
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}	
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = china_reciever_tt
+						OR = { 
+							tag = CHI 
+							tag = PRC
+						}
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = german_reciever_tt
+						tag = GER
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}				
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { favour_v = token:diplo_resource_bonus }
+			}
+			OR = {
+				THIS = { is_ally_with = SOV }
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = spain_reciever_tt
+                        tag = SPR 
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}	
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = china_reciever_tt
+						OR = { 
+							tag = CHI 
+							tag = PRC
+						}
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = german_reciever_tt
+						tag = GER
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}				
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { favour_v = token:diplo_license_bonus }
+			}
+			OR = {
+				THIS = { is_ally_with = SOV }
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = spain_reciever_tt
+                        tag = SPR 
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = china_reciever_tt
+						OR = { 
+							tag = CHI 
+							tag = PRC
+						}
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = german_reciever_tt
+						tag = GER
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}	
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = allied_reciever_tt
+						OR = { 
+							tag = ENG
+							THIS = { is_ally_with = ENG }
+						}
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}			
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					check_variable = { favour_v = token:diplo_naval_bonus }
+					check_variable = { favour_v = token:diplo_production_bonus }
+				}
+			}
+			OR = {
+				THIS = { is_ally_with = SOV }
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = spain_reciever_tt
+                        tag = SPR 
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}	
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = china_reciever_tt
+						OR = { 
+							tag = CHI 
+							tag = PRC
+						}
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = german_reciever_tt
+						tag = GER
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}	
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = allied_reciever_tt
+						OR = { 
+							tag = ENG
+							THIS = { is_ally_with = ENG }
+						}
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}	
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { favour_v = token:diplo_experience_bonus }
+
+			}
+			OR = {
+				THIS = { is_ally_with = SOV }
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = spain_reciever_tt
+                        tag = SPR 
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}	
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = china_reciever_tt
+						OR = { 
+							tag = CHI 
+							tag = PRC
+						}
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = german_reciever_tt
+						tag = GER
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}	
+				AND = {
+                    custom_trigger_tooltip = {
+                        tooltip = allied_reciever_tt
+						OR = { 
+							tag = ENG
+							THIS = { is_ally_with = ENG }
+						}
+                    }
+				always = no  # [ki] SOV 在 KR 不存在
+				}	
+			}
+		}
+	}
+	
+	hidden_trigger = {
+		NOT = { has_war_with = ROOT }
+	}
+}
+
+can_send_favour_request = {
+
+	set_temp_variable = { favour_opinion_required = constant:improve_relation.favour_intervall }
+	if = {
+		limit = {
+			check_variable = { num_favour@ROOT > 0 }
+			set_temp_variable = { num_active_favour = num_favour@ROOT }
+		}
+		#set_temp_variable = { per_pact_cost = constant:improve_relation.favour_intervall_stack }
+		#set_temp_variable = { factor = ROOT.modifier@pact_ramp_cost_factor }
+		#add_to_temp_variable = { factor = ROOT.favour_ramp_cost@THIS }
+		#add_to_temp_variable = { factor = 1 }
+		#multiply_temp_variable = { per_pact_cost = factor }
+		
+		set_temp_variable = {
+			per_pact_cost = {
+				value = constant:improve_relation.favour_intervall_stack
+				multiply = {
+					value = ROOT.modifier@pact_ramp_cost_factor
+					add = ROOT.favour_ramp_cost@THIS
+					add = 1
+				}
+			}
+		}
+		
+		multiply_temp_variable = { num_active_favour = per_pact_cost }
+		add_to_temp_variable = { favour_opinion_required = num_active_favour }
+	}
+	#set_temp_variable = { factor = modifier@pact_cost_factor }
+	#add_to_temp_variable = { factor = ROOT.favour_cost@THIS }
+	#add_to_temp_variable = { factor = 1 }
+	
+	multiply_temp_variable = {
+		favour_opinion_required = {
+			value = modifier@pact_cost_factor
+			add = ROOT.favour_cost@THIS
+			add = 1
+		}
+	}
+	
+	check_variable = { 
+		var = ROOT.relation@THIS
+		value = favour_opinion_required
+		compare = greater_than_or_equals
+	}
+	
+}
+
+cancel_favour = {
+	var:THIS = {
+		OR = {
+			custom_trigger_tooltip = {
+				tooltip = FAVOUR_OPINION_CANCEL
+				has_opinion = {
+					target = ROOT
+					value < 1
+				}
+			}
+			has_war_with = ROOT
+			has_capitulated = yes
+			exists = no
+		}
+	}
+}
+
+diplomacy_favour_ai_acceptance = {
+	add_to_temp_variable = { has_done_ai_score = 1 } 	
+	
+	set_temp_variable = { positive = 0 }
+	set_temp_variable = { negative = 30 }
+
+	if = {
+		limit = {
+			check_variable = { base_reluctance = 0 }
+		}
+			
+		set_temp_variable = { base_reluctance = 30 }
+
+		set_temp_variable = {
+			opinion_of_us = {
+				value = THIS.opinion@ROOT
+				add = ROOT.relation@THIS
+				add = 100
+			}
+		}
+		
+		set_temp_variable = {
+			opinion = {
+				value = THIS.opinion@ROOT
+				multiply = 0.5
+				round = yes
+			}
+		}
+		
+		if = {
+			limit = {
+				is_in_faction_with = ROOT
+			}
+			add_to_temp_variable = { positive = 10 }
+		}
+		if = {
+			limit = {
+				is_subject_of = ROOT
+			}
+			add_to_temp_variable = { positive = 100 }
+		}
+	}
+
+	if = {
+		limit = {
+			has_variable = favour@var:favour_v
+		}
+		
+		if = {
+			limit = {
+				NOT = { check_variable = { favour@var:favour_v = ROOT } }
+			}
+			add_to_temp_variable = { negative = 25 }
+		}
+		
+		if = {
+			limit = {
+				NOT = { check_variable = { favour@var:favour_v = ROOT } }
+				
+				set_temp_variable = { opinion_of_them = THIS.opinion@var:favour@var:favour_v } 
+				var:favour@var:favour_v = { 
+					add_to_temp_variable = {
+						opinion_of_them = {
+							value = THIS.relation@PREV
+							add = 100
+						}
+					}
+				}
+				check_variable = { opinion_of_us > opinion_of_them }
+			}
+			set_temp_variable = {
+				favour_prefer = {
+					value = opinion_of_us
+					subtract = opinion_of_them
+					multiply = 0.2
+				}
+			}
+			add_to_temp_variable = { positive = favour_prefer }
+		}
+	}
+	else = {
+		set_temp_variable = { favour_prefer = 0 }
+	}
+	
+	if = {
+		limit = {
+			check_variable = { opinion > 0 }
+		}
+		add_to_temp_variable = { positive = opinion }
+	}
+	else = {
+		subtract_from_temp_variable = { negative = opinion }
+	}
+}
+
+diplomacy_overlay_entry_enabled = {
+
+	if = {
+		limit = {
+			check_variable = { v = token:justify_war_goal }
+		}
+		ui_can_justify_war_goal = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = { v = token:send_volunteers }
+		}
+		ui_can_send_volunteers = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = { v = token:negotiate_licenses }
+		}
+		ui_can_negotiate_licenses = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = { v = token:send_attache }
+		}
+		ui_can_send_attache = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = { v = token:improve_relations }
+		}
+		hidden_trigger = {
+			NOT = {
+				ROOT = { has_country_flag = has_cancel_improve_relation@PREV }
+			}
+			NOT = {
+				ROOT = { has_country_flag = { flag = improved_relation@PREV value = 1 days < 30 } }
+			}
+		}
+	}
+	
+}
+
+diplomacy_overlay_entry_trigger = {
+	OR = {
+		check_variable = { v = token:justify_war_goal }
+		check_variable = { v = token:send_volunteers }
+		check_variable = { v = token:negotiate_licenses }
+		check_variable = { v = token:improve_relations }
+		check_variable = { v = token:send_attache }
+		check_variable = { v = token:improve_relations }
+	}
+	if = {
+		limit = {
+			check_variable = { v = token:justify_war_goal }
+		}
+		NOT = { ui_can_justify_war_goal = yes }
+	}
+	else_if = {
+		limit = {
+			check_variable = { v = token:send_volunteers }
+		}
+		NOT = { ui_can_send_volunteers = yes }
+	}
+	else_if = {
+		limit = {
+			check_variable = { v = token:negotiate_licenses }
+		}
+		NOT = { ui_can_negotiate_licenses = yes }
+	}
+	else_if = {
+		limit = {
+			check_variable = { v = token:send_attache }
+		}
+		NOT = { ui_can_send_attache = yes }
+	}
+}
+
+diplomacy_overlay_entry_visible = {
+	OR = {
+		check_variable = { v = token:justify_war_goal }
+		check_variable = { v = token:send_volunteers }
+		check_variable = { v = token:improve_relations }
+		check_variable = { v = token:send_attache }
+		check_variable = { v = token:negotiate_licenses }
+		check_variable = { v = token:adjust_ai_defense }
+		check_variable = { v = token:adjust_ai_production }
+	}
+	
+	if = {
+		limit = {
+			check_variable = { v = token:justify_war_goal }
+		}
+		NOT = { ui_can_justify_war_goal = yes }
+	}
+	else_if = {
+		limit = {
+			check_variable = { v = token:send_volunteers }
+		}
+		NOT = { ui_can_send_volunteers = yes }
+	}
+	else_if = {
+		limit = {
+			check_variable = { v = token:negotiate_licenses }
+		}
+		NOT = { ui_can_negotiate_licenses = yes }
+	}
+	else_if = {
+		limit = {
+			check_variable = { v = token:send_attache }
+		}
+		NOT = { ui_can_send_attache = yes }
+	}
+	else_if = {
+		limit = {
+			check_variable = { v = token:improve_relations }
+		}
+		ROOT = { has_country_flag = improved_relation@PREV }
+	}
+}
+
+display_relation_modifiers = {
+	ROOT = {
+		
+		if = {
+			limit = {
+				has_relation_modifier = {
+					target = PREV
+					modifier = close_cooperation
+				}
+			}
+			add_to_temp_array = { relation_modifiers = token:close_cooperation }
+		}
+		if = {
+			limit = {
+				has_relation_modifier = {
+					target = PREV
+					modifier = ROM_foreign_built_army
+				}
+			}
+			add_to_temp_array = { relation_modifiers = token:ROM_foreign_built_army }
+		}
+		if = {
+			limit = {
+				has_relation_modifier = {
+					target = PREV
+					modifier = ROM_license_german_equipment
+				}
+			}
+			add_to_temp_array = { relation_modifiers = token:ROM_license_german_equipment }
+		}
+		if = {
+			limit = {
+				has_relation_modifier = {
+					target = PREV
+					modifier = ROM_foreign_motor_company
+				}
+			}
+			add_to_temp_array = { relation_modifiers = token:ROM_foreign_motor_company }
+		}
+		if = {
+			limit = {
+				has_relation_modifier = {
+					target = PREV
+					modifier = YUG_western_license
+				}
+			}
+			add_to_temp_array = { relation_modifiers = token:YUG_western_license }
+		}
+		if = {
+			limit = {
+				has_relation_modifier = {
+					target = PREV
+					modifier = free_license
+				}
+			}
+			add_to_temp_array = { relation_modifiers = token:free_license }
+		}
+		if = {
+			limit = {
+				has_relation_modifier = {
+					target = PREV
+					modifier = license_air_equipment
+				}
+			}
+			add_to_temp_array = { relation_modifiers = token:license_air_equipment }
+		}
+		
+		if = {
+			limit = {
+				has_relation_modifier = {
+					target = PREV
+					modifier = SOV_subdue_white_bear
+				}
+			}
+			add_to_temp_array = { relation_modifiers = token:SOV_subdue_white_bear }
+		}
+		if = {
+			limit = {
+				has_relation_modifier = {
+					target = PREV
+					modifier = SOV_subdue_lynx
+				}
+			}
+			add_to_temp_array = { relation_modifiers = token:SOV_subdue_lynx }
+		}
+		if = {
+			limit = {
+				has_relation_modifier = {
+					target = PREV
+					modifier = SOV_red_eagle
+				}
+			}
+			add_to_temp_array = { relation_modifiers = token:SOV_red_eagle }
+		}
+		if = {
+			limit = {
+				has_relation_modifier = {
+					target = PREV
+					modifier = SOV_red_wolf
+				}
+			}
+			add_to_temp_array = { relation_modifiers = token:SOV_red_wolf }
+		}
+		if = {
+			limit = {
+				has_relation_modifier = {
+					target = PREV
+					modifier = SOV_subdue_lion
+				}
+			}
+			add_to_temp_array = { relation_modifiers = token:SOV_subdue_lion }
+		}
+		if = {
+			limit = {
+				has_relation_modifier = {
+					target = PREV
+					modifier = SOV_subdue_turul
+				}
+			}
+			add_to_temp_array = { relation_modifiers = token:SOV_subdue_turul }
+		}
+		if = {
+			limit = {
+				has_relation_modifier = {
+					target = PREV
+					modifier = VIC_anti_bolshevist_volunteers
+				}
+			}
+			add_to_temp_array = { relation_modifiers = token:VIC_anti_bolshevist_volunteers }
+		}
+		if = {
+			limit = {
+				has_relation_modifier = {
+					target = PREV
+					modifier = VIC_anti_bolshevist_volunteers_GER
+				}
+			}
+			add_to_temp_array = { relation_modifiers = token:VIC_anti_bolshevist_volunteers_GER }
+		}
+		if = {
+			limit = {
+				has_relation_modifier = {
+					target = PREV
+					modifier = BUL_volunter_corp
+				}
+			}
+			add_to_temp_array = { relation_modifiers = token:BUL_volunter_corp }
+		}
+	
+		#all_of = {
+		#	array = active_favour@PREV
+		#	
+		#	add_to_temp_array = { relation_modifiers = v }
+		#}
+	}
+	
+}
+
+generate_diplomacy_overlay = {
+	if = {
+		limit = {
+			NOT = { is_ally_with = ROOT }
+			NOT = { has_war_with = ROOT }
+		}
+		add_to_temp_array = { diplo = token:declare_war }
+	}
+	if = {
+		limit = {
+			NOT = { has_war_with = ROOT }
+			NOT = { is_in_faction_with = ROOT }
+		}
+		add_to_temp_array = { diplo = token:justify_war_goal }
+	}
+	if = {
+		limit = {
+			has_war_with = ROOT
+		}
+		add_to_temp_array = { diplo = token:conditional_surrender }
+	}
+	add_to_temp_array = { diplo = token:guarantee_independence }
+	if = {
+		limit = {
+			ROOT = { 
+				has_war = yes 
+				is_ally_with = PREV
+			}
+		}
+		add_to_temp_array = { diplo = token:call_to_war }
+	}
+	if = {
+		limit = {
+			has_war = yes
+			is_ally_with = ROOT
+		}
+		add_to_temp_array = { diplo = token:join_wars }
+	}
+	if = {
+		limit = {
+			NOT = { is_ally_with = ROOT }
+		}
+		add_to_temp_array = { diplo = token:ask_for_military_access }
+		add_to_temp_array = { diplo = token:offer_military_access }
+		if = {
+			limit = {
+				NOT = { gives_military_access_to = ROOT }
+			}
+			add_to_temp_array = { diplo = token:ask_for_docking_rights }
+		}
+		if = {
+			limit = {
+				NOT = { has_military_access_to = ROOT }
+			}
+			add_to_temp_array = { diplo = token:offer_docking_rights }
+		}
+	}
+	if = {
+		limit = {
+			has_dlc = "No Compromise, No Surrender"
+			NOT = { is_ally_with = ROOT }
+		}
+		add_to_temp_array = { diplo = token:ask_air_access }
+		add_to_temp_array = { diplo = token:offer_air_access }
+	}
+	if = {
+		limit = {
+			has_war = yes
+			OR = {
+				ROOT = { is_subject = yes }
+				AND = {
+					ROOT = { is_in_faction = no }
+					FROM = { is_in_faction = no }
+				}
+			}
+			#is_in_faction = no
+			#ROOT = { is_in_faction = no }
+			NOT = { has_war_with = ROOT }
+			NOT = { is_in_array = { diplo = token:join_wars } }
+		}
+		add_to_temp_array = { diplo = token:join_wars }
+	}
+	add_to_temp_array = { diplo = token:improve_relations }
+	add_to_temp_array = { diplo = token:send_attache }
+	if = {
+		limit = {
+			NOT = { is_in_faction_with = ROOT }
+		}
+		add_to_temp_array = { diplo = token:non_agression_pact }
+	}
+	
+	if = {
+		limit = {
+			ROOT = {
+				is_in_faction_with = PREV
+				is_faction_leader = no
+			}
+		}
+		add_to_temp_array = { diplo = token:leave_faction }
+		
+		if = {
+			limit = {
+				is_faction_leader = yes
+			}
+			add_to_temp_array = { diplo = token:take_over_faction }
+		}
+	}
+	if = {
+		limit = {
+			FROM = { is_spymaster = yes }
+			is_in_faction_with = ROOT
+		}
+		add_to_temp_array = { diplo = token:take_over_spymaster }
+	}
+	if = {
+		limit = {
+			ROOT = { is_faction_leader = yes }
+			NOT = { ROOT = { has_war_with = PREV } }
+			NOT = { 
+				ROOT = {
+					any_allied_country = {
+						has_war_with = PREV.PREV 
+					}
+				}
+			}
+		}
+		add_to_temp_array = { diplo = token:invite_to_faction }
+		if = {
+			limit = {
+				ROOT = { is_in_faction_with = PREV }
+			}
+			add_to_temp_array = { diplo = token:kick_from_faction }
+		}
+	}
+	if = {
+		limit = {
+			ROOT = {
+				OR = {
+					is_in_faction = no
+					AND = {
+						tag = USA
+						is_faction_leader = yes
+					}
+				}
+			}
+			FROM = { is_in_faction = yes }
+			NOT = { has_war_with = ROOT }
+			NOT = { 
+				any_allied_country = {
+					has_war_with = ROOT
+				}
+			}
+		}
+		add_to_temp_array = { diplo = token:join_faction }
+	}
+	#if = {
+	#	limit = {
+			#ROOT = {
+			#	is_in_faction = no
+			#}
+			#FROM = { is_in_faction = no }
+			#NOT = { ROOT = { has_war_with = PREV } }
+	#	}
+	#	add_to_temp_array = { diplo = token:create_faction }
+	#}
+	
+	if = {
+		limit = {
+			NOT = { has_war_with = ROOT }
+		}
+		add_to_temp_array = { diplo = token:negotiate_licenses }
+	}
+	if = {
+		limit = {
+			ROOT = { 
+				meta_trigger = {
+					text = {
+						is_licensing_any_to = [X]
+					}
+					X = "[Prev.GetTag]"
+				}
+			}
+		}
+		add_to_temp_array = { diplo = token:cancel_licenses }
+	}
+	add_to_temp_array = { diplo = token:start_lend_lease }
+	add_to_temp_array = { diplo = token:request_lend_lease }
+	if = {
+		limit = {
+			has_dlc = "By Blood Alone"
+		}
+		add_to_temp_array = { diplo = token:issue_trade_embargo }
+	}
+	add_to_temp_array = { diplo = token:send_volunteers }
+	add_to_temp_array = { diplo = token:recall_volunteers }
+	add_to_temp_array = { diplo = token:expeditionary_forces }
+	add_to_temp_array = { diplo = token:return_expeditions }
+	if = {
+		limit = {
+			is_subject_of = ROOT
+		}
+		add_to_temp_array = { diplo = token:request_forces }
+	}
+	if = {
+		limit = {
+			is_ally_with = ROOT
+		}
+		add_to_temp_array = { diplo = token:ask_for_state }
+		add_to_temp_array = { diplo = token:give_away_state }
+	}
+	if = {
+		limit = {
+			is_subject_of = ROOT
+		}
+		add_to_temp_array = { diplo = token:reduce_autonomy }
+	}
+	if = {
+		limit = {
+			ROOT = { is_subject_of = PREV }
+		}
+		add_to_temp_array = { diplo = token:increase_autonomy }
+	}
+
+	if = {
+		limit = {
+			has_global_flag = no_LAR
+		}
+		add_to_temp_array = { diplo = token:boost_popularity }
+		add_to_temp_array = { diplo = token:stage_coup }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_dlc = "No Compromise, No Surrender" }
+			#check_variable = { ROOT.occupied_countries^num > 0 }
+		}
+		add_to_temp_array = { diplo = token:request_garrison_support }
+		add_to_temp_array = { diplo = token:return_garrison_support }
+	}
+	if = {
+		limit = {
+			NOT = { has_war_with = ROOT }
+			NOT = { is_ally_with = ROOT }
+		}
+		add_to_temp_array = { diplo = token:negotiate_market_access }
+	}
+	if = {
+		limit = {
+			has_dlc = "No Compromise, No Surrender"
+		}
+		add_to_temp_array = { diplo = token:naval_blockade }
+	}
+	if = {
+		limit = {
+			is_ai = yes
+		}
+		add_to_temp_array = { diplo = token:adjust_ai_defense }
+		add_to_temp_array = { diplo = token:adjust_ai_production }
+	}
+}
+
+ui_can_justify_war_goal = {
+	if = {
+		limit = {
+			check_variable = { global.setting_status@diplomacy_justify_war = token:diplomacy_justify_war_focus }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_WARGOALS_BLOCKED_TT
+			always = no
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { global.setting_status@diplomacy_justify_war = token:diplomacy_justify_war_free }
+		}
+		always = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = { global.setting_status@diplomacy_justify_war = token:diplomacy_justify_war_limited }
+		}
+		always = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = { global.setting_status@diplomacy_justify_war = token:diplomacy_justify_war_25 }
+		}
+		threat>0.24
+	}
+	else_if = {
+		limit = {
+			check_variable = { global.setting_status@diplomacy_justify_war = token:diplomacy_justify_war_50 }
+		}
+		threat>0.49
+	}
+	else_if = {
+		limit = {
+			check_variable = { global.setting_status@diplomacy_justify_war = token:diplomacy_justify_war_75 }
+		}
+		threat>0.74
+	}
+	else_if = {
+		limit = {
+			check_variable = { global.setting_status@diplomacy_justify_war = token:diplomacy_justify_war_100 }
+		}
+		threat>0.99
+	}
+	else_if = {
+		limit = {
+			check_variable = { global.setting_status@diplomacy_justify_war = token:diplomacy_justify_war_focus_38 }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_WARGOALS_FOCUSES_ONLY_38_DESC
+			date > 1938.1.1
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { global.setting_status@diplomacy_justify_war = token:diplomacy_justify_war_focus_39 }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_WARGOALS_FOCUSES_ONLY_39_DESC
+			date > 1939.1.1
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { global.setting_status@diplomacy_justify_war = token:diplomacy_justify_war_focus_40 }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_WARGOALS_FOCUSES_ONLY_40_DESC
+			date > 1940.1.1
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { global.setting_status@diplomacy_justify_war = token:diplomacy_justify_war_focus_41 }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_WARGOALS_FOCUSES_ONLY_41_DESC
+			date > 1941.1.1
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { global.setting_status@diplomacy_justify_war = token:diplomacy_justify_war_focus_42 }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_WARGOALS_FOCUSES_ONLY_42_DESC
+			date > 1942.1.1
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { global.setting_status@diplomacy_justify_war = token:diplomacy_justify_war_focus_43 }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_WARGOALS_FOCUSES_ONLY_43_DESC
+			date > 1943.1.1
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { global.setting_status@diplomacy_justify_war = token:diplomacy_justify_war_focus_44 }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_WARGOALS_FOCUSES_ONLY_44_DESC
+			date > 1944.1.1
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { global.setting_status@diplomacy_justify_war = token:diplomacy_justify_war_focus_45 }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_WARGOALS_FOCUSES_ONLY_45_DESC
+			date > 1945.1.1
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { global.setting_status@diplomacy_justify_war = token:diplomacy_justify_war_focus_46 }
+		}
+		custom_trigger_tooltip = {
+			tooltip = RULE_ALLOW_WARGOALS_FOCUSES_ONLY_46_DESC
+			date > 1946.1.1
+		}
+	}
+}
+
+ui_can_negotiate_licenses = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = allowlicenserequest }
+		}
+		OR = { 
+			FROM = { 
+				has_opinion = { 
+					target = ROOT
+					value > 49 
+				} 
+			}
+			has_war_together_with = ROOT 
+		}
+	}
+}
+
+ui_can_send_attache = {
+	if = {
+		limit = {
+			check_variable = { Root.no_attache@FROM = 1 }
+		}
+		custom_trigger_tooltip = {
+			tooltip = "Attache has recovered from his injuries"
+			
+			check_variable = { Root.no_attache@FROM = 0 }
+		}
+	}
+}
+
+ui_can_send_volunteers = {
+
+	if = {
+		limit = { #Operation Zet, allow SOV to support CHI
+			ROOT = { tag = SOV }
+			FROM = { tag = CHI NOT = { is_ally_with = JAP } }
+		}
+		set_temp_variable = { bypass_ideology_trigger = 1 }
+		ROOT = { 
+			OR = {
+				always = no 
+				has_country_flag = CHI_soviet_volunteer_group
+			}
+		}
+	}
+	
+	if = {
+		limit = { #Support Mao focus
+			ROOT = { tag = SOV }
+			FROM = { tag = PRC NOT = { is_ally_with = JAP } }
+		}
+		set_temp_variable = { bypass_ideology_trigger = 1 }
+		ROOT = { always = no }
+	}
+	
+	if = { #Flying Tigers; allow USA to support CHI
+		limit = {
+			ROOT = { tag = USA }
+			FROM = { tag = CHI NOT = { is_ally_with = JAP } }
+		}
+		set_temp_variable = { bypass_ideology_trigger = 1 }
+		FROM = { always = no }
+	}
+	
+	if = {
+		limit = {
+			ROOT = { tag = GER }
+			FROM = { tag = CHI NOT = { is_ally_with = JAP } }
+		}
+		set_temp_variable = { bypass_ideology_trigger = 1 }
+		ROOT = { always = no }
+	}
+	
+	if = {
+		limit = {
+			ROOT = { tag = GER }
+			FROM = { OR = { tag = JAP is_subject_of = JAP } }
+		}
+		set_temp_variable = { bypass_ideology_trigger = 1 }
+		ROOT = { always = no }
+	}
+	
+	if = {
+		limit = {
+			ROOT = { tag = JAP }
+			FROM = { tag = SIA has_war_with = FRI }
+		}
+		NOT = { SIA = { has_war_with = FRI } }
+	}
+	
+	if = {
+		limit = {
+			ROOT = { has_country_flag = bypass_volunteer_ideology@PREV }
+		}
+		set_temp_variable = { bypass_ideology_trigger = 1 }
+	}
+	
+	if = {
+		limit = {
+			FROM = { is_subject = yes }
+		}
+		FROM = { is_subject = no }
+	}
+	
+	if = {
+		limit = {
+			check_variable = { bypass_ideology_trigger = 0 }
+		}
+		ROOT = { has_same_government_as_PREV = yes }
+	}
+	
+	### Only allow volunteers to chinese faction leader
+	
+	if = {
+		limit = {
+			FROM = { always = no }
+		}
+		FROM = { NOT = { always = no } }
+	}
+}
+
+################ 来自 common\scripted_triggers\intel_agency_scripted_triggers.txt ################
+ai_agency_upgrade_type_score = {
+	# ai_type: army air navy civilian security operation operative cryptology
+	
+	set_temp_variable = { t = army_strength }
+	multiply_temp_variable = { t = 0.005 }
+	clamp_temp_variable = { var = t max = 1 }
+	add_to_temp_variable = { ai_type_weight@army = t }
+	
+	set_temp_variable = { t = air_strength }
+	multiply_temp_variable = { t = 0.001 }
+	clamp_temp_variable = { var = t max = 1 }
+	add_to_temp_variable = { ai_type_weight@air = t }
+	
+	set_temp_variable = { t = navy_strength }
+	multiply_temp_variable = { t = 0.03 }
+	clamp_temp_variable = { var = t max = 1 }
+	add_to_temp_variable = { ai_type_weight@navy = t }
+	
+	set_temp_variable = { t = num_of_factories }
+	multiply_temp_variable = { t = 0.005 }
+	clamp_temp_variable = { var = t max = 1 }
+	add_to_temp_variable = { ai_type_weight@civilian = t }
+
+	set_temp_variable = { t = modifier@operative_slot }
+	multiply_temp_variable = { t = 0.2 }
+	clamp_temp_variable = { var = t max = 1 }
+	add_to_temp_variable = { ai_type_weight@operation = t }
+	add_to_temp_variable = { ai_type_weight@operative = t }
+
+	if = {
+		limit = {		
+			all_of_scopes = {
+				array = global.agency_countries
+				
+				if = {
+					limit = {
+						OR = {
+							is_running_operation = {
+								target = PREV
+							}
+							#any_operative_leader = {
+							#	check_variable = { operation_country = PREV.PREV }
+							#}
+						}
+					}
+					add_to_temp_variable = { ai_type_weight@security = 1 }
+				}
+			}
+		}
+	}
+	
+}
+
+ui_agency_position = {
+
+	set_temp_variable = { x0 = 0 }
+	set_temp_variable = { x1 = 100 }
+	set_temp_variable = { x2 = 200 }
+	set_temp_variable = { x3 = 300 }
+	set_temp_variable = { x4 = 400 }
+	set_temp_variable = { x5 = 500 }
+	set_temp_variable = { x6 = 600 }
+	set_temp_variable = { x7 = 700 }
+	set_temp_variable = { x8 = 800 }
+	set_temp_variable = { x9 = 900 }
+	set_temp_variable = { x10 = 1000 }
+	set_temp_variable = { x11 = 1100 }
+	set_temp_variable = { x12 = 1200 }
+	set_temp_variable = { x13 = 1300 }
+	set_temp_variable = { x14 = 1400 }
+	set_temp_variable = { x15 = 1500 }
+	set_temp_variable = { x16 = 1600 }
+	set_temp_variable = { x17 = 1700 }
+	set_temp_variable = { x18 = 1800 }
+	set_temp_variable = { x19 = 1900 }
+	set_temp_variable = { x20 = 2000 }
+	set_temp_variable = { x21 = 2100 }
+	set_temp_variable = { x22 = 2200 }
+	
+	set_temp_variable = { y0 = 0 }
+	set_temp_variable = { y1 = 100 }
+	set_temp_variable = { y2 = 200 }
+	set_temp_variable = { y3 = 300 }
+	set_temp_variable = { y4 = 400 }
+	set_temp_variable = { y5 = 500 }
+	set_temp_variable = { y6 = 600 }
+	set_temp_variable = { y7 = 700 }
+	set_temp_variable = { y8 = 800 }
+	set_temp_variable = { y9 = 900 }
+	set_temp_variable = { y10 = 1000 }
+	set_temp_variable = { y11 = 1100 }
+	set_temp_variable = { y12 = 1200 }
+	set_temp_variable = { y13 = 1300 }
+	set_temp_variable = { y14 = 1400 }
+	set_temp_variable = { y15 = 1500 }
+	set_temp_variable = { y16 = 1600 }
+	set_temp_variable = { y17 = 1700 }
+	set_temp_variable = { y18 = 1800 }
+	set_temp_variable = { y19 = 1900 }
+	set_temp_variable = { y20 = 2000 }
+	set_temp_variable = { y21 = 2100 }
+	set_temp_variable = { y22 = 2200 }
+				
+}
+
+ui_agency_position_adjust = {
+
+	set_temp_variable = { continuous_glow_x = upgrade_x }
+	add_to_temp_variable = { continuous_glow_x = 13 }
+	set_temp_variable = { continuous_glow_y = upgrade_y }
+	add_to_temp_variable = { continuous_glow_y = -58 }
+	if = {
+		limit = {
+			check_variable = { is_major_upgrade = 0 }
+		}
+		add_to_temp_variable = { continuous_glow_y = 22 }
+	}
+	
+	set_temp_variable = { upgrade_icon_frame_x = upgrade_x }
+	add_to_temp_variable = { upgrade_icon_frame_x = 13 }
+	set_temp_variable = { upgrade_icon_frame_y = upgrade_y }
+	add_to_temp_variable = { upgrade_icon_frame_y = -46 }
+	
+	set_temp_variable = { upgrade_icon_x = upgrade_x }
+	add_to_temp_variable = { upgrade_icon_x = 48 }
+	set_temp_variable = { upgrade_icon_y = upgrade_y }
+	add_to_temp_variable = { upgrade_icon_y = -42 }
+	
+	set_temp_variable = { cancel_upgrade_x = upgrade_x }
+	add_to_temp_variable = { cancel_upgrade_x = 147 }
+	set_temp_variable = { cancel_upgrade_y = upgrade_y }
+	add_to_temp_variable = { cancel_upgrade_y = 15 }
+	
+	set_temp_variable = { upgrade_name_x = upgrade_x }
+	add_to_temp_variable = { upgrade_name_x = 11 }
+	set_temp_variable = { upgrade_name_y = upgrade_y }
+	add_to_temp_variable = { upgrade_name_y = 11 }
+	
+	set_temp_variable = { upgrade_level_x = upgrade_x }
+	add_to_temp_variable = { upgrade_level_x = 57 }
+	set_temp_variable = { upgrade_level_y = upgrade_y }
+	add_to_temp_variable = { upgrade_level_y = 42 }
+	
+	set_temp_variable = { num_factories_x = upgrade_x }
+	add_to_temp_variable = { num_factories_x = 157 }
+	set_temp_variable = { num_factories_y = upgrade_y }
+	add_to_temp_variable = { num_factories_y = 26 }
+	
+	set_temp_variable = { civilian_factory_icon_x = upgrade_x }
+	add_to_temp_variable = { civilian_factory_icon_x = 166 }
+	set_temp_variable = { civilian_factory_icon_y = upgrade_y }
+	add_to_temp_variable = { civilian_factory_icon_y = 11 }
+	
+	set_temp_variable = { cost_background_x = upgrade_x }
+	add_to_temp_variable = { cost_background_x = 157 }
+	set_temp_variable = { cost_background_y = upgrade_y }
+	add_to_temp_variable = { cost_background_y = 3 }
+	
+	set_temp_variable = { ai_score_x = upgrade_x }
+	set_temp_variable = { ai_score_y = upgrade_y }
+	add_to_temp_variable = { ai_score_y = 44 }
+}
+
+################ 来自 common\scripted_triggers\laws_war_support.txt ################
+can_take_mob_general = {
+	#set_temp_variable = { cost = 30 }
+	check_variable = { law_change_days@token:mobilization_laws = 0 }
+	
+	OR = {
+		threat > 0.5
+		has_war = yes
+		custom_trigger_tooltip = {
+			tooltip = is_justifying_wargoal
+			check_variable = { justifying_wargoal_targets^num > 0 }
+		}
+		if = {
+			limit = {
+				always = no
+			}
+			always = no
+		}
+		else = {
+			hidden_trigger = { always = no }
+		}
+		any_claim = yes #checks if someone is justifying on us or has a wargoal on us
+		#any_other_country = {
+		#	OR = {
+		#		has_war_with = ROOT #checked via has_war
+		#		is_justifying_wargoal_against = ROOT #checked via any_claim
+		#		has_wargoal_against = ROOT #checked via any_claim
+		#		custom_trigger_tooltip = { #checked via array
+		#			tooltip = is_justifying_wargoal
+		#			ROOT = { 	
+		#				is_justifying_wargoal_against = PREV
+		#			}
+		#		}
+		#	}
+		#}
+	}
+	if = {
+		limit = {
+			tag = JAP
+		}
+		always = no
+	}
+	else_if = {
+		limit = {
+			tag = CAN
+		}
+		always = no
+	}
+			
+}
+
+can_take_mob_limited = {	
+	#set_temp_variable = { cost = 30 }
+	check_variable = { law_change_days@token:mobilization_laws = 0 }
+	
+	OR = {
+		custom_trigger_tooltip = {
+			tooltip = partial_economic_mobilisation_or_higher
+			
+			check_variable = { law_level@token:economy > 3 }
+		}
+		threat > 0.3
+		has_war = yes
+		custom_trigger_tooltip = {
+			tooltip = is_justifying_wargoal
+			check_variable = { justifying_wargoal_targets^num > 0 }
+		}
+		if = {
+			limit = {
+				always = no
+			}
+			always = no
+		}
+		else = {
+			hidden_trigger = { always = no }
+		}
+		any_claim = yes #checks if someone is justifying on us or has a wargoal on us
+	}
+	if = {
+		limit = {
+			tag = CAN
+		}
+		always = no
+	}
+}
+
+can_take_mob_standing = {
+	#set_temp_variable = { cost = 30 }
+	check_variable = { law_change_days@token:mobilization_laws = 0 }
+	NOT = { has_idea = undisturbed_isolation }
+	
+	OR = {
+		has_war_support > 0.6
+		custom_trigger_tooltip = {
+			tooltip = low_economic_mobilisation_or_higher
+			
+			check_variable = { law_level@token:economy > 2 }
+		}
+		if = {
+			limit = {
+				NOT = {
+					always = no # [ki] always = no 不在 KR 的 ideologies 表里
+					always = no # [ki] always = no 不在 KR 的 ideologies 表里
+					always = no # [ki] always = no 不在 KR 的 ideologies 表里
+				}
+			}
+			threat > 0.2
+		}
+		else_if = {
+			limit = {
+				OR = {
+					always = no # [ki] always = no 不在 KR 的 ideologies 表里
+					always = no # [ki] always = no 不在 KR 的 ideologies 表里
+					always = no # [ki] always = no 不在 KR 的 ideologies 表里
+				}
+			}
+			threat > 0.15
+		}
+		has_war = yes
+		custom_trigger_tooltip = {
+			tooltip = is_justifying_wargoal
+			check_variable = { justifying_wargoal_targets^num > 0 }
+		}
+		if = {
+			limit = {
+				always = no
+			}
+			always = no
+		}
+		else = {
+			hidden_trigger = { always = no }
+		}
+		any_claim = yes #checks if someone is justifying on us or has a wargoal on us
+	}
+}
+
+################ 来自 common\scripted_triggers\zzz_sidebar_scripted_triggers.txt ################
+sidebar_trigger = { #this controls which icon gets displayed
+	set_temp_variable = { icon = v }
+	set_temp_variable = { invalid = 0 }
+	
+	if = {
+		limit = { # enter values in here to not have dynamic icons and automatic removal
+			NOT = {
+				check_variable = { v = token:officers_purged }
+				check_variable = { v = token:red_army_purged }
+				check_variable = { v = token:red_air_purged }
+				check_variable = { v = token:red_fleet_purged }
+				check_variable = { v = token:ENG_the_colonies }
+				check_variable = { v = token:CHI_warlords_12 }
+				# ENG PLAN?
+				# allied anger?
+			}
+		}
+		
+		meta_trigger = {
+			text = {
+				ui_[X] = yes
+			}
+			X = "[?v.GetTokenKey]"
+		}
+	
+	}
+}
+
+
+is_burma_road_available = {
+	custom_trigger_tooltip = {
+		tooltip = CHI_burma_road_available
+		288 = {
+			NOT = {
+				CONTROLLER = {
+					has_war_with = CHI
+				}
+			}
+		}
+		640 = {
+			NOT = {
+				CONTROLLER = {
+					has_war_with = CHI
+				}
+			}
+		}
+		325 = {
+			NOT = {
+				CONTROLLER = {
+					has_war_with = CHI
+				}
+			}
+		}
+		747 = {
+			NOT = {
+				CONTROLLER = {
+					has_war_with = CHI
+				}
+			}
+		}
+	}
+}
+
+is_hump_available = {
+	custom_trigger_tooltip = {
+		tooltip = CHI_hump_road_available
+		434 = {
+			NOT = {
+				CONTROLLER = {
+					has_war_with = CHI
+				}
+			}
+		}
+		601 = {
+			NOT = {
+				CONTROLLER = {
+					has_war_with = CHI
+				}
+			}
+		}
+	}
+}
+
+is_ledo_road_available = {
+	custom_trigger_tooltip = {
+		tooltip = CHI_ledo_road_available
+		784 = {
+			NOT = {
+				CONTROLLER = {
+					has_war_with = CHI
+				}
+			}
+		}
+		785 = {
+			NOT = {
+				CONTROLLER = {
+					has_war_with = CHI
+				}
+			}
+		}
+		432 = {
+			NOT = {
+				CONTROLLER = {
+					has_war_with = CHI
+				}
+			}
+		}
+		640 = {
+			NOT = {
+				CONTROLLER = {
+					has_war_with = CHI
+				}
+			}
+		}
+		872 = {
+			NOT = {
+				CONTROLLER = {
+					has_war_with = CHI
+				}
+			}
+		}
+	}
+}
+
+325 = {
+				OR = {
+					is_controlled_by_ROOT_or_ally = yes
+					CONTROLLER = {
+						is_in_faction_with = ENG
+					}
+				}
+			}
+
+434 = { #Arunachal Pradesh
+				CONTROLLER = {
+					NOT = { has_war_with = ROOT }
+					OR = {
+						original_tag = ENG
+						is_subject_of = ENG
+					}				
+				}
+			}
+
+# --- ported by 115_port_direct_triggers.py (scripted_triggers) ---
+JAP_has_idea_JAP_intervene_in_china = {
+	if = {
+		limit = { always = no }
+		always = no
+
+		else = {
+			if = {
+				limit = { always = no }
+				always = no
+				
+				else = {
+					if = {
+						limit = { always = no }
+						always = no
+					
+						else = {
+							if = {
+								limit = { always = no }
+								always = no
+								else = {
+									always = no
+								}	
+							}		
+						}
+					}		
+				}
+			}		
+		}
+	}
+}

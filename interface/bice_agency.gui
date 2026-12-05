@@ -1,0 +1,1946 @@
+guiTypes = {
+
+	containerWindowType = {
+		name = "BI_intel_agency_container" 
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = -4 } # uses max_window_size for clamping
+
+		show_sound = Spy_Agency_Branch_Upgrade_Window_Show_Sound
+		
+		background = {
+			name = "Background"	 
+			spriteType ="GFX_tiled_plain_bg"
+		}
+		
+		instantTextboxType = { 
+			name = "title"
+			position = { x = 21 y = 10 }
+			font = "hoi_36header"
+			text = "Intelligence Agency Upgrades"
+			format = left
+			maxWidth = 500
+			maxHeight = 42 
+			alwaystransparent = yes
+		}
+		
+		containerWindowType = {
+			name = "agency"
+			position = { x=373 y=50 }
+			size = { width = 100%% height = 100%% }
+			margin = { top = 13 bottom = 24 left = 13 right = 25 }
+			drag_scroll = { left middle }
+			verticalScrollbar = "right_vertical_slider"
+			horizontalScrollbar = "bottom_horizontal_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50
+		
+			background = {
+				name = "Background"	 
+				spriteType ="GFX_tiled_window_1b_border"
+			}
+			containerWindowType = {     
+				name = "upgrade_entry_container"
+				position = {x = 0 y = 10 }      
+				size = {    
+					width = 2600 height = 2000 
+					min = { width = 100%% height = 100%% }
+				}
+				margin = { bottom = 10 }
+				Orientation = upper_left
+	  
+				background = {
+					name = "Background"	 
+					spriteType ="GFX_tiled_generic_overlay_bg1"
+				}
+							
+				iconType = {
+					name = "line_down"
+					position = { x = 82 y = 107 }
+					spriteType = GFX_agency_line_down
+					alwaystransparent = yes
+				}
+						
+				iconType = {
+					name = "line_army"
+					position = { x = 382 y = 108 }
+					spriteType = GFX_agency_line_down_3
+					alwaystransparent = yes
+				}	
+				iconType = {
+					name = "line_army_security"
+					position = { x = 382 y = 308 }
+					spriteType = GFX_agency_line_down_2
+					alwaystransparent = yes
+				}
+					
+				iconType = {
+					name = "line_navy"
+					position = { x = 882 y = 108 }
+					spriteType = GFX_agency_line_down_3
+					alwaystransparent = yes
+				}
+				iconType = {
+					name = "line_navy_security"
+					position = { x = 882 y = 308 }
+					spriteType = GFX_agency_line_down_2
+					alwaystransparent = yes
+				}
+					
+				iconType = {
+					name = "line_air"
+					position = { x = 1382 y = 108 }
+					spriteType = GFX_agency_line_down_3
+					alwaystransparent = yes
+				}
+				iconType = {
+					name = "line_air_security"
+					position = { x = 1382 y = 308 }
+					spriteType = GFX_agency_line_down_2
+					alwaystransparent = yes
+				}
+				
+				iconType = {
+					name = "line_civilian"
+					position = { x = 1882 y = 108 }
+					spriteType = GFX_agency_line_down_3
+					alwaystransparent = yes
+				}
+				iconType = {
+					name = "line_civilian_security"
+					position = { x = 1882 y = 308 }
+					spriteType = GFX_agency_line_down_2
+					alwaystransparent = yes
+				}
+				
+				iconType = {
+					name = "line_infiltrate"
+					position = { x = 282 y = 908 }
+					spriteType = GFX_agency_line_down_3
+					alwaystransparent = yes
+				}
+				iconType = {
+					name = "line_steal"
+					position = { x = 782 y = 908 }
+					spriteType = GFX_agency_line_down_3
+					alwaystransparent = yes
+				}
+				iconType = {
+					name = "line_target_army"
+					position = { x = 282 y = 1308 }
+					spriteType = GFX_agency_line_down_3
+					alwaystransparent = yes
+				}
+				iconType = {
+					name = "line_sabotage"
+					position = { x = 782 y = 1308 }
+					spriteType = GFX_agency_line_down_3
+					alwaystransparent = yes
+				}
+				
+				iconType = {
+					name = "line_resistance"
+					position = { x = 282 y = 1708 }
+					spriteType = GFX_agency_line_down_2
+					alwaystransparent = yes
+				}
+				
+				iconType = {
+					name = "line_compliance"
+					position = { x = 782 y = 1708 }
+					spriteType = GFX_agency_line_down_2
+					alwaystransparent = yes
+				}
+				
+				iconType = {
+					name = "line_operative"
+					position = { x = 1382 y = 808 }
+					spriteType = GFX_agency_line_down_7
+					alwaystransparent = yes
+				}
+				
+				iconType = {
+					name = "line_cryptology"
+					position = { x = 1482 y = 1308 }
+					spriteType = GFX_agency_line_down_2_long
+					alwaystransparent = yes
+				}
+				
+				iconType = {
+					name = "line_security"
+					position = { x = 263 y = 408 }
+					spriteType = GFX_agency_line_centre
+					alwaystransparent = yes
+				}
+				
+				# this grid will be dynamically populated
+				gridboxtype = { 
+					name = "upgrade_list"  
+					position = { x = 0 y = 60 }
+					size = { width = 205 height = 150 }
+					slotsize = { width = 0 height = 150 }
+					  
+					max_slots_horizontal = 200
+				}  
+			}
+		}
+		
+		containerWindowType = {
+			name = "agency_modifier_upgrades"
+			position = { x=5 y=54 }
+			size = { width = 370 height = 150 }
+				
+			background = {
+				name = "Background"	 
+				spriteType ="GFX_tiled_plain_bg"
+			}
+		}	
+		containerWindowType = {
+			name = "current_upgrade_entry_container"
+			position = { x=5 y=54 }
+			
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "current_upgrade_list"  
+				position = { x = 74 y = 10 }
+				size = { width = 350 height = 150 }
+				slotsize = { width = 350 height = 30 }
+				  
+				max_slots_horizontal = 1
+			}  
+		}
+				
+		iconType = {
+			name = "total_current_cost"
+			position = { x = 30 y = 163 }
+			spriteType = "GFX_non_available_factory_icon"
+			alwaystransparent = yes
+			scale = 1
+		}
+		
+		instantTextboxType = { 
+			name = "total_cost_text"
+			position = { x = 58 y = 165 }
+			font = "hoi_18mbs"
+			text = "[?agency_upgrade_cost]"
+			maxWidth = 40
+			maxHeight = 20			
+			format = left
+			alwaystransparent = yes
+		}
+		
+		buttonType = {
+			name = "upgrade_queue"
+			position ={ x = 80 y = 156 }
+			quadTextureSprite ="GFX_button_221x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "Upgrade Queue"
+		}
+		
+		containerWindowType = {
+			name = "paper_bg"
+			position = { x=5 y=204 }
+			size = { width = 370 height = 100%% }
+			background = {
+				name = "Background"	 
+				spriteType ="GFX_tiled_paper_flat_bg"
+			}
+		}
+		containerWindowType = {
+			name = "agency_modifier_entry_container"
+			position = { x=5 y=204 }
+			size = { width = 385 height = 100%% }
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50
+			
+			background = {
+				name = "Background"	 
+				spriteType =GFX_tiled_window_transparent
+			}
+				
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "modifier_list"  
+				position = { x = 10 y = 9 }
+				size = { width = 350 height = 150 }
+				slotsize = { width = 350 height = 92 }
+				  
+				max_slots_horizontal = 1
+			}  
+		}
+	
+		buttonType = {
+			name = "close_button"
+			position ={ x = -45 y = 10 }
+			quadTextureSprite ="GFX_closebutton"
+			buttonFont = "hoi_16mbs"
+			shortcut = "ESCAPE"
+			Orientation = "UPPER_RIGHT"
+			clicksound = click_close
+			pdx_tooltip = "CLOSE"
+		}
+	}
+	
+	containerWindowType = {
+		name = "BI_intel_agency_queue_container" 
+		position = { x=-250 y=-250 }
+		size = { width=495 height=720 }
+		orientation = center
+		moveable = yes
+		click_to_front = yes
+
+		background = {
+			name = "Background"
+			spriteType ="GFX_tiled_plain_bg"
+		}
+
+		containerWindowType = {
+			name = "title"
+			position = { x=0 y=0 }
+			size = { width=495 height=140 }
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_plain_bg"
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "skip_unavailable"
+				position = { x = 180 y = 70 }
+				spriteType = "GFX_generic_checkbox"
+			}
+			instantTextboxType = {
+				name = "skip_unavailable_text"
+				position = { x = 220 y = 75 }
+				font = "hoi_16mbs"
+				text = "Skip Unavailable"
+				maxWidth = 495
+				maxHeight = 150
+				fixedsize = yes
+				format = left
+				alwaystransparent = yes
+			}
+			
+			instantTextboxType = {
+				name = "title"
+				position = { x = 0 y = 10 }
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 0}
+				text = AGENCY_UPGRADE_QUEUE
+				maxWidth = 495
+				maxHeight = 20
+				fixedsize = yes
+				format = center
+				alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				name = "instruction"
+				position = { x = 0 y = 45 }
+				font = "hoi_16mbs"
+				text = "AGENCY_UPGRADE_QUEUE_DESC"
+				maxWidth = 495
+				maxHeight = 150
+				fixedsize = yes
+				format = center
+				alwaystransparent = yes
+			}
+		}
+
+		containerWindowType = {
+			name = "queue_list_window"
+			position = {x=0 y=105}
+			orientation = upper_left
+			size = { width=495 height=-1 }
+			margin = { top = 10 left = 10 bottom = 10 }
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 55
+			scroll_wheel_factor = 40
+			smooth_scrolling = yes
+
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window2_1b_border"
+			}
+
+			gridBoxType = {
+				# contains queue_to_unlock_item
+				name = "queue_list"
+				position = { x =0 y = 0 }
+				size = { width = 100% height = 1 }
+				slotsize = { width = 462 height = 53 }
+				max_slots_horizontal = 1
+				add_horizontal = no
+				format = "UPPER_LEFT"
+			}
+		}
+
+		buttonType = {
+			name = "close_button"
+			position = { x = -36 y = 4 }
+			quadTextureSprite ="GFX_closebutton"
+			buttonFont = "Main_14_black"
+			shortcut = "ESCAPE"
+			Orientation = "UPPER_RIGHT"
+			clicksound = click_close
+			pdx_tooltip = "CLOSE"
+		}
+	}
+	
+	containerWindowType = {
+		name = "queue_list_window"
+		position = { x=0 y=0 }
+		size = { width=462 height=53 }
+
+
+		Background = {
+			name = "background"
+			spriteType ="GFX_idea_entry_bg_4"
+		}
+
+		buttonType = {
+			name = "queue_up"
+			position = { x = 380 y = 2 }
+			spriteType ="GFX_change_armygroup_template_up"
+		}
+		buttonType = {
+			name = "queue_down"
+			position = { x = 380 y = 25 }
+			spriteType ="GFX_change_armygroup_template_down"
+		}
+		
+		iconType = { 
+			name = "trigger_icon"
+			position = { x = 70 y = 18 }
+			spriteType ="GFX_trigger_no"
+		}
+		
+		containerWindowType = {
+			name = "queue_number_window"
+			position = { x=10 y=15 }
+
+			iconType = {
+				name = "queue_number_frame"
+				spriteType = "GFX_topbar_alert_bg"
+				position = { x=0 y=0 }
+				alwaystransparent = yes
+				frame = 4
+				scale = 1.3
+			}
+
+			instantTextBoxType = {
+				name ="queue_number"
+				position = { x=1 y=3 }
+				font = "hoi_16mbs"
+				text = "[?i]"
+				format = center
+				maxWidth = 20
+				maxHeight = 24
+				fixedsize = yes
+			}
+		}
+
+		iconType = {
+			name = "icon"
+			position = { x = 30 y = 8 }
+			alwaystransparent = yes
+			spriteType = GFX_generic_mio_trait_icon_ap_attack
+			scale = 0.57
+		}
+
+		instantTextboxType = {
+			name = "name"
+			position = { x = 95 y = 15 }
+			font = "hoi_20bs"
+			text = "[?v.GetTokenLocalizedKey]"
+			maxWidth = 320
+			maxHeight = 20
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "remove_from_queue_button"
+			position = { x = 420 y = 9 }
+			quadTextureSprite ="GFX_closebutton"
+			clicksound = click_close
+		}
+	}
+	containerWindowType = {
+		name = "BI_intel_tab_container"   
+		position = { x=0 y=1 }
+		size = { width = 100% height = 100% }
+		
+		buttonType = {
+			name = "expand_button"
+			position = {x=450 y=8}
+			spriteType = "GFX_production_line_arrow_right"
+			pdx_tooltip = "CONSTRUCTION_EXPAND"
+		}
+		buttonType = {
+			name = "minimize_button"
+			position = {x=450 y=8}
+			spriteType = "GFX_production_line_arrow_left"
+			pdx_tooltip = "CONSTRUCTION_MINIMIZE"
+		}
+		buttonType = {
+			name = "open_agency"
+			position = {x=420 y=204}
+			spriteType = "GFX_launch_operation_button"
+			frame = 2
+			buttonFont = hoi_16mbs
+			buttonText = "Upgrades"
+		}
+		
+		iconType = {
+			name = "level_icon"
+			position = {x=45 y=190}
+			spriteType = "GFX_land_battle_leader_skill_bg"
+			scale = 1.4
+		}
+		iconType = {
+			name = "level_icon1"
+			position = {x=45 y=190}
+			spriteType = "GFX_land_battle_leader_skill_bg"
+			scale = 1.4
+		}
+		iconType = {
+			name = "level_icon2"
+			position = {x=45 y=190}
+			spriteType = "GFX_land_battle_leader_skill_bg"
+			scale = 1.4
+		}
+		instantTextBoxType = { 
+			name = "Description"
+			position = { x = 45 y = 205 }
+			font = "hoi4_typewriter16"
+			borderSize = {x = 0 y = 0}
+			text = "[?agency_upgrade_number]"	
+			maxWidth = 49
+			maxHeight = 350
+			format = centre 
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = { 
+			name = "require_operation_department"
+			position = { x = 150 y = 540 }
+			font = "hoi4_typewriter16"
+			borderSize = {x = 0 y = 0}
+			text = "OPERATIONS_NOT_ACTIVE_2"
+			format = centre
+			maxWidth = 280
+			multiline = yes
+		}
+	
+		containerWindowType = {
+			name = "upgrade_progressbar"
+			position = { x = 288 y = 320 }
+		
+			iconType = {
+				name = "progressbar_content"
+				spriteType = "GFX_techtree_details_progress_bar"
+				position = { x = 3 y = 2 }
+			}
+
+			iconType = {
+				name = "progressbar_frame"
+				spriteType = "GFX_techtree_details_progress_bar_frame"
+				position = { x = 0 y = 0 }
+				alwaystransparent = yes
+			}
+			
+			instantTextboxType = {
+				name = "progressbar_desc"
+				position = { x = 8 y = 4 }
+				font = "hoi_18b"
+				text = "[GetAgencyUpgradeTitle]"
+				maxWidth = 160
+				maxHeight = 20
+				multiline = no
+				format = left
+				fixedsize = yes
+				truncate = yes
+				alwaystransparent = yes
+			}
+			
+			instantTextboxType = {
+				name = "progressbar_days"
+				position = { x = 160 y = 4 }
+				font = "hoi_18b"
+				maxWidth = 55
+				format = right
+				text = "[GetAgencyUpgradeDaysRemaining]"
+				alwaystransparent = yes
+			}
+			
+			buttonType = {
+				name = "cancel_upgrade"
+				position = { x = 221 y = 3 }
+				quadTextureSprite = "GFX_nf_close_button"
+				clicksound = click_close
+				scale = 0.9
+				tooltip = "CANCEL_AGENCY_UPGRADE_TOOLTIP"
+			}	
+		}
+			
+		containerWindowType = {
+			name = "operation_entry_container"
+			position = { x=5 y=204 }
+			size = { width = 385 height = 100%% }
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50
+			
+			#background = {
+			#	name = "Background"	 
+			#	spriteType =GFX_tiled_window_transparent
+			#}
+				
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "operation_list"  
+				position = { x = 10 y = 9 }
+				size = { width = 350 height = 150 }
+				slotsize = { width = 350 height = 92 }
+				  
+				max_slots_horizontal = 1
+			}  
+		}
+	}
+	containerWindowType = {
+		name = "operation_entry_container"
+		position = { x=5 y=204 }
+		size = { width = 385 height = 100%% }
+		verticalScrollbar = "right_vertical_slider"
+		smooth_scrolling = yes 
+		scroll_wheel_factor = 50
+		
+		background = {
+			name = "Background"	 
+			spriteType =GFX_tiled_decisions_bg_small
+		}
+	}
+			
+	containerWindowType = {
+		name = "BI_operation_token_container"   
+		position = { x=545 y=0 }	
+		size = { width = 398 height = 100%% }
+		Orientation = UPPER_LEFT
+		clipping = yes		
+		 
+		show_sound = event_popup
+		hide_sound = menu_close_window
+		
+		background = {
+			name = "Background"	
+			spriteType ="GFX_tiled_window_1b_border"
+		}
+		iconType = {
+			name = "header"
+			position = {x=1 y=4}
+			spriteType = "GFX_template_header_bg_380"
+			alwaystransparent = no
+		}
+		instantTextBoxType = { 
+			name = "Description"
+			position = { x = 0 y = 4 }
+			font = "hoi_36header"
+			borderSize = {x = 0 y = 0}
+			text = "Foreign Assets"	
+			maxWidth = 380
+			maxHeight = 350
+			format = centre 
+			alwaystransparent = yes
+		}	
+		buttonType = {
+			name = "close_button"
+			position = {x=345 y=6}
+			spriteType = "GFX_closebutton" 
+			clicksound = click_close
+			pdx_tooltip = "CLOSE"
+		}
+		
+		containerWindowType = {     
+			name = "BI_operation_token_country_list_container"
+			position = {x = 11 y = 87 }      
+			size = {width = 389 height = 100%% }   
+            margin = { bottom = 10 }
+			Orientation = upper_left
+  
+			verticalScrollbar = "right_vertical_slider"
+			
+			background = {
+				name = "Background"	 
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			instantTextBoxType = { 
+				name = "empty"
+				position = { x = 12 y = 14 }
+				font = "hoi_18mbs"
+				borderSize = {x = 0 y = 0}
+				text = "FOREIGN_ASSETS_EMPTY_TOOLTIP"	
+				maxWidth = 340
+				maxHeight = 350
+				format = centre 
+				alwaystransparent = yes
+			}
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "BI_operation_token_country_list"  
+				position = { x = 0 y = 0 }
+				size = { width = 504 height = 63 }
+				slotsize = { width = 504 height = 61 } #if width or height is 1, it will use slot element's dimension
+				  
+				max_slots_horizontal = 1
+			}  
+		}
+		
+		containerWindowType = {
+			name = "adjuster"
+			position = { x = -75 y = -135 }
+		
+		containerWindowType = {
+			name = "token_civilian"  
+			position = { x=105 y=185 }	 
+			
+			iconType = {
+				name = "civilian_asset"
+				position = {x=1 y=0}
+				spriteType = "GFX_infiltrate_civilian_bg"
+				pdx_tooltip = civilian_asset_status_tooltip
+			}
+			instantTextBoxType = { 
+				name = "max_asset"
+				position = { x = 33 y = -2 }
+				font = "hoi_18mbs"
+				borderSize = {x = 0 y = 0}
+				text = "[?max_asset_civilian|=0]"	
+				maxWidth = 50
+				maxHeight = 20
+				format = left 
+				pdx_tooltip = civilian_asset_status_tooltip
+				text_color_code = G
+			}	
+			instantTextBoxType = { 
+				name = "keep_chance"
+				position = { x = 33 y = 13 }
+				font = "hoi_18mbs"
+				borderSize = {x = 0 y = 0}
+				text = "[GetCivilianAssetChance]"	
+				maxWidth = 50
+				maxHeight = 20
+				format = left 
+				pdx_tooltip = civilian_asset_status_tooltip
+				text_color_code = Y
+			}	
+		}
+		containerWindowType = {
+			name = "token_army"  
+			position = { x=190 y=185 }	 
+			
+			iconType = {
+				name = "army_asset"
+				position = {x=1 y=0}
+				spriteType = "GFX_infiltrate_army_bg"
+				pdx_tooltip = army_asset_status_tooltip
+			}
+			instantTextBoxType = { 
+				name = "max_asset"
+				position = { x = 33 y = -2 }
+				font = "hoi_18mbs"
+				borderSize = {x = 0 y = 0}
+				text = "[?max_asset_army|=0]"	
+				maxWidth = 50
+				maxHeight = 20
+				format = left 
+				pdx_tooltip = army_asset_status_tooltip
+				text_color_code = G
+			}	
+			instantTextBoxType = { 
+				name = "keep_chance"
+				position = { x = 33 y = 13 }
+				font = "hoi_18mbs"
+				borderSize = {x = 0 y = 0}
+				text = "[GetArmyAssetChance]"	
+				maxWidth = 50
+				maxHeight = 20
+				format = left 
+				pdx_tooltip = army_asset_status_tooltip
+				text_color_code = Y
+			}	
+		}
+		containerWindowType = {
+			name = "token_air"  
+			position = { x=275 y=185 }	 
+			
+			iconType = {
+				name = "air_asset"
+				position = {x=1 y=0}
+				spriteType = "GFX_infiltrate_air_bg"
+				pdx_tooltip = air_asset_status_tooltip
+			}
+			instantTextBoxType = { 
+				name = "max_asset"
+				position = { x = 33 y = -2 }
+				font = "hoi_18mbs"
+				borderSize = {x = 0 y = 0}
+				text = "[?max_asset_air|=0]"	
+				maxWidth = 50
+				maxHeight = 20
+				format = left 
+				pdx_tooltip = air_asset_status_tooltip
+				text_color_code = G
+			}	
+			instantTextBoxType = { 
+				name = "keep_chance"
+				position = { x = 33 y = 13 }
+				font = "hoi_18mbs"
+				borderSize = {x = 0 y = 0}
+				text = "[GetAirAssetChance]"	
+				maxWidth = 50
+				maxHeight = 20
+				format = left 
+				pdx_tooltip = air_asset_status_tooltip
+				text_color_code = Y
+			}	
+		}
+		containerWindowType = {
+			name = "token_navy"  
+			position = { x=360 y=185 }	 
+			
+			iconType = {
+				name = "navy_asset"
+				position = {x=1 y=0}
+				spriteType = "GFX_infiltrate_navy_bg"
+				pdx_tooltip = navy_asset_status_tooltip
+			}
+			instantTextBoxType = { 
+				name = "max_asset"
+				position = { x = 33 y = -2 }
+				font = "hoi_18mbs"
+				borderSize = {x = 0 y = 0}
+				text = "[?max_asset_navy|=0]"	
+				maxWidth = 50
+				maxHeight = 20
+				format = left 
+				pdx_tooltip = navy_asset_status_tooltip
+				text_color_code = G
+			}	
+			instantTextBoxType = { 
+				name = "keep_chance"
+				position = { x = 33 y = 13 }
+				font = "hoi_18mbs"
+				borderSize = {x = 0 y = 0}
+				text = "[GetNavyAssetChance]"	
+				maxWidth = 50
+				maxHeight = 20
+				format = left 
+				pdx_tooltip = navy_asset_status_tooltip
+				text_color_code = Y
+			}	
+		}
+		}
+	}
+
+	containerWindowType = {     
+		name = "BI_asset_empty_container"
+		position = {x = 0 y = 0 }     
+		size = {width = 522 height = 63 }   
+		
+	}
+		
+	containerWindowType = {
+		name = "BI_operation_token_country_list_container"   
+		position = { x=0 y=0 }	
+		size = { width = 522 height = 63 }
+		
+		iconType = {
+			name = "line_1"
+			position = {x=17 y=50}
+			spriteType = "GFX_asset_line"
+			hide = no
+		}
+		iconType = {
+			name = "line_2"
+			position = {x=17 y=50}
+			spriteType = "GFX_asset_line_2"
+			hide = no
+		}
+		iconType = {
+			name = "line_3"
+			position = {x=17 y=50}
+			spriteType = "GFX_asset_line_3"
+			hide = no
+		}
+		iconType = {
+			name = "line_4"
+			position = {x=17 y=50}
+			spriteType = "GFX_asset_line_4"
+			hide = no
+		}
+		iconType = {
+			name = "line_5"
+			position = {x=17 y=50}
+			spriteType = "GFX_asset_line_5"
+			hide = no
+		}
+		iconType = {
+			name = "background"
+			position = {x=0 y=0}
+			spriteType = "GFX_intel_network_background" 
+			pdx_tooltip = "GET_NAME"
+		}
+		
+		buttonType = {
+			name = "checkbox"
+			position = {x=6 y=27}
+			spriteType = "GFX_generic_checkbox" 
+			pdx_tooltip = "OPERATION_VISIBILITY_TOGGLE"
+		}
+		buttonType = {
+			name = "expand"
+			position = {x=86 y=32}
+			spriteType = "GFX_strategicair_expand" 
+			#pdx_tooltip = "OPERATION_VISIBILITY_TOGGLE"
+		}
+		
+		iconType = {
+			name = "flag"
+			quadTextureSprite = "GFX_flag_small2"   
+			position = { x = 40 y = 28 }    
+			Orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}	
+		iconType = {
+			name = "frame"
+			quadTextureSprite = "GFX_small_flag_frame_thin"   
+			position = { x = 37 y = 26 }    
+			Orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}	
+		
+		instantTextBoxType = {   
+			name = "name" 
+			position = { x = 10 y = 3 }
+			font = "hoi_20bs"
+			text = "[This.GetName]"	
+			maxWidth = 160
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+			alwaystransparent = yes
+		}	
+		
+		iconType = {
+			name = "operatives_icon"
+			quadTextureSprite = "GFX_operatives_required_bg"   
+			position = { x = 212 y = 20 }    
+			Orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}	
+		instantTextBoxType = {   
+			name = "operatives" 
+			position = { x = 247 y = 23 }
+			font = "hoi_20bs"
+			text = "[GetNumOperatives]"	
+			maxWidth = 50
+			maxHeight = 20
+			format = left 
+			alwaystransparent = yes
+		}	
+		instantTextBoxType = {   
+			name = "operatives_tooltip" 
+			position = { x = 212 y = 15 }
+			font = "hoi_20bs"
+			text = ""	
+			maxWidth = 68
+			maxHeight = 45
+			format = left 
+			pdx_tooltip = NETWORK_OPERATIVES_ASSIGNED_TOOLTIP
+		}	
+		iconType = {
+			name = "strength_icon"
+			quadTextureSprite = "GFX_network_strength_bg"   
+			position = { x = 280 y = 20 }    
+			Orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}	
+		instantTextBoxType = {   
+			name = "strength" 
+			position = { x = 315 y = 15 }
+			font = "hoi_20bs"
+			text = "[GetNetworkStrength]%"	
+			maxWidth = 50
+			maxHeight = 20
+			format = left 
+			alwaystransparent = yes
+		}	
+		instantTextBoxType = {   
+			name = "coverage" 
+			position = { x = 315 y = 31 }
+			font = "hoi_20bs"
+			text = "[?Root.network_national_coverage@var:v|0]%"	
+			maxWidth = 50
+			maxHeight = 20
+			format = left 
+			alwaystransparent = yes
+		}	
+		instantTextBoxType = {   
+			name = "strength_tooltip" 
+			position = { x = 276 y = 15 }
+			font = "hoi_20bs"
+			text = ""	
+			maxWidth = 78
+			maxHeight = 45
+			format = left 
+			pdx_tooltip = NETWORK_STRENGTH_TOOLTIP
+		}	
+		
+		containerWindowType = {     
+			name = "intel_network_asset_entry"
+			position = {x = 40 y = 58 }      
+			size = {width = 314 height = 63 }   
+  
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "intel_network_assets"  
+				position = { x = 0 y = 0 }
+				size = { width = 364 height = 67 }
+				slotsize = { width = 364 height = 62 } #if width or height is 1, it will use slot element's dimension
+				  
+				max_slots_horizontal = 1
+				max_slots_vertical = 10
+			}  
+		}
+	}
+		
+		
+	containerWindowType = {
+		name = "intel_network_captured_entry"   
+		position = { x=0 y=0 } 
+		size = {width = 324 height = 63 } 
+		clipping = yes
+ 
+		background = {
+			name = "background"
+			quadTextureSprite = "GFX_tiled_decisions_bg_small"
+		}
+
+		iconType = {
+			name = "tooltip"
+			spriteType = "GFX_transparent_132_18"
+			position = { x = 0 y = 0 }
+			pdx_tooltip = CAPTIVE_LIST_TOOLTIP
+			scale = 3
+		}
+		iconType = {
+			name = "captive"
+			spriteType = "GFX_arrested_operatives"
+			position = { x = 10 y = 12 }
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {   
+			name = "capture_progress_text" 
+			position = { x = 49 y = 9 }
+			font = "hoi_18mbs"
+			text = "[?ROOT.capture_current_asset_action@THIS.GetTokenLocalizedKey]"	
+			maxWidth = 218
+			maxHeight = 20
+			format = centre 
+			text_color_code = Y
+			alwaystransparent = no
+		}	
+		iconType = {
+			name = "capture_progressbar"
+			spriteType = "GFX_techtree_details_progress_bar"
+			position = { x = 50 y = 29 }
+			frame = 40
+		}
+		iconType = {
+			name = "capture_progressbar_frame"
+			spriteType = "GFX_techtree_details_progress_bar_frame"
+			position = { x = 48 y = 27 }
+			alwaystransparent = yes
+		}
+		
+		containerWindowType = {     
+			name = "asset_action_entry"
+			position = {x = 258 y = 0 }      
+			size = {width = 314 height = 63 }   
+  
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "capture_asset_action"  
+				position = { x = 0 y = 0 }
+				size = { width = 56 height = 56 }
+				slotsize = { width = 50 height = 56 } #if width or height is 1, it will use slot element's dimension
+				  
+				max_slots_horizontal = 5
+				max_slots_vertical = 1
+				format = UPPER_RIGHT
+			}  
+		}
+	}
+	containerWindowType = {
+		name = "intel_network_token_civilian_entry"   
+		position = { x=0 y=0 } 
+		size = {width = 324 height = 63 } 
+		clipping = no
+ 
+		background = {
+			name = "background"
+			quadTextureSprite = "GFX_tiled_decisions_bg_small"
+		}
+
+		buttonType = {
+			name = "civilian_checkbox"
+			position = {x=4 y=35}
+			spriteType = GFX_generic_checkbox
+			scale = 0.8
+			pdx_tooltip = "OPERATION_VISIBILITY_TOGGLE"
+		}
+		iconType = {
+			name = "asset"
+			position = {x=2 y=5}
+			spriteType = "GFX_infiltrate_army_bg"
+			pdx_tooltip = "OPERATION_TOKEN_NAME_TOOLTIP"
+			pdx_tooltip_delayed = OPERATION_TOKEN_NAME_TOOLTIP_DELAYED
+		}
+		instantTextBoxType = {   
+			name = "asset_number" 
+			position = { x = 32 y = 9 }
+			font = "hoi_20bs"
+			text = "[?ROOT.intel_civilian_asset_level@var:v]"	
+			maxWidth = 78
+			maxHeight = 45
+			format = left 
+			text_color_code = Y
+			alwaystransparent = yes
+		}	
+		
+		instantTextBoxType = {   
+			name = "civilian_progress_text" 
+			position = { x = 49 y = 9 }
+			font = "hoi_18mbs"
+			text = "[?ROOT.civilian_current_asset_action@THIS.GetTokenLocalizedKey]"	
+			maxWidth = 218
+			maxHeight = 20
+			format = centre 
+			text_color_code = Y
+			alwaystransparent = no
+		}	
+		iconType = {
+			name = "civilian_progressbar"
+			spriteType = "GFX_techtree_details_progress_bar"
+			position = { x = 48 y = 29 }
+			frame = 40
+		}
+		iconType = {
+			name = "civilian_progressbar_frame"
+			spriteType = "GFX_techtree_details_progress_bar_frame"
+			position = { x = 46 y = 27 }
+			alwaystransparent = yes
+		}
+		
+		containerWindowType = {     
+			name = "asset_action_entry"
+			position = {x = 258 y = 0 }      
+			size = {width = 314 height = 63 }   
+  
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "civilian_asset_action"  
+				position = { x = 0 y = 0 }
+				size = { width = 56 height = 56 }
+				slotsize = { width = 50 height = 56 } #if width or height is 1, it will use slot element's dimension
+				  
+				max_slots_horizontal = 5
+				max_slots_vertical = 1
+				format = UPPER_RIGHT
+			}  
+		}
+	}
+	containerWindowType = {
+		name = "intel_network_token_army_entry"   
+		position = { x=0 y=0 } 
+		size = {width = 324 height = 63 } 
+		clipping = no
+ 
+		background = {
+			name = "background"
+			quadTextureSprite = "GFX_tiled_decisions_bg_small"
+		}
+
+		buttonType = {
+			name = "army_checkbox"
+			position = {x=4 y=35}
+			spriteType = GFX_generic_checkbox
+			scale = 0.8
+			pdx_tooltip = "OPERATION_VISIBILITY_TOGGLE"
+		}
+		iconType = {
+			name = "asset"
+			position = {x=2 y=5}
+			spriteType = "GFX_infiltrate_army_bg"
+			pdx_tooltip = "OPERATION_TOKEN_NAME_TOOLTIP"
+			pdx_tooltip_delayed = OPERATION_TOKEN_NAME_TOOLTIP_DELAYED
+		}
+		instantTextBoxType = {   
+			name = "asset_number" 
+			position = { x = 32 y = 9 }
+			font = "hoi_20bs"
+			text = "[?ROOT.intel_army_asset_level@var:v]"	
+			maxWidth = 78
+			maxHeight = 45
+			format = left 
+			text_color_code = Y
+			alwaystransparent = yes
+		}	
+		
+		instantTextBoxType = {   
+			name = "army_progress_text" 
+			position = { x = 49 y = 9 }
+			font = "hoi_18mbs"
+			text = "[?ROOT.army_current_asset_action@THIS.GetTokenLocalizedKey]"	
+			maxWidth = 218
+			maxHeight = 20
+			format = centre 
+			text_color_code = Y
+			multiline = no
+			alwaystransparent = no
+		}	
+		iconType = {
+			name = "army_progressbar"
+			spriteType = "GFX_techtree_details_progress_bar"
+			position = { x = 48 y = 29 }
+			frame = 40
+		}
+		iconType = {
+			name = "army_progressbar_frame"
+			spriteType = "GFX_techtree_details_progress_bar_frame"
+			position = { x = 46 y = 27 }
+			alwaystransparent = yes
+		}
+		
+		containerWindowType = {     
+			name = "asset_action_entry"
+			position = {x = 258 y = 0 }      
+			size = {width = 314 height = 63 }   
+  
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "army_asset_action"  
+				position = { x = 0 y = 0 }
+				size = { width = 56 height = 56 }
+				slotsize = { width = 50 height = 56 } #if width or height is 1, it will use slot element's dimension
+				  
+				max_slots_horizontal = 5
+				max_slots_vertical = 1
+				format = UPPER_RIGHT
+			}  
+		}
+	}
+	containerWindowType = {
+		name = "intel_network_token_airforce_entry"   
+		position = { x=0 y=0 } 
+		size = {width = 324 height = 63 } 
+		clipping = no
+ 
+		background = {
+			name = "background"
+			quadTextureSprite = "GFX_tiled_decisions_bg_small"
+		}
+
+		buttonType = {
+			name = "air_checkbox"
+			position = {x=4 y=35}
+			spriteType = GFX_generic_checkbox
+			scale = 0.8
+			pdx_tooltip = "OPERATION_VISIBILITY_TOGGLE"
+		}
+		iconType = {
+			name = "asset"
+			position = {x=2 y=5}
+			spriteType = "GFX_infiltrate_army_bg"
+			pdx_tooltip = "OPERATION_TOKEN_NAME_TOOLTIP"
+			pdx_tooltip_delayed = OPERATION_TOKEN_NAME_TOOLTIP_DELAYED
+		}
+		instantTextBoxType = {   
+			name = "asset_number" 
+			position = { x = 32 y = 9 }
+			font = "hoi_20bs"
+			text = "[?ROOT.intel_air_asset_level@var:v]"	
+			maxWidth = 78
+			maxHeight = 45
+			format = left 
+			text_color_code = Y
+			alwaystransparent = yes
+		}		
+		
+		instantTextBoxType = {   
+			name = "air_progress_text" 
+			position = { x = 49 y = 9 }
+			font = "hoi_18mbs"
+			text = "[?ROOT.air_current_asset_action@THIS.GetTokenLocalizedKey]"	
+			maxWidth = 218
+			maxHeight = 20
+			format = centre 
+			text_color_code = Y
+			multiline = no
+			alwaystransparent = no
+		}	
+		iconType = {
+			name = "air_progressbar"
+			spriteType = "GFX_techtree_details_progress_bar"
+			position = { x = 48 y = 29 }
+			frame = 40
+		}
+		iconType = {
+			name = "air_progressbar_frame"
+			spriteType = "GFX_techtree_details_progress_bar_frame"
+			position = { x = 46 y = 27 }
+			alwaystransparent = yes
+		}
+		
+		containerWindowType = {     
+			name = "asset_action_entry"
+			position = {x = 258 y = 0 }      
+			size = {width = 314 height = 63 }   
+  
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "air_asset_action"  
+				position = { x = 0 y = 0 }
+				size = { width = 56 height = 56 }
+				slotsize = { width = 50 height = 56 } #if width or height is 1, it will use slot element's dimension
+				  
+				max_slots_horizontal = 5
+				max_slots_vertical = 1
+				format = UPPER_RIGHT
+			}  
+		}
+	}
+	containerWindowType = {
+		name = "intel_network_token_navy_entry"   
+		position = { x=0 y=0 } 
+		size = {width = 324 height = 63 } 
+		clipping = no
+ 
+		background = {
+			name = "background"
+			quadTextureSprite = "GFX_tiled_decisions_bg_small"
+		}
+
+		buttonType = {
+			name = "navy_checkbox"
+			position = {x=4 y=35}
+			spriteType = GFX_generic_checkbox
+			scale = 0.8
+			pdx_tooltip = "OPERATION_VISIBILITY_TOGGLE"
+		}
+		iconType = {
+			name = "asset"
+			position = {x=2 y=5}
+			spriteType = "GFX_infiltrate_army_bg"
+			pdx_tooltip = "OPERATION_TOKEN_NAME_TOOLTIP"
+			pdx_tooltip_delayed = OPERATION_TOKEN_NAME_TOOLTIP_DELAYED
+		}
+		instantTextBoxType = {   
+			name = "asset_number" 
+			position = { x = 32 y = 9 }
+			font = "hoi_20bs"
+			text = "[?ROOT.intel_navy_asset_level@var:v]"	
+			maxWidth = 78
+			maxHeight = 45
+			format = left 
+			text_color_code = Y
+			alwaystransparent = yes
+		}	
+		
+		instantTextBoxType = {   
+			name = "navy_progress_text" 
+			position = { x = 49 y = 9 }
+			font = "hoi_18mbs"
+			text = "[?ROOT.navy_current_asset_action@THIS.GetTokenLocalizedKey]"	
+			maxWidth = 218
+			maxHeight = 20
+			format = centre 
+			text_color_code = Y
+			multiline = no
+			alwaystransparent = no
+		}	
+		iconType = {
+			name = "navy_progressbar"
+			spriteType = "GFX_techtree_details_progress_bar"
+			position = { x = 48 y = 29 }
+			frame = 40
+		}
+		iconType = {
+			name = "navy_progressbar_frame"
+			spriteType = "GFX_techtree_details_progress_bar_frame"
+			position = { x = 46 y = 27 }
+			alwaystransparent = yes
+		}
+		
+		containerWindowType = {     
+			name = "asset_action_entry"
+			position = {x = 258 y = 0 }      
+			size = {width = 314 height = 63 }   
+  
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "navy_asset_action"  
+				position = { x = 0 y = 0 }
+				size = { width = 56 height = 56 }
+				slotsize = { width = 50 height = 56 } #if width or height is 1, it will use slot element's dimension
+				  
+				max_slots_horizontal = 5
+				max_slots_vertical = 1
+				format = UPPER_RIGHT
+			}  
+		}
+	}
+	containerWindowType = {
+		name = "intel_network_token_resistance_contacts_entry"   
+		position = { x=0 y=0 } 
+		size = {width = 324 height = 126 } 
+		clipping = no
+ 
+		background = {
+			name = "background"
+			quadTextureSprite = "GFX_tiled_decisions_bg_small"
+		}
+
+		buttonType = {
+			name = "resistance_checkbox"
+			position = {x=4 y=35}
+			spriteType = GFX_generic_checkbox
+			scale = 0.8
+			pdx_tooltip = "OPERATION_VISIBILITY_TOGGLE"
+		}
+		iconType = {
+			name = "asset"
+			position = {x=2 y=5}
+			spriteType = "GFX_infiltrate_army_bg"
+			pdx_tooltip = "OPERATION_TOKEN_NAME_TOOLTIP"
+			pdx_tooltip_delayed = OPERATION_TOKEN_NAME_TOOLTIP_DELAYED
+		}
+		instantTextBoxType = {   
+			name = "asset_number" 
+			position = { x = 32 y = 9 }
+			font = "hoi_20bs"
+			text = "[?ROOT.intel_resistance_asset_level@var:v]"	
+			maxWidth = 78
+			maxHeight = 45
+			format = left 
+			text_color_code = Y
+			alwaystransparent = yes
+			hide = yes
+		}	
+		
+		instantTextBoxType = {   
+			name = "resistance_progress_text" 
+			position = { x = 49 y = 9 }
+			font = "hoi_18mbs"
+			text = "[?ROOT.resistance_current_asset_action@THIS.GetTokenLocalizedKey]"	
+			maxWidth = 218
+			maxHeight = 20
+			format = centre 
+			text_color_code = Y
+			multiline = no
+			alwaystransparent = no
+		}	
+		iconType = {
+			name = "resistance_progressbar"
+			spriteType = "GFX_techtree_details_progress_bar"
+			position = { x = 48 y = 29 }
+			frame = 40
+		}
+		iconType = {
+			name = "resistance_progressbar_frame"
+			spriteType = "GFX_techtree_details_progress_bar_frame"
+			position = { x = 46 y = 27 }
+			alwaystransparent = yes
+		}
+		
+		
+		containerWindowType = {     
+			name = "resistance_area_entry"
+			position = {x = 0 y = 0 }      
+			size = {width = 314 height = 63 }   
+  
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "resistance_areas"  
+				position = { x = 0 y = 0 }
+				size = { width = 56 height = 56 }
+				slotsize = { width = 50 height = 56 } #if width or height is 1, it will use slot element's dimension
+				  
+				max_slots_horizontal = 1
+				max_slots_vertical = 5
+			}  
+		}
+		containerWindowType = {     
+			name = "asset_action_entry"
+			position = {x = 258 y = 0 }      
+			size = {width = 314 height = 63 }   
+  
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "resistance_asset_action"  
+				position = { x = 0 y = 0 }
+				size = { width = 56 height = 56 }
+				slotsize = { width = 50 height = 56 } #if width or height is 1, it will use slot element's dimension
+				  
+				max_slots_horizontal = 10
+				max_slots_vertical = 1
+				format = UPPER_RIGHT
+			}  
+		}
+	}
+
+	containerWindowType = {     
+		name = "resistance_area_entry"
+		position = {x = 0 y = 0 }      
+		size = {width = 314 height = 63 }   
+		
+		containerWindowType = {
+			name = "area_title"   
+			position = { x=-2 y=67 } 
+			size = {width = 322 height = 59 } 
+				
+			background = {
+				name = "background"
+				quadTextureSprite = "GFX_tiled_decisions_bg_small"
+			}
+
+			buttonType = {
+				name = "resistance_area_button"
+				spriteType = "GFX_transparent_132_18"
+				position = { x = 0 y = 0 }
+				scale = 3
+				pdx_tooltip = RESISTANCE_AREA_TOOLTIP
+				pdx_tooltip_delayed = RESISTANCE_AREA_TOOLTIP_DELAYED
+			}
+			iconType = {
+				name = "area_highlight"
+				spriteType = "GFX_resistance_area_highlight"
+				position = { x = 0 y = 3 }
+				alwaystransparent = yes
+			}
+			
+			instantTextBoxType = {   
+				name = "resistance_area" 
+				position = { x = 12 y = 6 }
+				font = "hoi_18mbs"
+				text = "[GetResistanceAreaName]"	
+				maxWidth = 210
+				maxHeight = 40
+				format = left
+				#text_color_code = Y
+				alwaystransparent = yes
+			}	
+			
+			iconType = {
+				name = "resistance_icon"
+				spriteType = "GFX_resistance_icon"
+				position = { x = 13 y = 26 }
+				scale = 0.8
+				alwaystransparent = yes
+			}
+			instantTextBoxType = {   
+				name = "resistance_average" 
+				position = { x = 40 y = 30 }
+				font = "hoi_18mbs"
+				text = "[?average_resistance|0]%[GetResistanceAreaStatus]"	
+				maxWidth = 50
+				maxHeight = 40
+				format = left
+				text_color_code = R
+				alwaystransparent = yes
+			}	
+			
+			iconType = {
+				name = "compliance_icon"
+				spriteType = "GFX_compliance_icon"
+				position = { x = 115 y = 26 }
+				scale = 0.8
+				alwaystransparent = yes
+			}
+			instantTextBoxType = {   
+				name = "compliance_average" 
+				position = { x = 142 y = 30 }
+				font = "hoi_18mbs"
+				text = "[?average_compliance|0]%[GetComplianceAreaStatus]"	
+				maxWidth = 50
+				maxHeight = 40
+				format = left
+				text_color_code = Y
+				alwaystransparent = yes
+			}	
+		}
+		
+		containerWindowType = {
+			name = "asset_setting"   
+			position = { x=214 y=10 } 
+				
+			buttonType = {
+				name = "asset_setting_resistance_sabotage_industry"
+				position = {x=14 y=65}
+				spriteType = GFX_asset_action
+				frame = 2
+				scale = 0.8
+				pdx_tooltip = RESISTANCE_SABOTAGE_FOCUS_TT
+			}
+			iconType = {
+				name = "asset_setting_resistance_sabotage_industry_icon"
+				spriteType = "GFX_sabotage_industry"
+				position = { x = 23 y = 75 }
+				alwaystransparent = yes
+			}
+			
+			buttonType = {
+				name = "asset_setting_resistance_sabotage_resources"
+				position = {x=54 y=65}
+				spriteType = GFX_asset_action
+				scale = 0.8
+				pdx_tooltip = RESISTANCE_RESOURCE_FOCUS_TT
+			}
+			iconType = {
+				name = "asset_setting_resistance_sabotage_resources_icon"
+				spriteType = "GFX_modifiers_sabotaged_resource"
+				position = { x = 61 y = 71 }
+				alwaystransparent = yes
+			}
+			
+		}
+	
+		buttonType = {
+			name = "clear_resistance_area"
+			position = {x=-27 y=80}
+			spriteType = GFX_NV_btn_delete
+			pdx_tooltip = RESISTANCE_AREA_CLEAR
+		}
+	}
+	containerWindowType = {
+		name = "asset_action_entry"
+		position = { x = 0 y = 0 }	
+		size = { width = 56 height = 56 }
+		
+		buttonType = {
+			name = "asset_action_button"
+			position = {x=0 y=3}
+			spriteType = GFX_asset_action
+			pdx_tooltip = ASSET_ACTION_TOOLTIP
+		}
+		iconType = {
+			name = "asset_action"
+			position = {x=0 y=3}
+			spriteType = GFX_idea_unknown
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "asset_action_report"
+			position = {x=28 y=35}
+			spriteType = GFX_intelligence_icon
+			scale = 0.55
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "asset_action_command"
+			position = {x=31 y=35}
+			spriteType = GFX_command_power_icon
+			scale = 0.9
+			alwaystransparent = yes
+		}
+	}
+	
+	containerWindowType = {
+		name = "upgrade_entry_container"
+		position = { x = 0 y = 0 }	
+		size = { width = 200 height = 115 }
+		
+		iconType = {
+			name = "continuous_glow"
+			position = { x = 23 y = -40 }
+			quadTextureSprite = "GFX_ongoing_focus_goal"
+		}
+		buttonType = {
+			name = "upgrade_button" 
+			spriteType = "GFX_agency_upgrade_btn_can_start"
+			clicksound = Spy_Agency_Branch_Upgrade_Selection
+			position = { x = 10 y = 24 }
+			pdx_tooltip = AGENCY_UPGRADE_TOOLTIP
+		}
+		
+		iconType = {
+			name = "upgrade_icon_frame"
+			spriteType = "GFX_upgrade_frame_1_unavailable"
+			position = { x = 23 y = -26 }
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "upgrade_icon"
+			spriteType = "GFX_agency_upgrade_icon_ph1"
+			position = { x = 58 y = -22 }
+			pdx_tooltip = AGENCY_UPGRADE_TOOLTIP
+			alwaystransparent = yes
+		}
+
+
+		iconType ={
+			name = "cost_background"
+			spriteType = "GFX_agency_upgrade_cost_background"
+			position = { x = 162 y = 27 }
+		}
+	
+		iconType = {
+			name = "civilian_factory_icon"
+			position = { x = 173 y = 35 }
+			spriteType = "GFX_non_available_factory_icon"
+			alwaystransparent = yes
+			scale = 0.8
+		}
+		
+		instantTextboxType = { 
+			name = "num_factories"
+			position = { x = 163 y = 50 }
+			font = "hoi_18mbs"
+			text = "[?cost]"
+			maxWidth = 40
+			maxHeight = 20
+			#format = center
+			vertical_alignment = center 			
+			format = center
+			alwaystransparent = yes
+		}
+		
+		buttonType = {
+			name = "cancel_upgrade"
+			position = { x = 157 y = 39 }
+			quadTextureSprite = "GFX_nf_close_button"
+			clicksound = click_close
+			scale = 0.9
+			tooltip = "CANCEL_AGENCY_UPGRADE_TOOLTIP"
+		}
+		
+		iconType = {
+			name = "level"
+			position = { x = 173 y = 35 }
+			spriteType = "GFX_non_available_factory_icon"
+			#alwaystransparent = yes
+		}
+		iconType = {
+			name = "level_progress"
+			position = { x = 173 y = 35 }
+			spriteType = "GFX_non_available_factory_icon"
+			#alwaystransparent = yes
+		}
+		
+		instantTextboxType = { 
+			name = "upgrade_name"
+			position = { x = 21 y = 32 }
+			font = "hoi_16mbs"
+			text = "[?v.GetTokenLocalizedKey]"
+			format = center
+			maxWidth = 140
+			maxHeight = 42
+			vertical_alignment = center 
+			alwaystransparent = yes
+		}
+
+		instantTextboxType = { 
+			name = "ai_score"
+			position = { x = 21 y = 52 }
+			font = "hoi_16mbs"
+			text = AGENCY_AI_SCORE
+			format = left
+			text_color_code = Y
+			maxWidth = 140
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+	}
+	
+	containerWindowType = {
+		name = "agency_modifier_branch_entry_container"
+		position = { x = 0 y = 0 }	
+		size = { width = 350 height = 90 }
+		
+		background = {
+			name = background
+			quadTextureSprite = "GFX_tiled_black_sharp_bg"
+		}
+		
+		iconType = {
+			name = "branch"
+			position = { x = 10 y = 10 }
+			spriteType = "GFX_non_available_factory_icon"
+			#alwaystransparent = yes
+		}
+		instantTextboxType = { 
+			name = "title"
+			position = { x = 80 y = 10 }
+			font = "hoi_18mbs"
+			text = "[?v.GetTokenLocalizedKey]"
+			format = left
+			maxWidth = 270
+			maxHeight = 42
+		}
+		
+		containerWindowType = {
+			name = "agency_modifier_token_entry_container"
+			position = { x = 0 y = 0 }	
+			size = { width = 320 height = 90 }
+		
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "modifier_token"  
+				position = { x = 60 y = 0 }
+				size = { width = 350 height = 150 }
+				slotsize = { width = 350 height = 16 }
+				  
+				max_slots_horizontal = 1
+			}  
+		}
+	}
+	containerWindowType = {
+		name = "agency_modifier_entry_container"
+		position = { x = 10 y = 0 }	
+		size = { width = 340 height = 90 }
+		
+		background = {
+			name = background
+			quadTextureSprite = "GFX_tiled_black_sharp_bg"
+		}
+		
+		instantTextboxType = { 
+			name = "title"
+			position = { x = 15s y = 10 }
+			font = "hoi_18mbs"
+			text = "[?v.GetTokenLocalizedKey]"
+			format = left
+			maxWidth = 320
+			maxHeight = 20
+			fixedsize = yes
+		}
+			
+		containerWindowType = {
+			name = "agency_modifier_token_entry_container"
+			position = { x = 0 y = 0 }	
+			size = { width = 320 height = 90 }
+		
+			# this grid will be dynamically populated
+			gridboxtype = { 
+				name = "modifier_token"  
+				position = { x = 0 y = 0 }
+				size = { width = 350 height = 150 }
+				slotsize = { width = 350 height = 16 }
+				  
+				max_slots_horizontal = 1
+			}  
+		}
+	}
+
+	containerWindowType = {
+		name = "agency_modifier_token_entry_container"
+		position = { x = 0 y = 0 }	
+		size = { width = 320 height = 90 }
+		
+		instantTextboxType = { 
+			name = "modifier"
+			position = { x = 20 y = 32 }
+			font = "hoi_16mbs"
+			text = "[?modifier_entry.GetTokenLocalizedKey]: [GetAgencyModifierEntryValue]"
+			format = left
+			maxWidth = 320
+			maxHeight = 20
+			fixedsize = yes
+		}
+	}
+		
+	containerWindowType = {
+		name = "current_upgrade_entry_container"
+		position = { x = 0 y = 0 }
+	
+		iconType = {
+			name = "progressbar_content"
+			spriteType = "GFX_techtree_details_progress_bar"
+			position = { x = 3 y = 2 }
+			frame = 40
+		}
+
+		iconType = {
+			name = "progressbar_frame"
+			spriteType = "GFX_techtree_details_progress_bar_frame"
+			position = { x = 0 y = 0 }
+			alwaystransparent = yes
+		}
+		
+		instantTextboxType = {
+			name = "progressbar_desc"
+			position = { x = 8 y = 5 }
+			font = "hoi_18b"
+			maxWidth = 200
+			maxHeight = 20
+			multiline = no
+			format = left
+			text = "[?v.GetTokenLocalizedKey]"
+			fixedsize = yes
+			truncate = yes
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "days_icon"
+			position = { x = 225 y = 5 }
+			spriteType = "GFX_time_clock"
+			alwaystransparent = yes
+			scale = 1
+		}
+		
+		instantTextboxType = {
+			name = "days"
+			position = { x = 245 y = 5 }
+			font = "hoi_18mbs"
+			maxWidth = 55
+			format = left
+			text = "[?days_remaining|0]"
+			alwaystransparent = yes
+		}
+		
+		buttonType = {
+			name = "abort_upgrade"
+			position = { x = 269 y = 5 }
+			quadTextureSprite = "GFX_nf_close_button"
+			clicksound = click_close
+			tooltip = "CANCEL_AGENCY_UPGRADE_TOOLTIP"
+			scale = 0.8
+		}	
+		
+		iconType = {
+			name = "current_cost"
+			position = { x = -49 y = 3 }
+			spriteType = "GFX_non_available_factory_icon"
+			alwaystransparent = yes
+			scale = 1
+		}
+		
+		instantTextboxType = { 
+			name = "cost_text"
+			position = { x = -21 y = 4 }
+			font = "hoi_18mbs"
+			text = "[?agency_cost@var:v]"
+			maxWidth = 40
+			maxHeight = 20
+			vertical_alignment = center 			
+			format = left
+			alwaystransparent = yes
+		}
+		
+	}
+		
+}

@@ -1,0 +1,326 @@
+ideas = {
+
+	hidden_ideas = {
+		BMP_respite = {
+			allowed = {
+				always = no
+			}
+			## no effect just an AI flag
+		}
+	}
+
+	country = {
+
+
+		BMP_jewish_militias1 = {
+			
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+	
+			modifier = {
+				conscription = 0.02
+				autonomy_gain = 0.1
+			}
+		}
+
+		BMP_fortify_the_mandate = {
+			
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = generic_production_bonus
+	
+			modifier = {
+				production_speed_bunker_factor = 0.2
+				production_speed_coastal_bunker_factor = 0.2
+				production_speed_anti_air_building_factor = 0.2
+			}
+		}
+		
+		BMP_jewish_immigration = {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = bmp_jewish_immigration
+
+			modifier = {
+				monthly_population = 1.5
+			##	stability_factor = -0.05
+				stability_weekly = -0.005
+				monarchism_drift = -0.001
+				opposition_party_drift = 0.01
+			}
+		}
+
+		BMP_limited_jewish_immigration = {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = bmp_jewish_immigration
+
+			modifier = {
+				monthly_population = 0.1
+			}
+		}
+		
+		BMP_arab_revolt = {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = ICE_general_strike
+
+			modifier = {
+				stability_factor = -0.15
+				stability_weekly = -0.001
+				communism_drift = 0.01
+				fascism_drift = 0.01
+				conservatism_drift = 0.005
+				liberalism_drift = 0.005
+				socialism_drift = -0.005
+				monarchism_drift = 0.02
+				war_support_factor = -0.3
+				
+			}
+		}
+		
+		BMP_peel_commission = {
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			
+			picture = generic_constitutional_guarantees
+			
+			modifier = {
+				stability_factor = -0.05
+				
+			}
+		}
+		
+		BMP_encourage_smuggling = {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = bmp_jewish_immigration
+
+			modifier = {
+				monthly_population = 0.15
+				socialism_drift = 0.005
+				conservatism_drift = 0.001
+				liberalism_drift = 0.001
+				
+			}
+		}
+		BMP_Riots = {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = chi_army_corruption
+
+			modifier = {
+			}
+		}
+		BMP_British_Rule = {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = ast_abandon_the_westminster_system
+
+			modifier = {
+			political_power_gain = -0.25
+			autonomy_gain = -0.1
+			}
+		}
+		BMP_death_of_izz_ad-din_al-qassam = {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = FRA_scw_intervention_republicans_focus
+
+			modifier = {
+				stability_factor = -0.05
+				war_support_factor = -0.1
+			}
+		}
+
+		BMP_arab_general_strikes = {
+			picture = generic_production_bonus
+			
+			allowed = {
+				always = no
+			}
+
+			modifier = {
+				industrial_capacity_factory =  -0.4
+				stability_factor = -0.1
+				production_speed_buildings_factor = -0.4
+				neutrality_drift = -0.01
+			}
+		}
+		
+		Arab_Meddle = {
+			picture = generic_secret_police
+			
+			allowed = {
+				always = no
+			}
+
+			modifier = {
+				monarchism_drift = 0.02
+				fascism_drift = 0.01
+				industry_free_repair_factor = -0.05
+			}
+		}
+		
+	}	
+	naval_manufacturer = {
+		
+		designer = yes
+
+		BMP_coastal_defence_manufacturer = {
+		
+			picture = generic_naval_manufacturer_1
+			
+			allowed = {
+				original_tag = BMP
+			}
+		
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+		
+			traits = { coastal_defence_naval_manufacturer  naval_manufacturers_trait }
+		
+			equipment_bonus = {
+				
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_BMP_coastal_defence_manufacturer } }
+					set_country_flag = has_research_idea_BMP_coastal_defence_manufacturer
+					add_to_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_BMP_coastal_defence_manufacturer }
+					clr_country_flag = has_research_idea_BMP_coastal_defence_manufacturer
+					subtract_from_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+		}
+
+	}
+
+	industrial_concern = {
+	
+		BMP_palestine_railways = {
+			
+			picture = generic_build_infrastructure
+			
+			available = {
+				always = no
+			}
+			allowed = {
+				original_tag = BMP
+			}
+			
+			research_bonus = {
+				industry = 0.08
+			
+			}
+			traits = { industrial_concern  industrial_concern_trait }
+			
+			modifier = { production_speed_rail_way_factor = 0.1
+			}
+			
+			cost = 100
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_BMP_palestine_railways } }
+					set_country_flag = has_research_idea_BMP_palestine_railways
+					add_to_variable = { research_modifier@industry = 0.08 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_BMP_palestine_railways }
+					clr_country_flag = has_research_idea_BMP_palestine_railways
+					subtract_from_variable = { research_modifier@industry = 0.08 }
+				}
+			}
+		}
+	}
+	electrical_concern = {		
+		BMP_palestine_electric_company = {
+			
+			picture = generic_electronics_concern_1
+			
+			allowed = {
+				original_tag = BMP
+			}
+			
+
+			research_bonus = {
+				electronics = 0.10
+			}
+			
+			traits = { electronics_concern  electrical_concern_trait }
+			
+			modifier = {
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_BMP_palestine_electric_company } }
+					set_country_flag = has_research_idea_BMP_palestine_electric_company
+					add_to_variable = { research_modifier@electronics = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_BMP_palestine_electric_company }
+					clr_country_flag = has_research_idea_BMP_palestine_electric_company
+					subtract_from_variable = { research_modifier@electronics = 0.10 }
+				}
+			}
+		}
+	}
+}
+

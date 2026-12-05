@@ -1,0 +1,3247 @@
+# 由 _analysis/370_port_missing_triggers.py 生成：日志缺失的黑冰 scripted_triggers
+# from common\scripted_triggers\EAI_diplomacy_triggers.txt
+EAI_PREV_has_same_ideology_with_THIS = {
+	if = { limit = { PREV = { has_government = paternal_autocrat } } has_government = paternal_autocrat }
+	else_if = { limit = { PREV = { democratic_govt = yes } } democratic_govt = yes }
+	else_if = { limit = { PREV = { has_government = national_populist } } has_government = national_populist }
+	else_if = { limit = { PREV = { has_government = totalist } } has_government = totalist }
+}
+
+# from common\scripted_triggers\EAI_diplomacy_triggers.txt
+EAI_PREV_on_same_side_with_THIS = {
+	PREV = {
+		OR = {
+			original_tag = PREV
+			is_in_faction_with = PREV 
+			is_subject_of = PREV 
+		}
+	}
+}
+
+# from common\scripted_triggers\EAI_lend_lease_triggers.txt
+EAI_initiate_lend_lease = {
+	if = {
+		limit = {
+			check_variable = { EAI_lend_lease_targets^num = 0 }
+		}
+		check_variable = { field_strength > 0.9 }
+	}
+	OR = { # game rules for lend lease	
+		check_variable = { global.threat > modifier@lend_lease_tension }
+		has_government = national_populist 
+		has_government = totalist 
+		AND = { democratic_govt = yes original_tag = USA always = no }
+		check_variable = { subjects^num > 0 }
+		AND = {
+			has_war = yes
+			any_allied_country = {
+				has_war_together_with = ROOT
+			}
+		}
+	}
+	EAI_special_lend_lease_rules_SENDER = yes
+}
+
+# from common\scripted_triggers\EAI_anti_aggression_triggers.txt
+EAI_invite_to_faction = {
+	ROOT = { is_faction_leader = yes }
+	NOT = { tag = ROOT }
+	OR = {
+		AND = { has_country_flag = EAI_seeks_alliance_democratic ROOT = { democratic_govt = yes } }
+		AND = { has_country_flag = EAI_seeks_alliance_communism ROOT = { has_government = totalist } }
+		AND = { has_country_flag = EAI_seeks_alliance_fascism ROOT = { has_government = national_populist } }
+	}
+}
+
+# from common\scripted_triggers\EAI_diplomacy_triggers.txt
+EAI_is_threatened = {
+	any_home_area_neighbor_country = {
+
+		capital_scope = { has_state_flag = EAI_original_capital_@PREV }
+
+		OR = {
+			has_added_tension_amount > 10
+			has_war = yes
+			is_justifying_wargoal_against = ROOT
+			has_wargoal_against = ROOT
+			any_claim = yes
+			PREV = { any_claim = yes }
+		}
+	}
+}
+
+# from common\scripted_triggers\EAI_lend_lease_triggers.txt
+EAI_lend_lease = {
+
+	#####################################################################################################
+	#	LEASER
+	#####################################################################################################
+
+	ROOT = {
+		### neutral countries ll to neighbors only
+
+		if = { limit = { EAI_neutral_country = yes }
+
+			is_neighbor_of = PREV
+			has_opinion = { target = PREV value > 25 }
+		}
+
+		### limits just any country from using lend-lease, such as random minors in south america
+
+		if = {
+			limit = {
+				NOT = {
+					major_country = yes
+					is_major = yes
+					is_in_faction = yes
+					has_war = yes
+				}
+			}
+
+			OR = {
+				AND = {
+					is_neighbor_of = PREV
+					has_opinion = { target = PREV value > 50 }
+				}
+
+				### SPECIAL RULES
+
+				AND = {
+					has_government = national_populist
+					PREV = { original_tag = SPR has_government = national_populist has_civil_war = yes }
+				}
+			}
+		}
+
+		### rules for subjects
+
+		if = { limit = { is_subject = yes }
+
+			is_subject_of = PREV # is subject of the target
+		}
+
+		### when should it lend lease a country depending on ideology
+
+		# democratic countries
+
+		if = {
+			limit = { 
+				if = { limit = { is_in_faction = no }
+					ai_democratic_focus = yes
+				}
+				else = { # behave according to the faction leader's ideology
+					OR = {
+						AND = {
+							is_faction_leader = yes
+							ai_democratic_focus = yes
+						}
+						var:faction_leader = {
+							ai_democratic_focus = yes
+						}
+					}
+				}
+			}
+
+			PREV = {
+				OR = {
+					ai_democratic_focus = yes
+
+					is_in_faction_with = ROOT
+					
+					has_war_together_with = ROOT
+					
+					AND = { 
+						ai_communist_focus = yes
+
+						has_offensive_war = no
+					}
+
+					AND = { 
+						ai_neutral_focus = yes
+
+						has_offensive_war = no
+					}
+					
+				}
+			}
+		}
+
+		# communist countries
+
+		else_if = {
+			limit = { 
+				if = { limit = { is_in_faction = no }
+					ai_communist_focus = yes
+				}
+				else = { # behave according to the faction leader's ideology
+					OR = {
+						AND = {
+							is_faction_leader = yes
+							ai_communist_focus = yes
+						}
+						var:faction_leader = {
+							ai_communist_focus = yes
+						}
+					}
+				}
+			}
+
+			PREV = {
+				OR = {
+					ai_communist_focus = yes
+
+					is_in_faction_with = ROOT
+
+					has_war_together_with = ROOT
+					
+					if = {
+						limit = {
+							ai_democratic_focus = yes
+						}
+
+						if = { limit = { is_in_faction = yes }
+							var:faction_leader = {
+								any_of_scopes = {
+									array = faction_neighboring_countries
+									
+									OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT has_war_together_with = ROOT } 
+									NOT = { has_war_with = PREV } 
+								}
+							}
+						}
+						else = {
+							any_neighbor_country = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT has_war_together_with = ROOT } NOT = { has_war_with = PREV } }
+						}
+					}
+					else_if = {
+						limit = {
+							ai_neutral_focus = yes
+						}
+
+						if = { limit = { is_in_faction = yes }
+							var:faction_leader = {
+								any_of_scopes = {
+									array = faction_neighboring_countries
+									
+									OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT has_war_together_with = ROOT } 
+									NOT = { has_war_with = PREV } 
+								}
+							}
+						}
+						else = {
+							any_neighbor_country = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT has_war_together_with = ROOT } NOT = { has_war_with = PREV } }
+						}
+					}
+					else = {
+						always = no 
+					}
+					
+				}
+			}
+		}
+
+		# fascist countries
+
+		else_if = {
+			limit = { 
+				if = { limit = { is_in_faction = no }
+					ai_fascist_focus = yes
+				}
+				else = { # behave according to the faction leader's ideology
+					OR = {
+						AND = {
+							is_faction_leader = yes
+							ai_fascist_focus = yes
+						}
+						var:faction_leader = {
+							ai_fascist_focus = yes
+						}
+					}
+				}
+			}
+
+			PREV = {
+				OR = {
+					ai_fascist_focus = yes
+
+					is_in_faction_with = ROOT
+
+					has_war_together_with = ROOT
+					
+					if = {
+						limit = {
+							ai_neutral_focus = yes
+						}
+
+						if = { limit = { is_in_faction = yes }
+							var:faction_leader = {
+								any_of_scopes = {
+									array = faction_neighboring_countries
+									
+									OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT has_war_together_with = ROOT } 
+									NOT = { has_war_with = PREV } 
+								}
+							}
+						}
+						else = {
+							any_neighbor_country = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT has_war_together_with = ROOT } NOT = { has_war_with = PREV } }
+						}
+					}
+					else = {
+						always = no 
+					}
+				}
+			}
+		}
+
+		# nonaligned countries
+
+		else_if = {
+			limit = { 
+				if = { limit = { is_in_faction = no }
+					ai_neutral_focus = yes
+				}
+				else = { # behave according to the faction leader's ideology
+					OR = {
+						AND = {
+							is_faction_leader = yes
+							ai_neutral_focus = yes
+						}
+						var:faction_leader = {
+							ai_neutral_focus = yes
+						}
+					}
+				}
+			}
+
+			PREV = {
+				OR = {
+					is_in_faction_with = ROOT
+
+					has_war_together_with = ROOT
+						
+					if = { limit = { is_in_faction = yes }
+						var:faction_leader = {
+							any_of_scopes = {
+								array = faction_neighboring_countries
+								
+								OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT has_war_together_with = ROOT } 
+								NOT = { has_war_with = PREV } 
+							}
+						}
+					}
+					else = {
+						any_neighbor_country = { OR = { tag = ROOT is_in_faction_with = ROOT is_subject_of = ROOT has_war_together_with = ROOT } NOT = { has_war_with = PREV } }
+					}
+				}
+			}
+		}
+	}
+
+	#####################################################################################################
+	#	TARGET
+	#####################################################################################################
+
+	THIS = {
+		NOT = { tag = ROOT }
+	
+		OR = {
+			has_war = yes 
+			is_subject_of = ROOT 
+		}
+		
+		NOT = { has_war_with = ROOT }
+
+		set_temp_variable = { t1 = THIS.id }
+
+		OR = {
+			has_country_flag = EAI_receives_support_@THIS
+
+			AND = {
+				EAI_special_lend_lease_rules_TARGET = yes
+
+				### why should it receive lend lease
+
+				OR = {
+					is_in_faction_with = ROOT
+					
+					has_war_together_with = ROOT
+
+					ROOT = { has_opinion = { target = PREV value > 25 } } # friendly countries
+					
+					any_enemy_country = { has_war_with = ROOT } # enemy of my enemy is my friend
+					
+					### support wars against other ideologies
+
+					#AND = {
+					#	any_enemy_country = { ai_fascist_focus = yes }
+					#	ROOT = { NOT = { ai_fascist_focus = yes } }
+					#}
+					#AND = {
+					#	any_enemy_country = { ai_communist_focus = yes }
+					#	ROOT = { NOT = { ai_communist_focus = yes } }
+					#}
+					#AND = {
+					#	any_enemy_country = { ai_democratic_focus = yes }
+					#	ROOT = { NOT = { ai_democratic_focus = yes } }
+					#}
+
+					### shared ideology
+
+					ROOT = { 
+						NOT = { has_government = paternal_autocrat } 
+						EAI_PREV_has_same_ideology_with_THIS = yes 
+					}
+				}
+
+				### why should it NOT lend lease
+				
+				NOT = { 
+					 # the enemy of this country has a NAP with ROOT or faction member
+					any_enemy_country = { 
+						OR = {
+							has_non_aggression_pact_with = ROOT
+							
+							if = { limit = { ROOT = { is_subject = yes } }
+								ROOT = { OVERLORD = { has_non_aggression_pact_with = PREV.PREV } }
+							}
+							else = { always = no }
+							any_of_scopes = {
+								array = Root.subjects 
+								
+								has_non_aggression_pact_with = PREV
+							}
+							#any_of_scopes = { #TODO_SOL, this triples the performance impact of this effect
+							#	array = Root.faction_members 
+							#	
+							#	has_non_aggression_pact_with = PREV
+							#}
+						}
+					}	
+				}
+			}
+		}
+
+		### if a land route isnt available, check that the target has convoys
+
+		#if = {
+		#	limit = {
+		#		NOT = { has_country_flag = EAI_lend_lease_from_@ROOT } # only check when starting lend-lease
+		#
+		#		NOT = { 
+		#			any_home_area_neighbor_country = { 
+		#				NOT = { has_war_with = ROOT has_war_with = var:ROOT.t1 tag = var:ROOT.t1 }
+		#				
+		#				OR = {
+		#					tag = ROOT
+		#					any_home_area_neighbor_country = { 
+		#						NOT = { has_war_with = ROOT has_war_with = var:ROOT.t1 tag = var:ROOT.t1 }
+		#
+		#						OR = {
+		#							tag = ROOT
+		#							any_home_area_neighbor_country = { tag = ROOT } 
+		#						}
+		#					} 
+		#				}
+		#			} 
+		#		}
+		#	}
+		#
+		#	stockpile_ratio = { archetype = convoy ratio > 50 }
+		#}
+	}
+}
+
+# from common\scripted_triggers\ideology_scripted_triggers.txt
+EAI_neutral_country = { 
+	NOT = { has_war = yes }
+	OR = { has_government = paternal_autocrat democratic_govt = yes }
+	OR = {
+		tag = BEL
+		tag = SWI
+		tag = SWE
+		tag = IRE
+		tag = TIB
+		tag = NEP
+		tag = BHU
+		tag = POR
+	}
+}
+
+# from common\scripted_triggers\EAI_lend_lease_triggers.txt
+EAI_special_lend_lease_rules_SENDER = {
+	
+	# GER should focus on stockpiling for itself
+	if = { 
+		limit = {
+			original_tag = GER 
+			has_war = yes 
+		}
+		
+		OR = {
+			RUS = { has_capitulated = yes }
+			RUS = { exists = no }
+			RUS = { is_subject = yes }
+			is_in_faction_with = SOV
+			RUS = { NOT = { has_government = totalist } }
+		}
+	}
+
+	if = { # build up its army first
+		limit = { 
+			original_tag = GER 
+			has_war = no 
+		}
+
+		has_army_manpower = { size > 950000 }
+	}
+	
+	# SOV should focus on stockpiling for itself
+	if = { 
+		limit = { 
+			original_tag = SOV 
+			has_war = yes 
+		}
+		
+		OR = {
+			GER = { has_capitulated = yes }
+			GER = { exists = no }
+			GER = { is_subject = yes }
+			is_in_faction_with = GER
+			GER = { NOT = { has_government = national_populist } }
+		}
+	}
+
+	if = { limit = { original_tag = JAP }
+		date > 1938.1.1
+	}
+
+	if = { limit = { original_tag = CHI }
+		has_equipment = { infantry_equipment > 50000 }
+	}
+	
+}
+
+# from common\scripted_triggers\EAI_lend_lease_triggers.txt
+EAI_special_lend_lease_rules_TARGET = {
+	
+	# axis shouldn't lend lease japan
+	if = { 
+		limit = { 
+			ROOT = { 
+				is_in_faction_with = GER 
+				has_war = yes 
+				capital_scope = { NOT = { is_on_continent = asia is_on_continent = oceania } }
+			} 
+		}
+
+		capital_scope = { NOT = { is_on_continent = asia is_on_continent = oceania } } # dont ll to asia
+	}
+
+	# japan shouldn't lend lease europe
+	if = {
+		limit = { 
+			ROOT = { 
+				OR = { original_tag = JAP is_subject_of = JAP is_in_faction_with = JAP } 
+				capital_scope = { OR = { is_on_continent = asia is_on_continent = oceania } }
+			} 
+		}
+		
+		OR = {
+			capital_scope = { OR = { is_on_continent = asia is_on_continent = oceania } }
+			is_neighbor_of = ROOT # land border
+		}
+	}
+
+	# make things easer for AI GER vs SOV
+	if = { 
+		limit = { 
+			THIS = { original_tag = SOV }
+			GER = { is_ai = yes } 
+		}
+
+		OR = {
+			surrender_progress > 0.0
+			ROOT = { has_government = totalist }
+		}
+	}
+	
+	# SOV should focus on stockpiling for itself
+	if = { 
+		limit = { 
+			ROOT = { original_tag = SOV } 
+			THIS = { NOT = { original_tag = SPR original_tag = CHI } }
+			NOT = { THIS = { has_war_together_with = ROOT } }
+		}
+		
+		OR = {
+			GER = { has_capitulated = yes }
+			GER = { exists = no }
+			GER = { is_subject = yes }
+			is_in_faction_with = GER
+			GER = { NOT = { has_government = national_populist } }
+		}
+	}
+
+	# make things easier for AI JAP vs CHI
+	if = { 
+		limit = { 
+			THIS = { OR = { original_tag = CHI original_tag = PRC } has_war_with = JAP  }
+			JAP = { is_ai = yes }
+			NOT = { THIS = { has_war_together_with = ROOT } }
+		}
+
+		date < 1940.1.1
+
+		OR = {
+			AND = { ROOT = { tag = USA } CHI = { surrender_progress > 0.25 } }
+			AND = { ROOT = { is_in_faction_with = SOV } CHI = { surrender_progress > 0.0 } }
+			CHI = { surrender_progress > 0.25 }
+			CHI = { check_variable = { casualties_k > 100 } }
+			CHI = { check_variable = { field_strength < 0.9 } }
+		}
+	}
+	
+	# make things easier for AI GER vs POL
+	if = { 
+		limit = { 
+			THIS = { original_tag = POL }
+			GER = { is_ai = yes } 
+		}
+		
+		OR = {
+			NOT = { is_in_faction_with = ENG }
+			date > 1941.1.1
+		}
+	}
+
+	# USA doesnt need lend-lease
+	if = { 
+		limit = { 
+			THIS = { original_tag = USA }
+		}
+		
+		is_major = no
+	}
+	
+	#dont support warlords but central governments
+	if = {
+		limit = {
+			THIS = { is_chinese = yes }
+			ROOT = { NOT = { has_government = totalist } }
+		}
+		
+		original_tag = CHI 
+	}
+	if = {
+		limit = {
+			THIS = { is_chinese = yes }
+			ROOT = { has_government = totalist } 
+		}
+		
+		original_tag = PRC 
+	}
+	
+	
+	# VIC doesnt need lend-lease
+	if = { 
+		limit = { 
+			THIS = { original_tag = VIC }
+		}
+		
+		always = no
+	}
+	
+	#ENG shouldnt support asia when its convoys are low 
+	if = {
+		limit = {
+			THIS = { capital_scope = { OR = { is_on_continent = asia is_on_continent = oceania } } }
+			ROOT = { tag = ENG has_equipment = { convoy < 500 } }
+		}
+		
+		always = no 
+	}
+	
+	#democrats shouldnt support republican spain even if theyre liberal
+	if = {
+		limit = {
+			THIS = { tag = SPR has_civil_war = yes }
+		}
+		ROOT = { ai_communist_focus = yes }
+	}
+	
+	#Dont lend lease to FRA unless its holding out
+	if = {
+		limit = {
+			THIS = { tag = FRA }
+			date < 1941.1.1
+		}
+		
+		always = no
+	}
+		
+}
+
+# from common\scripted_triggers\ROM_scripted_triggers.txt
+ROM_in_iron_guard_chaos_period = {
+	always = no
+	has_government = national_populist
+	NOT = {
+		has_country_flag = iron_guard_destroyed_flag
+		has_country_flag = iron_guard_integrated_flag
+	}
+}
+
+# from common\scripted_triggers\ROM_scripted_triggers.txt
+ROM_is_valid_subject = {
+	OR = {
+		is_subject = no
+		is_subject_of = ROM
+	}
+}
+
+# from common\scripted_triggers\SOV_scripted_triggers.txt
+SOV_count_buildings_in_state = {
+	#set_temp_variable = { buildings = THIS.building_level@industrial_complex }
+	#add_to_temp_variable = { buildings = THIS.building_level@arms_factory }
+	#add_to_temp_variable = { buildings = THIS.building_level@dockyard }
+	#add_to_temp_variable = { buildings = THIS.building_level@synthetic_refinery }
+	#add_to_temp_variable = { buildings = THIS.building_level@synthetic_rubber_refinery }
+	#add_to_temp_variable = { buildings = THIS.building_level@steel_refinery }
+	#add_to_temp_variable = { buildings = THIS.building_level@aluminium_refinery }
+	#add_to_temp_variable = { buildings = THIS.building_level@tank_assembly }
+	#add_to_temp_variable = { buildings = THIS.building_level@engine_assembly }
+	#add_to_temp_variable = { buildings = THIS.building_level@artillery_assembly }
+	#add_to_temp_variable = { buildings = THIS.building_level@air_assembly }
+	#add_to_temp_variable = { buildings = THIS.building_level@shipyard }
+	#add_to_temp_variable = { buildings = THIS.building_level@subyard }
+	#add_to_temp_variable = { buildings = THIS.building_level@shipyard_capital_building }
+	
+	set_temp_variable = { 
+		buildings = {
+			value = THIS.building_level@industrial_complex
+			add = THIS.building_level@arms_factory
+			add = THIS.building_level@dockyard
+			add = THIS.building_level@synthetic_refinery
+			add = THIS.building_level@synthetic_rubber_refinery
+			add = THIS.building_level@steel_refinery
+			add = THIS.building_level@aluminium_refinery
+			add = THIS.building_level@tank_assembly
+			add = THIS.building_level@engine_assembly
+			add = THIS.building_level@artillery_assembly
+			add = THIS.building_level@air_assembly
+			add = THIS.building_level@shipyard
+			add = THIS.building_level@subyard
+			add = THIS.building_level@shipyard_capital_building
+		}
+	}
+}
+
+# from common\scripted_triggers\SWI_scripted_triggers.txt
+SWI_bba = { #Trigger so I don't thave to type has_dlc = "By Blood Alone" every time - Should've done this 6 months ago...  
+	AND = {
+		original_tag = SWI
+		has_dlc = "By Blood Alone"
+	}
+}
+
+# from common\scripted_triggers\SWI_scripted_triggers.txt
+SWI_councilor_is_communist_anarchist = {
+	has_trait = SWI_anarchist	
+}
+
+# from common\scripted_triggers\SWI_scripted_triggers.txt
+SWI_councilor_is_democratic_conservatism = {
+	OR = {
+		has_trait = SWI_democratic_capitalist
+		has_trait = SWI_cantonal_conservative
+		has_trait = SWI_conservative_democrat
+		has_trait = SWI_militaristic_democrat
+
+	}
+}
+
+# from common\scripted_triggers\SWI_scripted_triggers.txt
+SWI_councilor_is_democratic_liberalism = {
+	OR = {
+		has_trait = SWI_radical_democrat
+		has_trait = SWI_pragmatic_democrat
+		has_trait = SWI_diplomat
+	}
+}
+
+# from common\scripted_triggers\SWI_scripted_triggers.txt
+SWI_councilor_is_democratic_socialism = {
+	has_trait = SWI_social_democrat
+}
+
+# from common\scripted_triggers\SWI_scripted_triggers.txt
+SWI_dem_usa_valid_to_buy_planes = {
+	USA = { 
+		exists = yes
+		democratic_govt = yes
+		NOT = { has_war_with = ROOT }
+	 }
+}
+
+# from common\scripted_triggers\SWI_scripted_triggers.txt
+SWI_has_any_spirit_of_helvetia = { #Checks if ANY Spirit of Helvetia ideas are present in current scope
+	OR = {
+		has_idea = SWI_spirit_of_helvetia_passive_peace
+		has_idea = SWI_spirit_of_helvetia_passive_war
+		has_idea = SWI_spirit_of_helvetia_defensive_peace
+		has_idea = SWI_spirit_of_helvetia_defensive_war
+		has_idea = SWI_spirit_of_helvetia_aggressive_peace
+		has_idea = SWI_spirit_of_helvetia_aggressive_war
+	}
+}
+
+# from common\scripted_triggers\SWI_scripted_triggers.txt
+SWI_is_cantons_guy = { #Checks if the character has traits that favor the Cantons side of the BoP
+	OR = {
+		has_trait = SWI_radical_democrat
+		has_trait = SWI_democratic_capitalist
+		has_trait = SWI_cantonal_conservative
+		has_trait = SWI_anarchist
+		has_trait = SWI_trade_unionist
+	}
+}
+
+# from common\scripted_triggers\SWI_scripted_triggers.txt
+SWI_is_council_guy = { #Checks if the character has traits that favor the council side of the BoP
+	OR = {
+		has_trait = SWI_fascist_appeaser
+		has_trait = SWI_fascist
+		has_trait = SWI_fascist_propagandist
+		has_trait = SWI_fascist_recruiter
+		has_trait = SWI_corporatist
+		has_trait = SWI_social_democrat
+		has_trait = SWI_socialist_pacifist
+		has_trait = SWI_pragmatic_democrat
+		has_trait = SWI_conservative_democrat
+		has_trait = SWI_militaristic_democrat
+		has_trait = SWI_militaristic_nationalist
+		has_trait = SWI_soviet_spy
+		has_trait = SWI_nationalistic_industrialist
+	}
+}
+
+# from common\scripted_triggers\SWI_scripted_triggers.txt
+SWI_is_country_to_balance = {
+	custom_trigger_tooltip = {
+		tooltip = SWI_country_to_balance_TT
+	}
+	hidden_trigger = {
+		NOT = { 
+			has_war_with = SWI
+			is_in_faction_with = SWI
+			tag = JAP
+		}
+		is_major = yes
+	}
+}
+
+# from common\scripted_triggers\_ai_MISC_scripted_triggers.txt
+ai_GER_has_defeated_FRA = {
+	date > 1938.1.1
+	
+	OR = {
+		has_global_flag = fall_of_france
+		country_exists = VIC
+		GER = { controls_state = 844 }
+		FRA = { has_capitulated = yes }
+	}
+	
+}
+
+# from common\scripted_triggers\_ai_MISC_scripted_triggers.txt
+ai_GER_has_defeated_SOV = {
+
+	date > 1942.1.1
+	
+	GER = {
+		exists = yes 
+		is_subject = no 
+		has_capitulated = no 
+		RUS = {
+			OR = {
+				exists = no 
+				has_capitulated = yes
+				is_subject_of = GER
+				is_in_faction_with = GER
+			}
+		}
+	}
+
+}
+
+# from common\scripted_triggers\_ai_MISC_scripted_triggers.txt
+ai_JAP_has_defeated_CHI = {
+
+	date > 1938.1.1
+	
+	JAP = {
+		exists = yes 
+		is_subject = no 
+		has_capitulated = no
+		CHI = {
+			OR = {
+				exists = no 
+				has_capitulated = yes
+				is_subject_of = JAP
+				is_in_faction_with = JAP
+			}
+		}
+	}
+	
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_USA_has_lvt = {
+	add_to_temp_array = { unit_techs = token:tech_amph_american_lv_equipment_1 }
+	add_to_temp_array = { unit_techs_year = 1941 }
+	
+	has_tech = tech_amph_american_lv_equipment_1 
+	
+	remove_from_temp_array = { unit_techs = token:tech_amph_american_lv_equipment_1 }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_allow_create_new_radar_state = {
+	has_tech = radio_detection
+	
+	if = {
+		limit = {
+			tag = SOV
+		}
+		
+		OR = {
+			date > 1943.1.1
+			surrender_progress > 0.2
+		}
+	}
+	
+	if = {
+		limit = {
+			tag = GER
+		}
+		OR = {
+			date > 1941.6.1
+			FRA = { has_capitulated = yes }
+			has_war_with = SOV
+		}
+	}
+	
+	if = {
+		limit = {
+			tag = ENG
+		}
+		OR = {
+			date > 1941.1.1
+			num_of_civilian_factories > 240
+		}
+	}
+	
+	if = {
+		limit = {
+			tag = JAP
+		}
+		OR = {
+			has_war_with = ENG
+			has_war_with = USA
+			has_war_with = SOV
+			has_war_with = GER
+			has_war_with = ITA
+			
+			AND = {
+				has_war_with = CHI
+				check_variable = { CHI.num_deployed_planes > 1000 }
+			}
+		}
+	}
+}
+
+# from common\scripted_triggers\_ai_scripted_triggers.txt
+ai_allow_naval_invasions = {
+	has_country_flag = coastal_state
+	has_country_flag = ai_marines_template
+
+}
+
+# from common\scripted_triggers\_ai_scripted_triggers.txt
+ai_can_ROOT_naval_invade_THIS = { 
+
+	#ROOT = country that wants to invade
+	#THIS = target to get invaded
+	
+	OR = {
+		alliance_strength_ratio < 0.8
+		
+		strength_ratio = { tag = ROOT ratio < 1.0 }
+	
+		ai_historical_invasion = yes
+	}
+	
+	ROOT = {
+		OR = {
+			has_navy_size = { size > 50 }
+			
+			alliance_naval_strength_ratio > 1
+			
+			PREV = { ai_historical_invasion = yes }
+		}
+	}
+
+	### custom triggers
+	
+	if = {
+		limit = { # ALLIED FACTION
+			ROOT = { is_in_faction_with = ENG }
+		}
+		
+		if = {
+			limit = {
+				THIS = { OR = { tag = GER is_subject_of = GER } }
+			}
+			
+			OR = {
+				date > 1942.1.1
+				ROOT = { is_in_faction_with = USA }
+				GER = { has_war_with = SOV }
+			}
+			
+		}
+	}
+}
+
+# from common\scripted_triggers\_ai_scripted_triggers.txt
+ai_can_THIS_defend_ROOT = { #ROOT = country to support THIS = country that sends support
+	
+	THIS = { ai_can_defend_other_countries = yes }
+	
+	### When should it never defend? 
+	NOT = {
+		tag = ROOT 
+		exists = no
+		#check_variable = { controlled_states^num = 0 } #this propably messes with invasions
+	}
+	
+	## No land connection, check for convoys
+	set_temp_variable = { start_state_id = capital }
+	set_temp_variable = { target_state_id = ROOT.capital }
+	if = {
+		limit = {
+			NOT = { is_neighbor_of = ROOT }
+			ROOT = {
+				NOT = {
+					can_build_railway = {
+						build_only_on_allied = yes
+						start_state = start_state_id
+						target_state = target_state_id
+					}
+				}
+			}
+		}
+		ROOT = { 
+			OR = {
+				has_country_flag = coastal_state
+				
+				tag = D02 #TODO_SOL - its a shitty workaround for paternal_autocrat burma
+			}
+		} 
+		THIS = {
+			ai_can_defend_country_by_sea = yes
+		}
+	}
+	
+	if = { #Never defend VIX
+		limit = {
+			ROOT = { tag = VIX }
+		}
+		always = no
+	}
+	
+	if = { #Never defend Iceland
+		limit = {
+			ROOT = { tag = ICE }
+		}
+		always = no
+	}
+	
+	if = { #Axis: Pls dont defend IEA
+		limit = {
+			THIS = {
+				is_in_faction_with = GER
+			}
+			ROOT = {
+				tag = ETH
+				is_subject_of = ITA
+			}
+		}
+		always = no
+	}
+	
+	if = {
+		limit = {
+			THIS = { tag = GER }
+			ROOT = { tag = ITA }
+		}
+		OR = { 
+			ITA = { surrender_progress > 0.2 }
+			FRA = { has_capitulated = yes }
+		}
+	}
+	
+	if = { #Axis: Pls dont defend Middle East without Suez or Turkey
+		limit = {
+			THIS = {
+				is_in_faction_with = GER
+			}
+			ROOT = {
+				OR = {
+					tag = IRQ
+					tag = PER
+					AND = {
+						has_variable = original_capital
+						var:original_capital = {
+							is_on_continent = middle_east
+						}
+					}
+				}
+			}
+		}
+		OR = {
+			853 = { is_controlled_by_ROOT_or_ally = yes }
+			49 = { is_controlled_by_ROOT_or_ally = yes }
+		}
+	}
+	
+	if = { #Axis: Noone but GER can defend FIN
+		limit = {
+			NOT = { tag = GER }
+			ROOT = { tag = FIN is_in_faction_with = GER }
+		}
+		always = no
+	}
+	
+	if = { #Axis: GER doesnt need help against allies
+		limit = {
+			ROOT = { tag = GER }
+			THIS = { 
+				is_in_faction_with = GER 
+				NOT = { has_war_with = SOV }
+			}
+		}
+		always = no
+	}
+	
+	if = { #Axis: GER doesnt need help too soon
+		limit = {
+			ROOT = { tag = GER }
+			THIS = { 
+				is_in_faction_with = GER 
+				date < 1942.3.1
+				surrender_progress < 0.05
+			}
+		}
+		always = no
+	}
+	
+	if = { #Axis: ITA, just chill brother
+		limit = {
+			ROOT = { NOT = { is_subject_of = ITA } }
+			THIS = { 
+				tag = ITA
+			}
+		}
+		always = no
+	}
+	
+	if = { #Axis: MINORS! AT THIS POINT I SHOULD HAVE JUST SCRIPTED IT
+		limit = {
+			ROOT = { tag = ITA }
+			THIS = { 
+				is_in_faction_with = ITA
+				NOT = { tag = GER }
+				NOT = { is_subject_of = ITA }
+			}
+		}
+		always = no
+	}
+	
+	if = { #South America: Stay local
+		limit = {
+			ROOT = {
+				has_variable = original_capital
+			}
+			THIS = {
+				has_variable = original_capital
+				var:original_capital = { is_on_continent = south_america }
+			}
+		}
+		
+		var:ROOT.original_capital = { is_on_continent = south_america }
+	}
+	
+	if = { #Allies in Middle East: Stay local
+		limit = { 
+			THIS = { 
+				has_variable = original_capital
+				OR = {
+					var:original_capital = { is_on_continent = middle_east }
+					tag = EGY 
+				}
+				is_in_faction_with = ENG 
+			}
+		}
+		
+		always = no 
+	}
+	if = { #Allies in Middle East: Leave Defence to the Majors
+		limit = { 
+			ROOT = {
+				has_variable = original_capital
+				var:original_capital = { is_on_continent = middle_east }
+				is_in_faction_with = ENG 
+			}
+		}
+		
+		THIS = { OR = { tag = ENG tag = FRA tag = USA is_major = yes } }
+	}
+	
+	if = { #Allies in Asia: Stay in Asia
+		limit = { 
+			has_variable = ROOT.original_capital
+			
+			is_in_faction_with = ENG 
+			has_variable = original_capital
+			var:original_capital = { 
+				OR = {
+					is_on_continent = australia 
+					is_on_continent = asia 
+				}
+			}
+		}
+		
+		var:original_capital = { 
+			OR = {
+				is_on_continent = australia 
+				is_on_continent = asia 
+			}
+		}
+	}
+	
+	if = { #Allies: Leave the fighting in Europe for the majors
+		limit = {
+			ROOT = {
+				has_variable = original_capital
+				var:original_capital = { is_on_continent = europe }
+				has_war_with = GER 
+				is_in_faction_with = ENG 
+				is_in_faction_with = USA
+			}
+		}
+		
+		THIS = { OR = { tag = ENG tag = USA tag = CAN tag = FRA is_major = yes } }
+	}
+	
+	if = { #Allies: Dont stop GER too soon pls
+		limit = {
+			THIS = { is_in_faction_with = ENG }
+			ROOT = { OR = { tag = FRA tag = NOR tag = HOL tag = GRE tag = POL } }
+		}
+		date > 1941.1.1
+	}
+	
+	if = { #Allies: Dont even try to stop Axis in Yugoslavia
+		limit = {
+			THIS = { is_in_faction_with = ENG }
+			ROOT = { tag = YUG }
+		}
+		date > 1941.9.1
+	}
+	
+	if = { #ENG: dont get into super low supply situations
+		limit = {
+			THIS = { tag = ENG }
+			ROOT = { OR = { tag = INS tag = TUN tag = AST tag = NZL tag = PHI tag = BUR } }
+		}
+		always = no
+	}
+
+	if = { #FRA: only defend locally
+		limit = {
+			THIS = { tag = FRA }
+		}
+		OR = {
+			date > 1942.1.1
+			has_capitulated = yes
+			ROOT = { tag = BEL }
+		}
+	}
+	
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_air_assembly = {
+	has_country_flag = ai_has_air_production
+	
+	has_country_flag = ai_build_air_assembly
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_air_base = {
+	num_of_civilian_factories > 40
+	num_of_military_factories > 20
+
+	OR = {
+		has_country_flag = ai_has_air_production
+		check_variable = { num_deployed_planes > 250 }
+	}
+
+	if = {
+		limit = {
+			tag = ENG
+		}
+		OR = {
+			has_war = yes
+			num_of_military_factories > 200
+		}
+	}
+	
+	if = {
+		limit = {
+			tag = ITA
+		}
+		date > 1937.1.1
+	}
+	
+	
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_air_facility = {
+	air_facility < 1
+	
+	industrial_complex > 70
+	check_variable = { num_air_assembly > 6 }
+	
+	if = {
+		limit = {
+			tag = FRA
+		}
+		date > 1941.1.1
+	}
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_aluminium_refinery = {
+	has_country_flag = ai_has_air_production
+	
+	num_of_civilian_factories > 40
+	
+	check_variable = { num_refinery@aluminium = num_active_refinery@aluminium }
+	
+	#check_variable = { alu_plane_cap < mic_plane_cap }
+	
+	OR = {
+		check_variable = { alu_plane_cap < mic_plane_cap }
+		AND = {
+			check_variable = { alu_plane_cap < ap_plane_cap }
+			check_variable = { alu_plane_cap < mic_plane_cap }
+		}
+	}
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_electronics_facility = {
+	electronics_facility < 1
+	
+	industrial_complex > 70
+	arms_factory > 60
+	
+	if = {
+		limit = {
+			tag = FRA
+		}
+		date > 1941.1.1
+	}
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_fuel_silo = {
+	has_tech = fuel_silos
+	
+	num_of_civilian_factories > 30
+	
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_infrastructure = {
+	num_of_civilian_factories > 150
+	
+	if = {
+		limit = {
+			check_variable = { ai_need_resources > 0 }
+		}
+		set_temp_variable = { ai_need_oil = 1 }
+		set_temp_variable = { ai_need_rubber = 1 }
+		set_temp_variable = { ai_need_tungsten = 1 }
+		set_temp_variable = { ai_need_chromium = 1 }
+		set_temp_variable = { ai_need_coal = 1 }
+		set_temp_variable = { ai_need_bauxite = 1 }
+		set_temp_variable = { ai_need_iron = 1 }
+		set_temp_variable = { ai_need_food = 1 }
+	}
+	else = {
+		if = {
+			limit = {
+				check_variable = { resource_produced@oil > 40 }
+				has_war = yes
+				fuel_ratio < 0.5
+			}
+			set_temp_variable = { ai_need_oil = 1 }
+		}
+		if = {
+			limit = {
+				check_variable = { resource_produced@rubber > 40 }
+				OR = {
+					check_variable = { resource@rubber < -4 }
+					check_variable = { resource_imported@rubber > 4 }
+				}
+			}
+			set_temp_variable = { ai_need_rubber = 1 }
+		}
+		if = {
+			limit = {
+				check_variable = { resource_produced@tungsten > 40 }
+				OR = {
+					check_variable = { resource@tungsten < -4 }
+					check_variable = { resource_imported@tungsten > 4 }
+				}
+			}
+			set_temp_variable = { ai_need_tungsten = 1 }
+		}
+		if = {
+			limit = {
+				check_variable = { resource_produced@iron > 120 }
+				OR = {
+					check_variable = { resource@iron < -4 }
+					check_variable = { resource_imported@iron > 16 }
+				}
+			}
+			set_temp_variable = { ai_need_iron = 1 }
+		}
+		if = {
+			limit = {
+				check_variable = { resource_produced@bauxite > 120 }
+				OR = {
+					check_variable = { resource@bauxite < -4 }
+					check_variable = { resource_imported@bauxite > 16 }
+				}
+			}
+			set_temp_variable = { ai_need_bauxite = 1 }
+		}
+		if = {
+			limit = {
+				check_variable = { resource_produced@coal > 120 }
+				OR = {
+					check_variable = { resource@coal < -4 }
+					check_variable = { resource_imported@coal > 20 }
+				}
+			}
+			set_temp_variable = { ai_need_coal = 1 }
+		}
+		if = {
+			limit = {
+				check_variable = { resource_produced@chromium > 40 }
+				OR = {
+					check_variable = { resource@chromium < -4 }
+					check_variable = { resource_imported@chromium > 4 }
+				}
+			}
+			set_temp_variable = { ai_need_chromium = 1 }
+		}
+		if = {
+			limit = {
+				check_variable = { resource_produced@food > 120 }
+				OR = {
+					check_variable = { food_days < 0.25 }
+					check_variable = { resource_imported@food > 25 }
+				}
+			}
+			set_temp_variable = { ai_need_food = 1 }
+		}
+	}
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_land_facility = {
+	land_facility < 1
+
+	industrial_complex > 80
+	arms_factory > 70
+	
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_naval_facility = {
+	naval_facility < 1
+	
+	industrial_complex > 70
+	num_of_naval_factories > 10
+	
+	NOT = { 
+		tag = ENG #1936 focus
+		tag = SOV
+	}
+	
+	if = {
+		limit = {
+			tag = FRA
+		}
+		date > 1941.1.1
+	}
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_nuclear_facility = {
+	nuclear_facility < 1
+	
+	has_tech = nuclear_fission
+	industrial_complex > 150
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_nuclear_reactor = {
+	has_tech = nuclear_reactor
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_power_plant = {
+
+	#set_temp_variable = { t = num_power_plant }
+	#multiply_temp_variable = { t = constant:energy.gain.plant }
+	#
+	#set_temp_variable = { factor = modifier@energy_production_factor }
+	#add_to_temp_variable = { factor = 1 }
+	#multiply_temp_variable = { t = factor }
+	#
+	#set_temp_variable = { x = constant:energy.gain.hydro }
+	#set_temp_variable = { factor = modifier@energy_hydro_factor }
+	#add_to_temp_variable = { factor = 1 }
+	#multiply_temp_variable = { x = factor }
+	#
+	#set_temp_variable = { h = num_hydro_power }
+	#multiply_temp_variable = { h = x }
+	#add_to_temp_variable = { t = h }
+	#
+	#add_to_temp_variable = { t = constant:energy.gain.base } #ENERGY_BASE
+	#
+	#check_variable = { energy_cost > t }
+	
+	check_expr = {
+		value = num_power_plant
+		multiply = {
+			value = constant:energy.gain.plant
+			multiply = {
+				value = modifier@energy_production_factor
+				add = 1
+			}
+		}
+		add = {
+			value = num_hydro_power
+			multiply = {
+				value = constant:energy.gain.hydro
+				multiply = {
+					value = modifier@energy_hydro_factor
+					add = 1
+				}
+			}
+		}
+		add = constant:energy.gain.base
+		
+		less_than = energy_cost
+	}
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_radar_station = {	
+	has_tech = radio_detection
+	
+	has_country_flag = ai_has_air_production
+	
+	num_of_civilian_factories > 80
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_shipyard = {
+	has_country_flag = coastal_state 
+	
+	num_of_naval_factories > 19
+	
+	set_temp_variable = { num_active_and_queued = num_shipyard }
+	add_to_temp_variable = { num_active_and_queued = ai_queued@shipyard }
+	
+	check_variable = { num_active_and_queued < 20 }
+	
+	set_temp_variable = { num_surface_ships = num_ships }
+	subtract_from_temp_variable = { num_surface_ships = num_ships_with_type@nrm_ship_hull_submarine }
+	check_variable = { num_surface_ships > 50 }
+
+	set_temp_variable = { limit = modifier@max_shipyard }
+	add_to_temp_variable = { limit = 5 }	
+	check_variable = { limit > num_shipyard }
+
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_steel_refinery = {
+	num_of_civilian_factories > 40
+	
+	check_variable = { num_refinery@steel = num_active_refinery@steel }
+	
+	check_variable = { resource@steel < 30 }
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_storage = {
+	always = no
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_subyard = {
+	has_country_flag = coastal_state 
+	
+	num_of_naval_factories > 9
+	
+	set_temp_variable = { num_active_and_queued = num_subyard }
+	add_to_temp_variable = { num_active_and_queued = ai_queued@subyard }
+	
+	check_variable = { num_active_and_queued < 20 }
+	
+	check_variable = { num_ships > 0 }
+	set_temp_variable = { sub_ratio = num_ships_with_type@submarine }	# apparently counts all sub types together
+	divide_temp_variable = { sub_ratio = num_ships }
+	OR = {
+		check_variable = { sub_ratio > 0.4 }
+		check_variable = { num_ships_with_type@submarine > 20 }
+	}
+	
+	set_temp_variable = { limit = modifier@max_subyard }
+	add_to_temp_variable = { limit = 5 }
+	check_variable = { limit > num_subyard }
+		
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_synthetic_refinery = {
+	has_tech = synth_oil_experiments
+	
+	OR = {
+		num_of_civilian_factories > 240
+		check_variable = { building_target@synthetic_refinery > 0 }
+	}
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_can_build_synthetic_rubber_refinery = {
+	has_tech = rubber_processing
+	
+	OR = {
+		num_of_civilian_factories > 100
+		check_variable = { building_target@synthetic_rubber_refinery > 0 }
+	}
+	
+	if = {
+		limit = {
+			tag = USA
+		}
+		num_of_military_factories > 300
+	}
+}
+
+# from common\scripted_triggers\_ai_scripted_triggers.txt
+ai_can_defend_country_by_sea = {
+	OR = {
+		AND = {
+			num_of_naval_factories > 3
+			stockpile_ratio = { archetype = convoy ratio > 50 }
+			#check_variable = { num_ships > 25 }
+		}
+		
+		major_country = yes
+		
+	}
+}
+
+# from common\scripted_triggers\_ai_scripted_triggers.txt
+ai_can_defend_other_countries = {
+	check_expr = {
+		value = num_divisions
+		add = num_of_military_factories
+		
+		greater_than = 50
+	}
+}
+
+# from common\scripted_triggers\_ai_MISC_scripted_triggers.txt
+ai_can_form_agency = {
+	date > 1939.1.1
+	check_variable = { num_owned_civilian_factories > 75 }
+	
+	if = {
+		limit = {
+			tag = CHI
+		}
+		num_of_factories > 300
+	}
+	
+	log = "[This.GetTag] | [GetMonth] [GetYear] | INTEL AGENCY FOUNDED!"
+}
+
+# from common\scripted_triggers\_ai_scripted_triggers.txt
+ai_can_pick_high_command_air = {
+	check_variable = { ai_dont_pick_high_command_air = 0 }
+	
+	has_country_flag = has_air_chief
+	OR = {
+		NOT = { has_country_flag = has_high_command_air }
+		has_country_flag = { flag = has_high_command_air value < 2 }
+	}
+}
+
+# from common\scripted_triggers\_ai_scripted_triggers.txt
+ai_can_pick_high_command_army = {
+	check_variable = { ai_dont_pick_high_command_army = 0 }
+	
+	has_country_flag = has_army_chief
+	OR = {
+		NOT = { has_country_flag = has_high_command_army }
+		has_country_flag = { flag = has_high_command_army value < 2 }
+	}
+}
+
+# from common\scripted_triggers\_ai_scripted_triggers.txt
+ai_can_pick_high_command_navy = {
+	check_variable = { ai_dont_pick_high_command_navy = 0 }
+	
+	has_country_flag = has_navy_chief
+	OR = {
+		NOT = { has_country_flag = has_high_command_navy }
+		has_country_flag = { flag = has_high_command_navy value < 2 }
+	}
+}
+
+# from common\scripted_triggers\_ai_scripted_triggers.txt
+ai_can_pick_theorist_air = {
+	check_variable = { ai_dont_pick_theorist_air = 0 }
+
+	has_country_flag = has_air_chief
+	OR = {
+		NOT = { has_country_flag = has_theorist_air }
+		has_country_flag = { flag = has_theorist_air value < 2 }
+	}
+}
+
+# from common\scripted_triggers\_ai_scripted_triggers.txt
+ai_can_pick_theorist_army = {
+	check_variable = { ai_dont_pick_theorist_army = 0 }
+
+	has_country_flag = has_army_chief
+	OR = {
+		NOT = { has_country_flag = has_theorist_army }
+		has_country_flag = { flag = has_theorist_army value < 2 }
+	}
+}
+
+# from common\scripted_triggers\_ai_scripted_triggers.txt
+ai_can_pick_theorist_navy = {
+	check_variable = { ai_dont_pick_theorist_navy = 0 }
+
+	has_country_flag = has_navy_chief
+	OR = {
+		NOT = { has_country_flag = has_theorist_navy }
+		has_country_flag = { flag = has_theorist_navy value < 2 }
+	}
+}
+
+# from common\scripted_triggers\intel_agency_scripted_triggers.txt
+ai_can_run_operations = {
+	OR = {
+		date > 1938.1.1
+		has_war_with_major = yes
+	}
+	
+	if = {
+		limit = {
+			tag = JAP
+		}
+		OR = {
+			has_war_with = USA
+			has_war_with = ENG
+			has_war_with = SOV
+		}
+	}
+}
+
+# from common\scripted_triggers\intel_agency_scripted_triggers.txt
+ai_can_upgrade_agency = {
+	has_intelligence_agency = yes
+	
+	if = {
+		limit = {
+			tag = JAP
+		}
+		
+		set_temp_variable = { ic_per_upgrade = 3 }
+	}
+	else_if = {
+		limit = {
+			tag = ITA
+		}
+		
+		set_temp_variable = { ic_per_upgrade = 2 }
+	}
+	else_if = {
+		limit = {
+			tag = FRA
+		}
+		
+		set_temp_variable = { ic_per_upgrade = 1 }
+	}
+	
+	set_temp_variable = { needed_ic = 50 }
+	set_temp_variable = { per_upgrade = 5 }
+	add_to_temp_variable = { per_upgrade = ic_per_upgrade }
+	multiply_temp_variable = { per_upgrade = agency_upgrade_number }
+	add_to_temp_variable = { needed_ic = per_upgrade }
+	add_to_temp_variable = { needed_ic = agency_upgrade_cost }
+	
+	check_variable = { num_of_civilian_factories > needed_ic }
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_central_russia = {
+	OR = {
+		region = 149
+		region = 147
+		region = 14
+		region = 151
+		region = 136
+		region = 138
+		region = 150
+		region = 40
+		region = 137
+	}
+	NOT = {
+		state = 240
+		state = 223
+		state = 222
+		state = 220
+		state = 240
+		state = 260
+		state = 258
+		state = 245
+		state = 218
+		state = 231
+		state = 230
+	}
+}
+
+# from common\scripted_triggers\_ai_DIPLOMACY_scripted_triggers.txt
+ai_communist_focus = {
+	OR = {
+		has_government = totalist 
+		
+		check_variable = { highest_party_ideology = token:totalist }
+	}
+
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_controls_railway = {
+	var:global.province_controllers^origin = {
+		is_ally_with = ROOT
+	}
+	var:global.province_controllers^end = {
+		is_ally_with = ROOT
+	}
+}
+
+# from common\scripted_triggers\_ai_DIPLOMACY_scripted_triggers.txt
+ai_democratic_focus = {
+	OR = {
+		democratic_govt = yes 
+		
+		check_variable = { highest_party_ideology = token:social_conservative }
+		check_variable = { highest_party_ideology = token:social_liberal }
+		check_variable = { highest_party_ideology = token:syndicalist }
+		#check_variable = { mtth:democratic_popularity > 0.5 }
+	}
+}
+
+# from common\scripted_triggers\_ai_DIPLOMACY_scripted_triggers.txt
+ai_fascist_focus = {
+	OR = {
+		has_government = national_populist 
+		
+		check_variable = { highest_party_ideology = token:national_populist }
+	}
+}
+
+# from common\scripted_triggers\_ai_scripted_triggers.txt
+ai_field_strength_trigger = {
+	if = {
+		limit = {
+			check_variable = { num_target_equipment_in_armies@equipment > 0 }
+		}
+		
+		set_temp_variable = { base = @AI_BASE_FIELD_STRENGTH_TRIGGER }
+		set_temp_variable = { ratio = num_equipment_in_armies@equipment }
+		divide_temp_variable = { ratio = num_target_equipment_in_armies@equipment }
+		check_variable = { ratio > trigger?base }
+	}
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_DIV_HQ_car = {
+	add_to_temp_array = { unit_techs = token:tech_liaison_cars }
+	add_to_temp_array = { unit_techs_year = 1936 }
+	
+	has_tech = tech_liaison_cars
+	
+	remove_from_temp_array = { unit_techs = token:tech_liaison_cars }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_amph_mech = {
+	add_to_temp_array = { unit_techs = token:amphibious_mechanized_infantry }
+	add_to_temp_array = { unit_techs_year = 1941 }
+	
+	has_tech = amphibious_mechanized_infantry 
+	
+	remove_from_temp_array = { unit_techs = token:amphibious_mechanized_infantry }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_amph_support = {
+	add_to_temp_array = { unit_techs = token:amphibious_equipment }
+	add_to_temp_array = { unit_techs_year = 1938 }
+	
+	has_tech = amphibious_equipment 
+	
+	remove_from_temp_array = { unit_techs = token:amphibious_equipment }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_anti_air = {
+	add_to_temp_array = { unit_techs = token:interwar_antiair }
+	add_to_temp_array = { unit_techs_year = 1936 }
+	
+	has_tech = interwar_antiair
+	
+	remove_from_temp_array = { unit_techs = token:interwar_antiair }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_anti_air_heavy = {
+	add_to_temp_array = { unit_techs = token:HVantiair2 }
+	add_to_temp_array = { unit_techs_year = 1937 }
+	
+	has_tech = HVantiair2
+	
+	remove_from_temp_array = { unit_techs = token:HVantiair2 }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_anti_tank = {
+	add_to_temp_array = { unit_techs = token:interwar_antitank }
+	add_to_temp_array = { unit_techs_year = 1936 }
+	
+	has_tech = interwar_antitank
+	
+	remove_from_temp_array = { unit_techs = token:interwar_antitank }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_arctic_support = {
+	add_to_temp_array = { unit_techs = token:arctic_equipment }
+	add_to_temp_array = { unit_techs_year = 1941 }
+	
+	has_tech = arctic_equipment
+	
+	remove_from_temp_array = { unit_techs = token:arctic_equipment }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_artillery_brigade_39 = {
+	add_to_temp_array = { unit_techs = token:artillery2 }
+	add_to_temp_array = { unit_techs_year = 1939 }
+	
+	has_tech = artillery2
+	
+	remove_from_temp_array = { unit_techs = token:artillery2 }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_artillery_brigade_med_39 = {
+	add_to_temp_array = { unit_techs = token:medartillery2 }
+	add_to_temp_array = { unit_techs_year = 1939 }
+	
+	has_tech = medartillery2
+	
+	remove_from_temp_array = { unit_techs = token:medartillery2 }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_combat_engineer = {
+	add_to_temp_array = { unit_techs = token:tech_combat_engineers }
+	add_to_temp_array = { unit_techs_year = 1936 }
+	
+	has_tech = tech_combat_engineers
+	
+	remove_from_temp_array = { unit_techs = token:tech_combat_engineers }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_MISC_scripted_triggers.txt
+ai_has_enemy_with_more_armor = { #TODO_AI
+	
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_engineer_arm = {
+	add_to_temp_array = { unit_techs = token:tech_recovery_tanks }
+	add_to_temp_array = { unit_techs_year = 1939 }
+	
+	has_tech = tech_recovery_tanks
+	
+	remove_from_temp_array = { unit_techs = token:tech_recovery_tanks }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_engineer_mot = {
+	add_to_temp_array = { unit_techs = token:tech_engineers }
+	add_to_temp_array = { unit_techs_year = 1936 }
+	
+	has_tech = tech_engineers
+	
+	remove_from_temp_array = { unit_techs = token:tech_engineers }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_logistics_company = {
+	add_to_temp_array = { unit_techs = token:tech_logistics_company }
+	add_to_temp_array = { unit_techs_year = 1936 }
+	
+	has_tech = tech_logistics_company
+	
+	remove_from_temp_array = { unit_techs = token:tech_logistics_company }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_logistics_company_car = {
+	add_to_temp_array = { unit_techs = token:tech_logistics_company }
+	add_to_temp_array = { unit_techs_year = 1936 }
+	
+	has_tech = tech_logistics_company
+	
+	remove_from_temp_array = { unit_techs = token:tech_logistics_company }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_logistics_company_mech = {
+	add_to_temp_array = { unit_techs = token:tech_logistics_company2 }
+	add_to_temp_array = { unit_techs_year = 1939 }
+	
+	has_tech = tech_logistics_company2
+	
+	remove_from_temp_array = { unit_techs = token:tech_logistics_company2 }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_logistics_company_mot = {
+	add_to_temp_array = { unit_techs = token:tech_logistics_company2 }
+	add_to_temp_array = { unit_techs_year = 1939 }
+	
+	has_tech = tech_logistics_company2
+	
+	remove_from_temp_array = { unit_techs = token:tech_logistics_company2 }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_marine_assault = {
+	add_to_temp_array = { unit_techs = token:marine_smg }
+	add_to_temp_array = { unit_techs_year = 1941 }
+	
+	has_tech = marine_smg 
+	
+	remove_from_temp_array = { unit_techs = token:marine_smg }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_mechanized = {
+	add_to_temp_array = { unit_techs = token:mechanised_infantry }
+	add_to_temp_array = { unit_techs_year = 1940 }
+	
+	has_tech = mechanised_infantry
+	
+	remove_from_temp_array = { unit_techs = token:mechanised_infantry }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_mount_support = {
+	add_to_temp_array = { unit_techs = token:mountain_equipment }
+	add_to_temp_array = { unit_techs_year = 1938 }
+	
+	has_tech = mountain_equipment 
+	
+	remove_from_temp_array = { unit_techs = token:mountain_equipment }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_mountaineers = {
+	add_to_temp_array = { unit_techs = token:tech_mountaineers }
+	add_to_temp_array = { unit_techs_year = 1936 }
+	
+	has_tech = tech_mountaineers 
+	
+	remove_from_temp_array = { unit_techs = token:tech_mountaineers }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_recon = {
+	add_to_temp_array = { unit_techs = token:tech_recon }
+	add_to_temp_array = { unit_techs_year = 1936 }
+	
+	has_tech = tech_recon
+	
+	remove_from_temp_array = { unit_techs = token:tech_recon }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_semi_motorized = {
+	add_to_temp_array = { unit_techs = token:semi_motorised_infantry }
+	add_to_temp_array = { unit_techs_year = 1936 }
+	
+	has_tech = semi_motorised_infantry 
+	
+	remove_from_temp_array = { unit_techs = token:semi_motorised_infantry }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_signal_company_mot = {
+	add_to_temp_array = { unit_techs = token:tech_signal_company }
+	add_to_temp_array = { unit_techs_year = 1937 }
+	
+	has_tech = tech_signal_company
+	
+	remove_from_temp_array = { unit_techs = token:tech_signal_company }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+ai_has_spotter_air = {
+	add_to_temp_array = { unit_techs = token:artillery_spotter_planes }
+	add_to_temp_array = { unit_techs_year = 1938 }
+	
+	has_tech = artillery_spotter_planes
+	
+	remove_from_temp_array = { unit_techs = token:artillery_spotter_planes }
+	remove_from_temp_array = { array = unit_techs_year }
+}
+
+# from common\scripted_triggers\_ai_scripted_triggers.txt
+ai_historical_invasion = {
+
+	OR = {
+	# italy invasion in greece
+		AND = { 
+			ROOT = { original_tag = ITA } 
+
+			THIS = { original_tag = GRE } 
+		}
+			
+		# allies on axis
+		AND = { 
+			ROOT = { is_in_faction_with = ENG is_in_faction_with = USA } 
+
+			THIS = { is_in_faction_with = GER } 
+			
+			ENG = { has_war_with = GER }
+		}
+		
+		# allies on axis 2
+		AND = { 
+			ROOT = { is_in_faction_with = ENG } 
+
+			THIS = { is_in_faction_with = ITA } 
+			
+			ENG = { has_war_with = ITA }
+		}
+		
+		# allies on axis 3
+		AND = { 
+			ROOT = { is_in_faction_with = ENG } 
+
+			THIS = { is_in_faction_with = JAP } 
+			
+			ENG = { has_war_with = JAP }
+		}
+		
+		AND = {
+			ROOT = { is_in_faction_with = JAP }
+			
+			THIS = { is_in_faction_with = CHI }
+		}
+	}
+		
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_infra_region_priority = { #for infra only, for default score its in ai_construction_logic/TAG
+	
+	if = {
+		limit = {
+			ROOT = { tag = SOV }
+		}
+		ai_central_russia = yes
+	}
+	else_if = {
+		limit = {
+			ROOT = { tag = CHI }
+		}
+		ai_western_china = yes
+	}
+	else = {
+		OR = {
+			is_core_of = ROOT
+			is_in_home_area = yes
+		}
+	}
+	
+}
+
+# from common\scripted_triggers\_ai_DIPLOMACY_scripted_triggers.txt
+ai_is_useless_country = {
+	OR = {
+		#SOUTH AMERICA
+		tag = PRU
+		tag = GUA
+		tag = HON
+		tag = ELS
+		tag = NIC
+		tag = COS
+		tag = PAN
+		tag = CUB
+		tag = HAI
+		tag = DOM
+		tag = ECU
+		tag = PAR
+		tag = URG
+		tag = COL
+		tag = BOL
+		tag = CHL
+		#tag = ARG
+		tag = VEN
+		
+		#MIDDLE EAST
+		tag = YEM
+		tag = OMA
+		tag = LEB
+		tag = BMP	
+		tag = JOR
+		tag = SAU
+		tag = HAT
+		tag = SYR
+		
+		#AFRICA
+		tag = TUN
+		#tag = ETH
+		tag = LIB
+		tag = MOR 
+		tag = MAR
+		
+		#EUROPE
+		tag = ALB
+		tag = LUX
+		tag = LAT
+		tag = LIT
+		tag = EST
+		tag = ICE
+		tag = AUS 
+		tag = CZE
+		
+		#ASIA
+		tag = AFG
+		tag = BHU
+		tag = TAN
+		tag = MEN 
+		tag = TIB
+		tag = MON 
+		tag = FRI
+		tag = INS
+		tag = NEP
+		#tag = SIA
+		
+		#WARLORDS
+		tag = SDC 
+		tag = EHA
+		tag = ZXL
+		tag = YUT
+		tag = XIA 
+		tag = SCC
+		tag = SKC
+		tag = SHX
+		tag = YUN 
+		tag = GXC
+		tag = PGR
+		
+		#tag = MEX
+		
+	}
+}
+
+# from common\scripted_triggers\_ai_scripted_triggers.txt
+ai_low_update = {
+	OR = {
+		tag = PER
+		tag = ETH
+		tag = VEN
+		tag = COL
+		tag = BOL
+		tag = CHL
+		tag = PRU
+		
+		tag = NEP
+		tag = BHU
+		
+		tag = LAT
+		tag = LIT
+		tag = EST
+		tag = DEN
+	}
+}
+
+# from common\scripted_triggers\_ai_DIPLOMACY_scripted_triggers.txt
+ai_neutral_focus = {
+	OR = {
+		has_government = paternal_autocrat 
+		
+		check_variable = { highest_party_ideology = token:paternal_autocrat }
+	}
+
+}
+
+# from common\scripted_triggers\_ai_DIPLOMACY_scripted_triggers.txt
+ai_use_unit_leader_storage = {
+	OR = {
+		#SOUTH AMERICA
+		tag = PRU
+		tag = GUA
+		tag = HON
+		tag = ELS
+		tag = NIC
+		tag = COS
+		tag = PAN
+		tag = CUB
+		tag = HAI
+		tag = DOM
+		tag = ECU
+		tag = PAR
+		tag = URG
+		tag = COL
+		tag = BOL
+		tag = CHL
+		tag = ARG
+		tag = VEN
+		
+		#MIDDLE EAST
+		tag = YEM
+		tag = OMA
+		tag = LEB
+		tag = BMP	
+		tag = JOR
+		tag = SAU
+		tag = HAT
+		tag = SYR
+		
+		#AFRICA
+		tag = TUN
+		tag = ETH
+		tag = LIB
+		tag = MOR 
+		tag = MAR
+		
+		#EUROPE
+		tag = ALB
+		tag = LUX
+		tag = LAT
+		tag = LIT
+		tag = EST
+		tag = ICE
+		tag = AUS 
+		tag = CZE
+		
+		#ASIA
+		tag = AFG
+		tag = BHU
+		tag = TAN
+		tag = MEN 
+		tag = TIB
+		tag = MON 
+		tag = FRI
+		tag = INS
+		tag = NEP
+		tag = SIA
+		
+		#WARLORDS
+		tag = SDC 
+		tag = EHA
+		tag = ZXL
+		tag = YUT
+		tag = XIA 
+		tag = SCC
+		tag = SKC
+		tag = SHX
+		tag = YUN 
+		tag = GXC
+		tag = PGR
+		
+		
+		
+		tag = MEX
+		tag = NOR
+		tag = FIN
+		tag = SWE
+		tag = GRE
+		tag = BRA
+		tag = TUR
+		tag = YUG
+		tag = POL
+		tag = HOL
+		tag = BEL
+		tag = RAJ
+		tag = AST
+		tag = BUL
+		tag = NZL
+		tag = GER
+		tag = ENG
+		#original_tag = SPR
+	}
+}
+
+# from common\scripted_triggers\_ai_scripted_triggers.txt
+ai_very_low_update = {
+	OR = {
+		tag = MON
+		tag = GUA
+		tag = HON
+		tag = ELS
+		tag = NIC
+		tag = COS
+		tag = PAN
+		tag = CUB
+		tag = HAI
+		tag = DOM
+		tag = ECU
+		tag = PAR
+		tag = URG
+		tag = ALB
+		tag = TAN
+		tag = LUX
+		tag = HAT
+		tag = OMA
+		tag = YEM
+		tag = TIB
+		tag = AFG
+		tag = SAU
+		tag = LIB	
+		tag = FRI
+		tag = SYR
+		tag = IRQ
+		tag = BMP
+		tag = LEB
+		tag = JOR
+		tag = TUN
+		tag = MAR
+		tag = MOR
+		tag = MAL
+		tag = INS
+		tag = PHI
+		tag = IRE
+		tag = AUS
+		tag = CZE
+		
+		tag = ZXL
+		tag = SCC
+		tag = SKC
+		tag = XSM
+		tag = YUN
+		tag = GXC
+		tag = XIA
+		tag = YUT
+		tag = SDC
+		tag = PGR
+		tag = SHX
+		tag = EHA
+		
+		
+	}
+}
+
+# from common\scripted_triggers\_ai_CONSTRUCTION_scripted_triggers.txt
+ai_western_china = {
+	OR = { 
+		region = 144 
+		region = 145 
+		region = 200 
+		region = 146 
+	}
+}
+
+# from common\scripted_triggers\00_scripted_triggers.txt
+anti_submarine_strategy_required = {
+	OR = {
+		AND = {
+			tag = ENG
+			not = { is_in_faction_with = GER }
+			GER = {
+				has_navy_size = {
+					type = submarine
+					size > 30
+				}
+			}
+		}
+		AND = {
+			tag = USA
+			not = { is_in_faction_with = GER }
+			GER = {
+				has_navy_size = {
+					type = submarine
+					size > 30
+				}
+			}
+		}
+		AND = {
+			tag = JAP
+			not = { is_in_faction_with = USA }
+		}
+		AND = {
+			has_war = yes
+			any_enemy_country = {
+				has_navy_size = {
+					type = submarine
+					size > 30
+				}
+			}
+		}
+		convoy_threat > 0.3
+	}
+}
+
+# from common\scripted_triggers\laws_war_support.txt
+can_level_up_cadet_training = {
+	
+	set_temp_variable = { next = law_level@token:cadet_training_standards }
+	add_to_temp_variable = { next = 1 }
+	check_variable = { next < 5 }
+	
+	meta_trigger = {
+		text = { can_take_[X] = yes }
+		X = "[?global.law@token:cadet_training_standards^next.GetTokenKey]"
+	}
+	
+}
+
+# from common\scripted_triggers\laws_war_support.txt
+can_level_up_conscription = {
+	
+	set_temp_variable = { next = law_level@token:conscription_law }
+	add_to_temp_variable = { next = 1 }
+	check_variable = { next < 7 }
+	
+	meta_trigger = {
+		text = { can_take_[X] = yes }
+		X = "[?global.law@token:conscription_law^next.GetTokenKey]"
+	}
+	
+}
+
+# from common\scripted_triggers\laws_war_support.txt
+can_level_up_economy = {
+	set_temp_variable = { law_category = token:economy }
+	law_allowed_to_remove_trigger = yes
+	
+	set_temp_variable = { next = law_level@var:law_category }
+	add_to_temp_variable = { next = 1 }
+	check_variable = { next < 6 }
+	
+	meta_trigger = {
+		text = { can_take_[X] = yes }
+		X = "[?global.law@var:law_category^next.GetTokenKey]"
+	}
+}
+
+# from common\scripted_triggers\laws_war_support.txt
+can_level_up_manpower = {
+	
+	set_temp_variable = { next = law_level@token:age_laws }
+	add_to_temp_variable = { next = 1 }
+	check_variable = { next < 10 }
+	
+	meta_trigger = {
+		text = { can_take_[X] = yes }
+		X = "[?global.law@token:age_laws^next.GetTokenKey]"
+	}
+}
+
+# from common\scripted_triggers\laws_war_support.txt
+can_level_up_mobilization = { #does not include general mob
+	
+	#set_temp_variable = { next = law_level@token:mobilization_laws }
+	#add_to_temp_variable = { next = 1 }
+	#check_variable = { next < 4 }
+	
+	#set_temp_variable = { t = global.law@token:mobilization_laws^next }
+	
+	#meta_trigger = { #so this was a waste of time
+	#	text = { can_take_[X] = yes }
+	#	X = "[?t.GetTokenKey]"
+	#}
+	
+	if = {
+		limit = {
+			has_idea = mob_reserve
+		}
+		can_take_mob_standing = yes
+	}
+	else_if = {
+		limit = {
+			has_idea = mob_standing
+		}
+		can_take_mob_limited = yes
+	}
+	else_if = {
+		limit = {
+			has_idea = mob_limited
+		}
+		can_take_mob_general = yes
+	}
+	
+}
+
+# from common\scripted_triggers\BI_politics_scripted_triggers.txt
+can_switch_to_communism = {
+	NOT = { 
+		tag = GER
+		tag = JAP
+		tag = MAN
+		tag = USA
+		tag = ENG
+		tag = ITA
+		tag = SOV
+		tag = FRA
+		tag = NZL
+	}
+}
+
+# from common\scripted_triggers\BI_politics_scripted_triggers.txt
+can_switch_to_conservatism = {
+	NOT = { 
+		tag = GER
+		tag = JAP
+		tag = ITA
+		tag = SOV
+		tag = MAN
+		
+		tag = ENG
+		tag = USA
+		tag = AST
+		tag = SAF
+		tag = CAN
+	}
+}
+
+# from common\scripted_triggers\BI_politics_scripted_triggers.txt
+can_switch_to_fascism = {
+	NOT = { 
+		tag = JAP #these ones are only in so they dont load the decisions as they are always fascist / authoritation
+		tag = GER 
+		tag = MAN 
+		tag = ITA 
+		
+		tag = ENG 
+		tag = USA
+		tag = FRA
+		tag = SOV
+		tag = NZL
+	}
+}
+
+# from common\scripted_triggers\BI_politics_scripted_triggers.txt
+can_switch_to_liberalism = {
+	NOT = { 
+		tag = GER
+		tag = JAP
+		tag = ITA
+		tag = SOV
+		tag = MAN
+		
+		tag = ENG
+		tag = USA
+		tag = AST
+		tag = SAF
+		tag = CAN
+	}
+}
+
+# from common\scripted_triggers\BI_politics_scripted_triggers.txt
+can_switch_to_monarchism = {
+	NOT = { 
+		tag = GER
+		tag = USA
+		tag = ENG
+		tag = ITA
+		tag = SOV
+		tag = FRA
+		tag = NZL
+	}
+}
+
+# from common\scripted_triggers\BI_politics_scripted_triggers.txt
+can_switch_to_neutrality = {
+	NOT = { 
+		tag = GER
+		tag = USA
+		tag = ENG
+		tag = ITA
+		tag = SOV
+		tag = FRA
+		tag = NZL
+	}
+}
+
+# from common\scripted_triggers\BI_politics_scripted_triggers.txt
+can_switch_to_socialism = {
+	NOT = { 
+		tag = GER
+		tag = JAP
+		tag = ITA
+		tag = SOV
+		tag = MAN
+		
+		tag = ENG
+		tag = USA
+		tag = AST
+		tag = SAF
+		tag = CAN
+	}
+}
+
+# from common\scripted_triggers\laws_war_support.txt
+can_take_edu_low = {
+	#set_temp_variable = { cost = 125 }
+	custom_trigger_tooltip = {
+		tooltip = tax_low_or_higher 
+		
+		check_variable = { law_level@token:taxes > 0 }
+	}
+}
+
+# from common\scripted_triggers\laws_war_support.txt
+can_take_foreign_cooperative = {
+	#set_temp_variable = { cost = 75 }
+	NOT = {
+		has_idea = undisturbed_isolation
+		has_idea = isolation
+	}
+}
+
+# from common\scripted_triggers\laws_war_support.txt
+can_take_press_censored = {
+	#set_temp_variable = { cost = 125 }
+	OR = {
+		AND = {
+			democratic_govt = yes
+			has_war = yes
+		}
+		has_government = national_populist
+		has_government = totalist
+		has_government = paternal_autocrat	
+		has_government = paternal_autocrat
+		if = {
+			limit = {
+				tag = SWI
+			}
+			always = no
+		}
+		else = { hidden_trigger = { always = no } }
+	}
+	if = {
+		limit = {
+			original_tag = USA
+		}
+		congress_high_support_trigger = yes
+	}
+	if = {
+		limit = {
+			is_in_faction_with = ENG
+		}
+		always = yes
+		if = {
+			limit = {
+				original_tag = CAN
+			}
+			always = no
+		}
+	}
+}
+
+# from common\scripted_triggers\laws_war_support.txt
+can_take_press_regulated = {
+	#set_temp_variable = { cost = 100 }
+	NOT = { 
+		has_idea = security_police_state 
+		has_government = totalist 
+		has_government = national_populist
+	}
+	if = {
+		limit = {
+			original_tag = USA
+		}
+		congress_high_support_trigger = yes
+	}
+	if = {
+		limit = {
+			original_tag = CAN
+		}
+		always = no
+	}
+}
+
+# from common\scripted_triggers\laws_war_support.txt
+can_take_tariffs_high = {
+	#set_temp_variable = { cost = 100 }
+	if = {
+		limit = {
+			tag = IRE
+		}
+		OR = {
+			has_idea = IRE_trade_war
+			has_idea = IRE_trade_war2
+		}
+	}
+	else_if = {
+		limit = {
+			tag = AST
+			OR = {
+				has_government = social_conservative
+				has_government = social_conservative
+			}
+		}
+		always = no
+	}
+	else = {
+		OR = {
+			has_country_flag = has_export_focus
+			has_country_flag = has_limited_exports
+			has_country_flag = has_closed_economy
+		}
+		if = {
+			limit = {
+				democratic_govt = yes
+			}
+			any_enemy_country = {
+				ic_ratio = { 
+					tag = ROOT 
+					ratio > 0.7
+				}
+			}
+		}
+		else_if = {
+			limit = { 
+				NOT = { democratic_govt = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = partial_economic_mobilisation_or_higher
+				
+				check_variable = { law_level@token:economy > 3 }
+			}
+		}
+	}
+}
+
+# from common\scripted_triggers\laws_war_support.txt
+can_take_tax_average = {
+	#set_temp_variable = { cost = 100 }
+	NOT = { 
+		has_idea  = edu_excellent 
+		has_idea  = train_elite 
+		has_idea  = officer_train_elite 
+	}
+	if = {
+		limit = {
+			tag = TUR
+		}
+		OR = {
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+		}
+	}
+}
+
+# from common\scripted_triggers\laws_war_support.txt
+can_take_tax_high = {
+	#set_temp_variable = { cost = 125 }
+	NOT = {
+		has_government = social_conservative
+	}
+	if = {
+		limit = {
+			tag = TUR
+		}
+		OR = {
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+			always = no
+		}
+	}
+}
+
+# from common\scripted_triggers\laws_war_support.txt
+can_take_tax_low = {
+	#set_temp_variable = { cost = 125 }
+	custom_trigger_tooltip = {
+		tooltip = edu_low_or_lower
+		
+		OR = {
+			has_idea = edu_minimal
+			has_idea = edu_low
+		}
+	}
+	custom_trigger_tooltip = {
+		tooltip = train_medium_or_lower
+		
+		check_variable = { law_level@token:cadet_training_standards < 3 } 
+	}
+	custom_trigger_tooltip = {
+		tooltip = officer_train_low_or_lower
+		
+		check_variable = { law_level@token:officer_training_standards < 2 } 
+	}
+	
+}
+
+# from common\scripted_triggers\diplomacy_scripted_triggers.txt
+cancel_improve_relation = {
+	exists = no
+}
+
+# from common\scripted_triggers\MTG_congress_scripted_triggers.txt
+congress_high_support_trigger = {
+	custom_trigger_tooltip = {
+		tooltip = congress_high_support_trigger_tt
+		check_variable = { var = senators_support value = quorum_high compare = greater_than_or_equals }
+		check_variable = { var = representatives_support value = 261 compare = greater_than_or_equals }
+	}
+}
+
+# from common\scripted_triggers\BI_politics_scripted_triggers.txt
+has_democratic_govt = { #no tooltip version
+	#custom_trigger_tooltip = {
+		#tooltip = "has_democratic_govt_tt"
+		OR = {
+			has_government = social_conservative
+			has_government = syndicalist
+			has_government = social_liberal
+			has_government = social_conservative
+		}
+	#}
+}
+
+# from common\scripted_triggers\00_scripted_triggers.txt
+has_naval_treaty_trigger = {
+	has_country_flag = naval_treaty_participant
+}
+
+# from common\scripted_triggers\laws_war_support.txt
+has_unsupported_conscription_law = {
+	if = {
+		limit = {
+			has_idea = cons_one
+		}
+		has_idea = cons_one
+
+		hidden_trigger = { 
+			is_chinese = no
+			NOT = { tag = ENG } 
+		}
+		
+		has_war_support < 0.1
+	}
+	else_if = {
+		limit = {
+			has_idea = cons_two
+			}	
+			hidden_trigger = { 
+				NOT = { 				
+					tag = FRA tag = ENG 
+				}
+				is_chinese = no
+			}
+			has_idea = cons_two
+			has_war_support < 0.25
+			NOT = { has_government = totalist }
+			NOT = { has_government = national_populist }
+	}
+	else_if = {
+		limit = {
+			has_idea = cons_three
+		}
+		has_idea = cons_three
+		has_war_support < 0.4
+		NOT = { has_government = totalist }
+		NOT = { has_government = national_populist }
+		is_chinese = no
+	}
+	else_if = {
+		limit = {
+			has_idea = cons_expanded_draft
+		}
+		has_idea = cons_expanded_draft
+		has_war_support < 0.5
+		NOT = { has_government = totalist }
+		NOT = { has_government = national_populist }
+		is_chinese = no
+	}
+	else_if = {
+		limit = {
+			has_idea = cons_extensive_draft
+		}
+		has_idea = cons_extensive_draft
+	}
+	else_if = {
+		limit = {
+			has_idea = cons_barrel
+		}
+		has_idea = cons_barrel
+	}
+	else = { 
+		always = no
+	}
+}
+
+# from common\scripted_triggers\00_scripted_triggers.txt
+has_war_with_player = {
+	has_country_flag = war_with_player
+}
+
+# from common\scripted_triggers\_BI_characters_scripted_triggers.txt
+high_command_is_air = {
+	has_air_ledger = yes
+
+}
+
+# from common\scripted_triggers\_BI_characters_scripted_triggers.txt
+high_command_is_army = {
+	has_army_ledger = yes
+	
+	if = {
+		limit = {
+			OWNER = { tag = JAP }
+		}
+		NOT = { is_character = JAP_yamamoto_isoroku }
+	}
+
+}
+
+# from common\scripted_triggers\_BI_characters_scripted_triggers.txt
+high_command_is_navy = {
+	has_navy_ledger = yes
+
+}
+
+# from common\scripted_triggers\BI_country_group_scripted_triggers.txt
+is_arab_allowed = { #its only in use for 'allowed' checks
+	OR = {
+		tag = JOR
+		tag = SAU
+		tag = YEM
+		tag = OMA
+		tag = LEB
+		tag = SYR
+		tag = PAL
+		tag = MAR
+		tag = MOR
+		tag = TUN
+		tag = IRQ
+		tag = EGY
+	}
+}
+
+# from common\scripted_triggers\_BI_characters_scripted_triggers.txt
+is_hired = {
+	custom_trigger_tooltip = {
+		tooltip = "Is assigned"
+		is_advisor = yes
+		NOT = { not_already_hired_except_as = industrial_concern } #pdx bruh moment
+	}
+}
+
+# from common\scripted_triggers\kmt_CHI_scripted_triggers.txt
+is_not_a_puppet_or_is_puppet_of_CHI = {
+	exists = yes
+	OR = {
+		is_puppet = no
+		is_puppet_of = CHI
+	}
+}
+
+# from common\scripted_triggers\BI_politics_scripted_triggers.txt
+is_supposed_to_be_allied = {
+	OR = {
+		original_tag = ENG
+		original_tag = AST
+		original_tag = NZL
+		original_tag = CAN
+		original_tag = SAF
+		original_tag = FRA
+		original_tag = LEB
+		original_tag = SYR
+		original_tag = NOR
+		original_tag = BEL
+		original_tag = USA
+		original_tag = JOR
+		original_tag = RAJ
+		original_tag = HAI
+		original_tag = NEP
+		original_tag = BHU
+		original_tag = POL
+		original_tag = GRE
+		original_tag = LUX
+		original_tag = MEX
+	}
+}
+
+# from common\scripted_triggers\BI_politics_scripted_triggers.txt
+is_supposed_to_be_axis = {
+	OR = {
+		original_tag = GER
+		original_tag = ITA
+		original_tag = BUL
+		original_tag = ROM
+		original_tag = FIN
+		original_tag = HUN
+		original_tag = IRQ
+		original_tag = PER
+		original_tag = AUS
+	}	
+}
+
+# from common\scripted_triggers\BI_politics_scripted_triggers.txt
+is_supposed_to_be_chinese_front = {
+	OR = {
+		original_tag = CHI
+		original_tag = PRC
+		original_tag = SHX
+		original_tag = XSM
+		original_tag = SKC
+		original_tag = SCC
+		original_tag = ZXL
+		original_tag = YUN
+		original_tag = YUT
+		original_tag = ECR
+		original_tag = GXC
+		original_tag = XIA
+		original_tag = SDC
+		original_tag = PGR
+	}
+}
+
+# from common\scripted_triggers\BI_politics_scripted_triggers.txt
+is_supposed_to_be_comintern = {
+	OR = {
+		original_tag = SOV
+		original_tag = MON
+		original_tag = TAN
+		original_tag = SIK
+	}	
+}
+
+# from common\scripted_triggers\BI_politics_scripted_triggers.txt
+is_supposed_to_be_daitoa = {
+	OR = {
+		original_tag = JAP
+		original_tag = MAN
+		original_tag = MEN
+		original_tag = SIA
+	}
+}
+
+# from common\scripted_triggers\00_scripted_triggers.txt
+no_enemy_border = {
+	NOT = { any_neighbor_state = { CONTROLLER = { has_war_with = ROOT } } }
+}
+
+# from common\scripted_triggers\_ai_TEMPLATES_scripted_triggers.txt
+template_is_complete = {
+	check_variable = { ai_either_support_tech@var:current_role_token^num = 0 }
+	check_variable = { ai_either_regiment_tech@var:current_role_token^num = 0 }
+}
+
+# from common\scripted_triggers\_BI_characters_scripted_triggers.txt
+theorist_is_air = {
+	has_air_ledger = yes
+
+}
+
+# from common\scripted_triggers\_BI_characters_scripted_triggers.txt
+theorist_is_army = {
+	has_army_ledger = yes
+	
+	if = {
+		limit = {
+			OWNER = { tag = JAP }
+		}
+		NOT = { is_character = JAP_yamamoto_isoroku }
+	}
+
+}
+
+# from common\scripted_triggers\_BI_characters_scripted_triggers.txt
+theorist_is_navy = {
+	has_navy_ledger = yes
+
+}
+

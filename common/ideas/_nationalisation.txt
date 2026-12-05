@@ -1,0 +1,157 @@
+ideas = {
+	hidden_ideas = {
+		private_control = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:nationalization
+			}
+			modifier = {
+				production_speed_industrial_complex_factor = -0.06
+				production_speed_arms_factory_factor = -0.02
+				production_speed_dockyard_factor = -0.06
+				research_speed_factor = 0.03
+				political_power_factor = -0.05
+				production_factory_efficiency_gain_factor = 0.12
+				line_change_production_efficiency_factor = 0.12
+				industrial_capacity_factory = -0.06
+				industrial_capacity_dockyard = 0.06
+				law_economy_switch_speed_factor = 0.2
+				stability_weekly  = 0.001
+				military_industrial_organization_funds_gain = 0.06
+				military_industrial_organization_policy_cost = 0.5
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:nationalization 
+					}
+					remove_ideas = var:global.law@token:nationalization^law_level@token:nationalization 
+				}
+				set_variable = { law_level@token:nationalization = 0 }
+				private_control_data=yes
+			}
+		}
+		key_industries = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:nationalization
+			}
+			modifier = {
+				production_speed_industrial_complex_factor = -0.02
+				production_speed_arms_factory_factor = 0.02
+				production_speed_dockyard_factor = -0.02
+				research_speed_factor = 0.01
+				political_power_factor = -0.01
+				production_factory_efficiency_gain_factor = 0.06
+				line_change_production_efficiency_factor = 0.06
+				industrial_capacity_factory = -0.02
+				industrial_capacity_dockyard = 0.02
+				law_economy_switch_speed_factor = 0.1
+				military_industrial_organization_funds_gain = 0.02
+				military_industrial_organization_policy_cost = 0.25
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:nationalization 
+					}
+					remove_ideas = var:global.law@token:nationalization^law_level@token:nationalization 
+				}
+				set_variable = { law_level@token:nationalization = 1 }
+				key_industries_data=yes
+			}
+		}
+		major_industries = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:nationalization
+			}
+			modifier = {
+				production_speed_industrial_complex_factor = 0.06
+				production_speed_arms_factory_factor = 0.06
+				production_speed_dockyard_factor = 0.06
+				research_speed_factor = -0.01
+				political_power_factor = 0.03
+				industrial_capacity_factory = 0.06
+				industrial_capacity_dockyard = -0.03
+				military_industrial_organization_funds_gain = -0.02
+				military_industrial_organization_policy_cost = 0
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:nationalization 
+					}
+					remove_ideas = var:global.law@token:nationalization^law_level@token:nationalization 
+				}
+				set_variable = { law_level@token:nationalization = 2 }
+				major_industries_data=yes
+			}
+		}
+		planned_economy = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:nationalization
+			}
+			modifier = {
+				production_speed_industrial_complex_factor = 0.1
+				production_speed_arms_factory_factor = 0.1
+				production_speed_dockyard_factor = 0.1
+				research_speed_factor = -0.03
+				political_power_factor = 0.07
+				production_factory_efficiency_gain_factor = -0.06
+				line_change_production_efficiency_factor = -0.06
+				industrial_capacity_factory = 0.1
+				industrial_capacity_dockyard = -0.05
+				law_economy_switch_speed_factor = -0.2
+				stability_weekly  = -0.002
+				military_industrial_organization_funds_gain = -0.06
+				military_industrial_organization_policy_cost = -0.25
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:nationalization 
+					}
+					remove_ideas = var:global.law@token:nationalization^law_level@token:nationalization 
+				}
+				set_variable = { law_level@token:nationalization = 3 }
+				planned_economy_data=yes
+			}
+		}
+		stalin_economy = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:nationalization
+			}
+			modifier = {
+				production_speed_tank_assembly_factor = 0.1
+				production_speed_artillery_assembly_factor = 0.1
+				production_speed_steel_refinery_factor = 0.1
+				production_speed_aluminium_refinery_factor = 0.1
+				research_speed_factor = -0.03
+				political_power_factor = 0.05
+				production_factory_efficiency_gain_factor = -0.08
+				line_change_production_efficiency_factor = -0.10
+				industrial_capacity_factory = 0.1
+				tank_production_capacity = 1
+				industrial_capacity_dockyard = -0.05
+				law_economy_switch_speed_factor = -0.33
+				stability_weekly  = -0.002
+				military_industrial_organization_funds_gain = -0.06
+				military_industrial_organization_policy_cost = -0.25
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:nationalization 
+					}
+					remove_ideas = var:global.law@token:nationalization^law_level@token:nationalization 
+				}
+				set_variable = { law_level@token:nationalization = 4 }
+				stalin_economy_data=yes
+			}
+		}
+	}
+}
+### EOF ###

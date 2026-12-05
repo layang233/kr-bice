@@ -1,0 +1,694 @@
+
+guiTypes = {	
+	
+	containerWindowType = {        
+		name = "BI_topbar_political_power"
+		position = { x = 0 y = 5 } #990 
+		 
+		instantTextBoxType = {      
+			name = "political_power_text"  
+			position = { x = 24 y = 3 }   
+			font = "hoi_20bs"
+			text = "TOPBAR_POLITICAL_CURRENT" 
+			maxWidth = 58  
+			maxHeight = 23 
+			format = centre   
+			alwaystransparent = yes
+		}
+		buttonType ={
+			name ="open_storage"
+			position = {x = 0 y = 112 } 
+			spriteType = "GFX_storage_right_bg"  
+		}
+	}
+	containerWindowType = {        
+		name = "BI_topbar_command_power"
+		position = { x = 600 y = 5 } #990 
+		 
+		instantTextBoxType = {      
+			name = "command_power_text"  
+			position = { x = 24 y = 3 }   
+			font = "hoi_20bs"
+			text = "TOPBAR_COMMAND_POWER_CURRENT" 
+			maxWidth = 58  
+			maxHeight = 23 
+			format = centre   
+			alwaystransparent = yes
+		}
+	}
+	containerWindowType = {         
+		name = "BI_topbar_container" 
+		position = { x = 0 y = 0 } #990
+		 
+		buttonType ={ 
+			name ="sidebar_hidden"       
+			position = { x = -60 y = 160 }
+			spriteType = "GFX_sidebar_hidden"
+			orientation = "UPPER_LEFT"     
+			clicksound = click_ok
+			oversound = ui_menu_over
+		}
+		
+		buttonType = {
+			name = "intel_agency_button"
+			quadTextureSprite ="GFX_topbar_intelligence" 
+			position = { x= 165 y = 71 }
+			Orientation = "UPPER_LEFT"
+			pdx_tooltip = REQUIRE_LAR
+			oversound = ui_menu_over
+		}
+		
+		instantTextBoxType = {     
+			name = "stability_text"     
+			position = { x = 119 y = 8 }  
+			font = "hoi_20bs"  
+			text = "TOPBAR_STABILITY_CURRENT"  
+			maxWidth = 72  
+			maxHeight = 23
+			format = centre    
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {     
+			name = "war_support_text" 
+			position = { x = 226 y = 8 }      
+			font = "hoi_20bs" 
+			text = "TOPBAR_WAR_SUPPORT_CURRENT" 
+			maxWidth = 72
+			maxHeight = 23
+			format = centre  
+			alwaystransparent = yes    
+		}
+		containerWindowType = {  
+			name = "alert_entry_container"
+			position = {x = 674 y = 77 }    
+			size = {width = 315 height = 410 }   
+            #margin = { top = 10 bottom = 10 }
+			Orientation = upper_left
+  
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "alert_list"  
+				position = { x = 0 y = 0 }
+				size = { width = 100 height = 26 }
+				slotsize = { width = 45 height = 26 } #if width or height is 1, it will use slot element's dimension
+				  
+				max_slots_vertical = 1
+				max_slots_horizontal = 20
+			}  
+		}
+			
+		containerWindowType = {        
+			name = "BI_topbar_energy_container" 
+			position = { x = 510 y = 42 } #990
+			
+			iconType ={             
+				name ="icon"	    
+				spriteType = "GFX_electricity_medium"
+				position = { x = 9 y = 1 }
+				orientation = "UPPER_LEFT"        
+				allwaystransparent = yes
+			}
+			instantTextBoxType = {     
+				name = "text"  
+				position = { x = 26 y = 2 }  
+				font = "hoi_18mbs"      
+				text = "[GetEnergyDemand]"    
+				maxWidth = 59  
+				maxHeight = 24   
+				format = centre
+			} 
+			instantTextBoxType = {     
+				name = "tt"  
+				position = { x = 10 y = -0 }  
+				font = "hoi_20bs"      
+				text = ""    
+				maxWidth = 70
+				maxHeight = 28 
+				format = center
+				pdx_tooltip = TOPBAR_ENERGY_TOOLTIP
+				pdx_tooltip_delayed = energy_desc
+			} 
+		}
+		containerWindowType = {        
+			name = "BI_topbar_food_container" 
+			position = { x = 411 y = 8 } #990
+			 
+			iconType ={             
+				name ="icon"	    
+				spriteType = "GFX_resources_strip"
+				frame = 10 
+				position = { x = 9 y = -3 }
+				orientation = "UPPER_LEFT"        
+			}
+			instantTextBoxType = {     
+				name = "text"  
+				position = { x = 34 y = -4 }  
+				font = "hoi_20bs"      
+				text = "[GetFoodDays]"    
+				maxWidth = 59  
+				maxHeight = 24   
+				format = center
+				allwaystransparent = no     
+			} 
+			
+			iconType = {
+				name ="food_bar" 
+				spriteType = "GFX_topbar_fuel_bar_long"
+				position = { x= 29 y = 15 }  
+				frame = 75
+				allwaystransparent = yes  
+			}
+			instantTextBoxType = {     
+				name = "tt"  
+				position = { x = 0 y = -30 }  
+				font = "hoi_20bs"      
+				text = "tooltip"    
+				maxWidth = 100
+				maxHeight = 54   
+				format = center
+				pdx_tooltip = TOPBAR_FOOD_TOOLTIP  
+				pdx_tooltip_delayed = food_desc
+			} 
+		}
+	}
+	containerWindowType = {        
+		name = "alert_entry_container" 
+		position = { x = 0 y = 0 }
+		
+		buttonType ={
+			name ="alert_icon"
+			position = {x = 0 y = 0 } 
+			spriteType = "GFX_global_alert_icons"
+			pdx_tooltip = V_GET_NAME_LOCALISED
+			pdx_tooltip_delayed = ALERT_TOOLTIP_DELAYED
+		}
+
+		iconType = {
+			name ="red_alert_glow"
+			spriteType = "GFX_red_alert_glow"	
+			position = { x = 0 y = 0 }
+			alwaystransparent = yes
+		}		
+		
+		iconType = {
+			name = "sender_flag"
+			quadTextureSprite ="GFX_flag_smallest"
+			position = { x= 12 y = 28 }
+			Orientation = "UPPER_LEFT"
+		}			
+	}
+		
+		 
+	containerWindowType = {        
+		name = "BI_topbar_manpower" 
+		position = { x = 250 y = 5 } #990
+		 
+		instantTextBoxType = {     
+			name = "conscription_text"
+			position = { x = 79 y = 3 }  
+			font = "hoi_20bs"     
+			text = "TOPBAR_MANPOWER_CURRENT"  
+			maxWidth = 80  
+			maxHeight = 23   
+			format = centre     
+			allwaystransparent = yes      
+		} 
+		
+		instantTextBoxType = {     
+			name = "conscription_text_ratio"
+			position = { x = 79 y = -1 }   
+			font = "hoi_20bs"     
+			text = "TOPBAR_MANPOWER_CURRENT"  
+			maxWidth = 80  
+			maxHeight = 23  
+			format = centre
+			allwaystransparent = yes      
+		} 
+		iconType = {
+			name ="conscription_ratio_bar"
+			spriteType = "GFX_topbar_mp_bar"
+			position = { x= 87 y = 17 }  
+			frame = 75
+			pdx_tooltip = "CONSCRIPTION_PROGRESS_TT"
+		}
+	}
+	containerWindowType = {       
+		name = "BI_experience_container"
+		position = { x = 965 y = 6 } #990
+		
+		instantTextBoxType = {     
+			name = "max_army_xp" 
+		 	position = { x = -233 y = 3 } 
+		 	font = "hoi_18mbs" 
+			text = "/ [?max_army_experience|0]"         
+			maxWidth = 50  
+			maxHeight = 23
+			format = right 
+			alwaystransparent = yes
+		}    
+		iconType ={
+			name ="max_army_xp_bg" 
+			spriteType = "GFX_transparent_40_18" 
+			position = { x = -218 y = 3 }    
+			orientation = "UPPER_LEFT" 
+			pdx_tooltip = "MAX_ARMY_EXPERIENCE_TOOLTIP"
+			pdx_tooltip_delayed = "MAX_ARMY_XP_DELAYED_TT"
+		}	 
+			
+		instantTextBoxType = {     
+			name = "max_air_xp" 
+			position = { x = -140 y = 3 }
+			font = "hoi_18mbs" 
+			text = "/ [?max_air_experience|0]"       
+			maxWidth = 50   
+			maxHeight = 23
+			format = right 
+			alwaystransparent = yes
+		}
+		iconType ={
+			name ="max_air_xp_bg" 
+			spriteType = "GFX_transparent_40_18" 
+			position = { x = -125 y = 3 }   
+			orientation = "UPPER_LEFT" 
+			pdx_tooltip = "MAX_AIR_EXPERIENCE_TOOLTIP"
+			pdx_tooltip_delayed = "MAX_AIR_XP_DELAYED_TT"
+		}	
+		    
+		instantTextBoxType = {        
+			name = "max_naval_xp"
+			position = { x = -47 y = 3 }
+			font = "hoi_18mbs" 
+			text = "/ [?max_navy_experience|0]"       
+			maxWidth = 50  
+			maxHeight = 23
+			format = right 
+			alwaystransparent = yes
+		}
+		iconType ={
+			name ="max_naval_xp_bg" 
+			spriteType = "GFX_transparent_40_18" 
+			position = { x = -32 y = 3 }   
+			orientation = "UPPER_LEFT" 
+			pdx_tooltip = "MAX_NAVY_EXPERIENCE_TOOLTIP"
+			pdx_tooltip_delayed = "MAX_NAVY_XP_DELAYED_TT"
+		}	
+		
+	}
+	containerWindowType = {      
+		name = "BI_dynamic_topbar_container"
+		position = { x = 965 y = 6 } #990
+	
+		buttonType ={
+			name ="BI_add_dynamic_topbar"
+			spriteType = "GFX_NV_btn_add" #GFX_generic_box_smallest
+			#scale = 0.8
+			position = { x = 13 y = -1 }
+			orientation = "UPPER_LEFT" 
+			pdx_tooltip = "TOPBAR_ADD_TOOLTIP"
+			#alwaystransparent = yes 
+		}
+		containerWindowType = {  
+			name = "topbar_list_container"
+			position = {x = 5 y = 1 }    
+			size = {width = 380 height = 410 }   
+            #margin = { top = 10 bottom = 10 }
+			Orientation = upper_left
+  
+			#verticalScrollbar = "right_vertical_slider"
+			#background = {
+			#	name = "Background" 
+			#	position = {x = 0 y = 20 }   
+			#	quadTextureSprite = "GFX_tiled_window_1b_thin_border" 
+			#}
+			#iconType ={  
+			# 	name ="header"
+			#	spriteType = "GFX_topbar_list_header"
+			#	scale = 0.96
+			#	position = { x = 9 y = 29 }
+			#	orientation = "UPPER_LEFT"
+			#	pdx_tooltip = TOTAL_FAC_TT
+			#}
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "topbar_list"  
+				position = { x = 0 y = 0 }
+				size = { width = 100 height = 26 }
+				slotsize = { width = 104 height = 26 } #if width or height is 1, it will use slot element's dimension
+				  
+				max_slots_vertical = 1
+				add_horizontal = no   
+			}  
+		}
+	}
+	containerWindowType = { 
+		name = "topbar_list_container"
+		position = { x = 0 y = 1}	 
+		size = { width = 100 height = 26 }
+	
+		buttonType ={
+			name ="BI_add_dynamic_topbar"
+			spriteType = "GFX_NV_btn_add" #GFX_generic_box_smallest
+			#scale = 0.8
+			position = { x = 113 y = -3 }
+			orientation = "UPPER_LEFT" 
+			pdx_tooltip = "TOPBAR_ADD_TOOLTIP"
+			#alwaystransparent = yes 
+		}
+        buttonType ={
+			name ="background_button"
+			spriteType = "GFX_generic_box_smallest_100" 
+			#scale = 0.8
+			position = { x = 10 y = -1 }
+			orientation = "UPPER_LEFT" 
+			pdx_tooltip = "TOPBAR_ENTRY_TOOLTIP" 	
+			pdx_tooltip_delayed = TOPBAR_ENTRY_DELAYED_TOOLTIP
+			#alwaystransparent = yes 
+		}    
+		iconType ={    
+			name ="background_button_highlight"
+			spriteType = "GFX_selected_topbar_slot"
+			position = { x = -3 y = -6 }
+			orientation = "UPPER_LEFT" 
+			alwaystransparent = yes 
+		}   
+		instantTextBoxType = {   
+			name ="topbar_info_text" 
+			position = { x=5 y = 1 } 
+			font = "hoi_20bs"
+			text = "[GetSelectedTopbarInfoText]" 
+			#text = "TOPBAR_INFO_TEXT"  
+			format = right
+			maxWidth = 100 
+			maxHeight = 24 
+			fixedsize = yes 
+			alwaystransparent = yes  
+		}	   
+		iconType ={    
+			name ="topbar_icon"
+			spriteType = "GFX_bice_button_24"
+			position = { x = 12 y = 0 } 
+			alwaystransparent = yes
+		}  
+		#instantTextBoxType = { 
+		#	name ="topbar_targeted_country"  
+		#	position = { x=24 y = 10 } 
+		#	font = "hoi_36header" 
+		#	text = "[GetTopbarTargetedCountryFlag]"  
+		#	format = left
+		#	maxWidth = 20 
+		#	maxHeight = 24 
+		#	alwaystransparent = yes
+		#}	
+		containerWindowType = {
+			name = "topbar_menu_container"
+			position = {x = 0 y = 35 }
+			size = {width = 367 height = 460 } 
+			Orientation = upper_left
+			#background = { 
+			#	name = "background_box"
+			#	quadTextureSprite = "GFX_topbar_menu_bg"
+			#}
+			#verticalScrollbar = "right_vertical_slider"
+			
+			iconType ={ 
+				name ="topbar_menu_background" 
+				position = { x = -10 y = 3 }  
+				spriteType = "GFX_topbar_menu_bg" 
+				alwaystransparent = yes
+			}
+			instantTextBoxType = {  
+				name ="topbar_menu_header_text"  
+				position = { x=15 y = 2 } 
+				font = "hoi_36header" 
+				text = "Topbar Options"  
+				format = left
+				maxWidth = 365 
+				maxHeight = 24 
+				alwaystransparent = yes
+			}
+			
+			buttonType ={ 
+				name ="options_exit_button"
+				position = { x = 611 y = 6 } 
+				spriteType = "GFX_closebutton"   
+				pdx_tooltip = CLOSE
+				shortcut = "ESCAPE"
+				oversound = ui_menu_over
+			}
+			buttonType ={ 
+				name ="select_target"
+				position = { x = 70 y = 48 } 
+				spriteType = "GFX_EAI_sort_button"   
+				buttonFont = "hoi_20bs"
+				buttonText = "SELECT TARGET"
+				oversound = ui_menu_over
+				frame = 2
+				hide = yes
+			}
+			instantTextBoxType = {  
+				name ="shift_info"  
+				position = { x=15 y = 48 } 
+				font = "hoi_18mbs" 
+				text = "TOPBAR_LIST_MENU_SHIFT_TOOLTIP"  
+				format = left
+				maxWidth = 365 
+				maxHeight = 24 
+				alwaystransparent = yes
+			}
+		
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "topbar_menu"
+				position = { x = 20 y = 48}
+				size = { width = 173 height = 23 }
+				slotsize = { width = 216 height = 28 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_vertical = 50
+				max_slots_horizontal = 3
+			}
+		}
+	}	  
+	containerWindowType = {  
+		name = "topbar_menu_container"  
+		position = { x = 0 y = 0}	  
+		size = { width = 1000 height = 700 }  
+		
+		buttonType ={ 
+			name ="list" 
+			spriteType = "GFX_mapmode_configure_bg"   
+			#scale = 0.75
+			position = { x = 0 y = 30 } 
+			pdx_tooltip = "TOPBAR_LIST_MENU_TOOLTIP"
+			pdx_tooltip_delayed = "TOPBAR_LIST_MENU_TOOLTIP_DELAYED"
+			scale = 1.25
+		}
+		instantTextBoxType = {  
+			name ="list_text"   
+			position = { x=35 y = 33 }  
+			font = "hoi_18mbs" 
+			text = "[?topbar_menu_v.GetTokenLocalizedKey]"  
+			format = left
+			maxWidth = 180 
+			maxHeight = 20
+			fixedsize = yes
+			alwaystransparent = yes
+		}	
+		
+		iconType ={    
+			name ="topbar_menu_icon"
+			spriteType = "GFX_transparent_40_18"
+			position = { x = 3 y = 32 } 
+			alwaystransparent = yes
+		}  
+		iconType ={    
+			name ="topbar_menu_expand_icon"
+			spriteType = "GFX_expand_button"
+			position = { x = 192 y = 33 } 
+			alwaystransparent = yes
+		}  
+		
+	}
+	### TENSION
+	containerWindowType = {      
+		name = "tension_view_menu_container"
+		position = { x = 0 y = 0 }
+		orientation = UPPER_RIGHT
+		
+		instantTextBoxType = {
+			name ="threat_country_value" 
+			position = { x=-118 y = 73 } 
+			font = "hoi_20bs"
+			text = "COUNTRY_TENSION_BI"  
+			format = center
+			maxWidth = 100
+			maxHeight = 24
+			fixedsize = yes   
+			alwaystransparent = yes
+		}	  
+		
+		instantTextBoxType = {        
+			name ="threat_global_value"
+			position = { x=-118 y= 26 }
+			font = "hoi_36header"
+			text = "GLOBAL_TENSION_TT"       
+			format = center
+			maxWidth = 100
+			maxHeight = 24
+			fixedsize = yes
+			alwaystransparent = yes
+		}	
+		
+		buttonType = {
+			name ="icon"
+			spriteType = "GFX_bice_button_36"
+			position = { x= -360 y = 1 }
+			
+			pdx_tooltip = "BICE_CONTROL_PANEL"
+		}
+		buttonType = {
+			name ="update_focus"
+			spriteType = "GFX_button_150x34"
+			position = { x= -520 y = 1 }
+			font = "hoi_18mbs"
+			text = "Testing & Focus"    
+			pdx_tooltip = "BICE_TESTING"
+		}
+	} 
+	### Storage
+	containerWindowType = {
+		name = "storage_container"
+		position = { x = -608 y = 116 }
+		show_position = { x = 0 y = 116 }
+		size = {width = 100% height = 100% }  
+		show_animation_type = decelerated
+		hide_animation_type = decelerated
+		animation_time = 600
+		
+		containerWindowType = {  
+			name = "storage_entry"
+			position = {x = 0 y = 1 }    
+			size = {width = 880 height = 410 }   
+            #margin = { top = 10 bottom = 10 }
+			Orientation = upper_left
+			
+			background ={
+				name ="background"
+				position = {x = 0 y = 0 } 
+				spriteType = "GFX_storage_bg"  
+			}
+			buttonType ={
+				name ="close"
+				position = {x = 609 y = 0 } 
+				spriteType = "GFX_storage_right_bg"  
+			}
+	  
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "storage_list"    
+				position = { x = -59 y = 3 }
+				size = { width = 100 height = 26 }
+				slotsize = { width = 75 height = 28 } #if width or height is 1, it will use slot element's dimension
+				  
+				max_slots_vertical = 1
+				add_horizontal = yes   
+			}  
+			instantTextBoxType = {        
+				name ="assign_storage_text"
+				position = { x=90 y= 36 }
+				font = "hoi_18mbs"
+				text = "Assign [?assign_storage|G0] Storage Buildings!"       
+				text_color_code = Y
+				format = left
+				maxWidth = 260
+				maxHeight = 24
+				alwaystransparent = yes
+			}	
+		}
+	}
+	
+	containerWindowType = {
+		name = "storage_entry"
+		position = { x = 0 y = 0 } 
+		size = { width = 170 height = 26 }
+		#clipping = yes 
+		
+		iconType = {  
+			name = "highlight"   
+			position = { x = 40 y = -25 }  
+			spriteType = "GFX_spirit_glow"
+			alwaystransparent = yes 
+			scale = 0.7
+		}
+		buttonType ={  
+			name ="resource"
+			spriteType = "GFX_generic_box_smallest"
+			position = { x = 57 y = 0 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "STORAGE_TOPBAR_TEXT"  
+			pdx_tooltip_delayed = "STORAGE_TOPBAR_TOOLTIP_DELAYED" 
+		} 
+		iconType = {  
+			name = "icon"   
+			position = { x = 57 y = 0 } 
+			spriteType = "GFX_resources_strip"
+			frame = 2
+			alwaystransparent = yes
+		}
+		iconType = {  
+			name = "enabled"   
+			position = { x = 73 y = 10 } 
+			spriteType = "GFX_opinion_arrow_right"
+			#scale = 0.6
+			alwaystransparent = yes
+		}
+		instantTextBoxType = { 
+			name = "text"
+			position = { x = 72 y = 5 }
+			font = "hoi_16mbs"
+			text = "[?storage@var:v|0]"
+			maxWidth = 50
+			maxHeight = 23
+			format = right
+			alwaystransparent = yes     
+		}
+	}
+	
+	### SPECIAL FORCES
+	containerWindowType = {
+		name = "BI_topbar_special_forces_container"
+		position = { x = 610 y = 37 }
+		 
+		iconType = {  
+			name ="sof_ratio_bar"  
+			spriteType = "GFX_topbar_fuel_bar" 
+			position = { x= 16 y = 18 }
+			frame = 75
+			alwaystransparent = yes
+		}
+		iconType = { 
+			name = "special_forces_background"      
+			spriteType = "GFX_special_forces_icon"
+			position = { x= -1 y = 5 }
+			frame = 3  
+		}  
+		instantTextBoxType = { 
+			name = "special_forces_text" 
+			position = { x = 20 y = 2 }
+			text = "[GetSpecialTopbar]" 
+			font = "hoi_18mbs"
+			maxWidth = 52 
+			maxHeight = 18
+			format = centre
+		} 
+		instantTextBoxType = { 
+			name = "tooltip" 
+			position = { x = 0 y = 3 }
+			font = "hoi_18mbs"
+			maxWidth = 73 
+			maxHeight = 26
+			format = left
+			pdx_tooltip = "SPECIAL_FORCES_TT"
+		}
+	}
+}

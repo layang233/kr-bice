@@ -1,0 +1,377 @@
+technologies = {
+	#Vertical position
+	
+	@1933 = 0
+	@1934 = 2
+	@1935 = 4
+	@1936 = 6
+	@1937 = 8
+	@1938 = 10
+	@1939 = 12
+	@1940 = 14
+	@1941 = 16
+	@1942 = 18
+	@1943 = 20
+	@1944 = 22
+	@1945 = 24
+	#Horizontal position
+	@GUN_COL0 = 0
+	
+	@AMMO_COL1 = 1
+	
+	@CHASSIS_TANKETTE1 = 2
+	@CHASSIS_TANKETTE2 = 3
+	@CHASSIS_TANKETTE3 = 4
+	
+	@CHASSIS_CAVALRY1 = 5
+	@CHASSIS_CAVALRY2 = 6
+	@CHASSIS_CAVALRY3 = 7
+	
+	@CHASSIS_MEDIUM1 = 8
+	@CHASSIS_MEDIUM2 = 9
+	@CHASSIS_MEDIUM3 = 10
+	
+	@PRIORITY_4 = 10000
+	
+	tech_trm_cze_armour = {
+
+		enable_equipments = {
+			trm_tankette_tank_chassis_cze_t33_1
+		}
+
+		enable_equipment_modules = {
+			trm_transmission_brake_front
+			trm_transmission_brake_rear
+			trm_transmission_twin_drive_front
+			trm_transmission_twin_drive_rear
+
+			trm_suspension_spring_leaf
+			trm_suspension_spring_coil
+
+			trm_ergonomics_light_standard
+			
+			trm_ergonomics_standard
+			
+			trm_ergonomics_heavy_standard
+
+			trm_gearbox_simple
+			trm_gearbox_standard
+
+			trm_tank_construction_quality
+			
+			trm_special_cupola
+			
+			trm_weapon_mg_cze_zb26
+			trm_weapon_mg_cze_zb26_x2
+			trm_weapon_mg_cze_zb53
+			trm_weapon_mg_cze_zb53_x2
+			
+			trm_weapon_c_cze_37_vz34
+			
+			trm_weapon_coax_mg_cze_zb26
+			trm_weapon_coax_mg_cze_zb53
+
+			trm_weapon_hull_mg_cze_zb26
+			trm_weapon_hull_mg_cze_zb53
+			
+			trm_tankette_tank_cze_t33_casemate_1
+		}
+		
+		show_equipment_icon = yes
+
+		path = {
+			leads_to_tech = tech_trm_tankette_tank_chassis_cze_ahiv_1
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = tech_trm_cavalry_tank_chassis_cze_lt34_1
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 2.0
+		start_year = 1933
+		folder = {
+			name = trm_armour_minor_cze_folder
+			position = { x = @CHASSIS_TANKETTE2 y = @1933 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_cze_armour }
+			on_tank_tech_research_complete = yes
+		}
+	}
+	
+	## CHASSIS/TURRETS
+	
+	# AH-IV
+	tech_trm_tankette_tank_chassis_cze_ahiv_1 = {
+		custom_modifier_tooltip = tech_trm_tankette_tank_chassis_cze_ahiv_1_tooltip
+		
+		enable_equipments = {
+			trm_tankette_tank_chassis_cze_ahiv_1
+		}
+		
+		enable_equipment_modules = {
+			trm_tankette_tank_cze_ahiv_turret_1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.5
+		start_year = 1936
+		folder = {
+			name = trm_armour_minor_cze_folder
+			position = { x = @CHASSIS_TANKETTE2 y = @1936 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_tankette_tank_chassis_cze_ahiv_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	# LT vz.34
+	tech_trm_cavalry_tank_chassis_cze_lt34_1 = {
+		custom_modifier_tooltip = tech_trm_cavalry_tank_chassis_cze_lt34_1_tooltip
+		
+		enable_equipments = {
+			trm_cavalry_tank_chassis_cze_lt34_1
+		}
+		
+		enable_equipment_modules = {
+			trm_cavalry_tank_cze_lt34_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_cavalry_tank_chassis_cze_lt35_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 2.0
+		start_year = 1934
+		folder = {
+			name = trm_armour_minor_cze_folder
+			position = { x = @CHASSIS_CAVALRY2 y = @1934 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_cavalry_tank_chassis_cze_lt34_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	# LT vz.35
+	tech_trm_cavalry_tank_chassis_cze_lt35_1 = {
+		custom_modifier_tooltip = tech_trm_cavalry_tank_chassis_cze_lt35_1_tooltip
+		
+		enable_equipments = {
+			trm_cavalry_tank_chassis_cze_lt35_1
+		}
+		
+		enable_equipment_modules = {
+			trm_cavalry_tank_cze_lt35_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_cavalry_tank_chassis_cze_lt38_1
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_tank_chassis_cze_st39_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1936
+		folder = {
+			name = trm_armour_minor_cze_folder
+			position = { x = @CHASSIS_CAVALRY2 y = @1936 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_cavalry_tank_chassis_cze_lt35_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	
+	# LT vz.38
+	tech_trm_cavalry_tank_chassis_cze_lt38_1 = {
+		custom_modifier_tooltip = tech_trm_cavalry_tank_chassis_cze_lt38_1_tooltip
+		
+		enable_equipments = {
+			trm_cavalry_tank_chassis_cze_lt38_1
+		}
+		
+		enable_equipment_modules = {
+			trm_cavalry_tank_cze_lt38_turret_1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1938
+		folder = {
+			name = trm_armour_minor_cze_folder
+			position = { x = @CHASSIS_CAVALRY2 y = @1938 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_cavalry_tank_chassis_cze_lt38_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	# ST vz.39
+	tech_trm_medium_tank_chassis_cze_st39_1 = {
+		custom_modifier_tooltip = tech_trm_medium_tank_chassis_cze_st39_1_tooltip
+		
+		enable_equipments = {
+			trm_medium_tank_chassis_cze_st39_1
+		}
+		
+		enable_equipment_modules = {
+			trm_medium_tank_cze_st39_turret_1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 2.0
+		start_year = 1939
+		folder = {
+			name = trm_armour_minor_cze_folder
+			position = { x = @CHASSIS_MEDIUM2 y = @1939 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_chassis_cze_st39_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_medium_armor
+		}
+	}
+	
+	# Modules
+	
+	# 3.7cm/48 vz. 38
+	tech_trm_weapon_c_cze_37_vz38 = {
+		custom_modifier_tooltip = tech_trm_weapon_c_cze_37_vz38_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_cze_37_vz38
+		}
+		
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_c_cze_47_vz38
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1938
+		folder = {
+			name = trm_armour_minor_cze_folder
+			position = { x = @GUN_COL0 y = @1938 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_cze_37_vz38 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	# 4.7cm/43 vz. 38
+	tech_trm_weapon_c_cze_47_vz38 = {
+		custom_modifier_tooltip = tech_trm_weapon_c_cze_47_vz38_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_cze_47_vz38
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1939
+		folder = {
+			name = trm_armour_minor_cze_folder
+			position = { x = @GUN_COL0 y = @1939 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_cze_47_vz38 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+}
+### EOF ###

@@ -1,0 +1,4378 @@
+ideas = {
+
+	country = {
+		empowered_labor_union = {
+			picture = generic_production_bonus
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				stability_weekly = 0.001
+				production_speed_industrial_complex_factor = 0.05
+				production_speed_infrastructure_factor = 0.1
+				production_speed_rail_way_factor = 0.05
+				production_speed_arms_factory_factor = 0.05
+				production_speed_dockyard_factor = 0.05
+			}
+		}
+		fascist_worker_strikes = {
+			picture = FRA_factory_strikes
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				tag = ROM
+			}
+			removal_cost = -1
+
+			cancel = { 
+				OR = {
+					has_country_flag = iron_guard_destroyed_flag
+					has_country_flag = iron_guard_integrated_flag
+				}
+			}
+
+			modifier = {
+				stability_factor = -0.1
+				industrial_capacity_factory = -0.1
+				industrial_capacity_dockyard = -0.1
+				production_speed_buildings_factor = -0.1
+			}
+		}
+		full_national_support = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			picture = generic_angel
+			modifier = {
+				ruling_party_drift = 0.01
+				army_org_factor = 0.02
+				stability_weekly = 0.001
+			}
+		}
+		idea_one_party_state ={
+			allowed = { 
+				always = no
+			}
+			
+			allowed_civil_war = {
+				tag = ROM
+			}
+			
+			removal_cost = -1
+			
+			picture = generic_pp_unity_bonus
+			
+			modifier = {
+				drift_defence_factor = 0.15
+				party_popularity_stability_factor = 0.05
+			}
+		}
+		increased_policing = {
+			picture = increased_policing
+			allowed = {
+				always = no # Triggered via event
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			cancel = { has_war = yes }
+			
+			modifier = {
+				political_power_factor = 0.05
+				stability_weekly = 0.002
+			}
+		}
+		elite_interests_minor = {
+			picture = generic_central_management
+			allowed = {
+				always = no # Triggered via event
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			cancel = { has_war = yes }
+			
+			modifier = {
+				political_power_factor = 0.02
+			}
+		}
+		public_works_expansion = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				production_speed_infrastructure_factor = 0.10
+				production_speed_rail_way_factor = 0.05
+			}
+			picture = generic_local_self_management
+		}
+		break_the_banks = {
+			picture = generic_central_management
+			allowed = {
+				always = no # Triggered via event
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			cancel = { has_war = yes }
+			
+			modifier = {
+				political_power_factor = 0.08
+				stability_weekly = -0.002
+				consumer_goods_expected_value = -0.03
+			}
+		}
+		new_work_ethic = {
+			picture = idea_partisans
+		
+			allowed = {
+				always = no # Triggered via event
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.02
+				production_factory_max_efficiency_factor = 0.02
+				political_power_factor = 0.02
+				stability_factor = 0.012
+				#enemy_##partisan_effect = 0.25
+				foreign_subversive_activites = -0.25
+				supply_consumption_factor = -0.02
+			}
+		}
+		decentralized_planning_minor = {
+			picture = dispersed_factories
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+
+			modifier = {
+				stability_factor = 0.05
+				production_factory_max_efficiency_factor = 0.02
+				production_factory_efficiency_gain_factor = 0.02
+			}
+		}
+		new_voter_base = {
+			picture = voting
+			allowed = {
+				always = no # Triggered via event
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			cancel = { has_war = yes }
+			
+			modifier = {
+				political_power_factor = 0.05
+				stability_weekly = 0.001
+			}
+		}
+		regional_army_units = {
+			picture = regional_army_units
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+
+			modifier = {
+				army_defence_factor = 0.015
+				army_core_defence_factor = 0.015
+				army_org_factor = 0.01
+			}
+		}
+		farm_subsidies = {
+			picture = generic_production_bonus
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+
+			modifier = {
+				monthly_population = 0.01
+				food_resource_factor = 0.05
+				production_speed_farm_factor = 0.05
+			}
+		}
+		free_flow_of_capital = {
+			picture = generic_production_bonus
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+
+			modifier = {
+				#production_factory_max_efficiency_factor = 0.05
+				#production_factory_efficiency_gain_factor = 0.05
+				line_change_production_efficiency_factor = 0.05
+				production_speed_industrial_complex_factor = 0.05
+				production_speed_dockyard_factor = 0.05
+			}
+		}
+		ROM_ideological_fanaticism_focus = {
+			name = ROM_holy_war_against_bolshevism
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = generic_pp_unity_bonus
+	
+			rule = {
+				can_create_factions = yes
+			}
+	
+			modifier = {
+				war_support_factor = 0.05
+			}
+			
+			targeted_modifier = {
+				tag = SOV
+				attack_bonus_against = 0.07
+				breakthrough_bonus_against = 0.07
+				defense_bonus_against = 0.07
+			}
+		}
+		ROM_political_commissars_focus = {
+			name = ROM_remaining_legionaries_in_the_army
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = totalist
+			}
+			
+			removal_cost = -1
+
+			picture = generic_morale_bonus
+	
+			modifier = {
+				army_morale_factor = 0.05
+			}
+		}
+		improved_occupation = {
+			picture = policing
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+
+			modifier = {
+				compliance_growth_on_our_occupied_states = -0.05
+				resistance_damage_to_garrison_on_our_occupied_states = 0.1
+			}
+		}
+		farm_cooperatives_minor = {
+			picture = generic_production_bonus
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+
+			modifier = {
+				stability_weekly = 0.001
+				food_resource_factor = 0.05
+				production_speed_farm_factor = 0.05
+			}
+		}
+		natural_disaster = {
+			picture = GFX_idea_dust_bowl_idea
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				resources_factor = -0.05
+			}
+		}
+		rural_development_minor = {
+			picture = generic_production_bonus
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+
+			modifier = {
+				stability_weekly = 0.001
+				production_speed_industrial_complex_factor = 0.02
+				production_speed_infrastructure_factor = 0.1
+				production_speed_rail_way_factor = 0.025
+				production_speed_dockyard_factor = 0.02
+				ruling_party_drift = 0.02
+			}
+		}
+		ROM_german_price_hike = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			cancel = {
+				OR = {
+					has_government = national_populist
+					has_country_flag = Giving_up_neutral_status
+					is_in_faction_with = GER
+				}
+			}
+			picture = fuel_bad_increase
+
+			removal_cost = -1
+			
+			targeted_modifier = {
+				tag = GER
+			 	trade_cost_for_target_factor = 0.33
+			}
+			modifier = {
+				stability_factor = 0.01
+			}
+		}
+		ROM_revenge_against_soviet = {
+			picture = anti_soviet_pact_red
+			allowed = {
+				always = no
+			}			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				tag = ROM
+			}
+			
+			modifier = {
+				fascism_drift = 0.1
+				fascism_acceptance = 100
+			}
+		}
+		ROM_goga_election_violence = {
+			picture = generic_disjointed_gov
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			cancel = {
+				NOT = { has_country_flag = ROM_goga_gov }
+			}
+			
+			modifier = {
+				industrial_capacity_dockyard = -0.18
+				industrial_capacity_factory = -0.18
+				political_power_factor = -0.20
+				stability_factor = -0.15
+				production_factory_max_efficiency_factor = -0.18
+				production_factory_efficiency_gain_factor = -0.18
+				consumer_goods_expected_value = 0.18
+				fascism_drift = 0.1
+				monarchism_drift = 0.1
+			}
+		}
+		ROM_straja_tarii_youth = {
+			picture = generic_manpower_bonus
+			cancel = {
+				has_country_flag = carol_abdicates_flag
+			}
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			
+			modifier = {
+				stability_factor = 0.02
+			}
+		}
+		ROM_fortify_the_borders = {
+			picture = generic_fortify_the_borders
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			
+			modifier = {
+				production_speed_bunker_factor = 0.1
+				production_speed_coastal_bunker_factor = 0.1
+			}
+		}
+		ROM_royal_philanthropy = {
+			modifier = {
+				political_power_factor = -0.05
+				production_speed_buildings_factor = 0.1
+			}
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			cancel = {
+				has_country_flag = carol_abdicates_flag
+			}
+			picture = ROM_carol_ii_greed
+		}
+		ROM_work_and_good_will = {
+			cancel = {
+				has_country_flag = carol_abdicates_flag
+			}
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				monarchism_drift = 0.01
+				stability_weekly = 0.002
+			}
+			picture = ROM_carol_ii_deal
+		}
+		ROM_hungarian_nationalists = {
+			modifier = {
+				ruling_party_drift = -0.01
+			}
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			picture = hungarian_nationalism
+		}
+#		ROM_Nascent_Automotive_industry = {
+#			modifier = {
+#				ruling_party_drift = -0.01
+#			}
+#		allowed = {
+#				always = no
+#			}
+#			allowed_civil_war = {
+#				tag = ROM
+#			}
+#			research_bonus = {
+#				armor_tech = -0.90
+#				motorized_equipment = -0.70
+#				cat_mobile_warfare = -0.30
+#			}
+#			equipment_bonus = {
+#				armor = {
+#					build_cost_ic = 0.2 instant = yes
+#					fuel_consumption_factor = 0.02 instant = yes
+#				}
+#			}
+#			picture = incompetent_tanks
+#			#todo - make engine and armour plants more expensive so player is forced to follow my silly focus tree
+#		}
+#		ROM_imported_engines = {
+#			modifier = {
+#				engine_production_capacity = +8
+#				air_production_capacity = -3
+#			}
+#			allowed = {
+#				always = no
+#			}
+#			allowed_civil_war = {
+#				tag = ROM
+#			}
+#			cancel = {
+#					has_war_with = FRA
+#					has_war_with = ENG
+#					has_war_with = USA
+#					has_war_with = CZE
+#			}
+#			picture = bad_research
+#		}
+#		ROM_frantic_militarization_idea = {
+#			picture = idea_partisans
+#			allowed = {
+#				always = no # Triggered via event
+#			}
+#			allowed_civil_war = {
+#				tag = ROM
+#			}
+#
+#			modifier = {
+#				production_factory_efficiency_gain_factor = 0.08
+#				production_factory_max_efficiency_factor = 0.08
+#				political_power_factor = -0.02
+#				stability_factor = -0.012
+#			}
+#		}
+		ROM_corporatism = {
+			picture = generic_corporatism
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				industrial_concern_cost_factor = -0.1
+				materiel_manufacturer_cost_factor = -0.1
+				tank_manufacturer_cost_factor = -0.1
+				naval_manufacturer_cost_factor = -0.1
+				aircraft_manufacturer_cost_factor = -0.1
+			}
+		}
+		ROM_camarilla = {
+			cancel = {
+				NOT = {
+					has_government = paternal_autocrat
+				}
+			}
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				research_speed_factor = 0.03
+				political_power_factor = 0.10
+			}
+			picture = ROM_carol_ii_deal
+		}
+		ROM_superior_school_of_war = {
+			picture = generic_army_war_college
+			research_bonus = { 
+				land_doctrine = 0.04
+				air_doctrine = 0.02
+			}
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				army_org_factor = 0.02
+				max_planning = 0.05
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_superior_school_of_war } }
+					set_country_flag = has_research_idea_ROM_superior_school_of_war
+					add_to_variable = { research_modifier@land_doctrine = 0.04 }
+					add_to_variable = { research_modifier@air_doctrine = 0.02 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_superior_school_of_war }
+					clr_country_flag = has_research_idea_ROM_superior_school_of_war
+					subtract_from_variable = { research_modifier@land_doctrine = 0.04 }
+					subtract_from_variable = { research_modifier@air_doctrine = 0.02 }
+				}
+			}
+		}
+		ROM_antonescu_military = {
+			name = ROM_antonescu_army_reorganization
+			picture = generic_army_war_college
+			modifier = {
+				army_org_factor = 0.05
+				army_morale_factor = 0.05
+			}
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+		}
+		ROM_oil = {
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			
+			removal_cost = -1
+
+			picture = generic_exploit_mines
+
+			modifier = {	
+				min_export = 0.05	
+				max_fuel = 2
+			}
+		}
+		ROM_punish_the_traitors = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				tag = ROM
+			}
+
+			removal_cost = -1
+
+			picture = ROM_iron_guard_violence
+
+			modifier = {
+				neutrality_drift = -0.05
+				liberalism_drift = -0.05
+				conservatism_drift = -0.05
+				socialism_drift = -0.05
+				communism_drift = -0.05
+			}
+		}
+		ROM_legionary_uprising = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				tag = ROM
+			}
+			cancel = {
+				OR = {
+					has_country_flag = iron_guard_coup_flag
+					has_government = national_populist
+				}
+			}
+
+			removal_cost = -1
+
+			picture = iron_guard_revolution
+
+			modifier = {
+				fascism_drift = 0.5
+				stability_weekly = -0.01
+				war_support_weekly = 0.01
+			}
+		}
+		ROM_ssi_efficiency = {
+			picture = generic_spy_intel
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				agency_upgrade_time = -0.10
+				intel_from_operatives_factor = 0.06
+			}
+		}
+		ROM_king_carol_positive_01 = {
+			picture = rom_king_carol_positive
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.1
+			}
+		}
+		ROM_king_carol_positive_02 = {
+			picture = rom_king_carol_positive
+			name = ROM_king_carol_positive_01
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.2
+			}
+		}
+		ROM_king_carol_positive_03 = {
+			picture = rom_king_carol_positive
+			name = ROM_king_carol_positive_01
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.3
+				drift_defence_factor = 0.15
+			}
+		}
+		ROM_king_carol_negative_01 = {
+			picture = rom_king_carol_negative
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.15
+			}
+		}
+		ROM_king_carol_negative_02 = {
+			name = ROM_king_carol_positive_01
+			picture = rom_king_carol_positive
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.1
+				join_faction_tension = -0.2
+			}
+		}
+		ROM_legionary_worker_corps_01 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				industrial_capacity_factory = 0.02
+				production_factory_max_efficiency_factor = 0.02
+			}
+			picture = backward_industry
+		}
+		ROM_legionary_worker_corps_02 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				conscription = -0.001
+				industrial_capacity_factory = 0.04
+				production_factory_max_efficiency_factor = 0.03
+			}
+			picture = backward_industry
+		}
+		ROM_legionary_worker_corps_03 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				conscription = -0.002
+				industrial_capacity_factory = 0.06
+				production_factory_max_efficiency_factor = 0.04
+			}
+			picture = backward_industry
+		}
+		ROM_national_industry_01 = {
+			picture = ROM_national_industry
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			removal_cost = -1
+			
+			modifier = {
+				production_speed_industrial_complex_factor = 0.03		
+			}
+		}
+		ROM_national_industry_02 = {
+			picture = ROM_national_industry
+
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			removal_cost = -1
+			
+			modifier = {
+				production_speed_buildings_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.02
+				production_factory_max_efficiency_factor = 0.02
+				consumer_goods_expected_value = 0.04
+			}
+		}
+		ROM_national_industry_03 = {
+			picture = ROM_national_industry
+			name = ROM_national_industry_02
+
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			removal_cost = -1
+			
+			modifier = {
+				production_speed_buildings_factor = 0.07
+				production_factory_efficiency_gain_factor = 0.03
+				production_factory_max_efficiency_factor = 0.03
+				consumer_goods_expected_value = 0.08
+			}
+		}
+		ROM_national_industry_04 = {
+			picture = ROM_national_industry
+			name = ROM_national_industry_02
+
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			removal_cost = -1
+			
+			modifier = {
+				production_speed_buildings_factor = 0.09
+				production_factory_efficiency_gain_factor = 0.04
+				production_factory_max_efficiency_factor = 0.04
+				global_building_slots_factor = 0.10
+				consumer_goods_expected_value = -0.02
+			}
+		}
+		ROM_through_ourselves_alone = {
+			picture = man_five_year_plan_industry
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				production_speed_industrial_complex_factor = 0.05
+				production_speed_infrastructure_factor = 0.05
+				production_speed_rail_way_factor = 0.025
+				political_power_factor = 0.03
+			}
+		}
+		ROM_1938_constitution = {
+			picture = generic_constitutional_guarantees
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				political_power_factor = 0.10
+			}
+			
+		}
+		ROM_king_carol_ii_hedonist = {
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				opposition_party_drift = 0.01
+			}
+		}
+		ROM_king_carol_ii_consumer_penalty = { 
+			picture = ROM_carol_ii_greed
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			cancel = {
+				NOT = { has_character = ROM_carol_ii }
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+
+			modifier = {
+				consumer_goods_expected_value = 0.05
+			}
+		}
+		ROM_king_carol_ii_factory_penalty = { 
+			picture = ROM_carol_ii_greed
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			cancel = {
+				NOT = { has_character = ROM_carol_ii }
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+
+			modifier = {
+				industrial_capacity_factory = -0.10
+			}
+		}
+		ROM_king_carol_ii_factory_paid_with_pp = {
+			picture = ROM_carol_ii_deal
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			cancel = {
+				NOT = { has_character = ROM_carol_ii }
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+
+			modifier = {
+				production_factory_efficiency_gain_factor = -0.05
+			}
+		}
+		ROM_king_carol_ii_paid_with_pp = {
+			picture = ROM_carol_ii_deal
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			cancel = {
+				NOT = { has_character = ROM_carol_ii }
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+
+			modifier = {
+				consumer_goods_expected_value = 0.03
+			}
+		}
+		ROM_the_sentinel_of_the_motherland_1 = {
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			cancel = {
+				NOT = { has_character = ROM_carol_ii }
+			}
+			
+			modifier = {
+				conscription = 0.002
+				war_support_weekly = 0.001
+				political_power_factor = 0.05
+			}
+		}
+		ROM_the_sentinel_of_the_motherland_2 = {
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			cancel = {
+				NOT = { has_character = ROM_carol_ii }
+			}		
+
+			modifier = {
+				army_morale_factor = 0.05
+				war_support_weekly = 0.002
+				conscription = 0.004
+				political_power_factor = 0.1
+			}
+		}
+		ROM_the_sentinel_of_the_motherland_3 = {
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			cancel = {
+				NOT = { has_character = ROM_carol_ii }
+			}		
+
+			modifier = {
+				army_morale_factor = 0.10
+				war_support_weekly = 0.003
+				conscription = 0.005
+				political_power_factor = 0.15
+			}
+		}
+		ROM_king_carol_emptied_accounts = {
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			
+			modifier = {
+				consumer_goods_expected_value = 0.1
+				political_power_gain = -0.15
+			}
+		}
+		ROM_figurehead_king_michael = {
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			
+			modifier = {
+				stability_factor = 0.05
+			}
+		}
+		ROM_national_christian_socialism = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			picture = ROM_iron_guard
+			modifier = {
+				conscription_factor = 0.01
+				industrial_capacity_factory = 0.01
+				production_speed_industrial_complex_factor = 0.02
+				stability_weekly = 0.002
+				line_change_production_efficiency_factor = 0.01
+				production_factory_efficiency_gain_factor = 0.02
+				production_factory_max_efficiency_factor = 0.02
+			}
+		}
+		ROM_work_camp_integration = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				conscription_factor = -0.01
+				industrial_capacity_factory = 0.02
+				line_change_production_efficiency_factor = 0.01
+				production_factory_efficiency_gain_factor = 0.01
+				production_factory_max_efficiency_factor = 0.01
+			}
+			picture = generic_exploit_mines
+		}
+		ROM_brotherhood_of_the_cross = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				war_support_factor = 0.1
+				conscription = 0.02
+				fascism_drift = 0.01
+				political_power_factor = 0.01
+			}
+			picture = generic_manpower_bonus
+		}
+		ROM_brotherhood_of_the_cross_2 = {
+			name = ROM_brotherhood_of_the_cross
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				war_support_factor = 0.1
+				conscription = 0.025
+				fascism_drift = 0.03
+				political_power_factor = 0.05
+			}
+			picture = generic_manpower_bonus
+		}
+		ROM_axis_trade_revenues = {
+			picture = rom_german_trade
+			removal_cost = -1
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				consumer_goods_expected_value = -0.02
+				drift_defence_factor = -0.05
+			}
+		}
+		ROM_preserve_greater_romania = {
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			
+			modifier = {
+				guarantee_tension = -1.0
+				guarantee_cost = -0.5
+			}
+		}
+		ROM_agrarian_reform = {
+			picture = generic_agrarian_reform
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			
+			modifier = {
+				consumer_goods_expected_value = -0.02
+				production_speed_farm_factor = 0.05
+			}
+		}
+		ROM_acquire_licenses = {
+
+			picture = generic_license_production
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			
+			modifier = {
+				license_air_purchase_cost = -0.1
+			}
+		}
+		ROM_coastal_defense_ships = {
+			picture = generic_coastal_defense_ships
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			
+			equipment_bonus = {
+				nrm_ship_hull_cruiser = { #If you change this - Change the custom tooltip too: ROM_coastal_defense_ships_tech_tt
+					armor_value = 0.2
+					lg_attack = 0.1
+					build_cost_ic = -0.1
+					instant = yes
+				}
+			}
+		}
+		ROM_coastal_defense_ships_2 = {
+
+			picture = generic_coastal_defense_ships
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			
+			equipment_bonus = {
+				nrm_ship_hull_cruiser = { #If you change this - Change the custom tooltip too: ROM_coastal_defense_ships_tech_tt
+					armor_value = 0.2
+					lg_attack = 0.1
+					build_cost_ic = -0.1
+					instant = yes
+				}
+			
+				nrm_ship_hull_destroyer = { #If you change this - Change the custom tooltip too: ROM_coastal_defense_ships_tech_tt
+					torpedo_attack = 0.2
+					lg_attack = -0.2
+					instant = yes
+				}
+			}
+		}
+		ROM_iron_guard = {
+			picture = ROM_iron_guard
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				fascism_drift = 0.01
+				political_power_factor = -0.10
+				stability_factor = -0.10
+			}
+			
+		}
+		ROM_iron_guard_excesses_1 = {
+			picture = iron_guard_revolution
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				stability_weekly = -0.003
+				war_support_weekly = 0.003
+				communism_drift = -0.02
+				liberalism_drift = -0.02
+				conservatism_drift = -0.02
+				neutrality_drift = -0.02
+				agrarianism_drift = -0.02
+				socialism_drift = -0.02
+			}
+		}
+		ROM_iron_guard_excesses_2 = {
+			picture = iron_guard_revolution
+			name = ROM_iron_guard_excesses_1
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				stability_weekly = -0.006
+				war_support_weekly = 0.006
+				communism_drift = -0.03
+				liberalism_drift = -0.03
+				conservatism_drift = -0.03
+				neutrality_drift = -0.03
+				agrarianism_drift = -0.03
+				socialism_drift = -0.03
+			}
+		}
+		ROM_iron_guard_excesses_3 = {
+			picture = iron_guard_revolution
+			name = ROM_iron_guard_excesses_1
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				stability_weekly = -0.009
+				war_support_weekly = 0.009
+				communism_drift = -0.04
+				liberalism_drift = -0.04
+				conservatism_drift = -0.04
+				neutrality_drift = -0.04
+				agrarianism_drift = -0.04
+				socialism_drift = -0.04
+			}
+		}
+		ROM_iron_guard_excesses_4 = {
+			picture = iron_guard_revolution
+			name = ROM_iron_guard_excesses_1
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				stability_weekly = -0.011
+				war_support_weekly = 0.011
+				communism_drift = -0.05
+				liberalism_drift = -0.05
+				conservatism_drift = -0.05
+				neutrality_drift = -0.05
+				agrarianism_drift = -0.05
+				socialism_drift = -0.05
+			}
+		}
+		ROM_iron_guard_pack_government = {
+			picture = ROM_iron_guard_violence
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				stability_weekly = -0.005
+				#political_power_factor = -0.30
+				law_cost_factor = 0.5
+			}
+		}
+		ROM_iron_guard_loot_shops = {
+			picture = ROM_iron_guard_violence
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				stability_weekly = -0.005
+				consumer_goods_expected_value = 0.10
+			}
+		}
+		ROM_iron_guard_hunt_opponents = {
+			picture = ROM_iron_guard_violence
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			modifier = {
+				stability_weekly = -0.01
+				fascism_drift = 0.02
+			}
+		}
+		army_corruption = {
+			picture = army_corruption
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			research_bonus = {
+				land_doctrine = -0.2
+				naval_doctrine = -0.2
+				air_doctrine = -0.2
+			}
+			modifier = {
+				industrial_capacity_factory = -0.15
+				army_morale_factor = -0.15
+				army_attack_factor = -0.15
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_army_corruption } }
+					set_country_flag = has_research_idea_army_corruption
+					add_to_variable = { research_modifier@land_doctrine = -0.2 }
+					add_to_variable = { research_modifier@naval_doctrine = -0.2 }
+					add_to_variable = { research_modifier@air_doctrine = -0.2 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_army_corruption }
+					clr_country_flag = has_research_idea_army_corruption
+					subtract_from_variable = { research_modifier@land_doctrine = -0.2 }
+					subtract_from_variable = { research_modifier@naval_doctrine = -0.2 }
+					subtract_from_variable = { research_modifier@air_doctrine = -0.2 }
+				}
+			}
+		}
+		army_corruption_2 = {
+			picture = army_corruption
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			research_bonus = {
+				land_doctrine = -0.1
+				naval_doctrine = -0.1
+				air_doctrine = -0.1
+			}
+			modifier = {
+				industrial_capacity_factory = -0.07
+				army_morale_factor = -0.07
+				army_attack_factor = -0.07
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_army_corruption_2 } }
+					set_country_flag = has_research_idea_army_corruption_2
+					add_to_variable = { research_modifier@land_doctrine = -0.1 }
+					add_to_variable = { research_modifier@naval_doctrine = -0.1 }
+					add_to_variable = { research_modifier@air_doctrine = -0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_army_corruption_2 }
+					clr_country_flag = has_research_idea_army_corruption_2
+					subtract_from_variable = { research_modifier@land_doctrine = -0.1 }
+					subtract_from_variable = { research_modifier@naval_doctrine = -0.1 }
+					subtract_from_variable = { research_modifier@air_doctrine = -0.1 }
+				}
+			}
+		}
+		army_corruption_3 = {
+			name = army_corruption_2
+			picture = army_corruption
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				tag = ROM
+			}
+			research_bonus = {
+				land_doctrine = -0.05
+				naval_doctrine = -0.05
+				air_doctrine = -0.05
+			}
+			modifier = {
+				industrial_capacity_factory = -0.04
+				army_morale_factor = -0.07
+				army_attack_factor = -0.02
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_army_corruption_3 } }
+					set_country_flag = has_research_idea_army_corruption_3
+					add_to_variable = { research_modifier@land_doctrine = -0.05 }
+					add_to_variable = { research_modifier@naval_doctrine = -0.05 }
+					add_to_variable = { research_modifier@air_doctrine = -0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_army_corruption_3 }
+					clr_country_flag = has_research_idea_army_corruption_3
+					subtract_from_variable = { research_modifier@land_doctrine = -0.05 }
+					subtract_from_variable = { research_modifier@naval_doctrine = -0.05 }
+					subtract_from_variable = { research_modifier@air_doctrine = -0.05 }
+				}
+			}
+		}
+		ROM_legionary_rebellion_1 = {
+			picture = iron_guard_revolution
+			name = ROM_legionary_rebellion
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				tag = ROM
+			}
+			
+			modifier = {
+				army_morale_factor = -0.1
+				training_time_factor = 0.1
+				army_attack_factor = -0.1
+				experience_gain_army = -0.1
+				army_org_factor = -0.05
+				consumer_goods_expected_value = 0.1
+				resources_factor = -0.1
+				industrial_capacity_factory = -0.15
+				industrial_capacity_dockyard = -0.15
+			}
+		}
+		ROM_legionary_rebellion_2 = {
+			picture = iron_guard_revolution
+			name = ROM_legionary_rebellion
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				tag = ROM
+			}
+			
+			modifier = {
+				army_morale_factor = -0.2
+				training_time_factor = 0.2
+				army_attack_factor = -0.2
+				experience_gain_army = -0.2
+				army_org_factor = -0.10
+				consumer_goods_expected_value = 0.2
+				resources_factor = -0.2
+				industrial_capacity_factory = -0.25
+				industrial_capacity_dockyard = -0.25
+			}
+		}
+	}
+	#Designers
+	#Armor
+	tank_manufacturer = {
+		designer = yes
+		
+		pzinz_rom = {
+			picture = generic_tank_manufacturer_3
+			
+			allowed = {
+				original_tag = ROM
+			}
+			
+			research_bonus = {
+				armor_tech = 0.05
+			}
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.02
+				}
+			}
+			
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_tankette tank_manufacturer_discount_light }
+			
+			# heavily armored light tanks 7TP, weak vs air ,diesel powered
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_pzinz_rom } }
+					set_country_flag = has_research_idea_pzinz_rom
+					add_to_variable = { research_modifier@armor_tech = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_pzinz_rom }
+					clr_country_flag = has_research_idea_pzinz_rom
+					subtract_from_variable = { research_modifier@armor_tech = 0.05 }
+				}
+			}
+		}
+		ROM_leonidas_works = {
+			picture = generic_tank_manufacturer_3
+			allowed = {
+				original_tag = ROM
+			}
+
+			visible = {
+				always = yes
+			}
+			available = {
+				OR = {
+					always = no
+					always = no
+					always = no
+				}
+			}
+			
+			research_bonus = {
+				armor_tech = 0.05
+				cat_light_armor_component = 0.1
+			}
+			modifier = {
+				equipment_conversion_speed = 0.05
+				custom_modifier_tooltip = ROM_tank_designer_upgrade_tt
+			}
+			equipment_bonus = {
+				armor = {
+					soft_attack = 0.01 hard_attack = 0.01 reliability = 0.01
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_cavalry }
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_leonidas_works } }
+					set_country_flag = has_research_idea_ROM_leonidas_works
+					add_to_variable = { research_modifier@armor_tech = 0.05 }
+					add_to_variable = { research_modifier@cat_light_armor_component = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_leonidas_works }
+					clr_country_flag = has_research_idea_ROM_leonidas_works
+					subtract_from_variable = { research_modifier@armor_tech = 0.05 }
+					subtract_from_variable = { research_modifier@cat_light_armor_component = 0.1 }
+				}
+			}
+		}
+		ROM_leonidas_works_improved = {
+			picture = generic_tank_manufacturer_3
+			name = ROM_leonidas_works
+			allowed = {
+				original_tag = ROM
+			}
+
+			available = {
+				always = no
+				has_tech = armor_industry2
+			}
+			
+			visible = {
+				always = no
+				always = no
+			}
+			
+			research_bonus = {
+				armor_tech = 0.05
+				cat_light_armor_component = 0.1
+				cat_medium_armor_component = 0.1
+			}
+			modifier = {
+				equipment_conversion_speed = 0.05
+			}
+			equipment_bonus = {
+				armor = {
+					soft_attack = 0.02 hard_attack = 0.02 reliability = 0.01
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_cavalry tank_manufacturer_discount_medium }
+			
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contract_with_leonidas_materiel_designer_flag
+							has_country_flag = ROM_contracted_tank_designer_flag
+						}
+					}
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = tank_assembly
+								size > 0
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = tank_assembly
+							level = 1
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contract_with_leonidas_materiel_designer_flag
+					set_country_flag = ROM_contracted_tank_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_leonidas_works_improved } }
+					set_country_flag = has_research_idea_ROM_leonidas_works_improved
+					add_to_variable = { research_modifier@armor_tech = 0.05 }
+					add_to_variable = { research_modifier@cat_light_armor_component = 0.1 }
+					add_to_variable = { research_modifier@cat_medium_armor_component = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_leonidas_works_improved }
+					clr_country_flag = has_research_idea_ROM_leonidas_works_improved
+					subtract_from_variable = { research_modifier@armor_tech = 0.05 }
+					subtract_from_variable = { research_modifier@cat_light_armor_component = 0.1 }
+					subtract_from_variable = { research_modifier@cat_medium_armor_component = 0.1 }
+				}
+			}
+		}
+		ROM_german_tank_designer = {
+			name = henschel
+
+			picture = henschel
+
+			allowed = {
+				original_tag = ROM
+			}
+
+			available = {
+				has_tech = armor_industry2
+				has_country_flag = ROM_german_military_agreements_flag
+				if = {
+					limit = {
+						NOT = { has_country_flag = ROM_contract_with_german_tank_designer_flag }
+					}
+					GER = { #Scripted trigger for this generates confusing tt due to indentation
+						has_opinion = {
+							target = ROOT
+							value > 49
+						}
+						has_capitulated = no
+						ROM_is_valid_subject = yes
+					}
+				}
+				OR = {
+					is_subject = no
+					is_subject_of = GER
+				}
+				is_in_faction_with = GER
+			}
+
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contract_with_german_tank_designer_flag
+							has_country_flag = ROM_contracted_tank_designer_flag
+						}
+					}
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = tank_assembly
+								size > 0
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 2
+						add_building_construction = {
+							type = tank_assembly
+							level = 1
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contract_with_german_tank_designer_flag
+					set_country_flag = ROM_contracted_tank_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_german_tank_designer } }
+					set_country_flag = has_research_idea_ROM_german_tank_designer
+					add_to_variable = { research_modifier@armor_tech = 0.07 }
+				}
+			}
+			
+			research_bonus = {
+				armor_tech = 0.07
+			}
+			equipment_bonus = {
+				armor = {
+					soft_attack = 0.02 hard_attack = 0.02 reliability = 0.02
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_heavy }
+				
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_german_tank_designer }
+					clr_country_flag = has_research_idea_ROM_german_tank_designer
+					subtract_from_variable = { research_modifier@armor_tech = 0.07 }
+				}
+			}
+		}
+		ROM_british_tank_designer = {
+			name = vickers_armstrong_eng
+
+			picture = vickers_armstrong_eng
+
+			allowed = {
+				original_tag = ROM
+			}
+
+			available = {
+				has_tech = armor_industry2
+				has_country_flag = ROM_british_military_agreements_flag
+				if = {
+					limit = {
+						NOT = { has_country_flag = ROM_contract_with_british_tank_designer_flag }
+					}
+					ENG = { #Scripted trigger for this generates confusing tt due to indentation
+						has_opinion = {
+							target = ROOT
+							value > 49
+						}
+						has_capitulated = no
+						ROM_is_valid_subject = yes
+					}
+				}
+				OR = {
+					is_subject = no
+					is_subject_of = ENG
+				}
+				is_in_faction_with = ENG
+			}
+
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contract_with_british_tank_designer_flag
+							has_country_flag = ROM_contracted_tank_designer_flag
+						}
+					}
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = tank_assembly
+								size > 0
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 2
+						add_building_construction = {
+							type = tank_assembly
+							level = 1
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contract_with_british_tank_designer_flag
+					set_country_flag = ROM_contracted_tank_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_british_tank_designer } }
+					set_country_flag = has_research_idea_ROM_british_tank_designer
+					add_to_variable = { research_modifier@armor_tech = 0.07 }
+				}
+			}
+			
+			research_bonus = {
+				armor_tech = 0.07
+			}
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.02 armor_value = 0.02
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_tankette tank_manufacturer_discount_light tank_manufacturer_discount_infantry }
+			
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_british_tank_designer }
+					clr_country_flag = has_research_idea_ROM_british_tank_designer
+					subtract_from_variable = { research_modifier@armor_tech = 0.07 }
+				}
+			}
+		}
+		ROM_french_tank_designer = {
+			name = renault
+
+			picture = renault
+
+			allowed = {
+				original_tag = ROM
+			}
+
+			available = {
+				has_tech = armor_industry2
+				has_country_flag = ROM_french_military_agreements_flag
+				if = {
+					limit = {
+						NOT = { has_country_flag = ROM_contract_with_french_tank_designer_flag }
+					}
+					ROM = { #Scripted trigger for this generates confusing tt due to indentation
+						has_opinion = {
+							target = ROOT
+							value > 49
+						}
+						has_capitulated = no
+						ROM_is_valid_subject = yes
+					}
+				}
+				OR = {
+					is_subject = no
+					is_subject_of = ROM
+				}
+				is_in_faction_with = ROM
+			}
+
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contract_with_french_tank_designer_flag 
+							has_country_flag = ROM_contracted_tank_designer_flag 
+						}
+					}
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = tank_assembly
+								size > 0
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 2
+						add_building_construction = {
+							type = tank_assembly
+							level = 1
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contract_with_french_tank_designer_flag
+					set_country_flag = ROM_contracted_tank_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_french_tank_designer } }
+					set_country_flag = has_research_idea_ROM_french_tank_designer
+					add_to_variable = { research_modifier@armor_tech = 0.05 }
+				}
+			}
+			
+			research_bonus = {
+				armor_tech = 0.05
+			}
+			equipment_bonus = {
+				armor = {
+					reliability = 0.01
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_tankette tank_manufacturer_discount_cavalry tank_manufacturer_discount_medium tank_manufacturer_discount_infantry tank_manufacturer_discount_heavy }
+				
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_french_tank_designer }
+					clr_country_flag = has_research_idea_ROM_french_tank_designer
+					subtract_from_variable = { research_modifier@armor_tech = 0.05 }
+				}
+			}
+		}
+	}
+	#Naval
+	naval_manufacturer = { 			
+		designer = yes
+		
+		constanta_shipyard = {
+			picture = generic_naval_manufacturer_2
+			
+			allowed = {
+				original_tag = ROM
+			}
+			
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+			
+			equipment_bonus = {
+				# cant find enough info 
+			}
+			traits = { fleet_escort_naval_manufacturer  naval_manufacturers_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_constanta_shipyard } }
+					set_country_flag = has_research_idea_constanta_shipyard
+					add_to_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_constanta_shipyard }
+					clr_country_flag = has_research_idea_constanta_shipyard
+					subtract_from_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+		}
+		ROM_coastal_defense_navy_designer = {
+			picture = generic_coastal_navy
+
+			cost = 75
+
+			allowed = {
+				original_tag = ROM
+			}
+
+			available = {
+				always = no
+			}
+			
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+			
+			equipment_bonus = {
+			}
+			traits = { coastal_defence_naval_manufacturer  naval_manufacturers_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_coastal_defense_navy_designer } }
+					set_country_flag = has_research_idea_ROM_coastal_defense_navy_designer
+					add_to_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_coastal_defense_navy_designer }
+					clr_country_flag = has_research_idea_ROM_coastal_defense_navy_designer
+					subtract_from_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+		}
+		ROM_black_sea_dominance_designer = {
+			picture = generic_sea_focused_navy
+
+			cost = 75
+
+			allowed = {		
+				original_tag = ROM
+			}
+
+			available = {
+				has_completed_focus = ROM_black_sea_dominance
+			}
+			
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+			
+			equipment_bonus = {
+			}
+			traits = { battlefleet_designer  naval_manufacturers_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_black_sea_dominance_designer } }
+					set_country_flag = has_research_idea_ROM_black_sea_dominance_designer
+					add_to_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_black_sea_dominance_designer }
+					clr_country_flag = has_research_idea_ROM_black_sea_dominance_designer
+					subtract_from_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+		}
+	}
+	#Materials
+	materiel_manufacturer = {
+		designer = yes
+
+		ROM_malaxa = {
+			picture = generic_motorized_equipment_manufacturer_1
+
+			allowed = {
+				original_TAG = ROM
+			}
+			
+			research_bonus = {
+				motorized_equipment = 0.10
+			}
+			traits = { motorized_equipment_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_malaxa } }
+					set_country_flag = has_research_idea_ROM_malaxa
+					add_to_variable = { research_modifier@motorized_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_malaxa }
+					clr_country_flag = has_research_idea_ROM_malaxa
+					subtract_from_variable = { research_modifier@motorized_equipment = 0.10 }
+				}
+			}
+		}
+		ROM_cugir = {
+			picture = idea_ROM_cugir
+
+			allowed = {
+				original_TAG = ROM
+			}
+			visible = {
+				always = yes
+			}
+			
+			research_bonus = {
+				infantry_weapons = 0.05
+			}
+			modifier = {
+				custom_modifier_tooltip = ROM_cugir_designer_upgrade_tt
+			}
+			traits = { infantry_equipment_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_cugir } }
+					set_country_flag = has_research_idea_ROM_cugir
+					add_to_variable = { research_modifier@infantry_weapons = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_cugir }
+					clr_country_flag = has_research_idea_ROM_cugir
+					subtract_from_variable = { research_modifier@infantry_weapons = 0.05 }
+				}
+			}
+		}
+		ROM_cugir_improved = {
+			picture = idea_ROM_cugir
+			name = ROM_cugir
+
+			allowed = {
+				original_TAG = ROM
+			}
+			visible = {
+				always = no
+			}
+			available = {
+				has_tech = military_production_ii
+			}
+			
+			research_bonus = {
+				infantry_weapons = 0.1
+			}
+			modifier = {
+				
+			}
+			traits = { infantry_equipment_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contract_with_cugir_materiel_designer_flag 
+							has_country_flag = ROM_contracted_infantry_designer_flag 
+						}
+					}
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = arms_factory
+								size > 0
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contract_with_cugir_materiel_designer_flag
+					set_country_flag = ROM_contracted_infantry_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_cugir_improved } }
+					set_country_flag = has_research_idea_ROM_cugir_improved
+					add_to_variable = { research_modifier@infantry_weapons = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_cugir_improved }
+					clr_country_flag = has_research_idea_ROM_cugir_improved
+					subtract_from_variable = { research_modifier@infantry_weapons = 0.1 }
+				}
+			}
+		}
+		ROM_ior = {
+			picture = generic_infantry_equipment_manufacturer_3
+
+			allowed = {
+				original_TAG = ROM
+			}
+			visible = {
+				always = yes
+			}
+			
+			research_bonus = {
+				support_tech = 0.05
+			}
+			modifier = {
+				custom_modifier_tooltip = ROM_ior_designer_upgrade_tt
+			}
+			traits = { support_equipment_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_ior } }
+					set_country_flag = has_research_idea_ROM_ior
+					add_to_variable = { research_modifier@support_tech = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_ior }
+					clr_country_flag = has_research_idea_ROM_ior
+					subtract_from_variable = { research_modifier@support_tech = 0.05 }
+				}
+			}
+		}
+		ROM_ior_improved = {
+			picture = generic_infantry_equipment_manufacturer_3
+			name = ROM_ior
+
+			allowed = {
+				original_TAG = ROM
+			}
+			visible = {
+				always = no
+			}
+			available = {
+				has_tech = military_production_ii
+			}
+			
+			research_bonus = {
+				support_tech = 0.1
+			}
+			modifier = {
+				
+			}
+			traits = { support_equipment_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contract_with_cugir_materiel_designer_flag 
+							has_country_flag = ROM_contracted_infantry_designer_flag 
+						}
+					}
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = arms_factory
+								size > 0
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contract_with_cugir_materiel_designer_flag
+					set_country_flag = ROM_contracted_infantry_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_ior_improved } }
+					set_country_flag = has_research_idea_ROM_ior_improved
+					add_to_variable = { research_modifier@support_tech = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_ior_improved }
+					clr_country_flag = has_research_idea_ROM_ior_improved
+					subtract_from_variable = { research_modifier@support_tech = 0.1 }
+				}
+			}
+		}
+		ROM_resita = {
+			picture = generic_artillery_manufacturer_1
+
+			allowed = {
+				original_TAG = ROM
+			}
+			visible = {
+				always = yes
+				always = yes
+			}
+			research_bonus = {
+				artillery = 0.05
+			}
+			modifier = {
+				custom_modifier_tooltip = ROM_artillery_designer_upgrade_tt
+			}
+			traits = { artillery_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_resita } }
+					set_country_flag = has_research_idea_ROM_resita
+					add_to_variable = { research_modifier@artillery = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_resita }
+					clr_country_flag = has_research_idea_ROM_resita
+					subtract_from_variable = { research_modifier@artillery = 0.05 }
+				}
+			}
+		}
+		ROM_resita_improved = {
+			picture = generic_artillery_manufacturer_1
+			name = ROM_resita
+
+			allowed = {
+				original_tag = ROM
+			}
+			visible = {
+				always = no
+			}
+			available = {
+				has_tech = artillery_industry2
+				always = no
+			}
+			
+			research_bonus = {
+				artillery = 0.1
+			}
+			traits = { artillery_manufacturer materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contract_with_resita_materiel_designer_flag
+							has_country_flag = ROM_contracted_infantry_designer_flag
+						}
+					}
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = artillery_assembly
+								size > 0
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = artillery_assembly
+							level = 1
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contract_with_resita_materiel_designer_flag
+					set_country_flag = ROM_contracted_infantry_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_resita_improved } }
+					set_country_flag = has_research_idea_ROM_resita_improved
+					add_to_variable = { research_modifier@artillery = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_resita_improved }
+					clr_country_flag = has_research_idea_ROM_resita_improved
+					subtract_from_variable = { research_modifier@artillery = 0.1 }
+				}
+			}
+		}
+		ROM_astra_works_arms_and_munitions = {
+			picture = arms_industry
+			
+			allowed = {
+				original_tag = ROM
+			}
+			visible = {
+				always = yes
+			}
+			research_bonus = {
+				motorized_equipment = 0.03
+				infantry_weapons = 0.03
+				artillery = 0.03
+			}
+			modifier = {
+				custom_modifier_tooltip = ROM_infantry_designer_upgrade_tt
+			}
+			
+			traits = { army_equipment_manufacturer }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_astra_works_arms_and_munitions } }
+					set_country_flag = has_research_idea_ROM_astra_works_arms_and_munitions
+					add_to_variable = { research_modifier@motorized_equipment = 0.03 }
+					add_to_variable = { research_modifier@infantry_weapons = 0.03 }
+					add_to_variable = { research_modifier@artillery = 0.03 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_astra_works_arms_and_munitions }
+					clr_country_flag = has_research_idea_ROM_astra_works_arms_and_munitions
+					subtract_from_variable = { research_modifier@motorized_equipment = 0.03 }
+					subtract_from_variable = { research_modifier@infantry_weapons = 0.03 }
+					subtract_from_variable = { research_modifier@artillery = 0.03 }
+				}
+			}
+		}
+		ROM_astra_works_arms_and_munitions_improved = {
+			picture = arms_industry
+			name = ROM_astra_works_arms_and_munitions
+			
+			allowed = {
+				original_tag = ROM
+			}
+			visible = {
+				always = no
+				always = no
+			}
+			
+			research_bonus = {
+				motorized_equipment = 0.06
+				infantry_weapons = 0.06
+				artillery = 0.06
+			}
+			
+			traits = { army_equipment_manufacturer }
+			on_add = {
+				random_owned_state = {
+					limit = {
+						is_fully_controlled_by = ROOT
+						free_building_slots = {
+							building = artillery_assembly
+							size > 0
+							include_locked = yes
+						}
+						NOT = {
+							state = 78
+							state = 77
+							state = 76
+							state = 939
+							state = 80
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = artillery_assembly
+						level = 1
+						instant_build = yes
+					}
+				}
+				random_owned_state = {
+					limit = {
+						is_fully_controlled_by = ROOT
+						free_building_slots = {
+							building = engine_assembly
+							size > 0
+							include_locked = yes
+						}
+						NOT = {
+							state = 78
+							state = 77
+							state = 76
+							state = 939
+							state = 80
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = engine_assembly
+						level = 1
+						instant_build = yes
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_astra_works_arms_and_munitions_improved } }
+					set_country_flag = has_research_idea_ROM_astra_works_arms_and_munitions_improved
+					add_to_variable = { research_modifier@motorized_equipment = 0.06 }
+					add_to_variable = { research_modifier@infantry_weapons = 0.06 }
+					add_to_variable = { research_modifier@artillery = 0.06 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_astra_works_arms_and_munitions_improved }
+					clr_country_flag = has_research_idea_ROM_astra_works_arms_and_munitions_improved
+					subtract_from_variable = { research_modifier@motorized_equipment = 0.06 }
+					subtract_from_variable = { research_modifier@infantry_weapons = 0.06 }
+					subtract_from_variable = { research_modifier@artillery = 0.06 }
+				}
+			}
+		}
+		ROM_german_materiel_designer = {
+			name = opel
+
+			picture = opel
+
+			cost = 150
+			
+			allowed = {
+				original_tag = ROM
+			}
+
+			available = {
+				has_tech = vehicle_industry
+				has_country_flag = ROM_german_military_agreements_flag
+				if = {
+					limit = {
+						NOT = { has_country_flag = ROM_contract_with_german_materiel_designer_flag }
+					}
+					GER = { #Scripted trigger for this generates confusing tt due to indentation
+						has_opinion = {
+							target = ROOT
+							value > 49
+						}
+						has_capitulated = no
+						ROM_is_valid_subject = yes
+					}
+				}
+				NOT = { has_war_with = GER }
+				OR = {
+					is_subject = no
+					is_subject_of = GER
+				}
+			}
+
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contract_with_german_materiel_designer_flag 
+							has_country_flag = ROM_contracted_infantry_designer_flag 
+						}
+					}
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = engine_assembly
+								size > 0
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = engine_assembly
+							level = 1
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contract_with_german_materiel_designer_flag
+					set_country_flag = ROM_contracted_infantry_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_german_materiel_designer } }
+					set_country_flag = has_research_idea_ROM_german_materiel_designer
+					add_to_variable = { research_modifier@motorized_equipment = 0.1 }
+				}
+			}
+			
+			research_bonus = {
+				motorized_equipment = 0.1
+			}
+			
+			traits = { motorized_equipment_manufacturer }
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_german_materiel_designer }
+					clr_country_flag = has_research_idea_ROM_german_materiel_designer
+					subtract_from_variable = { research_modifier@motorized_equipment = 0.1 }
+				}
+			}
+		}
+		ROM_british_materiel_designer = {
+			name = vauxhall
+
+			picture = vauxhall
+
+			cost = 150
+			
+			allowed = {
+				original_tag = ROM
+			}
+
+			available = {
+				has_tech = vehicle_industry
+				has_country_flag = ROM_british_military_agreements_flag
+				if = {
+					limit = {
+						NOT = { has_country_flag = ROM_contract_with_british_materiel_designer_flag }
+					}
+					ENG = { #Scripted trigger for this generates confusing tt due to indentation
+						has_opinion = {
+							target = ROOT
+							value > 49
+						}
+						has_capitulated = no
+						ROM_is_valid_subject = yes
+					}
+				}
+				NOT = { has_war_with = ENG }
+				OR = {
+					is_subject = no
+					is_subject_of = ENG
+				}
+			}
+
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contract_with_british_materiel_designer_flag 
+							has_country_flag = ROM_contracted_infantry_designer_flag 
+						}
+					}
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = engine_assembly
+								size > 0
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = engine_assembly
+							level = 1
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contract_with_british_materiel_designer_flag
+					set_country_flag = ROM_contracted_infantry_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_british_materiel_designer } }
+					set_country_flag = has_research_idea_ROM_british_materiel_designer
+					add_to_variable = { research_modifier@motorized_equipment = 0.1 }
+				}
+			}
+			
+			research_bonus = {
+				motorized_equipment = 0.1
+			}
+			
+			traits = { motorized_equipment_manufacturer }
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_british_materiel_designer }
+					clr_country_flag = has_research_idea_ROM_british_materiel_designer
+					subtract_from_variable = { research_modifier@motorized_equipment = 0.1 }
+				}
+			}
+		}
+		ROM_french_materiel_designer = {
+			name = citroen
+
+			picture = citroen
+
+			cost = 150
+			
+			allowed = {
+				original_tag = ROM
+			}
+
+			available = {
+				has_tech = vehicle_industry
+				has_country_flag = ROM_french_military_agreements_flag
+				if = {
+					limit = {
+						NOT = { has_country_flag = ROM_contract_with_french_materiel_designer_flag }
+					}
+					FRA = { #Scripted trigger for this generates confusing tt due to indentation
+						has_opinion = {
+							target = ROOT
+							value > 49
+						}
+						has_capitulated = no
+						ROM_is_valid_subject = yes
+					}
+				}
+				NOT = { has_war_with = FRA }
+				OR = {
+					is_subject = no
+					is_subject_of = FRA
+				}
+			}
+
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contract_with_french_materiel_designer_flag 
+							has_country_flag = ROM_contracted_infantry_designer_flag 
+						}
+					}
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = engine_assembly
+								size > 0
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = engine_assembly
+							level = 1
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contract_with_french_materiel_designer_flag
+					set_country_flag = ROM_contracted_infantry_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_french_materiel_designer } }
+					set_country_flag = has_research_idea_ROM_french_materiel_designer
+					add_to_variable = { research_modifier@motorized_equipment = 0.1 }
+				}
+			}
+			
+			research_bonus = {
+				motorized_equipment = 0.1
+			}
+			
+			traits = { motorized_equipment_manufacturer }
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_french_materiel_designer }
+					clr_country_flag = has_research_idea_ROM_french_materiel_designer
+					subtract_from_variable = { research_modifier@motorized_equipment = 0.1 }
+				}
+			}
+		}
+		ROM_italian_materiel_designer = {
+			
+			name = lancia
+
+			picture = lancia
+
+			cost = 150
+
+			allowed = {
+				original_tag = ROM
+			}
+
+			available = {
+				has_tech = vehicle_industry
+				has_country_flag = ROM_italian_military_agreements_flag
+				if = {
+					limit = {
+						NOT = { has_country_flag = ROM_contract_with_italian_materiel_designer_flag }
+					}
+					ITA = { #Scripted trigger for this generates confusing tt due to indentation
+						has_opinion = {
+							target = ROOT
+							value > 49
+						}
+						has_capitulated = no
+						ROM_is_valid_subject = yes
+					}
+				}
+				NOT = { has_war_with = ITA }
+				OR = {
+					is_subject = no
+					is_subject_of = ITA
+				}
+			}
+
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contract_with_italian_materiel_designer_flag 
+							has_country_flag = ROM_contracted_infantry_designer_flag 
+						}
+					}
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = engine_assembly
+								size > 0
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = engine_assembly
+							level = 1
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contract_with_italian_materiel_designer_flag
+					set_country_flag = ROM_contracted_infantry_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_italian_materiel_designer } }
+					set_country_flag = has_research_idea_ROM_italian_materiel_designer
+					add_to_variable = { research_modifier@motorized_equipment = 0.1 }
+				}
+			}
+			
+			research_bonus = {
+				motorized_equipment = 0.1
+			}
+			
+			traits = { motorized_equipment_manufacturer }
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_italian_materiel_designer }
+					clr_country_flag = has_research_idea_ROM_italian_materiel_designer
+					subtract_from_variable = { research_modifier@motorized_equipment = 0.1 }
+				}
+			}
+		}
+		ROM_american_materiel_designer = {
+			
+			name = ROM_ford
+			picture = ford_motor_company
+
+			cost = 150
+
+			allowed = {
+				original_tag = ROM
+			}
+
+			available = {
+				has_tech = vehicle_industry
+				has_country_flag = ROM_american_military_agreements_flag
+				if = {
+					limit = {
+						NOT = { has_country_flag = ROM_contract_with_romanian_materiel_designer_flag }
+					}
+					USA = { #Scripted trigger for this generates confusing tt due to indentation
+						has_opinion = {
+							target = ROOT
+							value > 49
+						}
+						has_capitulated = no
+						ROM_is_valid_subject = yes
+					}
+				}
+				NOT = { has_war_with = USA }
+				OR = {
+					is_subject = no
+					is_subject_of = USA
+				}
+			}
+
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contract_with_romanian_materiel_designer_flag 
+							has_country_flag = ROM_contracted_infantry_designer_flag 
+						}
+					}
+					random_owned_state = {
+						prioritize = { 969 }
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = engine_assembly
+								size > 0
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = engine_assembly
+							level = 1
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contract_with_romanian_materiel_designer_flag
+					set_country_flag = ROM_contracted_infantry_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_american_materiel_designer } }
+					set_country_flag = has_research_idea_ROM_american_materiel_designer
+					add_to_variable = { research_modifier@motorized_equipment = 0.1 }
+				}
+			}
+			
+			research_bonus = {
+				motorized_equipment = 0.1
+			}
+			
+			traits = { motorized_equipment_manufacturer }
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_american_materiel_designer }
+					clr_country_flag = has_research_idea_ROM_american_materiel_designer
+					subtract_from_variable = { research_modifier@motorized_equipment = 0.1 }
+				}
+			}
+		}
+		ROM_german_artillery_designer = {
+			name = rheinmetall
+
+			picture = rheinmetall
+
+			cost = 150
+			
+			allowed = {
+				original_tag = ROM
+			}
+
+			available = {
+				has_tech = artillery_industry
+				has_country_flag = ROM_german_military_agreements_flag
+				if = {
+					limit = {
+						NOT = { has_country_flag = ROM_contract_with_german_materiel_designer_flag }
+					}
+					GER = { #Scripted trigger for this generates confusing tt due to indentation
+						has_opinion = {
+							target = ROOT
+							value > 49
+						}
+						has_capitulated = no
+						ROM_is_valid_subject = yes
+					}
+				}
+				NOT = { has_war_with = GER }
+				OR = {
+					is_subject = no
+					is_subject_of = GER
+				}
+			}
+
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contract_with_german_materiel_designer_flag 
+							has_country_flag = ROM_contracted_infantry_designer_flag 
+						}
+					}
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = artillery_assembly
+								size > 0
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = artillery_assembly
+							level = 1
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contract_with_german_materiel_designer_flag
+					set_country_flag = ROM_contracted_infantry_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_german_artillery_designer } }
+					set_country_flag = has_research_idea_ROM_german_artillery_designer
+					add_to_variable = { research_modifier@artillery = 0.1 }
+				}
+			}
+			
+			research_bonus = {
+				artillery = 0.1
+			}
+			
+			traits = { artillery_manufacturer }
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_german_artillery_designer }
+					clr_country_flag = has_research_idea_ROM_german_artillery_designer
+					subtract_from_variable = { research_modifier@artillery = 0.1 }
+				}
+			}
+		}
+	}
+	#Aircraft
+	aircraft_manufacturer = { 		
+		designer = yes
+		
+		ROM_iar = {
+			picture = generic_air_manufacturer_2
+			
+			visible = {
+				always = yes
+			}
+			cost = 50
+
+			allowed = {
+				original_tag = ROM
+			}
+			
+			research_bonus = {
+				air_equipment = 0.05
+			}			
+			
+			equipment_bonus = {
+				# produced the IAR-80 fighter/ground attack aircraft around 350 of them during 36-44
+				fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				CAS_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				cv_CAS_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+			}
+			modifier = {
+				custom_modifier_tooltip = ROM_air_designer_upgrade_tt
+			}
+			traits = { aircraft_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_iar } }
+					set_country_flag = has_research_idea_ROM_iar
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_iar }
+					clr_country_flag = has_research_idea_ROM_iar
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+		ROM_iar_improved = {
+			picture = generic_air_manufacturer_2
+			name = ROM_iar
+
+			visible = {
+				always = no
+			}
+
+			cost = 50
+
+			allowed = {
+				original_tag = ROM
+			}
+			research_bonus = {
+				air_equipment = 0.10
+			}			
+			
+			equipment_bonus = {
+				# produced the IAR-80 fighter/ground attack aircraft around 350 of them during 36-44
+				fighter_equipment = {
+					build_cost_ic = -0.08 reliability = 0.14
+				}
+				CAS_equipment = {
+					build_cost_ic = -0.08 reliability = 0.14
+				}
+				cv_CAS_equipment = {
+					build_cost_ic = -0.08 reliability = 0.14
+				}
+			}
+			traits = { aircraft_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = {
+						NOT = {
+							has_country_flag = ROM_contracted_light_air_designer_flag 
+						}
+					}
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = air_assembly
+								size > 1
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 2
+						add_building_construction = {
+							type = air_assembly
+							level = 2
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contracted_light_air_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_iar_improved } }
+					set_country_flag = has_research_idea_ROM_iar_improved
+					add_to_variable = { research_modifier@air_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_iar_improved }
+					clr_country_flag = has_research_idea_ROM_iar_improved
+					subtract_from_variable = { research_modifier@air_equipment = 0.10 }
+				}
+			}
+		}
+		ROM_ICAR = {
+			picture = generic_air_manufacturer_1
+
+			allowed = {
+				original_tag = ROM
+			}
+			visible = {
+				always = yes
+			}
+			research_bonus = {
+				air_equipment = 0.05
+			}			
+			
+			equipment_bonus = {
+				fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				cv_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				heavy_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+			}
+			modifier = {
+				custom_modifier_tooltip = ROM_air_designer_upgrade_tt
+			}
+			traits = { aircraft_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_ICAR } }
+					set_country_flag = has_research_idea_ROM_ICAR
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_ICAR }
+					clr_country_flag = has_research_idea_ROM_ICAR
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+		ROM_ICAR_improved = {
+			picture = generic_air_manufacturer_1
+			name = ROM_ICAR
+
+			allowed = {
+				original_tag = ROM
+			}
+			visible = {
+				always = no
+				always = no
+			}
+			
+			research_bonus = {
+				air_equipment = 0.05
+			}			
+			
+			equipment_bonus = {
+				fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				cv_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				heavy_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+			}
+			traits = { aircraft_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contracted_light_air_designer_flag 
+						}
+					}
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = air_assembly
+								size > 1
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 2
+						add_building_construction = {
+							type = air_assembly
+							level = 2
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contracted_light_air_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_ICAR_improved } }
+					set_country_flag = has_research_idea_ROM_ICAR_improved
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_ICAR_improved }
+					clr_country_flag = has_research_idea_ROM_ICAR_improved
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+		ROM_german_fighter_aircraft_designer = { 
+			name = messerschmitt
+			picture = messerschmitt
+
+			cost = 75
+
+			allowed = {
+				original_tag = ROM
+			}
+
+			available = {
+				has_tech = Ltaircraft_industry
+				has_country_flag = ROM_german_aeronautical_agreements_flag
+				if = {
+					limit = {
+						NOT = { has_country_flag = ROM_contract_with_german_aircraft_designer_flag }
+					}
+					GER = { #Scripted trigger for this generates confusing tt due to indentation
+						has_opinion = {
+							target = ROOT
+							value > 49
+						}
+						has_capitulated = no
+						ROM_is_valid_subject = yes
+					}
+				}
+				NOT = { has_war_with = GER }
+				OR = {
+					is_subject = no
+					is_subject_of = GER
+				}
+			}
+
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contract_with_german_aircraft_designer_flag
+							has_country_flag = ROM_contracted_light_air_designer_flag
+						}
+					}
+					random_owned_state = {
+						prioritize = { 46 }
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = air_assembly
+								size > 0
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = air_assembly
+							level = 1
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contract_with_german_aircraft_designer_flag
+					set_country_flag = ROM_contracted_light_air_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_german_fighter_aircraft_designer } }
+					set_country_flag = has_research_idea_ROM_german_fighter_aircraft_designer
+					add_to_variable = { research_modifier@light_air = 0.05 }
+				}
+			}
+						
+			research_bonus = {
+				light_air = 0.05
+			}
+			
+			traits = { light_aircraft_manufacturer aircraft_manufacturer_trait }
+			
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_german_fighter_aircraft_designer }
+					clr_country_flag = has_research_idea_ROM_german_fighter_aircraft_designer
+					subtract_from_variable = { research_modifier@light_air = 0.05 }
+				}
+			}
+		}
+		ROM_german_cas_aircraft_designer = { 
+			name = junkers
+			picture = junkers
+
+			cost = 75
+
+			allowed = {
+				original_tag = ROM
+			}
+
+			available = {
+				has_tech = Ltaircraft_industry
+				has_country_flag = ROM_german_aeronautical_agreements_flag
+				if = {
+					limit = {
+						NOT = { has_country_flag = ROM_contract_with_german_aircraft_designer_flag }
+					}
+					GER = { #Scripted trigger for this generates confusing tt due to indentation
+						has_opinion = {
+							target = ROOT
+							value > 49
+						}
+						has_capitulated = no
+						ROM_is_valid_subject = yes
+					}
+				}
+				NOT = { has_war_with = GER }
+				OR = {
+					is_subject = no
+					is_subject_of = GER
+				}
+			}
+
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contract_with_german_aircraft_designer_flag 
+							has_country_flag = ROM_contracted_light_air_designer_flag 
+						}
+					}
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = air_assembly
+								size > 0
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = air_assembly
+							level = 1
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contract_with_german_aircraft_designer_flag
+					set_country_flag = ROM_contracted_light_air_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_german_cas_aircraft_designer } }
+					set_country_flag = has_research_idea_ROM_german_cas_aircraft_designer
+					add_to_variable = { research_modifier@cas_bomber = 0.05 }
+				}
+			}
+						
+			research_bonus = {
+				cas_bomber = 0.05
+			}
+			
+			traits = { CAS_manufacturer aircraft_manufacturer_trait }
+			
+			
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_german_cas_aircraft_designer }
+					clr_country_flag = has_research_idea_ROM_german_cas_aircraft_designer
+					subtract_from_variable = { research_modifier@cas_bomber = 0.05 }
+				}
+			}
+		}
+	}
+	aircraft_manufacturer = {
+		designer = yes
+	
+		ROM_SET = {
+			picture = generic_air_manufacturer_2
+
+			allowed = {
+				original_tag = ROM
+			}
+			
+			research_bonus = {
+				air_equipment = 0.05
+			}			
+			
+			equipment_bonus = {
+				tac_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				nav_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				cv_nav_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+			}
+			traits = { aircraft_manufacturer_trait  }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_SET } }
+					set_country_flag = has_research_idea_ROM_SET
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_SET }
+					clr_country_flag = has_research_idea_ROM_SET
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+		ROM_italian_aircraft_designer = { 
+			name = cant_aircraft
+			
+			picture = cant_aircraft
+
+			cost = 75
+
+			allowed = {
+				original_tag = ROM
+			}
+
+			available = {
+				has_tech = Ltaircraft_industry
+				has_country_flag = ROM_italian_aeronautical_agreements_flag
+				if = {
+					limit = {
+						NOT = { has_country_flag = ROM_contract_with_italian_aircraft_designer_flag }
+					}
+					ITA = { #Scripted trigger for this generates confusing tt due to indentation
+						has_opinion = {
+							target = ROOT
+							value > 49
+						}
+						has_capitulated = no
+						ROM_is_valid_subject = yes
+					}
+				}
+				NOT = { has_war_with = ITA }
+				OR = {
+					is_subject = no
+					is_subject_of = ITA
+				}
+			}
+
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contract_with_italian_aircraft_designer_flag
+							has_country_flag = ROM_contracted_heavy_air_designer_flag
+						}
+					}
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = air_assembly
+								size > 0
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = air_assembly
+							level = 1
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contract_with_italian_aircraft_designer_flag
+					set_country_flag = ROM_contracted_heavy_air_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_italian_aircraft_designer } }
+					set_country_flag = has_research_idea_ROM_italian_aircraft_designer
+					add_to_variable = { research_modifier@naval_air = 0.05 }
+				}
+			}
+						
+			research_bonus = {
+				naval_air = 0.05
+			}
+			
+			traits = { medium_aircraft_manufacturer aircraft_manufacturer_trait }
+			
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_italian_aircraft_designer }
+					clr_country_flag = has_research_idea_ROM_italian_aircraft_designer
+					subtract_from_variable = { research_modifier@naval_air = 0.05 }
+				}
+			}
+		}
+		ROM_french_aircraft_designer = { 
+			name = potez
+			
+			picture = potez
+
+			cost = 75
+
+			allowed = {
+				original_tag = ROM
+			}
+
+			available = {
+				has_tech = Ltaircraft_industry
+				has_country_flag = ROM_french_aeronautical_agreements_flag
+				if = {
+					limit = {
+						NOT = { has_country_flag = ROM_contract_with_french_aircraft_designer_flag }
+					}
+					FRA = { #Scripted trigger for this generates confusing tt due to indentation
+						has_opinion = {
+							target = ROOT
+							value > 49
+						}
+						has_capitulated = no
+						ROM_is_valid_subject = yes
+					}
+				}
+				NOT = { has_war_with = FRA }
+				OR = {
+					is_subject = no
+					is_subject_of = FRA
+				}
+			}
+
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contract_with_french_aircraft_designer_flag 
+							has_country_flag = ROM_contracted_heavy_air_designer_flag 
+						}
+					}
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = air_assembly
+								size > 0
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = air_assembly
+							level = 1
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contract_with_french_aircraft_designer_flag
+					set_country_flag = ROM_contracted_heavy_air_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_french_aircraft_designer } }
+					set_country_flag = has_research_idea_ROM_french_aircraft_designer
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+						
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			
+			traits = { medium_aircraft_manufacturer aircraft_manufacturer_trait }
+			
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_french_aircraft_designer }
+					clr_country_flag = has_research_idea_ROM_french_aircraft_designer
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+		ROM_german_bomber_aircraft_designer = { 
+			name = heinkel
+
+			picture = heinkel
+
+			cost = 75
+
+			allowed = {
+				original_tag = ROM
+			}
+
+			available = {
+				has_tech = Ltaircraft_industry
+				has_country_flag = ROM_german_aeronautical_agreements_flag
+				if = {
+					limit = {
+						NOT = { has_country_flag = ROM_contract_with_german_aircraft_designer_flag }
+					}
+					GER = { #Scripted trigger for this generates confusing tt due to indentation
+						has_opinion = {
+							target = ROOT
+							value > 49
+						}
+						has_capitulated = no
+						ROM_is_valid_subject = yes
+					}
+				}
+				NOT = { has_war_with = GER }
+				OR = {
+					is_subject = no
+					is_subject_of = GER
+				}
+			}
+
+			on_add = {
+				if = {
+					limit = {
+						NOT = { 
+							has_country_flag = ROM_contract_with_german_aircraft_designer_flag 
+							has_country_flag = ROM_contracted_heavy_air_designer_flag 
+						}
+					}
+					random_owned_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							free_building_slots = {
+								building = air_assembly
+								size > 0
+								include_locked = yes
+							}
+							NOT = {
+								state = 78
+								state = 77
+								state = 76
+								state = 939
+								state = 80
+							}
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = air_assembly
+							level = 1
+							instant_build = yes
+						}
+					}
+					set_country_flag = ROM_contract_with_german_aircraft_designer_flag
+					set_country_flag = ROM_contracted_heavy_air_designer_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_german_bomber_aircraft_designer } }
+					set_country_flag = has_research_idea_ROM_german_bomber_aircraft_designer
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+						
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			
+			traits = { medium_aircraft_manufacturer aircraft_manufacturer_trait }
+			
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_german_bomber_aircraft_designer }
+					clr_country_flag = has_research_idea_ROM_german_bomber_aircraft_designer
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+	}
+	
+	#Industrial
+	industrial_concern = {
+		ROM_astra_works_wagons_and_motors = {
+			picture = generic_industrial_concern_1
+			
+			allowed = {
+				original_tag = ROM
+			}
+			visible = {
+				always = yes
+			}
+			available = {
+				OR = {
+					always = no
+					always = no
+					always = no
+				}
+			}
+			
+			research_bonus = {
+				industry = 0.05
+			}
+			modifier = {
+				custom_modifier_tooltip = ROM_industrial_designer_upgrade_tt
+			}
+			
+			traits = { industrial_concern industrial_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_astra_works_wagons_and_motors } }
+					set_country_flag = has_research_idea_ROM_astra_works_wagons_and_motors
+					add_to_variable = { research_modifier@industry = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_astra_works_wagons_and_motors }
+					clr_country_flag = has_research_idea_ROM_astra_works_wagons_and_motors
+					subtract_from_variable = { research_modifier@industry = 0.05 }
+				}
+			}
+		}
+		ROM_astra_works_wagons_and_motors_improved = {
+			picture = generic_industrial_concern_1
+			name = ROM_astra_works_wagons_and_motors
+			
+			allowed = {
+				original_tag = ROM
+			}
+			visible = {
+				always = no
+				always = no
+			}
+			
+			research_bonus = {
+				industry = 0.08
+			}
+			modifier = {
+				land_reinforce_rate = 0.02
+				production_factory_max_efficiency_factor = 0.02
+			}
+			
+			traits = { industrial_concern industrial_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_astra_works_wagons_and_motors_improved } }
+					set_country_flag = has_research_idea_ROM_astra_works_wagons_and_motors_improved
+					add_to_variable = { research_modifier@industry = 0.08 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_astra_works_wagons_and_motors_improved }
+					clr_country_flag = has_research_idea_ROM_astra_works_wagons_and_motors_improved
+					subtract_from_variable = { research_modifier@industry = 0.08 }
+				}
+			}
+		}
+		ROM_terapia_ranbaxi = {
+			picture = medical_concern
+			allowed = {
+				original_tag = ROM
+			}
+			visible = {
+				always = yes
+			}
+			available = {
+				OR = {
+					always = no
+					always = no
+					always = no
+				}
+			}
+			research_bonus = {
+				medical_tech = 0.08
+			}
+			modifier = {
+				custom_modifier_tooltip = ROM_industrial_designer_upgrade_tt
+			}
+			traits = { health_concern industrial_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_terapia_ranbaxi } }
+					set_country_flag = has_research_idea_ROM_terapia_ranbaxi
+					add_to_variable = { research_modifier@medical_tech = 0.08 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_terapia_ranbaxi }
+					clr_country_flag = has_research_idea_ROM_terapia_ranbaxi
+					subtract_from_variable = { research_modifier@medical_tech = 0.08 }
+				}
+			}
+		}
+		ROM_terapia_ranbaxi_improved = {
+			picture = medical_concern
+			name = ROM_terapia_ranbaxi
+			allowed = {
+				original_tag = ROM
+			}
+			visible = {
+				always = no
+				always = no
+			}
+			research_bonus = {
+				medical_tech = 0.13
+			}
+			modifier = {
+				experience_loss_factor = -0.05
+			}
+			traits = { health_concern industrial_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_terapia_ranbaxi_improved } }
+					set_country_flag = has_research_idea_ROM_terapia_ranbaxi_improved
+					add_to_variable = { research_modifier@medical_tech = 0.13 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_terapia_ranbaxi_improved }
+					clr_country_flag = has_research_idea_ROM_terapia_ranbaxi_improved
+					subtract_from_variable = { research_modifier@medical_tech = 0.13 }
+				}
+			}
+		}
+		ROM_astra_romana = {
+			
+			picture = generic_refining_concern_1
+		
+			allowed = {
+				original_tag = ROM
+			}	
+			visible = {
+				always = yes
+			}
+			available = {
+				OR = {
+					always = no
+					always = no
+					always = no
+				}
+			}
+			
+			research_bonus = {
+				synth_resources = 0.03
+				industry = 0.02
+			}
+			modifier = {
+				custom_modifier_tooltip = ROM_industrial_designer_upgrade_tt
+			}
+			
+			traits = { refinery_concern industrial_concern_trait }
+		
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_astra_romana } }
+					set_country_flag = has_research_idea_ROM_astra_romana
+					add_to_variable = { research_modifier@synth_resources = 0.03 }
+					add_to_variable = { research_modifier@industry = 0.02 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_astra_romana }
+					clr_country_flag = has_research_idea_ROM_astra_romana
+					subtract_from_variable = { research_modifier@synth_resources = 0.03 }
+					subtract_from_variable = { research_modifier@industry = 0.02 }
+				}
+			}
+		}
+		ROM_astra_romana_improved = {
+			
+			picture = generic_refining_concern_1
+			name = ROM_astra_romana
+		
+			allowed = {
+				original_tag = ROM
+			}	
+			visible = {
+				always = no
+				always = no
+			}
+			
+			research_bonus = {
+				synth_resources = 0.05
+				industry = 0.03
+			}
+			
+			traits = { refinery_concern industrial_concern_trait }
+
+			modifier = {
+				fuel_gain_factor_from_states = 0.04
+				production_oil_factor = 0.05
+			}			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_astra_romana_improved } }
+					set_country_flag = has_research_idea_ROM_astra_romana_improved
+					add_to_variable = { research_modifier@synth_resources = 0.05 }
+					add_to_variable = { research_modifier@industry = 0.03 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_astra_romana_improved }
+					clr_country_flag = has_research_idea_ROM_astra_romana_improved
+					subtract_from_variable = { research_modifier@synth_resources = 0.05 }
+					subtract_from_variable = { research_modifier@industry = 0.03 }
+				}
+			}
+		}
+		ROM_kontinentale_ol = {
+			
+			picture = generic_refining_concern_1
+		
+			allowed = {
+				original_tag = ROM
+			}	
+
+			available = {
+				GER = { always = no }
+			}
+			research_bonus = {
+				synth_resources = 0.08
+				industry = 0.05
+			}
+			
+			traits = { refinery_concern industrial_concern_trait }
+
+			modifier = {
+				fuel_gain_factor_from_states = 0.08
+				production_oil_factor = 0.08
+			}			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_kontinentale_ol } }
+					set_country_flag = has_research_idea_ROM_kontinentale_ol
+					add_to_variable = { research_modifier@synth_resources = 0.08 }
+					add_to_variable = { research_modifier@industry = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_kontinentale_ol }
+					clr_country_flag = has_research_idea_ROM_kontinentale_ol
+					subtract_from_variable = { research_modifier@synth_resources = 0.08 }
+					subtract_from_variable = { research_modifier@industry = 0.05 }
+				}
+			}
+		}
+		ROM_cfr = {
+			
+			picture = rom_cfr
+		
+			allowed = {
+				original_tag = ROM
+			}	
+			visible = {
+				always = yes
+			}
+			available = {
+				OR = {
+					always = no
+					always = no
+					always = no
+				}
+			}
+			
+			research_bonus = {
+				construction_tech = 0.07
+			}
+			modifier = {
+				custom_modifier_tooltip = ROM_industrial_rail_designer_upgrade_tt
+			}
+			
+			traits = { construction_company industrial_concern_trait }
+		
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_cfr } }
+					set_country_flag = has_research_idea_ROM_cfr
+					add_to_variable = { research_modifier@construction_tech = 0.07 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_cfr }
+					clr_country_flag = has_research_idea_ROM_cfr
+					subtract_from_variable = { research_modifier@construction_tech = 0.07 }
+				}
+			}
+		}
+		ROM_cfr_improved = {
+			
+			picture = rom_cfr
+			name = ROM_cfr
+		
+			allowed = {
+				original_tag = ROM
+			}	
+			visible = {
+				always = no
+				always = no
+			}
+			
+			research_bonus = {
+				construction_tech = 0.13
+			}
+			
+			traits = { construction_company industrial_concern_trait }
+
+			modifier = {
+				
+			}			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_cfr_improved } }
+					set_country_flag = has_research_idea_ROM_cfr_improved
+					add_to_variable = { research_modifier@construction_tech = 0.13 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_cfr_improved }
+					clr_country_flag = has_research_idea_ROM_cfr_improved
+					subtract_from_variable = { research_modifier@construction_tech = 0.13 }
+				}
+			}
+		}
+		ROM_german_industrial_concern = {
+			name = krupp
+			
+			picture = krupp
+
+			cost = 75
+		
+			allowed = {
+				original_tag = ROM
+			}
+
+			available = {
+				if = {
+					limit = {
+						NOT = { has_country_flag = ROM_contract_with_german_industrial_concern_flag }
+					}
+					GER = { #Scripted trigger for this generates confusing tt due to indentation
+						has_opinion = {
+							target = ROOT
+							value > 49
+						}
+						has_capitulated = no
+						ROM_is_valid_subject = yes
+					}
+				}
+				NOT = { has_war_with = GER }
+				OR = {
+					is_subject = no
+					is_subject_of = GER
+				}
+				custom_trigger_tooltip = {
+					tooltip = ROM_foreign_industrial_concern_requirements_ger_tt
+					NOT = { check_variable = { ROM_german_industrial_investments < ROM_industrial_investments_basic_cap } }
+				}
+				NOT = { 
+					OR = {
+						always = no
+						always = no
+						always = no
+					} 
+				}
+			}
+
+			on_add = {
+				if = {
+					limit = {
+						NOT = { has_country_flag = ROM_contract_with_german_industrial_concern_flag }
+					}
+					set_country_flag = ROM_contract_with_german_industrial_concern_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_german_industrial_concern } }
+					set_country_flag = has_research_idea_ROM_german_industrial_concern
+					add_to_variable = { research_modifier@industry = 0.08 }
+				}
+			}
+			
+			research_bonus = {
+				industry = 0.08
+			}
+			
+			traits = { industrial_concern }
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_german_industrial_concern }
+					clr_country_flag = has_research_idea_ROM_german_industrial_concern
+					subtract_from_variable = { research_modifier@industry = 0.08 }
+				}
+			}
+		}
+	}
+	electrical_concern = {
+		ROM_british_industrial_concern = {
+			name = english_electric
+			
+			picture = english_electric
+
+			cost = 75
+		
+			allowed = {
+				original_tag = ROM
+			}
+
+			available = {
+				if = {
+					limit = {
+						NOT = { has_country_flag = ROM_contract_with_british_industrial_concern_flag }
+					}
+					ENG = { #Scripted trigger for this generates confusing tt due to indentation
+						has_opinion = {
+							target = ROOT
+							value > 49
+						}
+						has_capitulated = no
+						ROM_is_valid_subject = yes
+					}
+				}
+				NOT = { has_war_with = ENG }
+				OR = {
+					is_subject = no
+					is_subject_of = ENG
+				}
+				custom_trigger_tooltip = {
+					tooltip = ROM_foreign_industrial_concern_requirements_eng_tt
+					NOT = { check_variable = { ROM_british_industrial_investments < ROM_industrial_investments_medium_cap } }
+				}
+				NOT = { 
+					OR = {
+						always = no
+						always = no
+						always = no
+					} 
+				}
+			}
+
+			on_add = {
+				if = {
+					limit = {
+						NOT = { has_country_flag = ROM_contract_with_british_industrial_concern_flag }
+					}
+					set_country_flag = ROM_contract_with_british_industrial_concern_flag
+				}		
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ROM_british_industrial_concern } }
+					set_country_flag = has_research_idea_ROM_british_industrial_concern
+					add_to_variable = { research_modifier@electronics = 0.08 }
+				}
+			}
+			
+			research_bonus = {
+				electronics = 0.08
+			}
+			
+			traits = { electronics_concern }
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ROM_british_industrial_concern }
+					clr_country_flag = has_research_idea_ROM_british_industrial_concern
+					subtract_from_variable = { research_modifier@electronics = 0.08 }
+				}
+			}
+		}
+	}
+}
+### EOF ###

@@ -1,0 +1,258 @@
+# Conscription
+ideas = {
+	
+	hidden_ideas = { 
+		cons_volunteer = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:conscription_law
+			}
+			modifier = {
+				conscription_factor = -0.35
+				minimum_training_level = 0.1
+				production_speed_buildings_factor = 0.02
+				political_power_factor = 0.06
+				draft_dodging_chance = -1
+				war_support_weekly = -0.001
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:conscription_law 
+					}
+					remove_ideas = var:global.law@token:conscription_law^law_level@token:conscription_law 
+				}
+				set_variable = { law_level@token:conscription_law = 0 }
+				cons_volunteer_data=yes
+			}
+		}
+		cons_one = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:conscription_law
+			}
+			modifier = {
+				conscription_factor = -0.1
+				industrial_capacity_factory_factor = -0.015
+				industrial_capacity_dockyard_factor = -0.015
+				food_need_civilian = 0.01
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:conscription_law 
+					}
+					remove_ideas = var:global.law@token:conscription_law^law_level@token:conscription_law 
+				}
+				set_variable = { law_level@token:conscription_law = 1 }
+				cons_one_data=yes
+			}
+		}
+		cons_two = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:conscription_law
+			}
+			modifier = {
+				#conscription_factor = 0.0
+				industrial_capacity_factory_factor = -0.03
+				industrial_capacity_dockyard_factor = -0.03
+				production_speed_buildings_factor = -0.01
+				food_need_civilian = 0.02
+				political_power_factor = -0.01
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:conscription_law 
+					}
+					remove_ideas = var:global.law@token:conscription_law^law_level@token:conscription_law 
+				}
+				set_variable = { law_level@token:conscription_law = 2 }
+				cons_two_data=yes
+			}
+		}
+		cons_three = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:conscription_law
+			}
+			modifier = {
+				conscription_factor = 0.1
+				industrial_capacity_factory_factor = -0.04
+				industrial_capacity_dockyard_factor = -0.04
+				production_speed_buildings_factor = -0.03
+				political_power_factor = -0.03
+				food_need_civilian = 0.04
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:conscription_law 
+					}
+					remove_ideas = var:global.law@token:conscription_law^law_level@token:conscription_law 
+				}
+				set_variable = { law_level@token:conscription_law = 3 }
+				cons_three_data=yes
+			}
+		}
+		cons_expanded_draft = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:conscription_law
+			}
+			modifier = {
+				conscription_factor = 0.2
+				industrial_capacity_factory_factor = -0.07
+				industrial_capacity_dockyard_factor = -0.07
+				war_support_weekly = -0.001
+				minimum_training_level = -0.05
+				training_time_army_factor = 0.05
+				production_speed_buildings_factor = -0.05
+				political_power_factor = -0.05
+				food_need_civilian = 0.08				
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:conscription_law 
+					}
+					remove_ideas = var:global.law@token:conscription_law^law_level@token:conscription_law 
+				}
+				set_variable = { law_level@token:conscription_law = 4 }
+				cons_expanded_draft_data=yes
+			}
+		}
+		cons_extensive_draft = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:conscription_law
+			}
+			modifier = {
+				conscription_factor = 0.3
+				industrial_capacity_factory_factor = -0.12
+				industrial_capacity_dockyard_factor = -0.12
+				stability_weekly = -0.001
+				war_support_weekly = -0.001
+				minimum_training_level = -0.1
+				training_time_army_factor = 0.1
+				production_speed_buildings_factor = -0.07
+				political_power_factor = -0.08	
+				food_need_civilian = 0.15					
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:conscription_law 
+					}
+					remove_ideas = var:global.law@token:conscription_law^law_level@token:conscription_law 
+				}
+				set_variable = { law_level@token:conscription_law = 5 }
+				cons_extensive_draft_data=yes
+			}
+		}
+		cons_barrel = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:conscription_law
+			}
+			modifier = {
+				conscription_factor = 0.4
+				industrial_capacity_factory_factor = -0.20
+				industrial_capacity_dockyard_factor = -0.20
+				stability_weekly = -0.0015
+				war_support_weekly = -0.002
+				minimum_training_level = -0.15
+				training_time_army_factor = 0.15
+				production_speed_buildings_factor = -0.1
+				political_power_factor = -0.11	
+				food_need_civilian = 0.20
+				food_gain_factor = -0.05				
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:conscription_law 
+					}
+					remove_ideas = var:global.law@token:conscription_law^law_level@token:conscription_law 
+				}
+				set_variable = { law_level@token:conscription_law = 6 }
+				cons_barrel_data=yes
+			}
+		}
+	### Swiss Citizen Militia ### 
+
+		SWI_citizen_militia_1 = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:conscription_law
+			}
+			modifier = { 
+				conscription_factor = 0.05		
+				custom_modifier_tooltip = SWI_army_limitations_TT 	
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:conscription_law 
+					}
+					remove_ideas = var:global.law@token:conscription_law^law_level@token:conscription_law 
+				}
+				set_variable = { law_level@token:conscription_law = 7 }
+				SWI_citizen_militia_1_data=yes
+			}
+		}
+
+		SWI_citizen_militia_2 = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:conscription_law
+			}
+			modifier = { 
+				conscription_factor = 0.1
+				industrial_capacity_factory_factor = -0.05
+				production_speed_buildings_factor = -0.02
+				political_power_factor = -0.05				
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:conscription_law 
+					}
+					remove_ideas = var:global.law@token:conscription_law^law_level@token:conscription_law 
+				}
+				set_variable = { law_level@token:conscription_law = 8 }
+				SWI_citizen_militia_2_data=yes
+			}
+		}	
+
+		propaganda_recruits = {
+			allowed = {
+				always = no		
+			}
+			allowed_civil_war = {
+				has_variable = law_level@token:conscription_law
+			}
+			modifier = {
+				conscription = 0.05
+				industrial_capacity_factory = -0.05
+				production_speed_buildings_factor = -0.05
+				training_time_factor = 0.05
+				communism_drift = 0.075
+				army_morale_factor = 0.1
+				drift_defence_factor = 3
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:conscription_law 
+					}
+					remove_ideas = var:global.law@token:conscription_law^law_level@token:conscription_law 
+				}
+				set_variable = { law_level@token:conscription_law = 9 }
+				propaganda_recruits_data=yes
+			}
+		}				
+	}
+}
+### EOF ###

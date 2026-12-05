@@ -1,0 +1,2417 @@
+####################
+##### Dedicated Research Slots
+####################
+# use target_slot temp variable before these effects to target a specific research slot
+# can also use random_scope_in_array at research_slots array with triggers in limit to find a research slot
+#Commands:
+#SLOT:infantry_folder
+#SLOT:support_folder
+#SLOT:artillery_folder
+#SLOT:tank_techs_folder
+#SLOT:armor_folder
+#SLOT:air_techs_folder
+#SLOT:air_techs_folder_army
+#SLOT:air_techs_folder_navy
+#SLOT:naval_folder
+#SLOT:naval_techs_folder
+#SLOT:industry_folder
+#SLOT:raw_materials_folder
+#SLOT:ww1_land_doctrine_folder
+#SLOT:land_doctrine_folder
+#SLOT:naval_doctrine_folder
+#SLOT:air_doctrine_folder
+#SLOT:electronics_folder
+#SLOT:nuclear_folder
+
+clear_research_rights = {
+	clr_country_flag = infantry_folder
+	clr_country_flag = support_folder
+	clr_country_flag = artillery_folder
+	clr_country_flag = tank_techs_folder
+	clr_country_flag = armor_folder
+	clr_country_flag = air_techs_folder
+	clr_country_flag = air_techs_folder_army
+	clr_country_flag = air_techs_folder_navy
+	clr_country_flag = naval_folder
+	clr_country_flag = naval_techs_folder
+	clr_country_flag = industry_folder
+	clr_country_flag = raw_materials_folder
+	clr_country_flag = ww1_land_doctrine_folder
+	clr_country_flag = land_doctrine_folder
+	clr_country_flag = naval_doctrine_folder
+	clr_country_flag = air_doctrine_folder
+	clr_country_flag = electronics_folder
+	clr_country_flag = nuclear_folder
+}
+SLOT:infantry_folder = {
+	if = {
+		limit = { check_variable = { target_slot = 0 } } 
+		set_temp_variable = { temp = research_slots^num } #target last research slot
+		add_to_temp_variable = { temp = -1 } #-1 cuz array starts at 0 
+		set_temp_variable = { temp_tt = research_slots^num } #tooltip
+		add_to_temp_variable = { temp_tt = 1 } #+3 cuz array starts at 0 +2 base slots
+	}
+	else = {
+		set_temp_variable = { temp = target_slot }
+		add_to_temp_variable = { temp = -1 } #-3 cuz array starts at 0 and -2 base slots
+		set_temp_variable = { temp_tt = target_slot } #tooltip
+		set_temp_variable = { target_state = research_slots^temp } #save the state for tooltip
+	}
+	var:research_slots^temp = {
+		#set_state_flag = SLOT:infantry_folder@PREV
+		add_to_array = { research_rights@PREV = token:infantry_folder }
+	}
+	clear_variable = selected_research_slot
+	if = {
+		limit = {
+			check_variable = { loc = 0 }
+		}
+		custom_effect_tooltip = SLOT_title
+		set_temp_variable = { loc = 1 }
+	}
+	custom_effect_tooltip = SLOT_infantry_folder
+}
+SLOT:support_folder = {
+	if = {
+		limit = { check_variable = { target_slot = 0 } } 
+		set_temp_variable = { temp = research_slots^num }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = research_slots^num }
+		add_to_temp_variable = { temp_tt = 1 }
+	}
+	else = {
+		set_temp_variable = { temp = target_slot }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = target_slot }
+		set_temp_variable = { target_state = research_slots^temp }
+	}
+	var:research_slots^temp = {
+		#set_state_flag = SLOT:support_folder@PREV
+		add_to_array = { research_rights@PREV = token:support_folder }
+	}
+	clear_variable = selected_research_slot
+	if = {
+		limit = {
+			check_variable = { loc = 0 }
+		}
+		custom_effect_tooltip = SLOT_title
+		set_temp_variable = { loc = 1 }
+	}
+	custom_effect_tooltip = SLOT_support_folder
+}
+SLOT:artillery_folder = {
+	if = {
+		limit = { check_variable = { target_slot = 0 } } 
+		set_temp_variable = { temp = research_slots^num }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = research_slots^num }
+		add_to_temp_variable = { temp_tt = 1 }
+	}
+	else = {
+		set_temp_variable = { temp = target_slot }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = target_slot }
+		set_temp_variable = { target_state = research_slots^temp }
+	}
+	var:research_slots^temp = {
+		#set_state_flag = SLOT:artillery_folder@PREV
+		add_to_array = { research_rights@PREV = token:artillery_folder }
+	}
+	clear_variable = selected_research_slot
+	if = {
+		limit = {
+			check_variable = { loc = 0 }
+		}
+		custom_effect_tooltip = SLOT_title
+		set_temp_variable = { loc = 1 }
+	}
+	custom_effect_tooltip = SLOT_artillery_folder
+}
+SLOT:tank_techs_folder = {
+	if = {
+		limit = { check_variable = { target_slot = 0 } } 
+		set_temp_variable = { temp = research_slots^num }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = research_slots^num }
+		add_to_temp_variable = { temp_tt = 1 }
+	}
+	else = {
+		set_temp_variable = { temp = target_slot }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = target_slot }
+		set_temp_variable = { target_state = research_slots^temp }
+	}
+	var:research_slots^temp = {
+		#set_state_flag = SLOT:tank_techs_folder@PREV
+		add_to_array = { research_rights@PREV = token:tank_techs_folder }
+	}	
+	clear_variable = selected_research_slot
+	if = {
+		limit = {
+			check_variable = { loc = 0 }
+		}
+		custom_effect_tooltip = SLOT_title
+		set_temp_variable = { loc = 1 }
+	}
+	custom_effect_tooltip = SLOT_tank_techs_folder
+}
+SLOT:armor_folder = {
+	if = {
+		limit = { check_variable = { target_slot = 0 } } 
+		set_temp_variable = { temp = research_slots^num }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = research_slots^num }
+		add_to_temp_variable = { temp_tt = 1 }
+	}
+	else = {
+		set_temp_variable = { temp = target_slot }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = target_slot }
+		set_temp_variable = { target_state = research_slots^temp }
+	}
+	var:research_slots^temp = {
+		#set_state_flag = SLOT:armor_folder@PREV
+		add_to_array = { research_rights@PREV = token:armor_folder }
+	}
+	clear_variable = selected_research_slot
+	if = {
+		limit = {
+			check_variable = { loc = 0 }
+		}
+		custom_effect_tooltip = SLOT_title
+		set_temp_variable = { loc = 1 }
+	}
+	custom_effect_tooltip = SLOT_armor_folder
+}
+SLOT:air_techs_folder = {
+	if = {
+		limit = { check_variable = { target_slot = 0 } } 
+		set_temp_variable = { temp = research_slots^num }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = research_slots^num }
+		add_to_temp_variable = { temp_tt = 1 }
+	}
+	else = {
+		set_temp_variable = { temp = target_slot }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = target_slot }
+		set_temp_variable = { target_state = research_slots^temp }
+	}
+	var:research_slots^temp = {
+		#set_state_flag = SLOT:air_techs_folder@PREV
+		add_to_array = { research_rights@PREV = token:air_techs_folder }
+	}	
+	clear_variable = selected_research_slot
+	if = {
+		limit = {
+			check_variable = { loc = 0 }
+		}
+		custom_effect_tooltip = SLOT_title
+		set_temp_variable = { loc = 1 }
+	}
+	custom_effect_tooltip = SLOT_air_techs_folder
+}
+SLOT:air_techs_folder_army = {
+	if = {
+		limit = { check_variable = { target_slot = 0 } } 
+		set_temp_variable = { temp = research_slots^num }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = research_slots^num }
+		add_to_temp_variable = { temp_tt = 1 }
+	}
+	else = {
+		set_temp_variable = { temp = target_slot }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = target_slot }
+		set_temp_variable = { target_state = research_slots^temp }
+	}
+	var:research_slots^temp = {
+		#set_state_flag = SLOT:air_techs_folder_army@PREV
+		add_to_array = { research_rights@PREV = token:air_techs_folder_army }
+	}
+	clear_variable = selected_research_slot
+	if = {
+		limit = {
+			check_variable = { loc = 0 }
+		}
+		custom_effect_tooltip = SLOT_title
+		set_temp_variable = { loc = 1 }
+	}
+	custom_effect_tooltip = SLOT_air_techs_folder_army
+}
+SLOT:air_techs_folder_navy = {
+	if = {
+		limit = { check_variable = { target_slot = 0 } } 
+		set_temp_variable = { temp = research_slots^num }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = research_slots^num }
+		add_to_temp_variable = { temp_tt = 1 }
+	}
+	else = {
+		set_temp_variable = { temp = target_slot }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = target_slot }
+		set_temp_variable = { target_state = research_slots^temp }
+	}
+	var:research_slots^temp = {
+		#set_state_flag = SLOT:air_techs_folder_navy@PREV
+		add_to_array = { research_rights@PREV = token:air_techs_folder_navy }
+	}
+	clear_variable = selected_research_slot
+	if = {
+		limit = {
+			check_variable = { loc = 0 }
+		}
+		custom_effect_tooltip = SLOT_title
+		set_temp_variable = { loc = 1 }
+	}
+	custom_effect_tooltip = SLOT_air_techs_folder_navy
+}
+SLOT:naval_folder = {
+	if = {
+		limit = { check_variable = { target_slot = 0 } } 
+		set_temp_variable = { temp = research_slots^num }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = research_slots^num }
+		add_to_temp_variable = { temp_tt = 1 }
+	}
+	else = {
+		set_temp_variable = { temp = target_slot }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = target_slot }
+		set_temp_variable = { target_state = research_slots^temp }
+	}
+	var:research_slots^temp = {
+		#set_state_flag = SLOT:naval_folder@PREV
+		add_to_array = { research_rights@PREV = token:naval_folder }
+	}
+	clear_variable = selected_research_slot
+	if = {
+		limit = {
+			check_variable = { loc = 0 }
+		}
+		custom_effect_tooltip = SLOT_title
+		set_temp_variable = { loc = 1 }
+	}
+	custom_effect_tooltip = SLOT_naval_folder
+}
+SLOT:naval_techs_folder = {
+	if = {
+		limit = { check_variable = { target_slot = 0 } } 
+		set_temp_variable = { temp = research_slots^num }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = research_slots^num }
+		add_to_temp_variable = { temp_tt = 1 }
+	}
+	else = {
+		set_temp_variable = { temp = target_slot }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = target_slot }
+		set_temp_variable = { target_state = research_slots^temp }
+	}
+	var:research_slots^temp = {
+		#set_state_flag = SLOT:naval_techs_folder@PREV
+		add_to_array = { research_rights@PREV = token:naval_techs_folder }
+	}	
+	clear_variable = selected_research_slot
+	if = {
+		limit = {
+			check_variable = { loc = 0 }
+		}
+		custom_effect_tooltip = SLOT_title
+		set_temp_variable = { loc = 1 }
+	}
+	custom_effect_tooltip = SLOT_naval_techs_folder
+}
+SLOT:industry_folder = {
+	if = {
+		limit = { check_variable = { target_slot = 0 } } 
+		set_temp_variable = { temp = research_slots^num }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = research_slots^num }
+		add_to_temp_variable = { temp_tt = 1 }
+	}
+	else = {
+		set_temp_variable = { temp = target_slot }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = target_slot }
+		set_temp_variable = { target_state = research_slots^temp }
+	}
+	var:research_slots^temp = {
+		#set_state_flag = SLOT:industry_folder@PREV
+		add_to_array = { research_rights@PREV = token:industry_folder }
+	}	
+	clear_variable = selected_research_slot
+	if = {
+		limit = {
+			check_variable = { loc = 0 }
+		}
+		custom_effect_tooltip = SLOT_title
+		set_temp_variable = { loc = 1 }
+	}
+	custom_effect_tooltip = SLOT_industry_folder
+}
+SLOT:raw_materials_folder = {
+	if = {
+		limit = { check_variable = { target_slot = 0 } } 
+		set_temp_variable = { temp = research_slots^num }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = research_slots^num }
+		add_to_temp_variable = { temp_tt = 1 }
+	}
+	else = {
+		set_temp_variable = { temp = target_slot }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = target_slot }
+		set_temp_variable = { target_state = research_slots^temp }
+	}
+	var:research_slots^temp = {
+		#set_state_flag = SLOT:raw_materials_folder@PREV
+		add_to_array = { research_rights@PREV = token:raw_materials_folder }
+	}	
+	clear_variable = selected_research_slot
+	if = {
+		limit = {
+			check_variable = { loc = 0 }
+		}
+		custom_effect_tooltip = SLOT_title
+		set_temp_variable = { loc = 1 }
+	}
+	custom_effect_tooltip = SLOT_raw_materials_folder
+}
+SLOT:ww1_land_doctrine_folder = {
+	if = {
+		limit = { check_variable = { target_slot = 0 } } 
+		set_temp_variable = { temp = research_slots^num }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = research_slots^num }
+		add_to_temp_variable = { temp_tt = 1 }
+	}
+	else = {
+		set_temp_variable = { temp = target_slot }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = target_slot }
+		set_temp_variable = { target_state = research_slots^temp }
+	}
+	var:research_slots^temp = {
+		#set_state_flag = SLOT:ww1_land_doctrine_folder@PREV
+		add_to_array = { research_rights@PREV = token:ww1_land_doctrine_folder }
+	}
+	clear_variable = selected_research_slot
+	if = {
+		limit = {
+			check_variable = { loc = 0 }
+		}
+		custom_effect_tooltip = SLOT_title
+		set_temp_variable = { loc = 1 }
+	}
+	custom_effect_tooltip = SLOT_ww1_land_doctrine_folder
+}
+SLOT:land_doctrine_folder = {
+	if = {
+		limit = { check_variable = { target_slot = 0 } } 
+		set_temp_variable = { temp = research_slots^num }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = research_slots^num }
+		add_to_temp_variable = { temp_tt = 1 }
+	}
+	else = {
+		set_temp_variable = { temp = target_slot }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = target_slot }
+		set_temp_variable = { target_state = research_slots^temp }
+	}
+	var:research_slots^temp = {
+		#set_state_flag = SLOT:land_doctrine_folder@PREV
+		add_to_array = { research_rights@PREV = token:land_doctrine_folder }
+	}	
+	clear_variable = selected_research_slot
+	if = {
+		limit = {
+			check_variable = { loc = 0 }
+		}
+		custom_effect_tooltip = SLOT_title
+		set_temp_variable = { loc = 1 }
+	}
+	custom_effect_tooltip = SLOT_land_doctrine_folder
+}
+SLOT:naval_doctrine_folder = {
+	if = {
+		limit = { check_variable = { target_slot = 0 } } 
+		set_temp_variable = { temp = research_slots^num }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = research_slots^num }
+		add_to_temp_variable = { temp_tt = 1 }
+	}
+	else = {
+		set_temp_variable = { temp = target_slot }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = target_slot }
+		set_temp_variable = { target_state = research_slots^temp }
+	}
+	var:research_slots^temp = {
+		#set_state_flag = SLOT:naval_doctrine_folder@PREV
+		add_to_array = { research_rights@PREV = token:naval_doctrine_folder }
+	}	
+	clear_variable = selected_research_slot
+	if = {
+		limit = {
+			check_variable = { loc = 0 }
+		}
+		custom_effect_tooltip = SLOT_title
+		set_temp_variable = { loc = 1 }
+	}
+	custom_effect_tooltip = SLOT_naval_doctrine_folder
+}
+SLOT:air_doctrine_folder = {
+	if = {
+		limit = { check_variable = { target_slot = 0 } } 
+		set_temp_variable = { temp = research_slots^num }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = research_slots^num }
+		add_to_temp_variable = { temp_tt = 1 }
+	}
+	else = {
+		set_temp_variable = { temp = target_slot }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = target_slot }
+		set_temp_variable = { target_state = research_slots^temp }
+	}
+	var:research_slots^temp = {
+		#set_state_flag = SLOT:air_doctrine_folder@PREV
+		add_to_array = { research_rights@PREV = token:air_doctrine_folder }
+	}	
+	clear_variable = selected_research_slot
+	if = {
+		limit = {
+			check_variable = { loc = 0 }
+		}
+		custom_effect_tooltip = SLOT_title
+		set_temp_variable = { loc = 1 }
+	}
+	custom_effect_tooltip = SLOT_air_doctrine_folder
+}
+SLOT:electronics_folder = {
+	if = {
+		limit = { check_variable = { target_slot = 0 } } 
+		set_temp_variable = { temp = research_slots^num }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = research_slots^num }
+		add_to_temp_variable = { temp_tt = 1 }
+	}
+	else = {
+		set_temp_variable = { temp = target_slot }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = target_slot }
+		set_temp_variable = { target_state = research_slots^temp }
+	}
+	var:research_slots^temp = {
+		#set_state_flag = SLOT:electronics_folder@PREV
+		add_to_array = { research_rights@PREV = token:electronics_folder }
+	}
+	clear_variable = selected_research_slot
+	if = {
+		limit = {
+			check_variable = { loc = 0 }
+		}
+		custom_effect_tooltip = SLOT_title
+		set_temp_variable = { loc = 1 }
+	}
+	custom_effect_tooltip = SLOT_electronics_folder
+}
+SLOT:nuclear_folder = {
+	if = {
+		limit = { check_variable = { target_slot = 0 } } 
+		set_temp_variable = { temp = research_slots^num }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = research_slots^num }
+		add_to_temp_variable = { temp_tt = 1 }
+	}
+	else = {
+		set_temp_variable = { temp = target_slot }
+		add_to_temp_variable = { temp = -1 }
+		set_temp_variable = { temp_tt = target_slot }
+		set_temp_variable = { target_state = research_slots^temp }
+	}
+	var:research_slots^temp = {
+		#set_state_flag = SLOT:nuclear_folder@PREV
+		add_to_array = { research_rights@PREV = token:nuclear_folder }
+	}	
+	clear_variable = selected_research_slot
+	if = {
+		limit = {
+			check_variable = { loc = 0 }
+		}
+		custom_effect_tooltip = SLOT_title
+		set_temp_variable = { loc = 1 }
+	}
+	custom_effect_tooltip = SLOT_nuclear_folder
+}
+	
+state_add_research_centre = { #THIS = STATE; PREV = COUNTRY
+	hidden_effect = {
+		if = {
+			limit = {
+				check_variable = { building_level@research_centre = 0 }
+			}
+			#if = {
+			#	limit = {
+			#		is_controlled_by = PREV
+			#		date > 1936.1.2
+			#	}
+			#	PREV = { add_research_slot = -1 }
+			#	add_building_construction = {
+			#		type = research_centre_requirement
+			#		level = 1
+			#		instant_build = yes
+			#	}
+			#	add_building_construction = {
+			#		type = research_centre
+			#		level = 1
+			#		instant_build = no
+			#	}
+			#	add_to_array = { PREV.research_centre_under_construction = THIS }
+			#	
+			#	log = "[Prev.GetTag] RESEARCH CENTRE | STATE ADDED IN [This.GetName] | [GetMonth] [GetYear]"
+			#}
+			add_building_construction = {
+				type = research_centre
+				level = 1
+				instant_build = yes
+			}
+			#log = "[Prev.GetTag] RESEARCH CENTRE FALLBACK | STATE ADDED IN [This.GetName] | [GetMonth] [GetYear]"
+		
+		}
+	}
+	set_temp_variable = { target_state = This.id }
+	set_state_flag = research_centre
+	set_research_centre = yes
+}
+
+set_research_centre = { #THIS = STATE; PREV = COUNTRY
+	PREV = { 
+		add_to_array = { research_slots = PREV.id }
+		BI_get_research_centre_slot_scores = yes
+	}
+}
+
+add_research_centre = { #THIS = COUNTRY
+	hidden_effect = {
+		#add_research_slot = -1 # remove the previously added slot again, and readd it once construction is finished
+		if = { 
+			limit = {
+				check_variable = { BI_research_centre_list^num > 0 }
+			}
+			var:BI_research_centre_list^0 = {
+				#add_building_construction = {
+				#	type = research_centre_requirement
+				#	level = 1
+				#	instant_build = yes
+				#}
+				#add_building_construction = {
+				#	type = research_centre
+				#	level = 1
+				#	instant_build = no
+				#}
+				#
+				## check this array, remove requirement building when research centre is complete
+				## also add the research slot at that point
+				#add_to_array = { PREV.research_centre_under_construction = THIS }
+				
+				add_building_construction = {
+					type = research_centre
+					level = 1
+					instant_build = yes
+				}
+				set_state_flag = research_centre
+				set_research_centre = yes
+				set_temp_variable = { target_state = This.id }
+				
+				#log = "[Prev.GetTag] RESEARCH CENTRE | COUNTRY ADDED IN [This.GetName] | [GetMonth] [GetYear]"
+			}
+		}
+		else = {
+			random_owned_controlled_state = {
+				limit = {
+					is_in_home_area = yes
+					is_core_of = PREV
+					is_fully_controlled_by = PREV
+					NOT = { has_state_flag = research_centre }
+					NOT = { has_state_category = tiny_island }
+					NOT = { has_state_category = small_island }
+				}
+				#add_building_construction = {
+				#	type = research_centre_requirement
+				#	level = 1
+				#	instant_build = yes
+				#}
+				#add_building_construction = {
+				#	type = research_centre
+				#	level = 1
+				#	instant_build = no
+				#}
+				#
+				## check this array, remove requirement building when research centre is complete
+				## also add the research slot at that point
+				#add_to_array = { PREV.research_centre_under_construction = THIS }
+				
+				add_building_construction = {
+					type = research_centre
+					level = 1
+					instant_build = yes
+				}
+				
+				set_state_flag = research_centre
+				set_research_centre = yes
+				set_temp_variable = { target_state = This.id }
+				
+				#log = "[Prev.GetTag] RESEARCH CENTRE FALLBACK | COUNTRY ADDED IN [This.GetName] | [GetMonth] [GetYear]"
+			}
+		}
+	}
+	
+}
+
+update_research_centre_placement = { # iterate through research centre states and add a research centre if theres none
+	for_each_scope_loop = {
+		array = research_slots
+		
+		if = {
+			limit = {
+				CONTROLLER = { is_ally_with = PREV }
+				check_variable = { building_level@research_centre = 0 }
+				check_variable = { building_level@research_centre_requirement = 0 }
+			}
+			add_building_construction = {
+				type = research_centre
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+}
+
+update_research_centre_construction = {
+	for_each_scope_loop = {
+		array = research_centre_under_construction
+		
+		if = {
+			limit = {
+				CONTROLLER = { is_ally_with = PREV }
+			}
+			if = {
+				limit = {
+					OR = {
+						check_variable = { building_level@research_centre > 0 }
+						AND = { 
+							PREV = { is_ai = yes }
+							has_state_flag = { flag = research_centre value = 1 days > 90 }
+						}
+					}
+				}
+				PREV = { add_research_slot = 1 }
+				#add_to_array = { PREV.research_slots = THIS }
+				add_to_temp_array = { remove_centre = THIS }
+				remove_building = {
+					type = research_centre_requirement
+					level = 1
+				}
+			}
+		}
+		else = {
+			add_to_temp_array = { remove_centre = THIS }
+		}
+	}
+	
+	for_each_loop = {
+		array = remove_centre
+		
+		remove_from_array = { research_centre_under_construction = v }
+	}
+}
+
+BI_get_research_centre_slot_scores = {
+
+	if = {
+		limit = {
+			is_ai = no 
+		}
+		
+		for_each_scope_loop = { array = controlled_states
+
+			BI_get_research_centre_slot_score = yes
+
+			for_each_loop = { array = BI_research_centre_slot_scores
+
+				var:v = {
+					if = { limit = { check_variable = { PREV.BI_research_centre_slot_score > BI_research_centre_slot_score } }
+
+						add_to_temp_array = { array = BI_research_centre_slot_scores index = i value = PREV.id }
+						set_temp_variable = { break = 1 }
+					}
+				}
+			}
+
+			if = { limit = { check_variable = { break = 0 } }
+
+				add_to_temp_array = { array = BI_research_centre_slot_scores value = THIS.id }
+			}
+			else = { set_temp_variable = { break = 0 } }
+		}
+
+		clear_array = BI_research_centre_list
+		if = {
+			limit = { has_country_flag = placed_research_centre }
+			for_each_loop = {
+				array = BI_research_centre_slot_scores
+				
+				add_to_array = { Root.BI_research_centre_list = v }
+				add_to_temp_variable = { count = 1 }
+				if = {
+					limit = {
+						check_variable = { count > 5 }
+					}
+					set_temp_variable = { break = 1 }
+				}
+			}
+		}
+	}
+	else = {
+		set_temp_variable = { ai_research_best_target = 0 }
+		set_temp_variable = { ai_research_best_target_score = 0 }
+		for_each_scope_loop = { array = controlled_states 
+		
+			# get score
+			BI_get_research_centre_slot_score = yes
+
+			# compare with best score
+			if = { limit = { check_variable = { BI_research_centre_slot_score > ai_research_best_target_score } } 
+
+				set_temp_variable = { ai_research_best_target = THIS.id } 
+				set_temp_variable = { ai_research_best_target_score = BI_research_centre_slot_score } 
+			}
+			clear_variable = BI_research_centre_slot_score
+		}
+
+		clear_array = Root.BI_research_centre_list
+		
+		# target was found
+		if = { limit = { check_variable = { ai_research_best_target_score > 0 } }
+
+			add_to_array = { Root.BI_research_centre_list = ai_research_best_target }
+		}
+	}
+	
+}
+
+BI_get_research_centre_slot_score = {
+	if = {
+		limit = {
+			OR = { 
+				has_state_flag = research_centre 
+				check_variable = { building_level@research_centre > 0 } 
+			}
+		}
+		clear_variable = BI_research_centre_slot_score
+	}
+	else = {
+		#set_variable = { BI_research_centre_slot_score = vp_value }
+		#multiply_variable = { BI_research_centre_slot_score = 0.5 }
+		#
+		#set_temp_variable = { temp = building_level@industrial_complex }
+		#set_temp_variable = { mod = modifier@local_factories }
+		#add_to_temp_variable = { mod = 1 }
+		#multiply_temp_variable = { temp = mod }
+		#
+		#add_to_variable = { BI_research_centre_slot_score = temp }
+		#
+		#add_to_variable = { BI_research_centre_slot_score = building_level@infrastructure }
+
+		set_variable = { 
+			BI_research_centre_slot_score = {
+				value = vp_value
+				multiply = 0.5
+				add = {
+					value = building_level@industrial_complex
+					multiply = {
+						value = modifier@local_factories
+						add = 1
+					}
+				}
+				add = building_level@infrastructure
+			}
+		}
+
+		if = { limit = { is_core_of = ROOT } multiply_variable = { BI_research_centre_slot_score = 4 } }
+
+		if = { limit = { is_in_home_area = yes } multiply_variable = { BI_research_centre_slot_score = 4 } }
+
+		if = { limit = { is_owned_by = ROOT } multiply_variable = { BI_research_centre_slot_score = 4 } }
+
+		if = { limit = { is_border_state = yes } multiply_variable = { BI_research_centre_slot_score = 0.5 } }
+
+		if = { limit = { has_state_flag = preset_research_centre_state } multiply_variable = { BI_research_centre_slot_score = 2 } }
+
+		if = { limit = { is_coastal = yes } multiply_variable = { BI_research_centre_slot_score = 0.9 } }
+
+		if = { limit = { OR = { is_island_state = yes has_state_category = tiny_island has_state_category = small_island } } multiply_variable = { BI_research_centre_slot_score = 0.1 } }
+
+		if = { limit = { any_neighbor_state = { check_variable = { building_level@research_centre > 0 } } } multiply_variable = { BI_research_centre_slot_score = 0.9 } }
+	}
+	BI_special_research_centre_slot_scores = yes
+}
+
+BI_special_research_centre_slot_scores = {
+	if = { limit = { ROOT = { tag = SOV } OR = { state = 195 state = 845 state = 219 state = 877 } }
+		multiply_variable = { BI_research_centre_slot_score = 2 }
+	}
+	if = { limit = { state = 841 } multiply_variable = { BI_research_centre_slot_score = 0 } }
+}
+
+research_on_startup = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = initialized_research }
+		}
+		set_country_flag = initialized_research
+		create_starting_research_bonuses = yes
+		create_researchable_array = yes
+		for_each_loop = {
+			array = researched_techs
+			if = {
+				limit = {
+					has_variable = global.tech_xor_parent@var:v
+				}
+				set_temp_variable = { xor_target = global.tech_xor_parent@var:v }
+			}
+			else = {
+				set_temp_variable = { xor_target = v }
+			}  
+			for_each_loop = {
+				array = global.air_doctrine_folder_xor@var:xor_target
+				value = xor
+
+				set_variable = { research_xor_blocked@var:xor = 1 }
+			}
+
+			for_each_loop = {
+				array = global.industry_folder_xor@var:xor_target
+				value = xor
+
+				set_variable = { research_xor_blocked@var:xor = 1 }
+			}
+
+			for_each_loop = {
+				array = global.land_doctrine_folder_xor@var:xor_target
+				value = xor
+
+				set_variable = { research_xor_blocked@var:xor = 1 }
+			}
+
+			for_each_loop = {
+				array = global.naval_doctrine_folder_xor@var:xor_target
+				value = xor
+
+				set_variable = { research_xor_blocked@var:xor = 1 }
+			}
+
+			for_each_loop = {
+				array = global.raw_materials_folder_xor@var:xor_target
+				value = xor
+
+				set_variable = { research_xor_blocked@var:xor = 1 }
+			}
+
+		}
+		clear_temp_array = t
+		for_each_loop = {
+			array = research_slots
+			
+			add_to_temp_array = { t = v }
+		}
+		clear_array = research_slots
+		273 = {				
+			add_to_array = { PREV.research_slots = THIS }
+			set_temp_variable = { target_state = This.id }
+			set_state_flag = research_centre
+		}
+		SLOT:infantry_folder               = yes
+		SLOT:support_folder                = yes
+		SLOT:artillery_folder              = yes
+		SLOT:tank_techs_folder             = yes
+		SLOT:armor_folder                  = yes
+		SLOT:ww1_land_doctrine_folder      = yes
+		SLOT:land_doctrine_folder          = yes
+		SLOT:naval_folder                  = yes
+		SLOT:naval_techs_folder            = yes
+		SLOT:naval_doctrine_folder         = yes
+		SLOT:air_techs_folder              = yes
+		SLOT:air_doctrine_folder           = yes
+		SLOT:electronics_folder            = yes
+		SLOT:industry_folder               = yes
+		SLOT:raw_materials_folder          = yes
+		SLOT:nuclear_folder                = yes
+		273 = {
+			PREV = {
+				clear_research_rights = yes
+				for_each_loop = {
+					array = PREV.research_rights@PREV.PREV
+					
+					meta_effect = {
+						text = { set_country_flag = [X] }
+						X = "[?v.GetTokenKey]"
+					}
+				}
+			}
+			set_variable = { PREV.research_slot_selected = THIS }
+
+			set_variable = { 
+				PREV.research_slot_selected_speed = { 
+					value = PREV.modifier@research_speed_factor 
+					add = research_slot_speed@PREV
+					add = 1 
+				} 
+			}	
+		}
+		set_variable = {
+			ahead_of_time_penalty = {
+				value = 5
+				add = ROOT.modifier@ahead_of_time_penalty
+				clamp = { min = 0.001 max = 999999 }
+			}
+		}
+		set_variable = {
+			research_aot_year_factor = {
+				value = 365
+				divide = ahead_of_time_penalty
+			}
+		}
+		var:research_slot_selected = {
+			set_variable = { 
+				ROOT.research_slot_selected_speed = { 
+					value = modifier@research_speed_factor 
+					add = research_slot_speed@ROOT
+					add = 1 
+				} 
+			}
+		}
+		514 = {		
+			add_to_array = { PREV.research_slots = THIS }	
+			set_temp_variable = { target_state = This.id }
+			set_state_flag = research_centre
+		}
+		SLOT:infantry_folder               = yes
+		SLOT:support_folder                = yes
+		SLOT:artillery_folder              = yes
+		SLOT:tank_techs_folder             = yes
+		SLOT:armor_folder                  = yes
+		SLOT:ww1_land_doctrine_folder      = yes
+		SLOT:land_doctrine_folder          = yes
+		SLOT:naval_folder                  = yes
+		SLOT:naval_techs_folder            = yes
+		SLOT:naval_doctrine_folder         = yes
+		SLOT:air_techs_folder              = yes
+		SLOT:air_doctrine_folder           = yes
+		SLOT:electronics_folder            = yes
+		SLOT:industry_folder               = yes
+		SLOT:raw_materials_folder          = yes
+		SLOT:nuclear_folder                = yes
+		for_each_loop = {
+			array = t
+			
+			add_to_array = { research_slots = v }
+		}
+	}
+}
+
+test_technology_tech_bonus = {
+	for_each_loop = {
+		array = global.technology
+		value = tecghh
+		
+		add_to_temp_variable = { iteration = 1 }
+		if = {
+			limit = {
+				check_variable = { iteration = 1 }
+			}
+			# Generate the next bonus ID.
+			add_to_variable = { research_bonus_counter = 1 }
+			set_temp_variable = { b = research_bonus_counter }
+
+			# Register the new bonus.
+			add_to_array = { research_bonuses = b }
+
+			set_variable = { research_bonus_name@var:b = tecghh }
+			set_variable = { research_bonus_amount@var:b = 1 }
+			set_variable = { research_bonus_uses@var:b = 1 }
+			set_variable = { research_bonus_aot@var:b = 2 }
+
+			add_to_array = { research_bonus_technologies@var:b = tecghh }
+
+			register_research_bonus = yes
+		}
+		else_if = {
+			limit = {
+				check_variable = { iteration = 2 }
+			}
+			# Generate the next bonus ID.
+			add_to_variable = { research_bonus_counter = 1 }
+			set_temp_variable = { b = research_bonus_counter }
+
+			# Register the new bonus.
+			add_to_array = { research_bonuses = b }
+
+			set_variable = { research_bonus_name@var:b = tecghh }
+			set_variable = { research_bonus_amount@var:b = 0.66 }
+			set_variable = { research_bonus_uses@var:b = 1 }
+
+			add_to_array = { research_bonus_technologies@var:b = tecghh }
+
+			register_research_bonus = yes
+		}
+		else_if = {
+			limit = {
+				check_variable = { iteration = 3 }
+			}
+			set_temp_variable = { iteration = 0 }
+			# Generate the next bonus ID.
+			add_to_variable = { research_bonus_counter = 1 }
+			set_temp_variable = { b = research_bonus_counter }
+
+			# Register the new bonus.
+			add_to_array = { research_bonuses = b }
+
+			set_variable = { research_bonus_name@var:b = tecghh }
+			set_variable = { research_bonus_aot@var:b = 3 }
+			set_variable = { research_bonus_uses@var:b = 1 }
+
+			add_to_array = { research_bonus_technologies@var:b = tecghh }
+
+			register_research_bonus = yes
+		}
+	}
+}
+
+test_category_tech_bonus = {
+    # Generate the next bonus ID.
+    add_to_variable = { research_bonus_counter = 1 }
+    set_temp_variable = { b = research_bonus_counter }
+
+    # Register the new bonus.
+    add_to_array = { research_bonuses = var:b }
+
+    set_variable = { research_bonus_name@var:b = token:GER_anschluss }
+    set_variable = { research_bonus_amount@var:b = 0.5 }
+    set_variable = { research_bonus_uses@var:b = 1 }
+    set_variable = { research_bonus_aot@var:b = 2 }
+
+    add_to_array = { research_bonus_categories@var:b = token:industry }
+    add_to_array = { research_bonus_categories@var:b = token:infantry_weapons }
+	add_to_array = { research_bonus_technologies@var:b = token:infantry_weapons2 }
+
+    register_research_bonus = yes
+}
+add_new_tech_bonus = {
+	add_to_variable = { research_bonus_counter = 1 }
+	set_temp_variable = { b = research_bonus_counter }
+	add_to_array = { research_bonuses = var:b }
+}
+register_research_bonus = {
+    # Expand categories into matching technologies.
+    for_each_loop = {
+        array = research_bonus_categories@var:b
+        value = c
+
+        for_each_loop = {
+            array = global.techs_in_category@var:c
+            value = v
+
+            if = {
+                limit = {
+                    NOT = { is_in_array = { research_bonus_technologies@var:b = v } }
+                }
+                add_to_array = { research_bonus_technologies@var:b = v }
+            }
+        }
+    }
+
+    # Refresh every technology targeted by this bonus.
+    for_each_loop = {
+        array = research_bonus_technologies@var:b
+        value = v
+	
+		if = {
+			limit = {
+				NOT = {
+					has_tech = var:v
+				}
+			}
+			update_best_research_bonus = yes
+		}
+    }
+}
+
+remove_completed_research_bonuses = {
+    # Remove this technology from all research bonuses.
+    for_each_loop = {
+        array = research_bonuses
+        value = b
+
+        if = {
+            limit = {
+                is_in_array = { research_bonus_technologies@var:b = tech }
+            }
+
+            remove_from_array = { research_bonus_technologies@var:b = tech }
+        }
+    }
+
+    # Clear both cached bonuses for the completed technology.
+    clear_variable = research_best_speed_bonus@var:tech
+    clear_variable = research_best_aot_bonus@var:tech
+}
+
+create_researchable_array = {
+	for_each_loop = {
+		array = global.technology
+		
+		if = {
+			limit = {
+				check_variable = { i > 0 }
+				can_research = var:v
+			}
+			add_to_array = { researchable_technologies = v }
+			#log = "[?v.GetTokenKey] added [i]"
+		}
+	}
+	#log = "[?researchable_technologies^num] researchable_technologies^num"
+}
+
+on_research_completed = {
+	remove_completed_research_bonuses = yes
+	
+	if = {
+		limit = { is_in_array = { researchable_technologies = tech } }
+		remove_from_array = { researchable_technologies = tech }
+	}
+	#else = { log = "[?v.GetTokenKey] was NOT in researchable_technologies list" }
+
+    for_each_loop = {
+        array = global.tech_dependents@var:tech
+
+        if = {
+            limit = {
+                NOT = { is_in_array = { researchable_technologies = v } }
+            }
+            add_to_array = { researchable_technologies = v }
+			#log = "add [?v.GetTokenKey]"
+        }
+    }
+
+	if = {
+		limit = {
+			is_in_array = { check_research_daily = v }
+		}
+		remove_from_array = { check_research_daily = v }
+	}
+}
+
+update_research_restriction = {
+	add_to_variable = { check_research_next_id = 20 }
+	
+	set_temp_variable = { start = check_research_next_id }
+	set_temp_variable = { end = start }
+	add_to_temp_variable = { end = 20 }
+	clamp_temp_variable = { var = end max = researchable_technologies^num }
+	for_loop_effect = {
+		start = start
+		end = end
+		
+		if = {
+			limit = {
+				is_researching_technology = var:researchable_technologies^v
+			}
+			if = {
+				limit = {
+					NOT = { is_in_array = { check_research_daily = researchable_technologies^v } }
+				}
+				add_to_array = { check_research_daily = researchable_technologies^v }
+			}
+			set_temp_variable = { slots = amount_research_slots }
+			set_research_slots = 0
+			set_research_slots = var:slots
+		}
+	}
+	for_each_loop = {
+		array = check_research_daily
+		if = {
+			limit = {
+				is_researching_technology = var:v
+			}
+			set_temp_variable = { slots = amount_research_slots }
+			set_research_slots = 0
+			set_research_slots = var:slots
+		}
+	}
+	
+	if = {
+		limit = {
+			check_variable = { check_research_next_id > researchable_technologies^num }
+		}
+		clear_variable = check_research_next_id
+	}
+}
+
+update_best_research_bonus = {
+    clear_variable = research_best_speed_bonus@var:v
+    clear_variable = research_best_aot_bonus@var:v
+
+    set_temp_variable = { best_speed = 0 }
+    set_temp_variable = { best_aot = 0 }
+
+    for_each_loop = {
+        array = research_bonuses
+        value = candidate
+
+        if = {
+            limit = {
+                check_variable = { research_bonus_uses@var:candidate > 0 }
+                is_in_array = { research_bonus_technologies@var:candidate = v }
+            }
+
+            if = {
+                limit = {
+                    check_variable = { research_bonus_amount@var:candidate > best_speed }
+                }
+                set_temp_variable = { best_speed = research_bonus_amount@var:candidate }
+                set_variable = { research_best_speed_bonus@var:v = candidate }
+            }
+
+            if = {
+                limit = {
+                    check_variable = { research_bonus_aot@var:candidate > best_aot }
+                }
+                set_temp_variable = { best_aot = research_bonus_aot@var:candidate }
+                set_variable = { research_best_aot_bonus@var:v = candidate }
+            }
+        }
+    }
+}
+
+update_mio_research_availability = {
+    every_military_industrial_organization = {
+        include_invisible = no
+		
+        if = {
+            limit = {
+                is_mio_available = yes
+            }
+			#log = "[?mio_token.GetTokenKey] mio_token [?mio_token]"
+            set_variable = { PREV.research_mio_available@var:mio_token = 1 }
+        }
+        else = {
+            clear_variable = PREV.research_mio_available@var:mio_token
+        }
+    }
+}
+
+ui_select_technology_click = {
+	var:research_slot_selected = {
+		add_to_array = { research_queue@ROOT = v }
+	}
+	ui_select_technology = yes
+}
+ui_select_technology_shift_click = {
+	var:research_slot_selected = {
+		add_to_array = { array = research_queue@ROOT value = v index = 0 }
+	}
+	ui_select_technology = yes
+}
+ui_select_technology = {
+	var:research_slot_selected = {
+		set_variable = { ROOT.research_linked_slot@var:v = THIS }
+		set_variable = { ROOT.research_folder@var:v = folder }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { alt_click = 1 }
+					AND = {
+						check_variable = { research_queue@ROOT^num = 1 }
+						NOT = { has_variable = current_research@ROOT }
+					}
+				}
+			}
+			if = { # Remove current research from slot, but keep progress saved
+				limit = {
+					has_variable = current_research@ROOT
+					ROOT = { can_research = var:v }
+				}
+				
+				var:research_linked_slot@var:v = {
+					set_variable = { ROOT.research_saved_progress@var:current_research@ROOT = current_research_progress@ROOT }
+					clear_variable = ROOT.research_linked_slot@var:current_research@ROOT
+					set_temp_variable = { folder = ROOT.research_folder@var:current_research@ROOT }
+					remove_from_array = { ROOT.current_research@var:folder = current_research@ROOT }
+				}
+			}
+			add_tech_from_queue_to_slot = yes
+		}
+	}
+
+	if = {
+		limit = { has_variable = global.tech_xor_parent@var:v }
+		set_temp_variable = { xor_target = global.tech_xor_parent@var:v }
+	}
+	else = {
+		set_temp_variable = { xor_target = v }
+	}
+
+	ROOT = {
+		meta_effect = {
+			text = {
+				for_each_loop = {
+					array = global.[X]_xor@var:xor_target
+					value = xor
+
+					add_to_variable = { research_xor_blocked@var:xor = 1 }
+				}
+			}
+			X = "[?folder.GetTokenKey]"
+		}
+	}
+
+	update_research_slot_alert = yes	
+}
+
+ui_select_technology_MIO_click = {
+	var:research_slot_selected = {
+		add_to_array = { research_queue@ROOT = v }
+	}
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = ROOT.research_MIO_locked@var:v }
+				NOT = { has_variable = ROOT.research_queue_MIO@var:v }
+			}
+		}
+		set_variable = { ROOT.research_queue_MIO@var:v = mio }
+	}
+	ui_select_technology = yes
+}
+ui_select_technology_MIO_shift_click = {
+	var:research_slot_selected = {
+		add_to_array = { array = research_queue@ROOT value = v index = 0 }
+	}
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = ROOT.research_MIO_locked@var:v }
+				NOT = { has_variable = ROOT.research_queue_MIO@var:v }
+			}
+		}
+		set_variable = { ROOT.research_queue_MIO@var:v = mio }
+	}
+	ui_select_technology = yes
+}
+ui_select_technology_MIO = {
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = ROOT.research_MIO_locked@var:v }
+				NOT = { has_variable = ROOT.research_queue_MIO@var:v }
+			}
+		}
+		set_variable = { ROOT.research_queue_MIO@var:v = mio }
+	}
+	ui_select_technology = yes
+}
+
+ui_in_queue_click = {
+	if = {
+		limit = {
+			check_variable = { var = i value = 0 compare = greater_than }
+			check_variable = { var = i value = research_queue@ROOT^num compare = less_than }
+			check_variable = { var = research_queue@ROOT^i value = v compare = equals }
+		}
+
+		set_temp_variable = { index_up = i }
+		add_to_temp_variable = { index_up = -1 }
+		set_temp_variable = { swap_value = research_queue@ROOT^index_up }
+
+		set_variable = { var = research_queue@ROOT^index_up value = v }
+		set_variable = { var = research_queue@ROOT^i value = swap_value }
+	}
+}
+ui_in_queue_shift_click = {
+	set_temp_variable = { old_index = i }
+	add_to_temp_variable = { old_index = 1 }
+
+	add_to_array = { array = research_queue@ROOT value = v index = 0 }
+	remove_from_array = { array = research_queue@ROOT index = old_index }
+}
+ui_in_queue_right_click = {
+	set_temp_variable = { index_down = i }
+	add_to_temp_variable = { index_down = 1 }
+
+	if = {
+		limit = {
+			check_variable = { var = i value = 0 compare = greater_than_or_equals }
+			check_variable = { var = index_down value = research_queue@ROOT^num compare = less_than }
+			check_variable = { research_queue@ROOT^i = v }
+		}
+
+		set_temp_variable = { swap_value = research_queue@ROOT^index_down }
+
+		set_variable = { var = research_queue@ROOT^index_down value = v }
+		set_variable = { var = research_queue@ROOT^i value = swap_value }
+	}
+}
+
+ui_remove_technology = {
+	set_temp_variable = { folder = ROOT.research_folder@var:v }
+	var:research_linked_slot@var:v = {
+		remove_from_array = { research_queue@ROOT = v }
+		if = {
+			limit = {
+				NOT = { has_variable = ROOT.research_MIO_locked@var:v }
+			}
+			clear_variable = ROOT.research_queue_MIO@var:v
+		}
+		clear_variable = ROOT.research_linked_slot@var:v
+		
+	}
+		
+	if = {
+		limit = { has_variable = global.tech_xor_parent@var:v }
+		set_temp_variable = { xor_target = global.tech_xor_parent@var:v }
+	}
+	else = {
+		set_temp_variable = { xor_target = v }
+	}
+
+	ROOT = {
+		meta_effect = {
+			text = {
+				for_each_loop = {
+					array = global.[X]_xor@var:xor_target
+					value = xor
+
+					if = {
+						limit = {
+							check_variable = { research_xor_blocked@var:xor > 1 }
+						}
+						subtract_from_variable = { research_xor_blocked@var:xor = 1 }
+					}
+					else = {
+						clear_variable = research_xor_blocked@var:xor
+					}
+				}
+			}
+			X = "[?folder.GetTokenKey]"
+		}
+	}
+	
+}
+
+update_technology_research_speed_modifiers_weekly = {
+	update_technology_sharing_bonus = yes
+	for_each_scope_loop = {
+		array = research_slots
+		break = none
+		
+		update_technology_research_speed_modifiers = yes
+	}
+}
+
+update_technology_sharing_bonus = {
+	if = {
+		limit = {
+			ROOT = { num_tech_sharing_groups > 0 }
+		}
+		for_each_loop = {
+			array = researchable_technologies
+			value = tech
+			
+			set_temp_variable = { sharing_bonus = 0 }
+			clear_variable = research_sharing_bonus@var:tech
+			for_each_loop = {
+				array = ROOT.tech_sharing_groups
+				value = group
+					
+				if = {
+					limit = {
+						is_in_array = { global.tech_sharing_group_categories@var:group = token:all }
+					}
+					for_each_scope_loop = {
+						array = global.tech_sharing_group@var:group
+						
+						if = {
+							limit = {
+								has_tech = var:tech
+							}
+							add_to_temp_variable = { 
+								sharing_bonus = {
+									value = global.tech_sharing_group_effect@var:group
+									add = research_sharing_modifier@var:group
+									add = ROOT.modifier@research_sharing_per_country_bonus 
+									multiply = {
+										value = ROOT.modifier@research_sharing_per_country_bonus_factor
+										add = 1
+									}
+								}
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_of = {
+							array = global.tech_sharing_group_categories@var:group
+							
+							is_in_array = { global.tech_categories@var:tech = v }
+						}
+					}
+					for_each_scope_loop = {
+						array = global.tech_sharing_group@var:group
+						
+						if = {
+							limit = {
+								has_tech = var:tech
+							}
+							add_to_temp_variable = { 
+								sharing_bonus = {
+									value = global.tech_sharing_group_effect@var:group
+									add = research_sharing_modifier@var:group
+									add = ROOT.modifier@research_sharing_per_country_bonus 
+									multiply = {
+										value = ROOT.modifier@research_sharing_per_country_bonus_factor
+										add = 1
+									}
+								}
+							}
+						}
+					}
+				}		
+			}
+			add_to_variable = { 
+				research_sharing_bonus@var:tech = {
+					value = sharing_bonus
+					clamp = { min = 0 max = 0.5 }
+				}
+			}
+		}
+	}
+	else = {
+		for_each_loop = {
+			array = researchable_technologies
+			value = remove_from_group
+
+			clear_variable = research_sharing_bonus@var:remove_from_group
+		}
+	}
+	
+	if = {
+		limit = {
+			check_variable = { license_access_to^num > 0 }
+		}
+		for_each_loop = {
+			array = researchable_technologies
+			value = tech
+			
+			clear_variable = license_bonus@var:tech
+			if = {
+				limit = {
+					has_variable = global.tech_unlocks@var:tech
+					ROOT = {
+						has_any_license = yes
+						any_of_scopes = {
+							array = license_access_to
+							meta_trigger = {
+								text = { is_licensing_to = { target = ROOT equipment = { type = [X] } } }
+								X = "[?global.tech_unlocks@var:tech.GetTokenKey]"
+							}
+						}
+					}
+				}
+				add_to_variable = { license_bonus@var:tech = 0.1 }
+			}
+		}
+	}
+	else = {
+		for_each_loop = {
+			array = researchable_technologies
+			value = remove_from_group
+
+			clear_variable = license_bonus@var:remove_from_group
+		}
+	}
+}
+update_technology_research_speed_modifiers = {
+	if = {
+		limit = {
+			has_variable = current_research@ROOT
+		}
+		
+		set_temp_variable = { tech = current_research@ROOT }
+		
+		# Research Modifier, Sharing & License
+		set_variable = { 
+			current_research_speed_factor@ROOT = {
+				value = ROOT.modifier@research_speed_factor
+				add = ROOT.research_sharing_bonus@var:tech
+				add = ROOT.license_bonus@var:tech
+				add = ROOT.tech_xp_bonus@var:tech
+				add = research_slot_speed@ROOT
+			}
+		}
+		
+		# Research Bonus from ideas
+		for_each_loop = {
+			array = global.tech_categories@var:tech
+			value = category
+			
+			add_to_variable = { current_research_speed_factor@ROOT = ROOT.research_modifier@var:category }
+		}
+		
+		# Lost state
+		if = {
+			limit = {
+				NOT = {
+					state = 273
+					state = 514
+				}
+				NOT = { is_controlled_by_ROOT_or_ally = yes }
+			}
+			set_variable = { research_slot_lost_speed@ROOT = -0.75 }
+			add_to_variable = { current_research_speed_factor@ROOT = research_slot_lost_speed@ROOT }
+		}
+		else = { clear_variable = research_slot_lost_speed@ROOT }
+		
+		# MIO 
+		if = {
+			limit = {
+				has_variable = current_research_MIO@ROOT
+			}
+			ROOT = {
+				meta_effect = {
+					text = { mio:[X] = { add_to_variable = { PREV.PREV.current_research_speed_factor@ROOT = research_bonus } } }
+					X = "[?PREV.current_research_MIO@ROOT.GetTokenKey]"
+				}
+			}
+		}
+	}
+}
+
+update_technology_research = {
+	clear_variable = research_slot_unused
+	set_variable = {
+		ahead_of_time_penalty = {
+			value = 5
+			add = ROOT.modifier@ahead_of_time_penalty
+			clamp = { min = 0.001 max = 999999 }
+		}
+	}
+	set_variable = {
+		research_aot_year_factor = {
+			value = 365
+			divide = ahead_of_time_penalty
+		}
+	}
+	var:research_slot_selected = {
+		set_variable = { 
+			ROOT.research_slot_selected_speed = { 
+				value = ROOT.modifier@research_speed_factor 
+				add = research_slot_speed@ROOT
+				add = 1 
+			} 
+		}
+	}
+	for_each_scope_loop = {
+		array = research_slots
+		break = none
+		
+		if = {
+			limit = {
+				has_variable = current_research@ROOT
+			}
+			
+			set_temp_variable = { tech = current_research@ROOT }
+			
+			# Special Project Breakthrough Points
+			if = { 
+				limit = {
+					has_variable = global.tech_specialization@var:tech
+				}
+				set_temp_variable = { sp = global.tech_specialization@var:tech }
+				ROOT = {
+					meta_effect = {
+						text = {
+							add_breakthrough_progress = {
+								specialization = [X]
+								value = 0.0007
+							}
+						}
+						X = "[?sp.GetTokenKey]"
+					}
+				}
+			}
+			
+			add_to_variable = {
+				current_research_progress@ROOT = {
+					value = current_research_speed@ROOT
+					add = current_research_speed_factor@ROOT
+					clamp = { min = 0 max = 99999 }
+					divide = { 
+						value = global.tech_date@var:current_research@ROOT
+						subtract = global.year_and_ratio
+						subtract = current_research_aot@ROOT
+						clamp = { min = 0 max = 100 }
+						multiply = ROOT.ahead_of_time_penalty
+						add = 1
+					}
+				}
+			}
+			
+			set_variable = {
+				ROOT.research_progress@var:current_research@ROOT = {
+					value = current_research_progress@ROOT
+					divide = global.tech_cost@var:current_research@ROOT
+					multiply = 100
+				}
+			}
+
+			if = {
+				limit = { 
+					OR = {
+						check_variable = { current_research_progress@ROOT > global.tech_cost@var:current_research@ROOT }
+						ROOT = { has_tech = var:tech }
+					}
+				}
+				set_temp_variable = { folder = ROOT.research_folder@var:current_research@ROOT }
+				ROOT = {
+					if = {
+						limit = {
+							NOT = { has_tech = var:tech }
+						}
+						if = {
+							limit = {
+								has_country_flag = ui_research_show_popup_disable
+							}
+							set_technology = { var:PREV.current_research@ROOT = 1 popup = no }
+						}
+						else = {
+							set_technology = { var:PREV.current_research@ROOT = 1 }
+						}
+					}
+				}
+			
+				if = {
+					limit = {
+						has_variable = current_research_MIO@ROOT
+					}
+					set_temp_variable = { 
+						mio_funds = {
+							value = global.tech_cost@var:current_research@ROOT
+							divide = 90
+							multiply = 450
+						}
+					}
+					
+					# MIO funds
+					ROOT = {
+						if = {
+							limit = { #dont create variants for empty chassis / hull
+								NOT = {
+									check_variable = { folder = token:armor_folder }
+									check_variable = { folder = token:naval_folder }
+								}
+							}
+							for_each_loop = {
+								array = global.tech_unlocks@var:PREV.current_research@ROOT
+								
+								meta_effect = {
+									text = {
+										create_equipment_variant = {
+											type = [E]
+											design_team = mio:[X]
+											mark_older_equipment_obsolete = yes
+											show_position = no
+										}
+									}
+									E = "[?v.GetTokenKey]"
+									X = "[?PREV.current_research_MIO@ROOT.GetTokenKey]"
+								}
+							}
+						}
+						meta_effect = {
+							text = { 
+								mio:[X] = { 
+									add_mio_funds = mio_funds
+								} 
+							}
+							X = "[?PREV.current_research_MIO@ROOT.GetTokenKey]"
+						}
+					}
+					clear_variable = current_research_MIO@ROOT
+				}
+				
+				remove_from_array = { ROOT.current_research@var:folder = current_research@ROOT }
+				clear_variable = ROOT.tech_xp_bonus@var:current_research@ROOT
+				clear_variable = ROOT.research_progress@var:current_research@ROOT
+				clear_variable = ROOT.research_saved_progress@var:current_research@ROOT
+				clear_variable = ROOT.research_linked_slot@var:current_research@ROOT
+				clear_variable = ROOT.research_folder@var:current_research@ROOT
+				clear_variable = ROOT.research_bonus_locked@var:tech
+				clear_variable = ROOT.research_locked_speed_bonus@var:tech
+				clear_variable = ROOT.research_locked_aot_bonus@var:tech
+				clear_variable = ROOT.research_MIO_locked@var:tech 
+				clear_variable = current_research@ROOT
+				clear_variable = current_research_speed@ROOT
+				clear_variable = current_research_speed_factor@ROOT
+				clear_variable = current_research_progress@ROOT
+				clear_variable = current_research_aot@ROOT
+				
+			}
+		}
+		else_if = { #find valid tech from the queue to add into research
+			limit = {
+				check_variable = { research_queue@ROOT^num > 0 }
+			}
+			
+			if = {
+				limit = {
+					ROOT = { has_country_flag = ui_research_skip_unavailable }
+				}
+				for_each_loop = {
+					array = research_queue@ROOT
+					break = break_queue
+					
+					add_tech_from_queue_to_slot = yes
+				}
+			}
+			else = {
+				clear_temp_array = research_queue_next
+				add_to_temp_array = { research_queue_next = research_queue@ROOT^0 }
+				for_each_loop = {
+					array = research_queue_next
+					
+					add_tech_from_queue_to_slot = yes
+				}
+			}
+			
+			if = {
+				limit = {
+					NOT = { has_variable = current_research@ROOT }
+				}
+				set_temp_variable = { research_alert = 1 }
+			}
+		}
+		else = { # build up progress
+			add_to_variable = { research_days_saved@ROOT = 1 }
+			set_temp_variable = { research_alert = 1 }
+		}
+	}
+	
+	if = {
+		limit = {
+			check_variable = { research_alert > 0 }
+		}
+		
+		if = {
+			limit = {
+				NOT = { is_in_array = { alerts = token:alert_empty_research } }
+			}
+			add_to_array = { alerts = token:alert_empty_research }
+			add_to_array = { alerts_sender = THIS }
+		}
+	}
+	else_if = {
+		limit = {
+			is_in_array = { alerts = token:alert_empty_research }
+		}
+		for_each_loop = {
+			array = alerts
+			value = alert_v
+			index = alert_i
+			
+			if = {
+				limit = {
+					check_variable = { alert_v = token:alert_empty_research }
+				}
+				remove_from_array = { array = alerts_sender index = alert_i }
+			}
+		}
+		remove_from_array = { alerts = token:alert_empty_research }
+	}
+}
+
+update_research_slot_alert = {
+	hidden_effect = {
+		ROOT = {
+			for_each_scope_loop = {
+				array = research_slots
+				
+				if = {
+					limit = { 
+						NOT = { has_variable = current_research@ROOT } 
+					}
+					add_to_temp_variable = { research_alert = 1 }
+				}
+			}
+			
+			if = {
+				limit = {
+					check_variable = { research_alert > 0 }
+				}
+				
+				if = {
+					limit = {
+						NOT = { is_in_array = { alerts = token:alert_empty_research } }
+					}
+					add_to_array = { alerts = token:alert_empty_research }
+					add_to_array = { alerts_sender = THIS }
+				}
+			}
+			else_if = {
+				limit = {
+					is_in_array = { alerts = token:alert_empty_research }
+				}
+				for_each_loop = {
+					array = alerts
+					value = alert_v
+					index = alert_i
+					
+					if = {
+						limit = {
+							check_variable = { alert_v = token:alert_empty_research }
+						}
+						remove_from_array = { array = alerts_sender index = alert_i }
+					}
+				}
+				remove_from_array = { alerts = token:alert_empty_research }
+			}
+			add_to_variable = { ui_topbar_update = 1 }
+		}
+	}
+}
+
+add_tech_from_queue_to_slot = {
+	if = {
+		limit = {
+			ROOT = {
+				can_research = var:v
+			}
+		}
+		set_temp_variable = { research_saved_days = research_days_saved@ROOT }
+		clear_variable = research_days_saved@ROOT
+
+		set_temp_variable = { break_queue = 1 }
+		set_temp_variable = { folder = ROOT.research_folder@var:v }
+
+		set_variable = { current_research@ROOT = v }
+		set_variable = { current_research_speed@ROOT = 1 }
+		if = {
+			limit = {
+				has_variable = ROOT.research_saved_progress@var:v
+			}
+			set_variable = { current_research_progress@ROOT = ROOT.research_saved_progress@var:v }
+		}
+		else = { 
+			set_variable = { current_research_progress@ROOT = 0 }
+		}
+
+		add_to_array = { ROOT.current_research@var:folder = v }
+		remove_from_array = { research_queue@ROOT = v }
+	
+		# add_tech_bonus
+		ROOT = { consume_research_bonus = yes }
+		
+		# add MIO
+		set_variable = { ROOT.research_MIO_locked@var:v = 1 }
+		if = {
+			limit = {
+				has_variable = ROOT.research_queue_MIO@var:v
+			}
+			set_variable = { current_research_MIO@ROOT = ROOT.research_queue_MIO@var:v }
+		}
+		else = {
+			clear_variable = current_research_MIO@ROOT
+		}
+		
+		update_technology_research_speed_modifiers = yes
+		if = {
+			limit = {
+				check_variable = { research_saved_days  > 0 }
+				NOT = { has_variable = ROOT.research_saved_progress@var:v }
+			}
+			
+			set_temp_variable = {
+				research_effective_speed = {
+					value = current_research_speed@ROOT
+					add = current_research_speed_factor@ROOT
+					clamp = { min = 0 max = 99999 }
+				}
+			}
+
+			if = {
+				limit = {
+					check_variable = { var = research_saved_days value = 0 compare = greater_than }
+					check_variable = { var = research_effective_speed value = 0 compare = greater_than }
+					check_variable = { var = ROOT.ahead_of_time_penalty value = 0 compare = greater_than }
+				}
+				
+				set_temp_variable = {
+					research_aot_year_factor = {
+						value = 365
+						divide = ROOT.ahead_of_time_penalty
+					}
+				}
+
+				set_temp_variable = {
+					research_aot_multiplier = {
+						value = global.tech_date@var:current_research@ROOT
+						subtract = global.year_and_ratio
+						subtract = current_research_aot@ROOT
+						clamp = { min = 0 max = 100 }
+						multiply = ROOT.ahead_of_time_penalty
+						add = 1
+					}
+				}
+
+				set_temp_variable = {
+					research_saved_aot_end_multiplier = {
+						value = research_aot_multiplier
+						subtract = {
+							value = research_saved_days
+							divide = research_aot_year_factor
+						}
+						max = 1
+					}
+				}
+
+				set_temp_variable = {
+					research_saved_progress = {
+						value = research_aot_multiplier
+						divide = research_saved_aot_end_multiplier
+						log = 2.718281828
+						multiply = research_aot_year_factor
+						multiply = research_effective_speed
+						add = {
+							value = research_saved_days
+							subtract = {
+								value = research_aot_multiplier
+								subtract = 1
+								multiply = research_aot_year_factor
+							}
+							max = 0
+							multiply = research_effective_speed
+						}
+					}
+				}
+
+				add_to_variable = { current_research_progress@ROOT = research_saved_progress }
+				clamp_variable = { var = current_research_progress@ROOT max = global.tech_cost@var:current_research@ROOT }
+				
+			}
+
+
+		}
+	}
+}
+
+lock_research_bonus = {
+    if = {
+        limit = {
+            NOT = { has_variable = research_bonus_locked@var:v }
+        }
+
+        set_temp_variable = { speed_bonus_id = 0 }
+        set_temp_variable = { aot_bonus_id = 0 }
+
+        if = {
+            limit = {
+                has_variable = research_best_speed_bonus@var:v
+            }
+            set_temp_variable = { speed_bonus_id = research_best_speed_bonus@var:v }
+            set_variable = { research_locked_speed_bonus@var:v = speed_bonus_id }
+        }
+
+        if = {
+            limit = {
+                has_variable = research_best_aot_bonus@var:v
+            }
+            set_temp_variable = { aot_bonus_id = research_best_aot_bonus@var:v }
+            set_variable = { research_locked_aot_bonus@var:v = aot_bonus_id }
+        }
+
+        set_variable = { research_bonus_locked@var:v = 1 }
+
+        if = {
+            limit = {
+                check_variable = { speed_bonus_id > 0 }
+            }
+
+            subtract_from_variable = { research_bonus_uses@var:speed_bonus_id = 1 }
+
+            set_temp_variable = { consumed_bonus = speed_bonus_id }
+            refresh_consumed_research_bonus = yes
+        }
+
+        if = {
+            limit = {
+                check_variable = { aot_bonus_id > 0 }
+                NOT = { check_variable = { aot_bonus_id = speed_bonus_id } }
+            }
+
+            subtract_from_variable = { research_bonus_uses@var:aot_bonus_id = 1 }
+
+            set_temp_variable = { consumed_bonus = aot_bonus_id }
+            refresh_consumed_research_bonus = yes
+        }
+    }
+}
+
+consume_research_bonus = {
+
+    set_temp_variable = { bonus_tech = PREV.current_research@ROOT }
+
+    lock_research_bonus = yes
+
+    set_variable = { PREV.current_research_aot@ROOT = 0 }
+
+    if = {
+        limit = {
+            has_variable = research_locked_speed_bonus@var:bonus_tech
+        }
+
+        add_to_variable = { PREV.current_research_speed@ROOT = research_bonus_amount@var:research_locked_speed_bonus@var:bonus_tech }
+    }
+
+    if = {
+        limit = {
+            has_variable = research_locked_aot_bonus@var:bonus_tech
+        }
+
+        set_variable = { PREV.current_research_aot@ROOT = research_bonus_aot@var:research_locked_aot_bonus@var:bonus_tech }
+    }
+
+    set_temp_variable = { v = bonus_tech }
+}
+
+refresh_consumed_research_bonus = {
+    for_each_loop = {
+        array = research_bonus_technologies@var:consumed_bonus
+
+        update_best_research_bonus = yes
+    }
+}
+
+ui_add_xp_research_bonus = {
+	if = {
+		limit = {
+			can_research = var:v
+			NOT = { has_variable = tech_xp_bonus@var:v }
+		}
+		set_temp_variable = { cost = global.tech_xp_cost@var:v }
+		multiply_temp_variable = { cost = -1 }
+		ROOT = { 
+			if = {
+				limit = {
+					check_variable = { global.tech_xp_type@var:v = 4 }
+					has_army_experience > global.tech_xp_cost@var:v
+				}
+				army_experience = cost
+				set_variable = { tech_xp_bonus@var:v = global.tech_xp_bonus@var:v }
+			}
+			else_if = {
+				limit = {
+					check_variable = { global.tech_xp_type@var:v = 6 }
+					has_air_experience > global.tech_xp_cost@var:v
+				}
+				air_experience = cost
+				set_variable = { tech_xp_bonus@var:v = global.tech_xp_bonus@var:v }
+			}
+			else_if = {
+				limit = {
+					check_variable = { global.tech_xp_type@var:v = 5 }
+					has_navy_experience > global.tech_xp_cost@var:v
+				}
+				navy_experience = cost
+				set_variable = { tech_xp_bonus@var:v = global.tech_xp_bonus@var:v }
+			}
+			
+		}
+	}
+}
+
+ui_find_research_queue_index = {
+    set_temp_variable = { queue_target = v }
+    set_temp_variable = { queue_index = -1 }
+
+    for_each_loop = {
+        array = research_queue@ROOT
+        value = queue_tech
+        index = queue_i
+
+        if = {
+            limit = {
+                check_variable = { queue_tech = queue_target }
+            }
+            set_temp_variable = { queue_index = queue_i }
+        }
+    }
+}
+
+ui_select_research_slot = {
+	ROOT = {
+		clear_research_rights = yes
+		for_each_loop = {
+			array = PREV.research_rights@ROOT
+			
+			meta_effect = {
+				text = { set_country_flag = [X] }
+				X = "[?v.GetTokenKey]"
+			}
+		}
+	}
+	set_variable = { ROOT.research_slot_selected = THIS }
+
+	set_variable = { 
+		ROOT.research_slot_selected_speed = { 
+			value = modifier@research_speed_factor 
+			add = research_slot_speed@ROOT
+			add = 1 
+		} 
+	}	
+}
+
+ui_select_next_research_slot = {
+    if = {
+        limit = {
+            check_variable = { research_slots^num > 0 }
+        }
+
+        set_temp_variable = { next_slot_index = 0 }
+
+        for_each_loop = {
+            array = research_slots
+            value = slot
+            index = slot_i
+
+            if = {
+                limit = {
+                    check_variable = { slot = research_slot_selected }
+                }
+                set_temp_variable = { next_slot_index = slot_i }
+                add_to_temp_variable = { next_slot_index = 1 }
+            }
+        }
+
+        if = {
+            limit = {
+                check_variable = { var = next_slot_index value = research_slots^num compare = greater_than_or_equals }
+            }
+            set_temp_variable = { next_slot_index = 0 }
+        }
+
+        var:research_slots^next_slot_index = {
+            ui_select_research_slot = yes
+        }
+    }
+}
+
+ui_display_research_speed = {
+	if = {
+		limit = {
+			check_expr = {
+				value = current_research_speed@ROOT
+				add = current_research_speed_factor@ROOT
+				subtract = ROOT.modifier@research_speed_factor
+				subtract = 1
+				
+				not_equals = 0
+			}
+			set_temp_variable = {
+				t = {
+					value = current_research_speed@ROOT
+					add = current_research_speed_factor@ROOT
+					subtract = ROOT.modifier@research_speed_factor
+					subtract = 1
+				}
+			}
+		}
+		custom_effect_tooltip = TECH_SLOT_RESEARCH_SPEED_TITLE
+		if = {
+			limit = {
+				set_temp_variable = {
+					tech_bonus = {
+						value = current_research_speed@ROOT
+						subtract = 1
+					}
+				}
+				check_variable = { tech_bonus > 0 }
+			}
+			custom_effect_tooltip = TECH_SLOT_RESEARCH_SPEED_BONUS
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { research_slot_speed@ROOT = 0 } }
+			}
+			custom_effect_tooltip = TECH_SLOT_RESEARCH_SPEED_SPECIFIC
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { research_slot_lost_speed@ROOT = 0 } }
+			}
+			custom_effect_tooltip = TECH_SLOT_RESEARCH_SPEED_LOST
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ROOT.license_bonus@var:tech = 0 } }
+			}
+			custom_effect_tooltip = TECH_SLOT_RESEARCH_SPEED_LICENSE
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ROOT.research_sharing_bonus@var:tech = 0 } }
+			}
+			custom_effect_tooltip = TECH_SLOT_RESEARCH_SPEED_SHARING
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { ROOT.tech_xp_bonus@var:tech = 0 } }
+			}
+			custom_effect_tooltip = TECH_SLOT_RESEARCH_SPEED_XP
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { current_research_MIO@ROOT = 0 } }
+				ROOT = {
+					meta_trigger = {
+						text = {
+							mio:[X] = { 
+								NOT = { check_variable = { research_bonus = 0 } }
+								set_temp_variable = { mio_bonus = research_bonus } 
+							}
+						}
+						X = "[?PREV.current_research_MIO@ROOT.GetTokenKey]"
+					}
+				}
+			}
+			custom_effect_tooltip = TECH_SLOT_RESEARCH_SPEED_MIO
+		}
+		if = {
+			limit = {
+				set_temp_variable = { research_modifiers = 0 }
+				all_of = {
+					array = global.tech_categories@var:tech
+					value = category
+					
+					add_to_temp_variable = { research_modifiers = ROOT.research_modifier@var:category }
+				}
+				NOT = { check_variable = { research_modifiers = 0 } }
+			}
+			custom_effect_tooltip = TECH_SLOT_RESEARCH_SPEED_MODIFIER
+		}
+	}
+}

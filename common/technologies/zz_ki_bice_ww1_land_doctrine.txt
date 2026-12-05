@@ -1,0 +1,3131 @@
+technologies = {
+########################Infantry Doctrines########################
+	
+	@PRIORITY_1 = 1
+	@PRIORITY_2 = 2000
+	@PRIORITY_3 = 6000
+	@PRIORITY_4 = 8000
+	@PRIORITY_5 = 10000
+	@PRIORITY_6 = 12000
+	
+	
+	
+	ww1_infantry = { 
+		custom_modifier_tooltip = ww1_infantry_tooltip
+		# EFFECT ######## 
+		###########
+		
+		show_effect_as_desc = no 
+
+		path = {
+			leads_to_tech = infantry_charge
+			research_cost_coeff = 1
+		}
+		xp_research_type = army
+		xp_boost_cost = 15
+		xp_research_bonus = 1
+		
+		#cavalry = {
+		#	soft_attack = -0.2
+		#}
+		#category_all_infantry = {
+		#	default_morale = -0.062
+		#}
+		#category_special_forces = {
+		#	default_morale = -0.02
+		#}
+		#infantry = {
+		#	default_morale = -0.04
+		#}
+		#ss_infantry = {
+		#	default_morale = -0.04
+		#}
+		#light_infantry = {
+		#	default_morale = -0.02
+		#}
+		#ss_light_infantry = {
+		#	default_morale = -0.02
+		#}
+
+		#max_dig_in = -10
+		
+		#org_loss_when_moving = 0.05
+		
+		#attrition = 0.08
+		
+		#doctrine = yes	
+		research_cost = 1.5
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -3 y = -1 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:ww1_infantry }
+			ai_update_ww1_doctrine_list = yes
+		}					
+		categories = {
+			land_doctrine
+			ww1_doctrine
+			
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	infantry_charge = { 
+		custom_modifier_tooltip = infantry_charge_tooltip
+	
+		category_all_infantry = {
+			breakthrough = 0.02
+		}
+		xp_research_type = army
+		xp_boost_cost = 5
+		xp_research_bonus = 1
+		
+		#army_infantry_attack_factor = 0.05
+		
+		#category_army = {
+		#	max_organisation = -5
+		#}
+		category_light_infantry = {
+			breakthrough = 0.02
+		}
+		
+		#enable_tactic = tactic_infantry_advance
+		
+		path = {
+			leads_to_tech = dispersed_infantry_attacks
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = small_unit_raids
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 0.5
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -1 y = 0 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:infantry_charge }
+			ai_update_ww1_doctrine_list = yes
+		}		
+		categories = {
+			land_doctrine
+			ww1_doctrine
+			
+		}
+
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	small_unit_raids = { 
+		custom_modifier_tooltip = small_unit_raids_tooltip
+	
+		category_all_infantry = {
+			default_morale = 0.02
+		}
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		category_light_infantry = {
+			default_morale = 0.02
+		}
+		
+		path = {
+			leads_to_tech = night_patrols
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:small_unit_raids }
+			ai_update_ww1_doctrine_list = yes
+		}		
+		categories = {
+			land_doctrine
+			ww1_doctrine
+			
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 1 y = 1 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	night_patrols = { 
+		custom_modifier_tooltip = night_patrols_tooltip
+	
+		#land_night_attack = 0.15
+
+		#doctrine = yes	
+		research_cost = 1
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			add_to_variable = { ww1/land_night_attack = 0.15 tooltip = land_night_attack_tt }
+			set_temp_variable = { tech = token:night_patrols }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 3 y = 2 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	dispersed_infantry_attacks = { 
+		custom_modifier_tooltip = dispersed_infantry_attacks_tooltip
+		
+		#army_infantry_attack_factor = 0.05
+		
+		#enable_tactic = tactic_dispersed_infantry
+
+		category_all_infantry = {
+			default_morale = 0.02
+		}
+		category_light_infantry = {
+			default_morale = 0.02
+			breakthrough = 0.02
+		}
+		
+		path = {
+			leads_to_tech = stormtroopers
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = infiltration_attacks
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.5
+		xp_research_type = army
+		xp_boost_cost = 15
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:dispersed_infantry_attacks }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+			
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -1 y = 4 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	infiltration_attacks = { 
+		custom_modifier_tooltip = infiltration_attacks_tooltip
+	
+		category_all_infantry = {
+			breakthrough = 0.05
+		}
+		category_light_infantry = {
+			breakthrough = 0.05
+		}
+		#enable_tactic = tactic_infiltration_infantry
+		
+		#org_loss_when_moving = -0.1
+		
+		#doctrine = yes	
+		research_cost = 1.8
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:infiltration_attacks }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+			
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 1 y = 5 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	stormtroopers = { 
+		custom_modifier_tooltip = stormtroopers_tooltip
+
+		category_light_infantry = {
+			breakthrough = 0.05
+		}
+		#org_loss_when_moving = 0.1
+		
+		#enable_tactic = tactic_stormtroopers
+		#no_supply_grace = 36
+		
+		#doctrine = yes	
+		research_cost = 1.8
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:stormtroopers }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+			
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -1 y = 7 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+############################ Defensive Doctrines ################
+	complex_trench_systems = { 
+		custom_modifier_tooltip = complex_trench_systems_tooltip
+
+		category_army = {
+			max_organisation = 2
+		}
+		#supply_consumption_factor = 0.02
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		path = {
+			leads_to_tech = offensive_trenches
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = defensive_trenches
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = reserve_trenches
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = communication_trenches
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = logistics_trenches
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:complex_trench_systems }
+			ai_update_ww1_doctrine_list = yes
+		}		
+		categories = {
+			land_doctrine
+			ww1_doctrine
+			
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 0 y = 0 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	offensive_trenches = { 
+		custom_modifier_tooltip = offensive_trenches_tooltip
+		#doctrine = yes	
+		
+		#max_dig_in = 1
+		#dig_in_speed_factor = 0.15
+		
+		category_all_infantry = {
+			breakthrough = 0.05
+			entrenchment  = 0.2
+		}
+		category_light_infantry = {
+			breakthrough = 0.05
+			entrenchment  = 0.2
+		}
+
+		path = {
+			leads_to_tech = nomans_land_saps
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 1
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -4 y = 2 }
+		}
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:offensive_trenches }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+			
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	defensive_trenches = { 
+		custom_modifier_tooltip = defensive_trenches_tooltip
+		#doctrine = yes	
+		
+		#max_dig_in = 5
+		#dig_in_speed_factor = #0.25 #25% bonus
+
+		category_all_infantry = {
+			defense = 0.05
+		}
+		engineer = {
+			entrenchment  = 2
+		}
+		
+		path = {
+			leads_to_tech = barbed_wire
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = pillboxes
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = sniper_pits
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 1
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -2 y = 2 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:defensive_trenches }
+			ai_update_ww1_doctrine_list = yes
+		}		
+		categories = {
+			land_doctrine
+			ww1_doctrine
+			
+		}
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	reserve_trenches = { 
+		custom_modifier_tooltip = reserve_trenches_tooltip
+	
+		#land_reinforce_rate = 0.006
+		#attrition = -0.01
+		#doctrine = yes	
+		research_cost = 1
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			add_to_variable = { ww1/land_reinforce_rate = 0.006 tooltip = land_reinforce_rate_tt }
+			add_to_variable = { ww1/attrition = -0.03 tooltip = attrition_tt }
+			set_temp_variable = { tech = token:reserve_trenches }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+			
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 0 y = 2 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_4
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}	
+	communication_trenches = { 
+		custom_modifier_tooltip = communication_trenches_tooltip
+
+		#planning_speed = 0.05
+		#attrition = -0.01
+		#doctrine = yes	
+		research_cost = 1
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			add_to_variable = { ww1/attrition = -0.03 tooltip = attrition_tt }
+			add_to_variable = { ww1/planning_speed = 0.1 tooltip = planning_speed_tt }
+			set_temp_variable = { tech = token:communication_trenches }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+			
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 2 y = 2 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_4
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	logistics_trenches = { 
+		custom_modifier_tooltip = logistics_trenches_tooltip
+
+		category_army = {
+			max_organisation = 3
+		}
+		#supply_consumption_factor = -0.02
+		#attrition = -0.02
+		
+		#doctrine = yes	
+		research_cost = 1
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			add_to_variable = { ww1/supply_consumption_factor = -0.02 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { ww1/attrition = -0.02 tooltip = attrition_tt }
+			set_temp_variable = { tech = token:logistics_trenches }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+			
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 4 y = 2 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	barbed_wire = { 
+		custom_modifier_tooltip = barbed_wire_tooltip
+
+		#enable_tactic = tactic_barbed_wire
+
+		category_all_infantry = {
+			defense = 0.02
+		}
+		
+		#doctrine = yes	
+		research_cost = 0.5
+		xp_research_type = army
+		xp_boost_cost = 5
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:barbed_wire }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 0 y = 4 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_4
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	pillboxes = { 
+		custom_modifier_tooltip = pillboxes_tooltip
+	
+		category_all_infantry = {
+			defense = 0.1
+		}
+		#attrition = -0.015
+		path = {
+			leads_to_tech = fortress_trenches
+			research_cost_coeff = 1
+		}
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		#doctrine = yes	
+		research_cost = 1.8
+		on_research_complete = {
+			set_temp_variable = { tech = token:pillboxes }
+			ai_update_ww1_doctrine_list = yes
+		}		
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		enable_building = {
+			building = pillbox
+			level = 1
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -1 y = 6 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	sniper_pits = { 
+		custom_modifier_tooltip = sniper_pits_tooltip
+	
+		#enable_tactic = tactic_sniper
+		category_all_infantry = {
+			soft_attack = 0.02
+		}
+		#doctrine = yes	
+		research_cost = 1
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:sniper_pits }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -1 y = 8 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_3
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	nomans_land_saps = { 
+		custom_modifier_tooltip = nomans_land_saps_tooltip
+		#doctrine = yes
+		
+		category_all_infantry = {
+			breakthrough = 0.02
+		}
+
+		path = {
+			leads_to_tech = tunnel_mines
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 1
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -3 y = 4 }
+		}
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:nomans_land_saps }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_4
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	tunnel_mines = { 
+		custom_modifier_tooltip = tunnel_mines_tooltip
+		#doctrine = yes
+		
+		category_all_infantry = {
+			breakthrough = 0.05
+		}
+		#enable_tactic = tactic_tunnel_mine
+		
+		research_cost = 1.8
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -3 y = 6 }
+		}
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:tunnel_mines }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_4
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	fortress_trenches = { 
+		custom_modifier_tooltip = fortress_trenches_tooltip
+		#doctrine = yes	
+		
+		#attrition = -0.025 #take 5% less attrition losses
+		infantry = {
+			default_morale = 0.02
+		}
+		ss_infantry = {
+			default_morale = 0.02
+		}
+		guards_infantry = {
+			default_morale = 0.02
+		}
+		category_all_infantry = {
+			defense = 0.1
+		}
+		#max_dig_in = 5
+		
+		research_cost = 1.8
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 1 y = 7 }
+		}
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:fortress_trenches }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	### MG Defences ###
+	basic_MG_defences = { 
+		custom_modifier_tooltip = basic_MG_defences_tooltip
+		#doctrine = yes
+		
+		category_all_infantry = {
+			defense = 0.02
+		}
+		path = {
+			leads_to_tech = multiple_MG_nests
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 0.5
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -2 y = 0 }
+		}
+		
+		xp_research_type = army
+		xp_boost_cost = 5
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:basic_MG_defences }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	multiple_MG_nests = { 
+		custom_modifier_tooltip = multiple_MG_nests_tooltip
+		#doctrine = yes
+		category_all_infantry = {
+			defense = 0.03
+		}
+		path = {
+			leads_to_tech = enfilade_MG_fire_fields
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 1
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -2 y = 2 }
+		}
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:multiple_MG_nests }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}	
+	enfilade_MG_fire_fields = { 
+		custom_modifier_tooltip = enfilade_MG_fire_fields_tooltip
+		#doctrine = yes
+		category_all_infantry = {
+			defense = 0.08
+		}
+		path = {
+			leads_to_tech = infantry_MG_coordination
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 1.5
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -2 y = 4 }
+		}
+		xp_research_type = army
+		xp_boost_cost = 15
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:enfilade_MG_fire_fields }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	infantry_MG_coordination = { 
+		custom_modifier_tooltip = infantry_MG_coordination_tooltip
+		#doctrine = yes
+		infantry = {
+			default_morale = 0.01
+		}
+		ss_infantry = {
+			default_morale = 0.01
+		}
+		guards_infantry = {
+			default_morale = 0.01
+		}
+		path = {
+			leads_to_tech = MG_support_infantry_doctrine
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = Infantry_support_MG_doctrine
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 1.8
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -2 y = 6 }
+		}
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:infantry_MG_coordination }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}	
+	MG_support_infantry_doctrine = { 
+		custom_modifier_tooltip = MG_support_infantry_doctrine_tooltip
+		#doctrine = yes
+		XOR = {
+			Infantry_support_MG_doctrine
+		}
+		
+		category_all_infantry = {
+			defense = 0.1
+		}
+		
+		research_cost = 1.8
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -1 y = 8 }
+		}
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:MG_support_infantry_doctrine }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	
+		allow = { NOT = { has_tech = Infantry_support_MG_doctrine } }
+	}	
+	Infantry_support_MG_doctrine = { 
+		custom_modifier_tooltip = Infantry_support_MG_doctrine_tooltip
+		#doctrine = yes
+		XOR = {
+			MG_support_infantry_doctrine
+		}
+		
+		category_all_infantry = {
+			breakthrough = 0.12
+		}
+		
+		research_cost = 1.8
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 1 y = 8 }
+		}
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:Infantry_support_MG_doctrine }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	
+		allow = { NOT = { has_tech = MG_support_infantry_doctrine } }
+	}
+	#############################################
+	############ END INFANTRY TREE ##############
+	#############################################
+	ww1_artillery = { 
+		custom_modifier_tooltip = ww1_artillery_tooltip
+	
+		path = {
+			leads_to_tech = artillery_concentration
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.5
+		xp_research_type = army
+		xp_boost_cost = 15
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:ww1_artillery }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -2 y = -1 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_3
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	artillery_concentration = { 
+		custom_modifier_tooltip = artillery_concentration_tooltip
+			
+		category_artillery = {
+			#combat_width = -0.1
+			soft_attack = 0.05
+		}
+		
+		path = {
+			leads_to_tech = offensive_prep_fire
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:artillery_concentration }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -2 y = 2 }
+		}
+		
+		
+		ai_will_do = {
+			base = @PRIORITY_3
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	offensive_prep_fire = { 
+		custom_modifier_tooltip = offensive_prep_fire_tooltip
+		
+		#enable_tactic = tactic_offensive_prep
+
+		category_artillery = {
+			breakthrough = 0.05
+		}
+		#max_planning = 0.03
+
+		path = {
+			leads_to_tech = continuous_fire
+			research_cost_coeff = 1
+		}
+
+		#doctrine = yes	
+		research_cost = 1
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:offensive_prep_fire }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -2 y = 4 }
+		}
+		
+		
+		ai_will_do = {
+			base = @PRIORITY_3
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	continuous_fire = { 
+		custom_modifier_tooltip = continuous_fire_tooltip
+	
+		category_artillery = {
+			soft_attack = 0.05
+			breakthrough = 0.05
+			defense = 0.05
+			#max_organisation = -1
+		}
+		#supply_consumption_factor = 0.03
+
+		path = {
+			leads_to_tech = harassment_fire
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = rear_area_bombardment
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = standing_barrage
+			research_cost_coeff = 1
+		}
+
+		#doctrine = yes	
+		research_cost = 1.8
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:continuous_fire }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -2 y = 6 }
+		}
+		
+		
+		ai_will_do = {
+			base = @PRIORITY_3
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	harassment_fire = { 
+		custom_modifier_tooltip = harassment_fire_tooltip
+	
+		#enable_tactic = tactic_harassment_fire
+		
+		path = {
+			leads_to_tech = rear_area_bombardment
+			research_cost_coeff = 1
+		}
+		category_artillery = {
+			breakthrough = 0.02
+			defense = 0.02
+			soft_attack = 0.01
+		}		
+		#doctrine = yes	
+		research_cost = 1.8
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:harassment_fire }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 2 y = 6 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_3
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	rear_area_bombardment = { 
+		custom_modifier_tooltip = rear_area_bombardment_tooltip
+	
+		#enable_tactic = tactic_rear_area_fire
+		
+		path = {
+			leads_to_tech = dummy_barrage
+			research_cost_coeff = 1
+		}
+		category_artillery = {
+			breakthrough = 0.02
+			defense = 0.02
+			soft_attack = 0.01
+		}		
+		#doctrine = yes	
+		research_cost = 1.8
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:rear_area_bombardment }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 0 y = 8 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_3
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	dummy_barrage = { 
+		custom_modifier_tooltip = dummy_barrage_tooltip
+	
+		#enable_tactic = tactic_dummy_barrage
+		category_artillery = {
+			breakthrough = 0.03
+			max_organisation = 1
+		}	
+		
+		#doctrine = yes	
+		research_cost = 1.8
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:dummy_barrage }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 0 y = 10 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_3
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	standing_barrage = { 
+		custom_modifier_tooltip = standing_barrage_tooltip
+	
+		#enable_tactic = tactic_standing_barrage
+
+		category_artillery = {
+			defense = 0.03
+			max_organisation = 1
+		}	
+		
+		#doctrine = yes	
+		research_cost = 1.8
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:standing_barrage }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		path = {
+			leads_to_tech = box_barrage
+			research_cost_coeff = 1
+		}		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -2 y = 10 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_3
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	box_barrage = { 
+		custom_modifier_tooltip = box_barrage_tooltip
+	
+		#enable_tactic = tactic_box_barrage
+		category_artillery = {
+			defense = 0.05
+		}	
+	
+		path = {
+			leads_to_tech = block_barrage
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = creeping_barrage
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = rolling_barrage
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.8
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:box_barrage }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -2 y = 12 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_3
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	block_barrage = { 
+		custom_modifier_tooltip = block_barrage_tooltip
+	
+		#enable_tactic = tactic_block_barrage
+		category_artillery = {
+			soft_attack = 0.03
+			breakthrough = 0.03
+			defense = 0.03
+		}
+		#doctrine = yes	
+		research_cost = 1.8
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:block_barrage }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -1 y = 14 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	creeping_barrage = { 
+		custom_modifier_tooltip = creeping_barrage_tooltip
+	
+		#enable_tactic = tactic_creeping_barrage
+		category_artillery = {
+			soft_attack = 0.03
+			breakthrough = 0.03
+			defense = 0.03
+		}	
+		#doctrine = yes	
+		research_cost = 1.8
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:creeping_barrage }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 1 y = 14 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	rolling_barrage = { 
+		custom_modifier_tooltip = rolling_barrage_tooltip
+	
+		#enable_tactic = tactic_rolling_barrage
+		category_artillery = {
+			soft_attack = 0.03
+			breakthrough = 0.03
+			defense = 0.03
+		}
+
+		#doctrine = yes	
+		research_cost = 1.8
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:rolling_barrage }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 3 y = 14 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_3
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	artillery_observers = { 
+		custom_modifier_tooltip = artillery_observers_tooltip
+	
+		category_artillery = {
+			soft_attack = 0.02
+			defense = 0.02
+			breakthrough = 0.02
+		}
+		
+		path = {
+			leads_to_tech = balloon_observers
+			research_cost_coeff = 1
+		}
+		#doctrine = yes	
+		research_cost = 1
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:artillery_observers }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -2 y = 0 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	balloon_observers = { 
+		custom_modifier_tooltip = balloon_observers_tooltip
+	
+		category_artillery = {
+			soft_attack = 0.03
+			defense = 0.03
+			breakthrough = 0.03
+		}
+		
+		path = {
+			leads_to_tech = aircraft_observers
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:balloon_observers }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -2 y = 2 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	aircraft_observers = { 
+		custom_modifier_tooltip = aircraft_observers_tooltip
+		
+		category_artillery = {
+			soft_attack = 0.04
+			defense = 0.04
+			breakthrough = 0.04
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.8
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:aircraft_observers }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -2 y = 4 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	foot_runners = { 
+		custom_modifier_tooltip = foot_runners_tooltip
+
+		#land_reinforce_rate = 0.004
+		category_all_DIV_HQ = {
+			max_organisation = 1
+		}
+
+		path = {
+			leads_to_tech = carrier_pidgeons
+			research_cost_coeff = 1
+		}		
+		#doctrine = yes	
+		research_cost = 0.5
+		xp_research_type = army
+		xp_boost_cost = 5
+		xp_research_bonus = 1
+		on_research_complete = {
+			add_to_variable = { ww1/land_reinforce_rate = 0.004 tooltip = land_reinforce_rate_tt }
+			set_temp_variable = { tech = token:foot_runners }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 2 y = 0 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	carrier_pidgeons = { 
+		custom_modifier_tooltip = carrier_pidgeons_tooltip
+
+		#land_reinforce_rate = 0.004
+		category_all_DIV_HQ = {
+			max_organisation = 1
+		}
+
+		path = {
+			leads_to_tech = telephone_communications
+			research_cost_coeff = 1
+		}		
+		#doctrine = yes	
+		research_cost = 1
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			add_to_variable = { ww1/land_reinforce_rate = 0.004 tooltip = land_reinforce_rate_tt }
+			set_temp_variable = { tech = token:carrier_pidgeons }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 2 y = 2 }
+		}
+		
+		
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	telephone_communications = { 
+		custom_modifier_tooltip = telephone_communications_tooltip
+	
+		#land_reinforce_rate = 0.005
+		#planning_speed = 0.02
+		#coordination_bonus = 0.02
+		category_all_DIV_HQ = {
+			max_organisation = 2
+		}
+
+		#doctrine = yes	
+		research_cost = 1.5
+		xp_research_type = army
+		xp_boost_cost = 15
+		xp_research_bonus = 1
+		on_research_complete = {
+			add_to_variable = { ww1/land_reinforce_rate = 0.005 tooltip = land_reinforce_rate_tt }
+			add_to_variable = { ww1/planning_speed = 0.1 tooltip = planning_speed_tt }
+			set_temp_variable = { tech = token:telephone_communications }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 2 y = 4 }
+		}
+		
+		
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	##############################################
+	############ END ARTILLERY TREE ##############
+	##############################################
+	mobile_doctrines = { 
+		custom_modifier_tooltip = mobile_doctrines_tooltip
+	
+		#doctrine = yes	
+		
+		category_all_armor = {
+			max_organisation = 1
+			breakthrough = 0.02
+		}
+		cavalry = {
+			max_organisation = 2
+		}
+		ss_cavalry = {
+			max_organisation = 2
+		}
+		guards_cavalry = {
+			max_organisation = 2
+		}
+		camelry = {
+			max_organisation = 2
+		}
+		
+		path = {
+			leads_to_tech = cavalry_charges
+			research_cost_coeff = 1
+		}	
+		path = {
+			leads_to_tech = armor_support
+			research_cost_coeff = 1
+		}	
+		path = {
+			leads_to_tech = armored_car_recon
+			research_cost_coeff = 1
+		}	
+		path = {
+			leads_to_tech = motorcycle_liaison
+			research_cost_coeff = 1
+		}	
+		path = {
+			leads_to_tech = staff_officer_vehicles
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 1.8
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -1 y = -1 }
+		}
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:mobile_doctrines }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_4
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	cavalry_charges = { 
+		custom_modifier_tooltip = cavalry_charges_tooltip
+		#doctrine = yes	
+		##enable_tactic = tactic_
+		
+		cavalry = {
+			soft_attack = 0.05
+			breakthrough = 0.05
+		}
+		ss_cavalry = {
+			soft_attack = 0.05
+			breakthrough = 0.05
+		}
+		guards_cavalry = {
+			soft_attack = 0.05
+			breakthrough = 0.05
+		}
+		camelry = {
+			soft_attack = 0.05
+			breakthrough = 0.05
+		}
+		path = {
+			leads_to_tech = cavalry_dismounting
+			research_cost_coeff = 1
+		}	
+		
+		research_cost = 0.5
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 1 y = 1 }
+		}
+		xp_research_type = army
+		xp_boost_cost = 5
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:cavalry_charges }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_5 }
+				ai_ww1_cavalry_tech = yes 
+			}
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	cavalry_dismounting = { 
+		custom_modifier_tooltip = cavalry_dismounting_tooltip
+		#doctrine = yes
+		
+		##enable_tactic = tactic_
+		
+		cavalry = {
+			defense = 0.05
+		}
+		ss_cavalry = {
+			defense = 0.05
+		}	
+		guards_cavalry = {
+			defense = 0.05
+		}
+		camelry = {
+			defense = 0.05
+		}
+		path = {
+			leads_to_tech = cavalry_exploitation
+			research_cost_coeff = 1
+		}	
+		
+		
+		research_cost = 0.5
+		xp_research_type = army
+		xp_boost_cost = 5
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:cavalry_dismounting }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 2 y = 3 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_5 }
+				ai_ww1_cavalry_tech = yes 
+			}
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	cavalry_exploitation = { 
+		custom_modifier_tooltip = cavalry_exploitation_tooltip
+		#doctrine = yes
+		
+		##enable_tactic = tactic
+		
+		cavalry = {
+			soft_attack = 0.05
+			max_organisation = 8
+		}	
+		ss_cavalry = {
+			soft_attack = 0.05
+			max_organisation = 8
+		}	
+		guards_cavalry = {
+			soft_attack = 0.05
+			max_organisation = 8
+		}
+		camelry = {
+			soft_attack = 0.05
+			max_organisation = 8
+		}
+		
+		research_cost = 1
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:cavalry_exploitation }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 3 y = 5 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_5 }
+				ai_ww1_cavalry_tech = yes 
+			}
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	armor_support = { 
+		custom_modifier_tooltip = armor_support_tooltip
+	
+		##enable_tactic = tactic_
+		category_all_armor = {
+			max_organisation = 2
+			soft_attack = 0.1
+			hard_attack = 0.1
+			breakthrough = 0.12
+			defense = 0.1
+		}
+		category_all_support_armor = {
+			max_organisation = 2
+			soft_attack = 0.1
+			hard_attack = 0.1
+			breakthrough = 0.1
+			defense = 0.1
+		}
+		category_tanks = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+			breakthrough = 0.05
+			defense = 0.05
+		}
+		path = {
+			leads_to_tech = infantry_tank_coordination
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.8
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:armor_support }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 0 y = 7 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_3
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	infantry_tank_coordination = { 
+		custom_modifier_tooltip = infantry_tank_coordination_tooltip
+	
+		#enable_tactic = tactic_infantry_armor
+		#coordination_bonus = 0.01
+		category_all_armor = {
+			max_organisation = 2
+			soft_attack = 0.1
+			hard_attack = 0.1
+			breakthrough = 0.12
+			defense = 0.1
+		}
+		category_all_support_armor = {
+			max_organisation = 2
+			soft_attack = 0.1
+			hard_attack = 0.1
+			breakthrough = 0.1
+			defense = 0.1
+		}
+		category_tanks = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+			breakthrough = 0.05
+			defense = 0.05
+		}
+		category_all_infantry = {
+			default_morale = 0.01
+		}
+		path = {
+			leads_to_tech = infantry_tank_artillery_coordination
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.8
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:infantry_tank_coordination }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 1 y = 9 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_3
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	infantry_tank_artillery_coordination = { 
+		custom_modifier_tooltip = infantry_tank_artillery_coordination_tooltip
+		#doctrine = yes
+		
+		#enable_tactic = tactic_infantry_artillery_armor
+		#coordination_bonus = 0.02
+		
+		category_all_armor = {
+			max_organisation = 1
+			soft_attack = 0.1
+			hard_attack = 0.1
+			breakthrough = 0.12
+			defense = 0.1
+		}
+		category_all_support_armor = {
+			max_organisation = 1
+			soft_attack = 0.1
+			hard_attack = 0.1
+			breakthrough = 0.1
+			defense = 0.1
+		}
+		category_tanks = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+			breakthrough = 0.05
+			defense = 0.05
+		}
+		category_all_infantry = {
+			default_morale = 0.01
+		}
+		category_artillery = {
+			default_morale = 0.02
+		}
+		armored_car = {
+			max_organisation = 1
+		}
+		
+		research_cost = 1.8
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 2 y = 11 }
+		}
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:infantry_tank_artillery_coordination }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_3
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	anti_tank_traps = { 
+		custom_modifier_tooltip = anti_tank_traps_tooltip
+		#doctrine = yes	
+		
+		category_all_infantry = {
+			hard_attack = 0.05
+		}
+		xp_research_type = army
+		xp_boost_cost = 5
+		xp_research_bonus = 1	
+		research_cost = 0.5
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -2 y = 0 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:anti_tank_traps }
+			ai_update_ww1_doctrine_list = yes
+		}	
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_2
+			modifier = {
+				factor = ai_mult
+				
+				ai_anti_tank_tech_need = yes 
+			}
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	infantry_AT_defences = { 
+		custom_modifier_tooltip = infantry_AT_defences_tooltip
+		#doctrine = yes
+		
+		category_all_infantry = {
+			hard_attack = 0.05
+		}
+		
+		research_cost = 1
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 2 y = 0 }
+		}
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:infantry_AT_defences }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_2
+			modifier = {
+				factor = ai_mult
+				
+				ai_anti_tank_tech_need = yes 
+			}
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	##############################################
+	armored_car_recon = { 
+		custom_modifier_tooltip = armored_car_recon_tooltip
+		
+		recon_ac = {
+			recon = 0.5
+			max_organisation = 1
+		}
+		category_tank_recon = {
+			recon = 0.5
+			max_organisation = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:armored_car_recon }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -3 y = 1 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_2
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	motorcycle_liaison = { 
+		custom_modifier_tooltip = motorcycle_liaison_tooltip
+	
+		#planning_speed = 0.02
+		#org_loss_when_moving = -0.05
+		
+		category_all_DIV_HQ = {
+			max_organisation = 2
+		}
+		
+		#doctrine = yes	
+		research_cost = 1
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			add_to_variable = { ww1/org_loss_when_moving = -0.05 tooltip = org_loss_when_moving_tt }
+			set_temp_variable = { tech = token:motorcycle_liaison }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -2 y = 3 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_4
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	staff_officer_vehicles = { 
+		custom_modifier_tooltip = staff_officer_vehicles_tooltip
+	
+		#planning_speed = 0.05
+		#org_loss_when_moving = -0.1
+		
+		category_all_DIV_HQ = {
+			max_organisation = 2
+		}
+		
+		#doctrine = yes	
+		research_cost = 1
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			add_to_variable = { ww1/org_loss_when_moving = -0.1 tooltip = org_loss_when_moving_tt }
+			set_temp_variable = { tech = token:staff_officer_vehicles }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -1 y = 5 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_4
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	##############################################
+	############  END MOBILE TREE  ###############
+	##############################################
+	############ Battlefield_support_doctrines
+	ww1_battlefield_support = { 
+		custom_modifier_tooltip = ww1_battlefield_support_tooltip
+		
+		category_army = {
+			default_morale = 0.1
+		}
+		category_all_DIV_HQ = {
+			max_organisation = 1
+			default_morale = 0.1
+		}
+		
+		#org_loss_when_moving = -0.1
+		
+		path = {
+			leads_to_tech = battlefield_commissions
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = weather_reporting
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_mapping
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = camouflage_positions
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = AA_positions
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = first_aid_stations
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1.8
+		xp_research_type = army
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:ww1_battlefield_support }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 0 y = -1 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	battlefield_commissions = { 
+		custom_modifier_tooltip = battlefield_commissions_tooltip
+	
+		category_all_DIV_HQ = {
+			initiative = 0.03
+			max_organisation = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 1
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:battlefield_commissions }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -1 y = 2 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_4
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	weather_reporting = { 
+		custom_modifier_tooltip = weather_reporting_tooltip
+	
+		#org_loss_when_moving = -0.1
+		
+		#doctrine = yes	
+		research_cost = 1.5
+		xp_research_type = army
+		xp_boost_cost = 15
+		xp_research_bonus = 1
+		on_research_complete = {
+			add_to_variable = { ww1/org_loss_when_moving = -0.1 tooltip = org_loss_when_moving_tt }
+			set_temp_variable = { tech = token:weather_reporting }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -3 y = 4 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_4
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	terrain_mapping = { 
+		custom_modifier_tooltip = terrain_mapping_tooltip
+		
+		#planning_speed = 0.1
+
+		#doctrine = yes	
+		research_cost = 1.5
+		xp_research_type = army
+		xp_boost_cost = 15
+		xp_research_bonus = 1
+		on_research_complete = {
+			add_to_variable = { ww1/recon_factor = 0.1 tooltip = recon_factor_tt }
+			set_temp_variable = { tech = token:terrain_mapping }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 1 y = 4 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_4
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	camouflage_positions = { 
+		custom_modifier_tooltip = camouflage_positions_tooltip
+
+		#experience_loss_factor = -0.05
+		#cas_damage_reduction = 0.02
+
+		#doctrine = yes	
+		research_cost = 0.5
+		xp_research_type = army
+		xp_boost_cost = 5
+		xp_research_bonus = 1
+		on_research_complete = {
+			add_to_variable = { ww1/experience_loss_factor = -0.1 tooltip = experience_loss_factor_tt }
+			set_temp_variable = { tech = token:camouflage_positions }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -2 y = 6 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_3
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	AA_positions = { 
+		custom_modifier_tooltip = AA_positions_tooltip
+	
+		category_army = {
+			air_attack = 0.1
+		}
+		#doctrine = yes	
+		
+		research_cost = 1
+		xp_research_type = army
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		on_research_complete = {
+			set_temp_variable = { tech = token:AA_positions }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 2 y = 6 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_4
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	first_aid_stations = { 
+		custom_modifier_tooltip = first_aid_stations_tooltip
+	
+		casualty_trickleback = 0.02
+		
+		xp_research_type = army
+		xp_boost_cost = 15
+		xp_research_bonus = 1
+		#doctrine = yes	
+		research_cost = 1.5
+		on_research_complete = {
+			set_temp_variable = { tech = token:first_aid_stations }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			land_doctrine
+			ww1_doctrine
+			medical_tech
+		}
+		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 0 y = 8 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY_4
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	###########################################################
+	############  END BATTLEFIELD SUPPORT TREE  ###############
+	###########################################################
+	############ Early Air Power doctrines
+	WW1_air_power = { 
+		custom_modifier_tooltip = WW1_air_power_tooltip
+		#air_ace_generation_chance_factor = 0.25
+		#air_mission_efficiency = 0.25
+		#air_home_defence_factor = 0.05
+		xp_research_type = air
+		xp_boost_cost = 5
+		xp_research_bonus = 1
+		#doctrine = yes	
+		research_cost = 1.5
+		on_research_complete = {
+			add_to_variable = { ww1/air_ace_generation_chance_factor = 0.15 tooltip = air_ace_generation_chance_factor_tt }
+			add_to_variable = { ww1/air_mission_efficiency = 0.15 tooltip = air_mission_efficiency_tt }
+			set_temp_variable = { tech = token:WW1_air_power }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			air_doctrine
+			ww1_doctrine
+			ww1_air_doctrine
+		}
+		path = {
+			leads_to_tech = WW1_air_survey
+			research_cost_coeff = 1
+		}		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 0 y = -1 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_ww1_air_tech = yes 
+			}
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	WW1_air_survey = { 
+		custom_modifier_tooltip = WW1_air_survey_tooltip
+		#recon_factor_while_entrenched = 0.2
+		#recon_factor = 0.10
+		xp_research_type = air
+		xp_boost_cost = 10
+		xp_research_bonus = 1
+		#doctrine = yes	
+		research_cost = 1.5
+		on_research_complete = {
+			add_to_variable = { ww1/recon_factor = 0.1 tooltip = recon_factor_tt }
+			set_temp_variable = { tech = token:WW1_air_survey }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			air_doctrine
+			ww1_doctrine
+			ww1_air_doctrine
+		}
+		path = {
+			leads_to_tech = WW1_air_control
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = WW1_air_bomb
+			research_cost_coeff = 1
+		}		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 0 y = 2 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_ww1_air_tech = yes 
+			}
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}	
+	WW1_air_control = { 
+		custom_modifier_tooltip = WW1_air_control_tooltip
+		#air_superiority_detect_factor = 0.10
+		#air_home_defence_factor = 0.05
+		#air_detection = 0.15
+		xp_research_type = air
+		xp_boost_cost = 15
+		xp_research_bonus = 1
+		#doctrine = yes	
+		research_cost = 1.5
+		on_research_complete = {
+			add_to_variable = { ww1/air_superiority_detect_factor = 0.1 tooltip = air_superiority_detect_factor_tt }
+			add_to_variable = { ww1/air_detection = 0.15 tooltip = air_detection_tt }
+			set_temp_variable = { tech = token:WW1_air_control }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			air_doctrine
+			ww1_doctrine
+			ww1_air_doctrine
+		}
+		path = {
+			leads_to_tech = WW1_air_ground
+			research_cost_coeff = 1
+		}		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -1 y = 5 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_ww1_air_tech = yes 
+			}
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	WW1_air_bomb = { 
+		custom_modifier_tooltip = WW1_air_bomb_tooltip
+		#air_strategic_bomber_bombing_factor = 0.15
+		xp_research_type = air
+		xp_boost_cost = 15
+		xp_research_bonus = 1
+		#doctrine = yes	
+		research_cost = 1.5
+		on_research_complete = {
+			add_to_variable = { ww1/air_strategic_bomber_bombing_factor = 0.15 tooltip = air_strategic_bomber_bombing_factor_tt }
+			set_temp_variable = { tech = token:WW1_air_bomb }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			air_doctrine
+			ww1_doctrine
+			ww1_air_doctrine
+		}		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 1 y = 5 }
+		}
+		path = {
+			leads_to_tech = WW1_air_naval
+			research_cost_coeff = 1
+		}	
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_ww1_air_tech = yes 
+			}
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+	WW1_air_naval = { 
+		custom_modifier_tooltip = WW1_air_naval_tooltip
+		#naval_strike_attack_factor = 0.1
+		xp_research_type = air
+		xp_boost_cost = 15
+		xp_research_bonus = 1
+		#doctrine = yes	
+		research_cost = 1.5
+		on_research_complete = {
+			add_to_variable = { ww1/naval_strike_attack_factor = 0.1 tooltip = naval_strike_attack_factor_tt }
+			set_temp_variable = { tech = token:WW1_air_naval }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			air_doctrine
+			ww1_doctrine
+			ww1_air_doctrine
+		}		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = 1 y = 8 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_ww1_air_tech = yes 
+			}
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}	
+	WW1_air_ground = { 
+		custom_modifier_tooltip = WW1_air_ground_tooltip
+		#air_cas_efficiency = 0.20
+		#air_cas_present_factor = 0.10
+		xp_research_type = air
+		xp_boost_cost = 20
+		xp_research_bonus = 1
+		#doctrine = yes	
+		research_cost = 1.5
+		on_research_complete = {
+			add_to_variable = { ww1/air_cas_efficiency = 0.2 tooltip = air_cas_efficiency_tt }
+			set_temp_variable = { tech = token:WW1_air_naval }
+			ai_update_ww1_doctrine_list = yes
+		}
+		categories = {
+			air_doctrine
+			ww1_doctrine
+			ww1_air_doctrine
+		}		
+		folder = {
+			name = ww1_land_doctrine_folder
+			position = { x = -1 y = 8 }
+		}
+		
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_ww1_air_tech = yes 
+			}
+			modifier = {
+				factor = ai_ww1_doctrine_tech_need
+			}
+		}
+
+		
+
+		hidden_modifier = { ww1_doctrine_level = 1 }
+	}
+}
+### EOF ###

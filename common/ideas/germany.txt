@@ -1,0 +1,3411 @@
+ideas = {
+	hidden_ideas = {
+		GER_winter_factories = {
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = -0.2
+			}
+		}
+		GER_reichskommissariat = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				compliance_growth = 0.2
+
+				custom_modifier_tooltip = PUPPET_ANNEX_ON_SURRENDER_TT
+				hidden_modifier = {
+					forced_surrender_limit = 1
+				}
+			}
+		}
+		GER_mg_42 = {
+			allowed = {
+				always = no
+			}
+			equipment_bonus = {
+				HMG_equipment = {
+					soft_attack = 0.1
+					defense  = 0.1
+					reliability = 0.02
+
+					instant = yes
+				}
+			}
+		}
+		GER_civ_air = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.02
+			}
+		}
+		GER_soviet_payments = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.04
+			}
+		}
+	}
+	country = {
+		
+		GER_sitzkrieg = {
+			picture = ETH_peacekeeping_forces
+			
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			cancel = {
+				OR = {
+					has_war_with = NOR
+					has_war_with = BEL
+					has_war_with = HOL
+					has_war_with = DEN
+					has_country_flag = cancel_sitzkrieg
+				}
+			}	
+			modifier = {
+				production_factory_max_efficiency_factor = 0.07
+				offensive_war_stability_factor = 0.10
+				max_training = 0.25
+				training_time_army_factor = -0.15
+				air_home_defence_factor = 0.1
+			}
+			research_bonus = {
+				cat_command = 0.05
+				cat_operational_support = 0.05
+				cat_brigade_doctrine = 0.05
+				cat_attack_docs = 0.05
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_GER_sitzkrieg } }
+					set_country_flag = has_research_idea_GER_sitzkrieg
+					add_to_variable = { research_modifier@cat_command = 0.05 }
+					add_to_variable = { research_modifier@cat_operational_support = 0.05 }
+					add_to_variable = { research_modifier@cat_brigade_doctrine = 0.05 }
+					add_to_variable = { research_modifier@cat_attack_docs = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_GER_sitzkrieg }
+					clr_country_flag = has_research_idea_GER_sitzkrieg
+					subtract_from_variable = { research_modifier@cat_command = 0.05 }
+					subtract_from_variable = { research_modifier@cat_operational_support = 0.05 }
+					subtract_from_variable = { research_modifier@cat_brigade_doctrine = 0.05 }
+					subtract_from_variable = { research_modifier@cat_attack_docs = 0.05 }
+				}
+			}
+		}
+		GER_eben_emael_partial_success_ns = {
+
+			picture = SWE_land_air_warfare
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = BEL
+
+				river_crossing_factor_against = -0.1
+			}
+		}
+
+		GER_eben_emael_success_ns = {
+
+			picture = SWE_land_air_warfare
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = BEL
+				
+				river_crossing_factor_against = -0.25
+			}
+		}
+
+		GER_enabling_act = {
+
+			allowed = { always = no	}
+			picture = generic_constitutional_guarantees
+
+			modifier = {
+				political_power_factor = 0.05
+				cic_construction_boost = 0.05
+			}
+		}
+		GER_soviet_fuel = {
+			allowed = { always = no	}
+
+			cancel = {
+				has_war_with = SOV
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = USA_fuel_the_engines
+
+			modifier = {
+				base_fuel_gain = 17
+				civilian_factory_use = 2
+			}
+		}
+		GER_soviet_materials = {
+			allowed = { always = no	}
+
+			cancel = {
+				has_war_with = SOV
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = VIC_rule_economy
+
+			modifier = {
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				country_resource_chromium = 50
+				country_resource_steel = 100
+				country_resource_tungsten = 50
+			}
+		}
+		GER_got_FRA = {
+			picture = French_Malaise
+
+			allowed = {
+				always = no
+			}
+
+			modifier = {
+				stability_weekly = 0.003
+				war_support_weekly = 0.001
+				ruling_party_drift = 0.05
+			}
+
+		}
+		GER_CHI_friend = {
+			picture = chi_chinese_unity
+
+			allowed = {
+				always = no
+			}
+
+			cancel = {
+				OR = {
+					CHI = { has_capitulated = yes }
+					CHI = { is_subject = yes }
+					NOT = { country_exists = CHI }
+					GER = { always = no }
+					has_global_flag = falkenhausen_recalled
+				}
+			}
+
+			modifier = {
+	  			consumer_goods_expected_value = -0.01
+			}
+
+		}
+
+		GER_encirclement_doctrine = {
+			allowed = {
+				always = no
+			}
+
+			picture = idea_partisans
+
+			modifier = {
+				pocket_penalty = -0.2
+			}
+		}
+		GER_the_war_behind_the_front = {
+			allowed = {
+				always = no
+			}
+
+			picture = idea_partisans
+
+			modifier = {
+				resistance_target = -0.1
+				conscription = -0.01
+			}
+		}
+		GER_reorganized_industry = {
+			name = GER_reorganise_the_industry
+			allowed = {
+				always = no
+			}
+
+			picture = generic_constitutional_guarantees
+
+			modifier = {
+				production_factory_max_efficiency_factor = 0.03
+				production_factory_start_efficiency_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+				tank_production_capacity = 1
+				air_production_capacity = 1
+			}
+		}
+		GER_swiss_banks = {
+
+			allowed = {
+				always = no
+			}
+			cancel = {
+				has_war_with = SWI
+			}
+
+			picture = generic_foreign_capital
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.05
+				consumer_goods_expected_value = -0.01
+			}
+		}
+		volksdeutsche = {
+			name = GER_Volksdeutsche
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				MONTHLY_POPULATION = 0.4
+				stability_factor = 0.1
+			}
+		}
+		GER_reichswerke_steel = {
+
+			allowed = {
+				always = no
+			}
+
+			picture = USA_steel_mills
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				iron_resource_factor = 0.05
+				coal_resource_factor = 0.02
+				bauxite_resource_factor = 0.02
+				production_speed_steel_refinery_factor = 0.05
+				consumer_goods_expected_value = 0.01
+			}
+		}
+		nationalsozialistische_volkswohlfahrt = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.025
+				MONTHLY_POPULATION = 0.025
+				stability_factor = 0.05
+				industrial_capacity_factory = 0.05
+			}
+		}
+		GE_Gestapo_I1 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_secret_police
+
+			removal_cost = -1
+
+			modifier = {
+				#enemy_##partisan_effect = -0.1
+				foreign_subversive_activites = -0.25
+			}
+		}
+
+
+		GE_Gestapo_I2 = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_secret_police
+
+			removal_cost = -1
+
+			modifier = {
+				land_reinforce_rate = 0.01
+				army_morale_factor = 0.03
+				experience_gain_army = 0.01
+				#enemy_##partisan_effect = -0.1
+				foreign_subversive_activites = -0.25
+			}
+		}
+		GER_soviet_credit_agreement = {
+			#picture =
+			allowed = {
+				always = no
+			}
+			targeted_modifier = {
+				tag = SOV
+				trade_cost_for_target_factor = -0.1
+			}
+
+			cancel = {
+				OR = {
+					NOT = {
+						has_global_flag = sov_yes_pact
+					}
+					has_war_with = SOV
+				}
+			}
+		}
+		SOV_soviet_credit_agreement = {
+			#picture =
+			allowed = {
+				always = no
+			}
+			targeted_modifier = {
+				tag = GER
+				trade_cost_for_target_factor = -0.1
+			}
+
+			cancel = {
+				OR = {
+					NOT = {
+						has_global_flag = sov_yes_pact
+					}
+					has_war_with = GER
+				}
+			}
+		}
+		GER_soviet_border_commercial_agreement = {
+			#picture =
+			allowed = {
+				always = no
+			}
+			targeted_modifier = {
+				tag = SOV
+				trade_cost_for_target_factor = -0.1
+			}
+
+			cancel = {
+				OR = {
+					NOT = {
+						has_global_flag = sov_yes_pact
+					}
+					has_war_with = SOV
+				}
+			}
+		}
+		SOV_soviet_border_commercial_agreement = {
+			#picture =
+			allowed = {
+				always = no
+			}
+			targeted_modifier = {
+				tag = GER
+				trade_cost_for_target_factor = -0.1
+			}
+
+			cancel = {
+				OR = {
+					NOT = {
+						has_global_flag = sov_yes_pact
+					}
+					has_war_with = GER
+				}
+			}
+		}
+		GER_loot_force_one = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_artillery_manufacturer_2
+
+			modifier = {
+				equipment_capture = 0.015
+			}
+		}
+		GER_Suply_I = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_expected_value = 0.02
+				planning_speed = -0.10
+				production_speed_rail_way_factor = 0.15
+			}
+		}
+		GER_Empower_Nat_I = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = ast_volunteer_defence_corps
+
+			modifier = {
+				send_volunteer_size = 1
+				non_core_manpower = 0.05
+			}
+		}
+		GER_Germania_I1 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_pp_unity_bonus
+
+			modifier = {
+				monthly_population = 0.1
+				consumer_goods_factor = 0.05
+			}
+		}
+		GER_Germania_I2 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_pp_unity_bonus
+
+			modifier = {
+				political_power_gain = 0.25
+				monthly_population = 0.15
+				consumer_goods_factor = 0.1
+				send_volunteer_size = 2
+				non_core_manpower = 0.05
+				subjects_autonomy_gain = -0.05
+			}
+		}
+		GER_Last_Defence_I = {
+
+			picture = YUG_federal_defense_council
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_defence_factor = 0.15
+			}
+		}
+		GER_economic_assistance = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = generic_fascism_drift_2
+
+			modifier = {
+				production_speed_buildings_factor = 0.05
+				industrial_capacity_factory = 0.05
+				production_factory_max_efficiency_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+				consumer_goods_expected_value = -0.02
+				air_production_capacity = 1
+				engine_production_capacity = 1
+			}
+		}
+		GER_Lebensborn_I = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_army_war_college
+
+			modifier = {
+				political_power_gain = 0.10
+				monthly_population = 0.30
+				food_need_civilian = 0.05
+			}
+		}
+		GER_idea_plan_z = {
+			allowed = {
+				always = no
+			}
+		   picture = generic_coastal_defense_ships2
+
+			modifier = {
+				industrial_capacity_dockyard = 0.10
+				industrial_capacity_factory = -0.025
+				production_speed_dockyard_factor = 0.05
+				political_power_cost = 0.05
+		    }
+	    }
+		GER_idea_ship_penalty = {
+			allowed = {
+				always = no
+			}
+		   picture = generic_navy_bonus
+
+			equipment_bonus = {
+				nrm_ship_hull_capital = {
+					build_cost_ic = 0.08 instant = yes
+				}
+				nrm_ship_hull_large_cruiser = {
+					build_cost_ic = 0.06 instant = yes
+				}
+				nrm_ship_hull_carrier = {
+					build_cost_ic = 0.08 instant = yes
+				}
+				nrm_ship_hull_carrier_light = {
+					build_cost_ic = 0.04 instant = yes
+				}
+				nrm_ship_hull_carrier_escort = {
+					build_cost_ic = 0.04 instant = yes
+				}
+				nrm_ship_hull_cruiser = {
+					build_cost_ic = 0.04 instant = yes
+				}
+			}
+	    }
+		GER_idea_ship_penalty_reduced = {
+			allowed = {
+				always = no
+			}
+		   picture = generic_navy_bonus
+
+			equipment_bonus = {
+				nrm_ship_hull_capital = {
+					build_cost_ic = 0.04 instant = yes
+				}
+				nrm_ship_hull_large_cruiser = {
+					build_cost_ic = 0.02 instant = yes
+				}
+				nrm_ship_hull_carrier = {
+					build_cost_ic = 0.04 instant = yes
+				}
+			}
+	    }
+		german_milchkuh = {
+			name = GER_Milchkuh
+			picture = USA_naval_shells
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				submarine = {
+					naval_range = 0.25 instant = yes
+				}
+			}
+		}
+
+		german_u_boat_bases = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_fascism_drift_2
+
+			removal_cost = -1
+
+			modifier = {
+				fascism_acceptance = 25
+			}
+		}
+		GER_westwall = {
+			name = GER_westwall
+			picture = generic_wall_line
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				civilian_factory_use = 20
+			}
+		}
+
+		GER_west_wall_med = {
+			name = GER_westwall
+			picture = generic_wall_line
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				civilian_factory_use = 40
+			}
+		}
+
+		GER_west_wall_Hv = {
+			name = GER_westwall
+			picture = generic_wall_line
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				civilian_factory_use = 60
+			}
+		}
+
+		GER_ostwall = {
+			picture = generic_wall_line
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				civilian_factory_use = 15
+			}
+		}
+
+		GER_ost_wall_medium_focus = {
+			picture = generic_wall_line
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				civilian_factory_use = 30
+			}
+		}
+
+		GER_ost_wall_heavy_focus = {
+			picture = generic_wall_line
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				civilian_factory_use = 45
+			}
+		}
+
+		GER_atlantikwall = {
+			picture = generic_wall_line
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				civilian_factory_use = 30
+			}
+
+		}
+
+		GER_atlantic_wall_med_focus = {
+			name = GER_atlantikwall
+			picture = generic_wall_line
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				civilian_factory_use = 60
+			}
+
+		}
+
+		GER_atlantic_wall_heavy_focus = {
+			name = GER_atlantikwall
+			picture = generic_wall_line
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				civilian_factory_use = 90
+			}
+
+		}
+
+		GER_italian_workers = {
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_factory_efficiency_gain_factor = -0.1
+			}
+
+		}
+		sour_loser = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				drift_defence_factor = 0.5
+				opposition_party_drift = 0.01
+				stability_weekly = -0.001
+			}
+			rule = {
+				can_create_factions = yes
+			}
+		}
+		GER_RAD_factory = {
+			name = GER_reichsarbeitsdienst_I
+			allowed = {
+				always = no
+			}
+			picture = generic_local_self_management
+
+			modifier = {
+				training_time_army_factor = -0.05
+				production_factory_efficiency_gain_factor = 0.05
+				industrial_capacity_factory = 0.015
+			}
+		}
+		GER_RAD_building = {
+			name = GER_reichsarbeitsdienst_I
+			allowed = {
+				always = no
+			}
+			picture = generic_local_self_management
+
+			modifier = {
+				training_time_army_factor = -0.05
+				production_speed_arms_factory_factor = 0.03
+			}
+		}
+		GER_expanded_RAD_factory = {
+			name = GER_reichsarbeitsdienst_I
+			allowed = {
+				always = no
+			}
+			picture = generic_central_management
+
+			modifier = {
+				#training_time_army_factor = -0.05
+				production_factory_efficiency_gain_factor = 0.06
+				industrial_capacity_factory = 0.025
+				industry_repair_factor = 0.05
+			}
+		}
+		GER_expanded_RAD_building = {
+			name = GER_reichsarbeitsdienst_I
+			allowed = {
+				always = no
+			}
+			picture = generic_central_management
+
+			modifier = {
+				#training_time_army_factor = -0.05
+				production_speed_arms_factory_factor = 0.05
+				industry_repair_factor = 0.05
+			}
+		}
+		GER_underground_factory = {
+			name = GER_underground_factories
+			allowed = {
+				always = no
+			}
+			picture = generic_central_management
+
+			modifier = {
+				industry_air_damage_factor = -0.05
+				industry_repair_factor = 0.05
+				assembly_resilience = 0.15
+			}
+		}
+		GER_DAF = {
+			name = GER_deutsche_arbeitsfront
+			picture = generic_agrarian_society
+			allowed = {
+				always = no
+			}
+			modifier = {
+				industrial_capacity_factory = 0.025
+			}
+		}
+		general_staff = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_org_Factor = 0.03
+				planning_speed = 0.25
+				army_attack_factor = 0.01
+			}
+		}
+		triumphant_will = {
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			modifier = {
+				political_power_gain = 1
+				drift_defence_factor = 0.5
+			}
+
+			rule = {
+				can_create_factions = yes
+			}
+		}
+		GER_air_innovations_2_idea = {
+			removal_cost = -1
+
+			allowed = {
+				always = no # Unlocked via focus
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_air_bonus
+
+			research_bonus = {
+				cat_battlefield_support = 0.10
+				jet_technology = 0.10
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_GER_air_innovations_2_idea } }
+					set_country_flag = has_research_idea_GER_air_innovations_2_idea
+					add_to_variable = { research_modifier@cat_battlefield_support = 0.10 }
+					add_to_variable = { research_modifier@jet_technology = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_GER_air_innovations_2_idea }
+					clr_country_flag = has_research_idea_GER_air_innovations_2_idea
+					subtract_from_variable = { research_modifier@cat_battlefield_support = 0.10 }
+					subtract_from_variable = { research_modifier@jet_technology = 0.10 }
+				}
+			}
+		}
+		GER_western_knowledge_idea = {
+			removal_cost = -1
+
+			allowed = {
+				always = no # Unlocked via focus
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_research_bonus
+
+			modifier = {
+				research_speed_factor = 0.06
+			}
+		}
+		GER_rocketry_idea = {
+			removal_cost = -1
+
+			allowed = {
+				always = no # Unlocked via focus
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			research_bonus = {
+				rocketry = 0.10
+			}
+
+			picture = generic_research_bonus
+
+			modifier = {
+				production_speed_rocket_site_factor = 0.15
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_GER_rocketry_idea } }
+					set_country_flag = has_research_idea_GER_rocketry_idea
+					add_to_variable = { research_modifier@rocketry = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_GER_rocketry_idea }
+					clr_country_flag = has_research_idea_GER_rocketry_idea
+					subtract_from_variable = { research_modifier@rocketry = 0.10 }
+				}
+			}
+		}
+		rhineland_challenge_met = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = generic_democratic_drift_bonus
+
+			modifier = {
+				stability_factor = -0.10
+				war_support_factor = -0.1
+			}
+		}
+		GER_ostwall_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_wall_line
+
+			modifier = {
+				production_speed_bunker_factor = 0.2
+			}
+		}
+		GER_DEA = {
+			allowed = {
+				always = no
+			}
+			picture = GFX_idea_DEA
+
+			modifier = {
+				fuel_gain_factor_from_states = 0.1
+				production_speed_synthetic_refinery_factor = 0.05
+				production_speed_synthetic_rubber_refinery_factor = 0.05
+			}
+		}
+		GER_military_civilian_cooperations = {
+			name = GER_expand_coop_mil_civ_industry
+			allowed = {
+				always = no
+			}
+			picture = generic_constitutional_guarantees
+
+			modifier = {
+				production_factory_start_efficiency_factor = 0.05
+			}
+		}
+		german_pressure = {
+			picture = generic_air_bonus
+			allowed = {
+				always = no
+			}
+			targeted_modifier = {
+				tag = GER
+				trade_cost_for_target_factor = -0.5
+			}
+		}
+		GER_kontinentale_ol = {
+			picture = generic_air_bonus
+			allowed = {
+				always = no
+			}
+			modifier = {
+				fuel_gain_factor_from_states = 0.15
+			}
+		}
+		GER_bank_of_avation = {
+			picture = generic_air_bonus
+
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_GER_bank_of_avation } }
+					set_country_flag = has_research_idea_GER_bank_of_avation
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_GER_bank_of_avation }
+					clr_country_flag = has_research_idea_GER_bank_of_avation
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+		GER_align_hungary = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = generic_fascism_drift_bonus
+
+			modifier = {
+				fascism_drift = 0.05
+				fascism_acceptance = 85
+			}
+		}
+		GER_align_romania = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = generic_fascism_drift_bonus
+
+			modifier = {
+				fascism_drift = 0.05
+				fascism_acceptance = 85
+			}
+		}
+		GER_dismantle_maginot = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = generic_wall_line
+
+			modifier = {
+				production_speed_coastal_bunker_factor = 0.2
+				production_speed_bunker_factor = 0.2
+				production_speed_anti_air_building_factor = 0.1
+			}
+		}
+		GER_jaegernotprogramm = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = generic_air_payment
+
+			modifier = {
+				war_support_factor = -0.05
+			}
+
+			equipment_bonus = {
+				fighter_equipment = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				interceptor_equipment = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				mr_fighter_equipment = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				heavy_fighter_equipment = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				night_fighter_equipment = {
+					build_cost_ic = -0.1 instant = yes
+				}
+								
+				CAS_equipment = { build_cost_ic = 0.15 instant = yes }
+				twin_cas_equipment = { build_cost_ic = 0.15 instant = yes }
+				fast_bomber_equipment = { build_cost_ic = 0.15 instant = yes }
+				light_bomber_equipment = { build_cost_ic = 0.15 instant = yes }
+				tac_bomber_equipment = { build_cost_ic = 0.15 instant = yes }
+				quad_engine_bomber_equipment = { build_cost_ic = 0.15 instant = yes }
+				flying_boat_equipment = { build_cost_ic = 0.15 instant = yes }
+				heavy_nav_bomber_equipment = { build_cost_ic = 0.15 instant = yes }
+				nav_bomber_equipment = { build_cost_ic = 0.15 instant = yes }
+				nav_bomber_gb_equipment = { build_cost_ic = 0.15 instant = yes }
+				scout_plane_equipment = { build_cost_ic = 0.15 instant = yes }
+				transport_plane_equipment = { build_cost_ic = 0.15 instant = yes }
+
+			}
+		}
+		GER_autarky_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_exploit_mines
+
+			modifier = {
+				resources_factor = 0.02
+				fuel_gain_factor = 0.02
+				production_lack_of_resource_penalty_factor = -0.05
+			}
+		}
+		GER_mefo_bills_1 = {
+			name = GER_mefo_bills
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.375
+				production_speed_dockyard_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_tank_assembly_factor = 0.2
+				production_speed_engine_assembly_factor = 0.2
+				production_speed_artillery_assembly_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_shipyard_factor = 0.2
+				production_speed_subyard_factor = 0.2
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				consumer_goods_expected_value = -0.05
+				political_power_gain = -0.50
+			}
+		}
+		GER_mefo_bills_2 = {
+			name = GER_mefo_bills
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.35
+				production_speed_dockyard_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_tank_assembly_factor = 0.2
+				production_speed_engine_assembly_factor = 0.2
+				production_speed_artillery_assembly_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_shipyard_factor = 0.2
+				production_speed_subyard_factor = 0.2
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				consumer_goods_expected_value = -0.05
+				political_power_gain = -0.55
+			}
+		}
+		GER_mefo_bills_3 = {
+			name = GER_mefo_bills
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.325
+				production_speed_dockyard_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_tank_assembly_factor = 0.2
+				production_speed_engine_assembly_factor = 0.2
+				production_speed_artillery_assembly_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_shipyard_factor = 0.2
+				production_speed_subyard_factor = 0.2
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				consumer_goods_expected_value = -0.05
+				political_power_gain = -0.60
+			}
+		}
+		GER_mefo_bills_4 = {
+			name = GER_mefo_bills
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.30
+				production_speed_dockyard_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_tank_assembly_factor = 0.2
+				production_speed_engine_assembly_factor = 0.2
+				production_speed_artillery_assembly_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_shipyard_factor = 0.2
+				production_speed_subyard_factor = 0.2
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				consumer_goods_expected_value = -0.05
+				political_power_gain = -0.65
+			}
+		}
+		GER_mefo_bills_5 = {
+			name = GER_mefo_bills
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.275
+				production_speed_dockyard_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_tank_assembly_factor = 0.2
+				production_speed_engine_assembly_factor = 0.2
+				production_speed_artillery_assembly_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_shipyard_factor = 0.2
+				production_speed_subyard_factor = 0.2
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				consumer_goods_expected_value = -0.05
+				political_power_gain = -0.70
+			}
+		}
+		GER_mefo_bills_6 = {
+			name = GER_mefo_bills
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.25
+				production_speed_dockyard_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_tank_assembly_factor = 0.2
+				production_speed_engine_assembly_factor = 0.2
+				production_speed_artillery_assembly_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_shipyard_factor = 0.2
+				production_speed_subyard_factor = 0.2
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				consumer_goods_expected_value = -0.05
+				political_power_gain = -0.75
+			}
+		}
+		GER_mefo_bills_7 = {
+			name = GER_mefo_bills
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.225
+				production_speed_dockyard_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_tank_assembly_factor = 0.2
+				production_speed_engine_assembly_factor = 0.2
+				production_speed_artillery_assembly_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_shipyard_factor = 0.2
+				production_speed_subyard_factor = 0.2
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				consumer_goods_expected_value = -0.05
+				political_power_gain = -0.80
+			}
+		}
+		GER_mefo_bills_8 = {
+			name = GER_mefo_bills
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.2
+				production_speed_dockyard_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_tank_assembly_factor = 0.2
+				production_speed_engine_assembly_factor = 0.2
+				production_speed_artillery_assembly_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_shipyard_factor = 0.2
+				production_speed_subyard_factor = 0.2
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				consumer_goods_expected_value = -0.05
+				political_power_gain = -0.85
+			}
+		}
+		GER_mefo_bills_9 = {
+			name = GER_mefo_bills
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.2
+				production_speed_dockyard_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_tank_assembly_factor = 0.2
+				production_speed_engine_assembly_factor = 0.2
+				production_speed_artillery_assembly_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_shipyard_factor = 0.2
+				production_speed_subyard_factor = 0.2
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				consumer_goods_expected_value = -0.05
+				political_power_gain = -0.9
+			}
+		}
+		GER_mefo_bills_10 = {
+			name = GER_mefo_bills
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.2
+				production_speed_dockyard_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_tank_assembly_factor = 0.2
+				production_speed_engine_assembly_factor = 0.2
+				production_speed_artillery_assembly_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_shipyard_factor = 0.2
+				production_speed_subyard_factor = 0.2
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				consumer_goods_expected_value = -0.05
+				political_power_gain = -0.95
+			}
+		}
+		GER_mefo_bills_11 = {
+			name = GER_mefo_bills
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.2
+				production_speed_dockyard_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_tank_assembly_factor = 0.2
+				production_speed_engine_assembly_factor = 0.2
+				production_speed_artillery_assembly_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_shipyard_factor = 0.2
+				production_speed_subyard_factor = 0.2
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				consumer_goods_expected_value = -0.05
+				political_power_gain = -1.00
+			}
+		}
+		GER_mefo_bills_12 = {
+			name = GER_mefo_bills
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.2
+				production_speed_dockyard_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_tank_assembly_factor = 0.2
+				production_speed_engine_assembly_factor = 0.2
+				production_speed_artillery_assembly_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_shipyard_factor = 0.2
+				production_speed_subyard_factor = 0.2
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				consumer_goods_expected_value = -0.05
+				political_power_gain = -1.05
+			}
+		}
+		GER_mefo_bills_13 = {
+			name = GER_mefo_bills
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.2
+				production_speed_dockyard_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_tank_assembly_factor = 0.2
+				production_speed_engine_assembly_factor = 0.2
+				production_speed_artillery_assembly_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_shipyard_factor = 0.2
+				production_speed_subyard_factor = 0.2
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				consumer_goods_expected_value = -0.05
+				political_power_gain = -1.1
+			}
+		}
+		GER_mefo_bills_14 = {
+			name = GER_mefo_bills
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.2
+				production_speed_dockyard_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_tank_assembly_factor = 0.2
+				production_speed_engine_assembly_factor = 0.2
+				production_speed_artillery_assembly_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_shipyard_factor = 0.2
+				production_speed_subyard_factor = 0.2
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				consumer_goods_expected_value = -0.05
+				political_power_gain = -1.15
+			}
+		}
+		GER_mefo_bills_15 = {
+			name = GER_mefo_bills
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.2
+				production_speed_dockyard_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_tank_assembly_factor = 0.2
+				production_speed_engine_assembly_factor = 0.2
+				production_speed_artillery_assembly_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_shipyard_factor = 0.2
+				production_speed_subyard_factor = 0.2
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				consumer_goods_expected_value = -0.05
+				political_power_gain = -1.2
+			}
+		}
+		GER_mefo_bills_16 = {
+			name = GER_mefo_bills
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.2
+				production_speed_dockyard_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_tank_assembly_factor = 0.2
+				production_speed_engine_assembly_factor = 0.2
+				production_speed_artillery_assembly_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_shipyard_factor = 0.2
+				production_speed_subyard_factor = 0.2
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				consumer_goods_expected_value = -0.05
+				political_power_gain = -1.25
+			}
+		}
+		GER_mefo_bills_17 = {
+			name = GER_mefo_bills
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.2
+				production_speed_dockyard_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_tank_assembly_factor = 0.2
+				production_speed_engine_assembly_factor = 0.2
+				production_speed_artillery_assembly_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_shipyard_factor = 0.2
+				production_speed_subyard_factor = 0.2
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				consumer_goods_expected_value = -0.05
+				political_power_gain = -1.3
+			}
+		}
+		GER_mefo_bills_18 = {
+			name = GER_mefo_bills
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.2
+				production_speed_dockyard_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_tank_assembly_factor = 0.2
+				production_speed_engine_assembly_factor = 0.2
+				production_speed_artillery_assembly_factor = 0.2
+				production_speed_naval_base_factor = 0.2
+				production_speed_shipyard_factor = 0.2
+				production_speed_subyard_factor = 0.2
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_mil_to_civ_factor = 0.1
+				consumer_goods_expected_value = -0.05
+				political_power_gain = -1.35
+			}
+		}
+		GER_mefo_bills_ended = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = ger_mefo_bills_payment
+
+			modifier = {
+				consumer_goods_expected_value = 0.25
+				political_power_gain = -0.3
+			}
+		}
+		Goering_four_year_plan_begin = {
+			name = goering_four_year_plan
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = idea_goering_plan_1
+
+			modifier = {
+				#production_speed_industrial_complex_factor = 0.05
+				production_speed_arms_factory_factor = 0.03
+				production_speed_infrastructure_factor = 0.1
+				production_speed_rail_way_factor = 0.05
+				production_speed_air_base_factor = 0.1
+				production_speed_air_assembly_factor = 0.1
+				conversion_cost_civ_to_mil_factor= -0.025
+				industrial_capacity_factory = -0.015
+			}
+		}
+		Goering_four_year_plan_37 = {
+			name = goering_four_year_plan
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = idea_goering_plan_2
+
+			modifier = {
+				#production_speed_industrial_complex_factor = 0.08
+				production_speed_arms_factory_factor = 0.04
+				production_speed_infrastructure_factor = 0.12
+				production_speed_rail_way_factor = 0.06
+				production_speed_air_base_factor = 0.12
+				production_speed_air_assembly_factor = 0.12
+				conversion_cost_civ_to_mil_factor= -0.05
+
+				industrial_capacity_factory = -0.02
+			}
+		}
+		Goering_four_year_plan_38 = {
+			name = goering_four_year_plan
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = idea_goering_plan_3
+
+			modifier = {
+				#production_speed_industrial_complex_factor = 0.12
+				production_speed_arms_factory_factor = 0.05
+				production_speed_infrastructure_factor = 0.15
+				production_speed_rail_way_factor = 0.075
+				production_speed_air_base_factor = 0.15
+				production_speed_air_assembly_factor = 0.15
+				conversion_cost_civ_to_mil_factor= -0.05
+
+				industrial_capacity_factory = -0.03
+			}
+		}
+		Goering_four_year_plan_39 = {
+			name = goering_four_year_plan
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = idea_goering_plan_4
+
+			modifier = {
+				#production_speed_industrial_complex_factor = 0.13
+				production_speed_arms_factory_factor = 0.05
+				production_speed_infrastructure_factor = 0.2
+				production_speed_rail_way_factor = 0.1
+				production_speed_air_base_factor = 0.2
+				production_speed_air_assembly_factor = 0.16
+				conversion_cost_civ_to_mil_factor= -0.05
+				industrial_capacity_factory = -0.02
+			}
+		}
+		Goering_four_year_plan_40 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = idea_goering_plan_4
+
+			modifier = {
+				#production_speed_industrial_complex_factor = 0.05
+				production_speed_arms_factory_factor = 0.03
+				production_speed_infrastructure_factor = 0.1
+				production_speed_rail_way_factor = 0.05
+				production_speed_air_base_factor = 0.1
+				production_speed_air_assembly_factor = 0.08
+				conversion_cost_civ_to_mil_factor= -0.05
+				industrial_capacity_factory = -0.01
+			}
+		}
+		wildesau_tactics = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_democratic_drift_bonus
+
+			modifier = {
+				air_superiority_efficiency = -0.02
+				air_intercept_efficiency = 0.05
+			}
+		}
+		Zahme_Sau_tactics = {
+			picture = generic_air_bonus
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+
+			modifier = {
+				air_intercept_efficiency = 0.05
+
+			}
+		}
+		Hitleryouth = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+
+			modifier = {
+				political_power_factor  = 0.03
+				stability_factor = 0.03
+				fascism_drift = 0.02
+			}
+		}
+		Hitleryouth_war = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+
+			modifier = {
+				army_morale_factor = 0.02
+				production_speed_bunker_factor = 0.05
+				production_speed_coastal_bunker_factor = 0.05
+				production_speed_anti_air_building_factor = 0.1
+			}
+		}
+		Hitleryouth_reserves = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+
+			modifier = {
+				political_power_factor  = -0.02
+				stability_factor = -0.02
+				army_org_factor = -0.02
+				army_morale_factor = -0.02
+				training_time_army_factor = -0.1
+				conscription = 0.003
+				attrition = 0.01
+			}
+		}
+		panzer_training = {
+			allowed = {
+				always = no
+			}
+
+			picture = panzer_training
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+
+			modifier = {
+				army_armor_speed_factor = 0.05
+			}
+		}
+		GER_luftwaffe_infantry_penalty_1 = {
+			allowed = {
+				always = no
+			}
+
+			picture = generic_manpower_bonus
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				air_intercept_efficiency = -0.015
+				air_superiority_efficiency = -0.015
+				army_bonus_air_superiority_factor = -0.015
+				air_strategic_bomber_bombing_factor = -0.015
+				air_strategic_bomber_night_penalty = 0.015
+				air_escort_efficiency = -0.015
+				air_cas_efficiency = -0.015
+				air_cas_present_factor = -0.015
+				air_nav_efficiency = -0.015
+			}
+		}
+		GER_luftwaffe_infantry_penalty_2 = {
+			allowed = {
+				always = no
+			}
+
+			picture = generic_manpower_bonus
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				air_intercept_efficiency = -0.04
+				air_superiority_efficiency = -0.04
+				army_bonus_air_superiority_factor = -0.04
+				air_strategic_bomber_bombing_factor = -0.04
+				air_strategic_bomber_night_penalty = 0.04
+				air_escort_efficiency = -0.04
+				air_cas_efficiency = -0.04
+				air_cas_present_factor = -0.04
+				air_nav_efficiency = -0.04
+			}
+		}
+	}
+	##################
+	####Politicians
+	##################
+	#### TECHNOLOGY
+	tank_manufacturer = {
+
+		designer = yes
+
+		porsche = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				armor_tech = 0.10
+			}
+			equipment_bonus = {
+				armor = {
+					maximum_speed = 0.01 reliability = 0.01 armor_value = 0.02
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_light tank_manufacturer_discount_heavy tank_manufacturer_discount_superheavy }
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_porsche } }
+					set_country_flag = has_research_idea_porsche
+					add_to_variable = { research_modifier@armor_tech = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_porsche }
+					clr_country_flag = has_research_idea_porsche
+					subtract_from_variable = { research_modifier@armor_tech = 0.10 }
+				}
+			}
+		}
+		henschel = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				armor_tech = 0.10
+			}
+			equipment_bonus = {
+				armor = {
+					soft_attack = 0.02 hard_attack = 0.02 reliability = 0.02
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_heavy }
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_henschel } }
+					set_country_flag = has_research_idea_henschel
+					add_to_variable = { research_modifier@armor_tech = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_henschel }
+					clr_country_flag = has_research_idea_henschel
+					subtract_from_variable = { research_modifier@armor_tech = 0.10 }
+				}
+			}
+		}
+		GER_MAN = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				armor_tech = 0.10
+			}
+			equipment_bonus = {
+				armor = {
+					maximum_speed = 0.01 soft_attack = 0.02 hard_attack = 0.02 armor_value = 0.02
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_light tank_manufacturer_discount_medium_advanced }
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_GER_MAN } }
+					set_country_flag = has_research_idea_GER_MAN
+					add_to_variable = { research_modifier@armor_tech = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_GER_MAN }
+					clr_country_flag = has_research_idea_GER_MAN
+					subtract_from_variable = { research_modifier@armor_tech = 0.10 }
+				}
+			}
+		}
+		Alkett = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				armor_tech = 0.05
+				cat_medium_armor_component = 0.1
+			}
+			modifier = {
+				equipment_conversion_speed = 0.05
+			}
+			equipment_bonus = {
+				armor = {
+					soft_attack = 0.02 hard_attack = 0.02 reliability = 0.01
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_medium }
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_Alkett } }
+					set_country_flag = has_research_idea_Alkett
+					add_to_variable = { research_modifier@armor_tech = 0.05 }
+					add_to_variable = { research_modifier@cat_medium_armor_component = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_Alkett }
+					clr_country_flag = has_research_idea_Alkett
+					subtract_from_variable = { research_modifier@armor_tech = 0.05 }
+					subtract_from_variable = { research_modifier@cat_medium_armor_component = 0.1 }
+				}
+			}
+		}
+		vomag  = {
+			allowed = {
+				original_tag = GER
+			}
+
+			available = {
+				always = no
+			}
+
+			research_bonus = {
+				armor_tech = 0.1
+				cat_medium_armor_component = 0.1
+			}
+			modifier = {
+				equipment_conversion_speed = 0.05
+			}
+			equipment_bonus = {
+				mechanized_equipment = {
+					build_cost_ic = -0.02
+				}
+				armor = {
+					soft_attack = 0.02 hard_attack = 0.02 armor_value = 0.02
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_medium }
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_vomag } }
+					set_country_flag = has_research_idea_vomag
+					add_to_variable = { research_modifier@armor_tech = 0.1 }
+					add_to_variable = { research_modifier@cat_medium_armor_component = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_vomag }
+					clr_country_flag = has_research_idea_vomag
+					subtract_from_variable = { research_modifier@armor_tech = 0.1 }
+					subtract_from_variable = { research_modifier@cat_medium_armor_component = 0.1 }
+				}
+			}
+		}
+		nibelungenwerke  = {
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				always = no
+			}
+
+			research_bonus = {
+				armor_tech = 0.1
+			}
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.02 soft_attack = 0.02 hard_attack = 0.02
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_light tank_manufacturer_discount_medium }
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_nibelungenwerke } }
+					set_country_flag = has_research_idea_nibelungenwerke
+					add_to_variable = { research_modifier@armor_tech = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_nibelungenwerke }
+					clr_country_flag = has_research_idea_nibelungenwerke
+					subtract_from_variable = { research_modifier@armor_tech = 0.1 }
+				}
+			}
+		}
+		daimler_Benz_AG  = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				armor_tech = 0.1
+			}
+			equipment_bonus = {
+				armor = {
+					maximum_speed = 0.01 reliability = 0.01 soft_attack = 0.01 hard_attack = 0.01
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_light tank_manufacturer_discount_medium }
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_daimler_Benz_AG } }
+					set_country_flag = has_research_idea_daimler_Benz_AG
+					add_to_variable = { research_modifier@armor_tech = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_daimler_Benz_AG }
+					clr_country_flag = has_research_idea_daimler_Benz_AG
+					subtract_from_variable = { research_modifier@armor_tech = 0.1 }
+				}
+			}
+		}
+#		MIAG = {
+#			allowed = {
+#				original_tag = GER
+#			}
+#
+#			research_bonus = {
+#				armor_tech = 0.10
+#			}
+#
+#			equipment_bonus = {
+#				panzer_ii_equipment = {
+#					maximum_speed = 0.05 reliability = 0.05 soft_attack = 0.05 instant = yes
+#				}
+#				panzer_iii_equipment  = {
+#					maximum_speed = 0.05 reliability = 0.05 soft_attack = 0.05 instant = yes
+#				}
+#				panzer_iv_equipment  = {
+#					maximum_speed = 0.05 reliability = 0.05 soft_attack = 0.05 instant = yes
+#				}
+#			}
+#			traits = {
+#				#MIAG_tank_manufacturer
+#				tank_manufacturer_trait
+#			}
+#			ai_will_do = { factor = 0 }
+#		}
+		krupp_tank = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				armor_tech = 0.1
+			}
+			equipment_bonus = {
+				armor = {
+					soft_attack = 0.02 hard_attack = 0.02 reliability = 0.01
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_medium tank_manufacturer_discount_heavy }
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_krupp_tank } }
+					set_country_flag = has_research_idea_krupp_tank
+					add_to_variable = { research_modifier@armor_tech = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_krupp_tank }
+					clr_country_flag = has_research_idea_krupp_tank
+					subtract_from_variable = { research_modifier@armor_tech = 0.1 }
+				}
+			}
+		}
+		GER_ckd = {
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				OR = {
+					has_global_flag = end_of_czechoslovakia
+					9 = {
+						is_owned_and_controlled_by = GER
+					}
+				}
+			}
+
+			research_bonus = {
+				armor_tech = 0.10
+			}
+			equipment_bonus = {
+				armor = {
+					reliability = 0.01 soft_attack = 0.02 hard_attack = 0.02
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_cavalry }
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_GER_ckd } }
+					set_country_flag = has_research_idea_GER_ckd
+					add_to_variable = { research_modifier@armor_tech = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_GER_ckd }
+					clr_country_flag = has_research_idea_GER_ckd
+					subtract_from_variable = { research_modifier@armor_tech = 0.10 }
+				}
+			}
+		}
+	}
+	####
+	naval_manufacturer = {
+
+		designer = yes
+
+		kriegsmarine_werft = {
+			picture = kriegsmarinewerft
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				ca_tech = 0.10
+				bc_tech = 0.10
+				bb_tech = 0.10
+			}
+
+			traits = { grand_battlefleet_naval_manufacturer  naval_manufacturers_trait }
+
+			available = {
+				56 = { dockyard > 6 }
+				date > 1939.1.1
+			}
+
+			modifier = {
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_kriegsmarine_werft } }
+					set_country_flag = has_research_idea_kriegsmarine_werft
+					add_to_variable = { research_modifier@ca_tech = 0.10 }
+					add_to_variable = { research_modifier@bc_tech = 0.10 }
+					add_to_variable = { research_modifier@bb_tech = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_kriegsmarine_werft }
+					clr_country_flag = has_research_idea_kriegsmarine_werft
+					subtract_from_variable = { research_modifier@ca_tech = 0.10 }
+					subtract_from_variable = { research_modifier@bc_tech = 0.10 }
+					subtract_from_variable = { research_modifier@bb_tech = 0.10 }
+				}
+			}
+		}
+		deschimag = {
+			picture = deschimag
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				dd_tech = 0.10
+				cl_tech = 0.10
+			}
+
+			traits = { fleet_escort_naval_manufacturer  naval_manufacturers_trait }
+
+			modifier = {
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_deschimag } }
+					set_country_flag = has_research_idea_deschimag
+					add_to_variable = { research_modifier@dd_tech = 0.10 }
+					add_to_variable = { research_modifier@cl_tech = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_deschimag }
+					clr_country_flag = has_research_idea_deschimag
+					subtract_from_variable = { research_modifier@dd_tech = 0.10 }
+					subtract_from_variable = { research_modifier@cl_tech = 0.10 }
+				}
+			}
+		}
+		deutsche_werke_kiel = {
+			picture = deutsche_werke_kiel
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				ca_tech = 0.10
+				bc_tech = 0.10
+				bb_tech = 0.10
+			}
+
+			traits = { surface_raider_naval_manufacturer  naval_manufacturers_trait }
+
+			available = {
+				58 = { dockyard > 6 }
+			}
+
+			modifier = {
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_deutsche_werke_kiel } }
+					set_country_flag = has_research_idea_deutsche_werke_kiel
+					add_to_variable = { research_modifier@ca_tech = 0.10 }
+					add_to_variable = { research_modifier@bc_tech = 0.10 }
+					add_to_variable = { research_modifier@bb_tech = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_deutsche_werke_kiel }
+					clr_country_flag = has_research_idea_deutsche_werke_kiel
+					subtract_from_variable = { research_modifier@ca_tech = 0.10 }
+					subtract_from_variable = { research_modifier@bc_tech = 0.10 }
+					subtract_from_variable = { research_modifier@bb_tech = 0.10 }
+				}
+			}
+		}
+		germaniawerft  = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				ss_tech = 0.10
+			}
+
+			traits = { ger_submarine_raiding_naval_manufacturer  naval_manufacturers_trait }
+
+			available = {
+				58 = { dockyard > 5 }
+			}
+
+			modifier = {
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_germaniawerft } }
+					set_country_flag = has_research_idea_germaniawerft
+					add_to_variable = { research_modifier@ss_tech = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_germaniawerft }
+					clr_country_flag = has_research_idea_germaniawerft
+					subtract_from_variable = { research_modifier@ss_tech = 0.10 }
+				}
+			}
+		}
+		blohm_und_voss  = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				ss_tech = 0.05
+				ca_tech = 0.05
+				bc_tech = 0.05
+				bb_tech = 0.05
+			}
+
+			traits = { ger_combined_raiding_naval_manufacturer  naval_manufacturers_trait }
+
+			available = {
+				58 = { dockyard > 7 }
+			}
+
+			modifier = {
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_blohm_und_voss } }
+					set_country_flag = has_research_idea_blohm_und_voss
+					add_to_variable = { research_modifier@ss_tech = 0.05 }
+					add_to_variable = { research_modifier@ca_tech = 0.05 }
+					add_to_variable = { research_modifier@bc_tech = 0.05 }
+					add_to_variable = { research_modifier@bb_tech = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_blohm_und_voss }
+					clr_country_flag = has_research_idea_blohm_und_voss
+					subtract_from_variable = { research_modifier@ss_tech = 0.05 }
+					subtract_from_variable = { research_modifier@ca_tech = 0.05 }
+					subtract_from_variable = { research_modifier@bc_tech = 0.05 }
+					subtract_from_variable = { research_modifier@bb_tech = 0.05 }
+				}
+			}
+		}
+	}
+
+	aircraft_manufacturer = {
+
+		designer = yes
+
+		messerschmitt = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				messerschmitt_air = 0.05
+				air_equipment = 0.05
+			}
+
+			equipment_bonus = {
+				fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				cv_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				interceptor_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				heavy_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				quad_engine_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				jet_mr_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				jet_cas_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				rocket_interceptor_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+			}
+
+			traits = {
+				#messerschmitt_manufacturer
+				aircraft_manufacturer_trait
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_messerschmitt } }
+					set_country_flag = has_research_idea_messerschmitt
+					add_to_variable = { research_modifier@messerschmitt_air = 0.05 }
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_messerschmitt }
+					clr_country_flag = has_research_idea_messerschmitt
+					subtract_from_variable = { research_modifier@messerschmitt_air = 0.05 }
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+		junkers = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				junkers_air = 0.05
+				air_equipment = 0.05
+			}
+
+			traits = {
+				#junkers_manufacturer
+				aircraft_manufacturer_trait
+			}
+
+			equipment_bonus = {
+				CAS_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				cv_CAS_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				cv_nav_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				light_bomber_equipment= {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				fast_bomber_equipment= {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				quad_engine_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				nav_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				heavy_nav_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				nav_bomber_gb_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_junkers } }
+					set_country_flag = has_research_idea_junkers
+					add_to_variable = { research_modifier@junkers_air = 0.05 }
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_junkers }
+					clr_country_flag = has_research_idea_junkers
+					subtract_from_variable = { research_modifier@junkers_air = 0.05 }
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+		focke_wulf = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				focke_wulf_air = 0.05
+				air_equipment = 0.05
+			}
+
+			equipment_bonus = {
+				interceptor_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				mr_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				CAS_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				heavy_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				night_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				heavy_nav_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+			}
+
+			traits = {
+				#focke_wulf_manufacturer
+				aircraft_manufacturer_trait
+			}
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_focke_wulf } }
+					set_country_flag = has_research_idea_focke_wulf
+					add_to_variable = { research_modifier@focke_wulf_air = 0.05 }
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_focke_wulf }
+					clr_country_flag = has_research_idea_focke_wulf
+					subtract_from_variable = { research_modifier@focke_wulf_air = 0.05 }
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+		arado = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				arado_air = 0.05
+				air_equipment = 0.07
+			}
+
+			equipment_bonus = {
+				cv_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				jet_tac_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				jet_strat_bomber_equipment  = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+			}
+
+			traits = {
+				#arado_manufacturer
+				aircraft_manufacturer_trait
+			}
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_arado } }
+					set_country_flag = has_research_idea_arado
+					add_to_variable = { research_modifier@arado_air = 0.05 }
+					add_to_variable = { research_modifier@air_equipment = 0.07 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_arado }
+					clr_country_flag = has_research_idea_arado
+					subtract_from_variable = { research_modifier@arado_air = 0.05 }
+					subtract_from_variable = { research_modifier@air_equipment = 0.07 }
+				}
+			}
+		}
+		henschel_aircraft = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				henschel_air = 0.05
+				air_equipment = 0.07
+			}
+
+			equipment_bonus = {
+				cas_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				twin_cas_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				jet_cas_equipment = {
+					build_cost_ic = -0.05 reliability = 0.15
+				}
+			}
+
+			traits = {
+				#henschel_manufacturer
+				aircraft_manufacturer_trait
+			}
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_henschel_aircraft } }
+					set_country_flag = has_research_idea_henschel_aircraft
+					add_to_variable = { research_modifier@henschel_air = 0.05 }
+					add_to_variable = { research_modifier@air_equipment = 0.07 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_henschel_aircraft }
+					clr_country_flag = has_research_idea_henschel_aircraft
+					subtract_from_variable = { research_modifier@henschel_air = 0.05 }
+					subtract_from_variable = { research_modifier@air_equipment = 0.07 }
+				}
+			}
+		}
+	}
+	aircraft_manufacturer = {
+		designer = yes
+
+		dornier = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				dornier_air = 0.05
+				air_equipment = 0.05
+			}
+
+			equipment_bonus = {
+				light_bomber_equipment  = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				fast_bomber_equipment  = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				tac_bomber_equipment  = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				heavy_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				night_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				nav_bomber_gb_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				flying_boat_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+			}
+
+			traits = {
+				#naval_aircraft_manufacturer
+				aircraft_manufacturer_trait
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_dornier } }
+					set_country_flag = has_research_idea_dornier
+					add_to_variable = { research_modifier@dornier_air = 0.05 }
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_dornier }
+					clr_country_flag = has_research_idea_dornier
+					subtract_from_variable = { research_modifier@dornier_air = 0.05 }
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+		heinkel = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				heinkel_air = 0.05
+				air_equipment = 0.05
+			}
+
+			equipment_bonus = {
+				interceptor_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				mr_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				night_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				tac_bomber_equipment= {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				quad_engine_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				nav_bomber_equipment= {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				nav_bomber_gb_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				jet_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+			}
+
+			traits = {
+				#heinkel_manufacturer
+				aircraft_manufacturer_trait
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_heinkel } }
+					set_country_flag = has_research_idea_heinkel
+					add_to_variable = { research_modifier@heinkel_air = 0.05 }
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_heinkel }
+					clr_country_flag = has_research_idea_heinkel
+					subtract_from_variable = { research_modifier@heinkel_air = 0.05 }
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+	}
+	######
+	industrial_concern = {
+
+		ig_faben = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				industry = 0.03
+				synth_resources = 0.12
+			}
+
+			traits = { refinery_concern  industrial_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ig_faben } }
+					set_country_flag = has_research_idea_ig_faben
+					add_to_variable = { research_modifier@industry = 0.03 }
+					add_to_variable = { research_modifier@synth_resources = 0.12 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ig_faben }
+					clr_country_flag = has_research_idea_ig_faben
+					subtract_from_variable = { research_modifier@industry = 0.03 }
+					subtract_from_variable = { research_modifier@synth_resources = 0.12 }
+				}
+			}
+		}
+		krupp = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				industry = 0.10
+			}
+
+			traits = { industrial_concern  industrial_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_krupp } }
+					set_country_flag = has_research_idea_krupp
+					add_to_variable = { research_modifier@industry = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_krupp }
+					clr_country_flag = has_research_idea_krupp
+					subtract_from_variable = { research_modifier@industry = 0.10 }
+				}
+			}
+		}
+		schuchardt_schutte = {
+			picture = schuchard
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				tool_tech = 0.15
+			}
+
+			traits = { tool_concern  industrial_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_schuchardt_schutte } }
+					set_country_flag = has_research_idea_schuchardt_schutte
+					add_to_variable = { research_modifier@tool_tech = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_schuchardt_schutte }
+					clr_country_flag = has_research_idea_schuchardt_schutte
+					subtract_from_variable = { research_modifier@tool_tech = 0.15 }
+				}
+			}
+		}
+
+	}
+	electrical_concern = {
+		siemens = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				electronics = 0.10
+			}
+
+			traits = { electronics_concern  electrical_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_siemens } }
+					set_country_flag = has_research_idea_siemens
+					add_to_variable = { research_modifier@electronics = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_siemens }
+					clr_country_flag = has_research_idea_siemens
+					subtract_from_variable = { research_modifier@electronics = 0.10 }
+				}
+			}
+		}
+		mittelwerk_company = {
+			picture = mittelwerk
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				rocketry = 0.15
+			}
+
+			traits = { rocket_scientist  electrical_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_mittelwerk_company } }
+					set_country_flag = has_research_idea_mittelwerk_company
+					add_to_variable = { research_modifier@rocketry = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_mittelwerk_company }
+					clr_country_flag = has_research_idea_mittelwerk_company
+					subtract_from_variable = { research_modifier@rocketry = 0.15 }
+				}
+			}
+		}
+		auergesellschaft = {
+			picture = auergesellschaft
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				nuclear = 0.15
+			}
+
+			traits = { nuclear_scientist  electrical_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_auergesellschaft } }
+					set_country_flag = has_research_idea_auergesellschaft
+					add_to_variable = { research_modifier@nuclear = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_auergesellschaft }
+					clr_country_flag = has_research_idea_auergesellschaft
+					subtract_from_variable = { research_modifier@nuclear = 0.15 }
+				}
+			}
+		}
+		C_AG = {
+			picture = lorenz
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				radio_tech = 0.15
+			}
+
+			traits = { radio_concern  electrical_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_C_AG } }
+					set_country_flag = has_research_idea_C_AG
+					add_to_variable = { research_modifier@radio_tech = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_C_AG }
+					clr_country_flag = has_research_idea_C_AG
+					subtract_from_variable = { research_modifier@radio_tech = 0.15 }
+				}
+			}
+		}
+		dehomag = {
+			picture = computer_concern
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				computing_tech = 0.15
+			}
+
+			traits = { computing_concern  electrical_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_dehomag } }
+					set_country_flag = has_research_idea_dehomag
+					add_to_variable = { research_modifier@computing_tech = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_dehomag }
+					clr_country_flag = has_research_idea_dehomag
+					subtract_from_variable = { research_modifier@computing_tech = 0.15 }
+				}
+			}
+		}
+	}
+	materiel_manufacturer = {
+
+		designer = yes
+
+		rheinmetall = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				artillery = 0.10
+			}
+
+			traits = { artillery_manufacturer  materiel_manufacturer_trait }
+
+			modifier = {
+				# +10% arty/at/aa research speed
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_rheinmetall } }
+					set_country_flag = has_research_idea_rheinmetall
+					add_to_variable = { research_modifier@artillery = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_rheinmetall }
+					clr_country_flag = has_research_idea_rheinmetall
+					subtract_from_variable = { research_modifier@artillery = 0.10 }
+				}
+			}
+		}
+		mauser = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				infantry_weapons = 0.10
+			}
+
+			traits = { infantry_equipment_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_mauser } }
+					set_country_flag = has_research_idea_mauser
+					add_to_variable = { research_modifier@infantry_weapons = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_mauser }
+					clr_country_flag = has_research_idea_mauser
+					subtract_from_variable = { research_modifier@infantry_weapons = 0.10 }
+				}
+			}
+		}
+		opel = {
+
+			allowed = {
+				original_tag = GER
+			}
+			available = {
+				always = no
+			}
+
+			research_bonus = {
+				motorized_equipment = 0.1
+				industry = 0.02
+			}
+
+			traits = { motorized_equipment_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_opel } }
+					set_country_flag = has_research_idea_opel
+					add_to_variable = { research_modifier@motorized_equipment = 0.1 }
+					add_to_variable = { research_modifier@industry = 0.02 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_opel }
+					clr_country_flag = has_research_idea_opel
+					subtract_from_variable = { research_modifier@motorized_equipment = 0.1 }
+					subtract_from_variable = { research_modifier@industry = 0.02 }
+				}
+			}
+		}
+		Hugo_Boss = {
+			allowed = {
+				original_tag = GER
+			}
+
+			research_bonus = {
+				uniform_tech = 0.15
+			}
+
+			traits = { uniform_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_Hugo_Boss } }
+					set_country_flag = has_research_idea_Hugo_Boss
+					add_to_variable = { research_modifier@uniform_tech = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_Hugo_Boss }
+					clr_country_flag = has_research_idea_Hugo_Boss
+					subtract_from_variable = { research_modifier@uniform_tech = 0.15 }
+				}
+			}
+		}
+	}
+}
+### EOF ###

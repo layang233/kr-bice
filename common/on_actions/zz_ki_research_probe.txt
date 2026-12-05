@@ -1,0 +1,12 @@
+on_actions = {
+	# KI-RS2 探针：每天把玩家的科研槽状态写一行到 logs/game.log，
+	# 用来确认 322（research_on_startup）/ 323（各国 OOB 槽位）到底有没有生效。
+	on_daily = {
+		effect = {
+			if = {
+				limit = { is_ai = no }
+				log = "[KI-RS2] tag=[This.GetTag] slots=[?research_slots^num] amount=[?amount_research_slots] selected=[?research_slot_selected] init_flag=[?initialized_research] oob_flag=[?ki_bice_oob_slots_done]"
+			}
+		}
+	}
+}

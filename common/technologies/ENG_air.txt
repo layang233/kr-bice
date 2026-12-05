@@ -1,0 +1,4398 @@
+# ENG PLANE ARCHETYPES
+
+# fighter_equipment 
+# interceptor_equipment 
+# mr_fighter_equipment 
+# heavy_fighter_equipment 
+# night_fighter_equipment 
+# CAS_equipment 
+# twin_cas_equipment 
+# fast_bomber_equipment 
+# light_bomber_equipment 
+# tac_bomber_equipment 
+# quad_engine_bomber_equipment 
+# flying_boat_equipment 
+# heavy_nav_bomber_equipment 
+# nav_bomber_equipment 
+# cv_fighter_equipment 
+# cv_CAS_equipment 
+# cv_mr_fighter_equipment 
+# cv_nav_bomber_equipment 
+# jet_fighter_equipment 
+# jet_mr_fighter_equipment 
+# scout_plane_equipment 
+# transport_plane_equipment 
+
+technologies = {
+	### Vertical position Y
+	@1930 = 0
+	@1935 = 2
+	@1936 = 4
+	@1937 = 6
+	@1938 = 8
+	@1939 = 10
+	@1940 = 12
+	@1941 = 14
+	@1942 = 16
+	@1943 = 18
+	@1944 = 20
+	@1945 = 22
+	@1946 = 24
+	@1947 = 26
+	@JET_1944 = 30
+	@JET_1945 = 32
+	@JET_1946 = 34
+	
+	### Horizontal positions X
+	@RAF = 12
+	@ENG = 0
+	@FTR = 4
+	@INT = 7
+	@MR = 10
+	@CAS = 14
+	@HCAS = 17
+	@HVY_FTR = 21
+	@HVY_FTR_1 = 24
+	@NGHT_FTR = 27
+	@RECON = 31
+	@F_BMB = 35
+	@L_BMB = 38
+	@M_BMB = 41
+	@STRAT_BMB = 45
+	@STRAT_BMB_1 = 48
+	
+	@CV_FTR = 52
+	@CV_FTR_1 = 55
+	@CV_CAS = 58
+	@CV_TB = 61
+	
+	@N_BMB = 65
+	@NH_BMB = 68
+	@FLY_BTS = 71
+	
+	@TRSP = 75
+	
+	@JET_FTR = 4
+	@JET_MR = 10
+	
+#	tech_testing_5 = { #for testing purposes, this tech should be kept updated with a list of all ENGLISH aircraft to allow ease of testing. MAKE SURE IT IS NOT IN 1936 START ON RELEASE!
+#		enable_equipments = {
+#			
+#		}
+#		allow = {
+#			always = no
+#		}
+#	
+#		research_cost = 1
+#		start_year = 1934
+#
+#		
+#		ai_will_do = {
+#			factor = 0
+#		}
+#		on_research_complete = {
+#			set_temp_variable = { tech = token:tech_testing_5 }
+#			on_air_tech_research_complete = yes
+#			custom_effect_tooltip = tech_category_tt
+#		}
+#	}
+	tech_raf = {
+		
+		path = {
+			leads_to_tech = tech_english_aircraft1
+			research_cost_coeff = 1 
+		}
+		
+		allow = {
+			always = no
+		}
+		
+		research_cost = 1
+		start_year = 1930
+		folder = {
+			name = britishair_folder
+			position = { x = @RAF y = @1930 }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_raf }
+			on_air_tech_research_complete = yes
+		}
+	}
+	
+	tech_english_aircraft1 = {
+	
+		enable_equipments = {
+			aw_siskin_equipment_1 #pre_war_fighter_equipment_2
+			armstrong_aw16_equipment_1 #pre_war_af_equipment_2
+			hawker_hornet_equipment_1
+			hawker_osprey_fighter_equipment_1
+			hawker_fury_equipment_1
+			nimrod_fighter_equipment_1
+			bristol_bulldog_equipment_1 #pre_war_af_equipment_4
+			bristol_bulldog_equipment_2 #pre_war_af_equipment_5
+			westland_wapiti_equipment_1 #war_cas_equipment_7
+			aw_atlas_equipment_1 #war_cas_equipment_5 war_cas_equipment_9
+			fairey_gordon_equipment_1 #war_cas_equipment_8
+			hawker_hart_equipment_1 #war_cas_equipment_2 war_cas_equipment_6
+			hawker_audax_equipment_1 #war_cas_equipment_3
+			hawker_hartebeest_equipment_1 #war_cas_equipment_4
+			fairey_iiif_equipment_1
+			fairey_seal_equipment_1
+			blackburn_baffin_equipment_1
+			blackburn_shark_equipment_1
+			supermarine_southampton_equipment_1 #prewar_flying_boat_equipment_1
+			bolton_sidestrand_equipment_1 #prewar_bomber_equipment_1
+			bolton_overstrand_equipment_1 #prewar_bomber_equipment_2
+			handley_heyford_equipment_1 #prewar_medium_bomber_equipment_1
+			handley_heyford_equipment_2 #prewar_medium_bomber_equipment_2
+			handley_heyford_equipment_3 #prewar_medium_bomber_equipment_3
+			vickers_virginia_bomber_equipment_1 #prewar_medium_bomber_equipment_4
+			vickers_virginia_bomber_equipment_2 #prewar_medium_bomber_equipment_5
+		}
+		
+		allow = {
+			always = no
+		}
+		
+		show_equipment_icon = yes
+		
+		start_year = 1930
+		folder = {
+			name = britishair_folder
+			position = { x = @RAF y = @1930 }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_english_aircraft1 }
+			on_air_tech_research_complete = yes
+		}
+	}
+	### INTERCEPTORS ###
+	tech_gauntlet_fighter_equipment_1 = { 
+		custom_modifier_tooltip = tech_gauntlet_fighter_equipment_1_tooltip
+		
+		enable_equipments = {
+			gauntlet_fighter_equipment_1
+		}
+		path = {
+			leads_to_tech = tech_gladiator_fighter_equipment_1
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_gauntlet_fighter_equipment_1 }
+			on_air_tech_research_complete = yes
+		}	
+		categories = {
+			gloster_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		
+		research_cost = 1.2
+		start_year = 1935
+		folder = {
+			name = britishair_folder
+			position = { x = @INT y = @1935 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_gladiator_fighter_equipment_1 = { 
+		custom_modifier_tooltip = tech_gladiator_fighter_equipment_1_tooltip
+		
+		enable_equipments = {
+			gladiator_fighter_equipment_1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_gladiator_fighter_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			gloster_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		
+		research_cost = 1
+		start_year = 1936
+		folder = {
+			name = britishair_folder
+			position = { x = @INT y = @1936 }
+		}
+		
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_defiant_fighter_equipment_1 = { 
+		custom_modifier_tooltip = tech_defiant_fighter_equipment_1_tooltip
+		
+		enable_equipments = {
+			defiant_fighter_equipment_1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_defiant_fighter_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			boulton_paul_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1939
+		folder = {
+			name = britishair_folder
+			position = { x = @INT y = @1939 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_westland_whirlwind_equipment_1 = { 
+		custom_modifier_tooltip = tech_westland_whirlwind_equipment_1_tooltip
+		
+		enable_equipments = {
+			westland_whirlwind_equipment_1
+		}
+		
+		path = {
+			leads_to_tech = tech_welkin_equipment_1
+			research_cost_coeff = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_westland_whirlwind_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			westland_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1940
+		folder = {
+			name = britishair_folder
+			position = { x = @INT y = @1940 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_welkin_equipment_1 = { 
+		custom_modifier_tooltip = tech_welkin_equipment_1_tooltip
+		
+		enable_equipments = {
+			welkin_equipment_1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_welkin_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			westland_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1944
+		folder = {
+			name = britishair_folder
+			position = { x = @INT y = @1944 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_martinbaker_fighter_equipment_1 = { 
+		custom_modifier_tooltip = tech_martinbaker_fighter_equipment_1_tooltip
+		
+		enable_equipments = {
+			martinbaker_fighter_equipment_1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_martinbaker_fighter_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			martin_baker_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		research_cost = 2
+		start_year = 1945
+		folder = {
+			name = britishair_folder
+			position = { x = @INT y = @1945 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	### FIGHTERS ###
+	tech_hawker_demon_equipment_1 = { 
+		custom_modifier_tooltip = tech_hawker_demon_equipment_1_tooltip
+		
+		enable_equipments = {
+			hawker_demon_equipment_1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_hawker_demon_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			hawker_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		research_cost = 1
+		start_year = 1935
+		folder = {
+			name = britishair_folder
+			position = { x = @FTR y = @1935 }
+		}
+		
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_armstrong_scimitar_equipment_1 = { 
+		custom_modifier_tooltip = tech_armstrong_scimitar_equipment_1_tooltip
+		
+		enable_equipments = {
+			armstrong_scimitar_equipment_1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_armstrong_scimitar_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			armstrong_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		research_cost = 1
+		start_year = 1936
+		folder = {
+			name = britishair_folder
+			position = { x = @FTR y = @1936 }
+		}
+		
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_spitfire_equipment_1 = { 
+		custom_modifier_tooltip = tech_spitfire_equipment_1_tooltip
+		
+		enable_equipments = {
+			spitfire_equipment_1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_spitfire_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_country_flag = ai_tech/fighter_equipment
+				set_temp_variable = { selected_variant = token:spitfire_equipment_1 }
+				# removed invalid effect: ai_create_variant/fighter_equipment = yes
+			}
+			hidden_effect = {
+				country_event = { id = BICE_britain.8 random_days = 10 } #britain_bice.txt
+			}
+		}
+		categories = {
+			supermarine_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		path = {
+			leads_to_tech = tech_spitfire_equipment_2
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1938
+		folder = {
+			name = britishair_folder
+			position = { x = @FTR y = @1938 }
+		}
+		
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_spitfire_equipment_2 = { 
+		custom_modifier_tooltip = tech_spitfire_equipment_2_tooltip
+		
+		enable_equipments = {
+			spitfire_equipment_2
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_spitfire_equipment_2 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:spitfire_equipment_2 }
+				# removed invalid effect: ai_create_variant/fighter_equipment = yes
+			}
+		}
+		categories = {
+			supermarine_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		path = {
+			leads_to_tech = tech_mid_spitfire_equipment_1
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1940
+		folder = {
+			name = britishair_folder
+			position = { x = @FTR y = @1940 }
+		}
+		
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_mid_spitfire_equipment_1 = { 
+		custom_modifier_tooltip = tech_mid_spitfire_equipment_1_tooltip
+		
+		enable_equipments = {
+			mid_spitfire_equipment_1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_mid_spitfire_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:mid_spitfire_equipment_1 }
+				# removed invalid effect: ai_create_variant/fighter_equipment = yes
+			}
+		}
+		categories = {
+			supermarine_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		path = {
+			leads_to_tech = tech_late_spitfire_equipment_1
+			research_cost_coeff = 1
+		}
+		research_cost = 1.25
+		start_year = 1941
+		folder = {
+			name = britishair_folder
+			position = { x = @FTR y = @1941 }
+		}
+		
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}	
+	tech_late_spitfire_equipment_1 = { 
+		custom_modifier_tooltip = tech_late_spitfire_equipment_1_tooltip
+		
+		enable_equipments = {
+			late_spitfire_equipment_1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_late_spitfire_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:late_spitfire_equipment_1 }
+				# removed invalid effect: ai_create_variant/fighter_equipment = yes
+			}
+		}
+		categories = {
+			supermarine_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		path = {
+			leads_to_tech = tech_griffon_fighter_equipment_1
+			research_cost_coeff = 1
+		}
+		research_cost = 1.25
+		start_year = 1942
+		folder = {
+			name = britishair_folder
+			position = { x = @FTR y = @1942 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_griffon_fighter_equipment_1 = { 
+		custom_modifier_tooltip = tech_griffon_fighter_equipment_1_tooltip
+		
+		enable_equipments = {
+			griffon_fighter_equipment_1
+		}
+		path = {
+			leads_to_tech = tech_griffon_spitfire_equipment_1
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_griffon_fighter_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:griffon_fighter_equipment_1 }
+				# removed invalid effect: ai_create_variant/fighter_equipment = yes
+			}
+		}
+		categories = {
+			supermarine_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		research_cost = 1.75
+		start_year = 1943
+		folder = {
+			name = britishair_folder
+			position = { x = @FTR y = @1943 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_griffon_spitfire_equipment_1 = { 
+		custom_modifier_tooltip = tech_griffon_spitfire_equipment_1_tooltip
+		
+		enable_equipments = {
+			griffon_spitfire_equipment_1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_griffon_spitfire_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:griffon_spitfire_equipment_1 }
+				# removed invalid effect: ai_create_variant/fighter_equipment = yes
+			}
+		}
+		categories = {
+			supermarine_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		path = {
+			leads_to_tech = tech_griffon_spitfire_equipment_2
+			research_cost_coeff = 1
+		}
+		research_cost = 1.25
+		start_year = 1944
+		folder = {
+			name = britishair_folder
+			position = { x = @FTR y = @1944 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}	
+	tech_griffon_spitfire_equipment_2 = { 
+		custom_modifier_tooltip = tech_griffon_spitfire_equipment_2_tooltip
+		
+		enable_equipments = {
+			griffon_spitfire_equipment_2
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_griffon_spitfire_equipment_2 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:griffon_spitfire_equipment_2 }
+				# removed invalid effect: ai_create_variant/fighter_equipment = yes
+			}
+		}
+		categories = {
+			supermarine_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		path = {
+			leads_to_tech = tech_spitfire_24_equipment_1
+			research_cost_coeff = 1
+		}
+		research_cost = 1.25
+		start_year = 1945
+		folder = {
+			name = britishair_folder
+			position = { x = @FTR y = @1945 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}	
+	tech_spitfire_24_equipment_1 = { 
+		custom_modifier_tooltip = tech_spitfire_24_equipment_1_tooltip
+		
+		enable_equipments = {
+			spitfire_24_equipment_1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_spitfire_24_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:spitfire_24_equipment_1 }
+				# removed invalid effect: ai_create_variant/fighter_equipment = yes
+			}
+		}
+		categories = {
+			supermarine_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		research_cost = 1.25
+		start_year = 1946
+		folder = {
+			name = britishair_folder
+			position = { x = @FTR y = @1946 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	### MULTI ROLE ###
+	tech_hawker_hurricane_equipment_1 = { 
+		custom_modifier_tooltip = tech_hawker_hurricane_equipment_1_tooltip
+		
+		enable_equipments = {
+			hawker_hurricane_equipment_1
+		}
+		
+		path = {
+			leads_to_tech = tech_hawker_hurricane_equipment_2
+			research_cost_coeff = 1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_hawker_hurricane_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_country_flag = ai_tech/mr_fighter_equipment
+				set_temp_variable = { selected_variant = token:hawker_hurricane_equipment_1 }
+				# removed invalid effect: ai_create_variant/mr_fighter_equipment = yes
+			}
+			hidden_effect = {
+				country_event = { id = BICE_britain.9 random_days = 10 } #britain_bice.txt
+			}
+		}
+		categories = {
+			hawker_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		
+		research_cost = 1.2
+		start_year = 1937
+		folder = {
+			name = britishair_folder
+			position = { x = @MR y = @1937 }
+		}
+		
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_hawker_hurricane_equipment_2 = { 
+		custom_modifier_tooltip = tech_hawker_hurricane_equipment_2_tooltip
+		
+		enable_equipments = {
+			hawker_hurricane_equipment_2
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_hawker_hurricane_equipment_2 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:hawker_hurricane_equipment_2 }
+				# removed invalid effect: ai_create_variant/mr_fighter_equipment = yes
+			}
+		}
+		categories = {
+			hawker_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		
+		research_cost = 1.2
+		start_year = 1940
+		folder = {
+			name = britishair_folder
+			position = { x = @MR y = @1940 }
+		}
+		
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_hawker_typhoon_equipment_1 = { 
+		custom_modifier_tooltip = tech_hawker_typhoon_equipment_1_tooltip
+		
+		enable_equipments = {
+			hawker_typhoon_equipment_1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_hawker_typhoon_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:hawker_typhoon_equipment_1 }
+				# removed invalid effect: ai_create_variant/mr_fighter_equipment = yes
+			}
+		}
+		categories = {
+			hawker_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		path = {
+			leads_to_tech = tech_hawker_typhoon1b_equipment_1
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1941
+		folder = {
+			name = britishair_folder
+			position = { x = @MR y = @1941 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_hawker_typhoon1b_equipment_1 = { 
+		custom_modifier_tooltip = tech_hawker_typhoon1b_equipment_1_tooltip
+		
+		enable_equipments = {
+			hawker_typhoon1b_equipment_1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_hawker_typhoon1b_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:hawker_typhoon1b_equipment_1 }
+				# removed invalid effect: ai_create_variant/mr_fighter_equipment = yes
+			}
+		}
+		categories = {
+			hawker_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		path = {
+			leads_to_tech = tech_hawker_typhoon1b_equipment_2
+			research_cost_coeff = 1
+		}
+		research_cost = 1.2
+		start_year = 1942
+		folder = {
+			name = britishair_folder
+			position = { x = @MR y = @1942 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_hawker_typhoon1b_equipment_2 = { 
+		custom_modifier_tooltip = tech_hawker_typhoon1b_equipment_2_tooltip
+		
+		enable_equipments = {
+			hawker_typhoon1b_equipment_2
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_hawker_typhoon1b_equipment_2 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:hawker_typhoon1b_equipment_2 }
+				# removed invalid effect: ai_create_variant/mr_fighter_equipment = yes
+			}
+		}
+		categories = {
+			hawker_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		path = {
+			leads_to_tech = tech_hawker_tempest_equipment_1
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1943
+		folder = {
+			name = britishair_folder
+			position = { x = @MR y = @1943 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_hawker_tempest_equipment_1 = { 
+		custom_modifier_tooltip = tech_hawker_tempest_equipment_1_tooltip
+		
+		enable_equipments = {
+			hawker_tempest_equipment_1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_hawker_tempest_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:hawker_tempest_equipment_1 }
+				# removed invalid effect: ai_create_variant/mr_fighter_equipment = yes
+			}
+		}
+		categories = {
+			hawker_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1944
+		folder = {
+			name = britishair_folder
+			position = { x = @MR y = @1944 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	tech_hawker_monofury_equipment_1 = { 
+		custom_modifier_tooltip = tech_hawker_monofury_equipment_1_tooltip
+		
+		enable_equipments = {
+			hawker_monofury_equipment_1
+		}
+		
+		dependencies = {
+			tech_hawker_seafury_equipment_1 = 1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_hawker_monofury_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:hawker_monofury_equipment_1 }
+				# removed invalid effect: ai_create_variant/mr_fighter_equipment = yes
+			}
+		}
+		categories = {
+			hawker_air
+			light_air
+			light_fighter
+			air_equipment
+		}
+		research_cost = 1
+		start_year = 1946
+		folder = {
+			name = britishair_folder
+			position = { x = @MR y = @1946 }
+		}
+		
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	### CLOSE AIR SUPPORT ###
+	tech_hawker_hind_equipment_1 = { 
+		custom_modifier_tooltip = tech_hawker_hind_equipment_1_tooltip
+
+        enable_equipments = {
+            hawker_hind_equipment_1
+        }
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cas_bomber }
+			set_temp_variable = { tech = token:tech_hawker_hind_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+        categories = {
+			hawker_air
+            light_air
+            cas_bomber
+            air_equipment
+        }
+        research_cost = 1
+        start_year = 1935
+        folder = {
+            name = britishair_folder
+            position = { x = @CAS y = @1935 }
+        }
+        special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+        }
+    }
+    tech_fairey_battle_equipment_1 = { 
+    	custom_modifier_tooltip = tech_fairey_battle_equipment_1_tooltip
+
+        enable_equipments = {
+            fairey_battle_equipment_1
+        }
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cas_bomber }
+			set_temp_variable = { tech = token:tech_fairey_battle_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_country_flag = ai_tech/CAS_equipment
+				set_temp_variable = { selected_variant = token:fairey_battle_equipment_1 }
+				# removed invalid effect: ai_create_variant/CAS_equipment = yes
+			}
+		}
+        categories = {
+			fairey_air
+            light_air
+            cas_bomber
+            air_equipment
+        }
+        research_cost = 1.5
+        start_year = 1937
+        folder = {
+            name = britishair_folder
+            position = { x = @CAS y = @1937 }
+        }
+
+        special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+        }
+    }
+	tech_hawker_hurricane_iic_equipment_1 = { 
+		custom_modifier_tooltip = tech_hawker_hurricane_iic_equipment_1_tooltip
+		
+		enable_equipments = {
+			hawker_hurricane_iic_equipment_1
+		}
+		
+		path = {
+			leads_to_tech = tech_hawker_hurricane_iv_equipment_1
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			tech_hawker_hurricane_equipment_2 = 1 
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cas_bomber }
+			set_temp_variable = { tech = token:tech_hawker_hurricane_iic_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:hawker_hurricane_iic_equipment_1 }
+				# removed invalid effect: ai_create_variant/CAS_equipment = yes
+			}
+		}
+		categories = {
+			hawker_air
+			light_air
+			cas_bomber
+			air_equipment
+		}
+		research_cost = 1.2
+		start_year = 1941
+		folder = {
+			name = britishair_folder
+			position = { x = @CAS y = @1941 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_hawker_hurricane_iv_equipment_1 = { 
+		custom_modifier_tooltip = tech_hawker_hurricane_iv_equipment_1_tooltip
+		
+		enable_equipments = {
+			hawker_hurricane_iv_equipment_1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cas_bomber }
+			set_temp_variable = { tech = token:tech_hawker_hurricane_iv_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:hawker_hurricane_iv_equipment_1 }
+				# removed invalid effect: ai_create_variant/CAS_equipment = yes
+			}
+		}
+		categories = {
+			hawker_air
+			light_air
+			cas_bomber
+			air_equipment
+		}
+		research_cost = 1.2
+		start_year = 1943
+		folder = {
+			name = britishair_folder
+			position = { x = @CAS y = @1943 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	### HEAVY CAS ###
+    tech_bristol_beaufighter_cas_equipment_1 = { 
+    	custom_modifier_tooltip = tech_bristol_beaufighter_cas_equipment_1_tooltip
+
+        enable_equipments = {
+            bristol_beaufighter_cas_equipment_1
+        }
+		
+		path = {
+			leads_to_tech = tech_bristol_beaufighter_cas_equipment_2
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			tech_bristol_beaufighter_equipment_1 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cas_bomber }
+			set_temp_variable = { tech = token:tech_bristol_beaufighter_cas_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:bristol_beaufighter_cas_equipment_1 }
+				# removed invalid effect: ai_create_variant/CAS_equipment = yes
+			}
+		}
+        categories = {
+			bristol_air
+            medium_air
+            cas_bomber
+            air_equipment
+        }
+        research_cost = 1.2
+        start_year = 1941
+        folder = {
+            name = britishair_folder
+            position = { x = @HCAS y = @1941 }
+        }
+
+        special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+    }
+	tech_bristol_beaufighter_cas_equipment_2 = { 
+		custom_modifier_tooltip = tech_bristol_beaufighter_cas_equipment_2_tooltip
+
+        enable_equipments = {
+            bristol_beaufighter_cas_equipment_2
+        }
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cas_bomber }
+			set_temp_variable = { tech = token:tech_bristol_beaufighter_cas_equipment_2 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:bristol_beaufighter_cas_equipment_2 }
+				# removed invalid effect: ai_create_variant/CAS_equipment = yes
+			}
+		}
+        categories = {
+			bristol_air
+            medium_air
+            cas_bomber
+            air_equipment
+        }
+        research_cost = 1
+        start_year = 1942
+        folder = {
+            name = britishair_folder
+            position = { x = @HCAS y = @1942 }
+        }
+
+        special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+    }
+	tech_mosquito_cas_equipment_1 = { 
+		custom_modifier_tooltip = tech_mosquito_cas_equipment_1_tooltip
+		
+		enable_equipments = {
+			mosquito_cas_equipment_1
+		}
+		dependencies = {
+			tech_mosquito_fsb_equipment_2 = 1 
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cas_bomber }
+			set_temp_variable = { tech = token:tech_mosquito_cas_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:mosquito_cas_equipment_1 }
+				# removed invalid effect: ai_create_variant/CAS_equipment = yes
+			}
+		}
+		categories = {
+			de_havilland_air
+			medium_air
+			cas_bomber
+			air_equipment
+		}
+		research_cost = 1.2
+		start_year = 1944
+		folder = {
+			name = britishair_folder
+			position = { x = @HCAS y = @1944 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_bristol_brigand_equipment_1 = { 
+		custom_modifier_tooltip = tech_bristol_brigand_equipment_1_tooltip
+		
+		enable_equipments = {
+			bristol_brigand_equipment_1
+		}
+		dependencies = {
+			tech_bristol_buckingham_equipment_1 = 1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cas_bomber }
+			set_temp_variable = { tech = token:tech_bristol_brigand_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:bristol_brigand_equipment_1 }
+				# removed invalid effect: ai_create_variant/CAS_equipment = yes
+			}
+		}
+		categories = {
+			bristol_air
+			medium_air
+			cas_bomber
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1946
+		folder = {
+			name = britishair_folder
+			position = { x = @HCAS y = @1946 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	### HVY FIGHTERS ###
+	tech_bristol_beaufighter_equipment_1 = { 
+		custom_modifier_tooltip = tech_bristol_beaufighter_equipment_1_tooltip
+		
+		enable_equipments = {
+			bristol_beaufighter_equipment_1
+		}
+		dependencies = {
+			tech_bristol_beaufort_equipment_1 = 1 
+		}
+		path = {
+			leads_to_tech = tech_bristol_beaufighter_equipment_2
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cat_heavy_fighter }
+			set_temp_variable = { tech = token:tech_bristol_beaufighter_equipment_1 }
+			on_air_tech_research_complete = yes
+		}	
+		categories = {
+			bristol_air
+			medium_air
+			air_equipment
+			cat_heavy_fighter
+		}
+		research_cost = 1.2
+		start_year = 1940
+		folder = {
+			name = britishair_folder
+			position = { x = @HVY_FTR y = @1940 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_bristol_beaufighter_equipment_2 = { 
+		custom_modifier_tooltip = tech_bristol_beaufighter_equipment_2_tooltip
+		
+		enable_equipments = {
+			bristol_beaufighter_equipment_2
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cat_heavy_fighter }
+			set_temp_variable = { tech = token:tech_bristol_beaufighter_equipment_2 }
+			on_air_tech_research_complete = yes
+		}	
+		categories = {
+			bristol_air
+			medium_air
+			air_equipment
+			cat_heavy_fighter
+		}
+		research_cost = 1.5
+		start_year = 1943
+		folder = {
+			name = britishair_folder
+			position = { x = @HVY_FTR y = @1943 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_mosquito_hvf_equipment_1 = { 
+		custom_modifier_tooltip = tech_mosquito_hvf_equipment_1_tooltip
+		
+		enable_equipments = {
+			mosquito_hvf_equipment_1
+		}
+		
+		dependencies = {
+			tech_mosquito_nf_equipment_1 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cat_heavy_fighter }
+			set_temp_variable = { tech = token:tech_mosquito_hvf_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_country_flag = ai_tech/heavy_fighter_equipment
+				set_temp_variable = { selected_variant = token:mosquito_hvf_equipment_1 }
+				# removed invalid effect: ai_create_variant/heavy_fighter_equipment = yes
+			}
+		}
+		categories = {
+			de_havilland_air
+			medium_air
+			air_equipment
+			cat_heavy_fighter
+		}
+		research_cost = 1.2
+		start_year = 1943
+		folder = {
+			name = britishair_folder
+			position = { x = @HVY_FTR_1 y = @1943 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_hornet_equipment_1 = { 
+		custom_modifier_tooltip = tech_hornet_equipment_1_tooltip
+		
+		enable_equipments = {
+			hornet_equipment_1
+		}
+		
+		dependencies = {
+			tech_mosquito_fsb_equipment_2 = 1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cat_heavy_fighter }
+			set_temp_variable = { tech = token:tech_hornet_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:hornet_equipment_1 }
+				# removed invalid effect: ai_create_variant/heavy_fighter_equipment = yes
+			}
+		}
+		categories = {
+			de_havilland_air
+			medium_air
+			air_equipment
+			cat_heavy_fighter
+		}
+		research_cost = 2
+		start_year = 1946
+		folder = {
+			name = britishair_folder
+			position = { x = @HVY_FTR_1 y = @1946 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	### NIGHT FIGHTERS ###
+	tech_bristol_blenheim_f_equipment_1 = { 
+		custom_modifier_tooltip = tech_bristol_blenheim_f_equipment_1_tooltip
+		
+		enable_equipments = {
+			bristol_blenheim_f_equipment_1
+		}
+		
+		dependencies = {
+			tech_bristol_blenheim_equipment_1 = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_bristol_blenheim_f_equipment_2
+			research_cost_coeff = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cat_heavy_fighter }
+			set_temp_variable = { tech = token:tech_bristol_blenheim_f_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			bristol_air
+			medium_air
+			air_equipment
+			cat_heavy_fighter
+		}
+		research_cost = 1
+		start_year = 1938
+		folder = {
+			name = britishair_folder
+			position = { x = @NGHT_FTR y = @1938 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_bristol_blenheim_f_equipment_2 = { 
+		custom_modifier_tooltip = tech_bristol_blenheim_f_equipment_2_tooltip
+		
+		enable_equipments = {
+			bristol_blenheim_f_equipment_2
+		}
+		
+		dependencies = {
+			tech_bristol_blenheim_equipment_2 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cat_heavy_fighter }
+			set_temp_variable = { tech = token:tech_bristol_blenheim_f_equipment_2 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			bristol_air
+			medium_air
+			air_equipment
+			cat_heavy_fighter
+		}
+		research_cost = 1
+		start_year = 1939
+		folder = {
+			name = britishair_folder
+			position = { x = @NGHT_FTR y = @1939 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_mosquito_nf_equipment_1 = { 
+		custom_modifier_tooltip = tech_mosquito_nf_equipment_1_tooltip
+		
+		enable_equipments = {
+			mosquito_nf_equipment_1
+		}
+		
+		path = {
+			leads_to_tech = tech_mosquito_nf_equipment_2
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			centimetric_radar = 1
+			tech_mosquito_fsb_equipment_1 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cat_heavy_fighter }
+			set_temp_variable = { tech = token:tech_mosquito_nf_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			de_havilland_air
+			medium_air
+			air_equipment
+			cat_heavy_fighter
+		}
+		research_cost = 1.2
+		start_year = 1942
+		folder = {
+			name = britishair_folder
+			position = { x = @NGHT_FTR y = @1942 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_mosquito_nf_equipment_2 = { 
+		custom_modifier_tooltip = tech_mosquito_nf_equipment_2_tooltip
+		
+		enable_equipments = {
+			mosquito_nf_equipment_2
+		}
+		
+		dependencies = {
+			improved_centimetric_radar = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cat_heavy_fighter }
+			set_temp_variable = { tech = token:tech_mosquito_nf_equipment_2 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			de_havilland_air
+			medium_air
+			air_equipment
+			cat_heavy_fighter
+		}
+		research_cost = 1.2
+		start_year = 1944
+		folder = {
+			name = britishair_folder
+			position = { x = @NGHT_FTR y = @1944 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	### AIR RECON ###
+	tech_hawker_hector_scout_equipment_1 = { 
+		custom_modifier_tooltip = tech_hawker_hector_scout_equipment_1_tooltip
+		allow_branch = { has_dlc = "La Resistance" }
+		
+		enable_equipments = {
+			hawker_hector_scout_equipment_1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_hawker_hector_scout_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			hawker_air
+			air_equipment
+		}
+		research_cost = 1
+		start_year = 1935
+		folder = {
+			name = britishair_folder
+			position = { x = @RECON y = @1935 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_avro_anson_scout_equipment_1 = { 
+		custom_modifier_tooltip = tech_avro_anson_scout_equipment_1_tooltip
+		allow_branch = { has_dlc = "La Resistance" }
+		
+		enable_equipments = {
+			avro_anson_scout_equipment_1
+		}
+		
+		dependencies = {
+			tech_avro_anson_equipment_1 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_avro_anson_scout_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			avro_air
+			air_equipment
+		}
+		research_cost = 0.5
+		start_year = 1937
+		folder = {
+			name = britishair_folder
+			position = { x = @RECON y = @1937 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_mosquito_scout_equipment_1 = { 
+		custom_modifier_tooltip = tech_mosquito_scout_equipment_1_tooltip
+		allow_branch = { has_dlc = "La Resistance" }
+		
+		enable_equipments = {
+			mosquito_scout_equipment_1
+		}
+		
+		dependencies = {
+			tech_mosquito_fsb_equipment_1 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_mosquito_scout_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			de_havilland_air
+			air_equipment
+		}
+		research_cost = 0.5
+		start_year = 1941
+		folder = {
+			name = britishair_folder
+			position = { x = @RECON y = @1941 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_spitfire_scout_equipment_1 = { 
+		custom_modifier_tooltip = tech_spitfire_scout_equipment_1_tooltip
+		allow_branch = { has_dlc = "La Resistance" }
+		
+		enable_equipments = {
+			spitfire_scout_equipment_1
+		}
+		
+		dependencies = {
+			tech_late_spitfire_equipment_1 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_spitfire_scout_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			supermarine_air
+			air_equipment
+		}
+		research_cost = 0.5
+		start_year = 1942
+		folder = {
+			name = britishair_folder
+			position = { x = @RECON y = @1942 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_mosquito_scout_equipment_2 = { 
+		custom_modifier_tooltip = tech_mosquito_scout_equipment_2_tooltip
+		allow_branch = { has_dlc = "La Resistance" }
+		
+		enable_equipments = {
+			mosquito_scout_equipment_2
+		}
+		
+		dependencies = {
+			tech_mosquito_scout_equipment_1 = 1
+			tech_mosquito_fsb_equipment_2 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_mosquito_scout_equipment_2 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			de_havilland_air
+			air_equipment
+		}
+		research_cost = 0.5
+		start_year = 1943
+		folder = {
+			name = britishair_folder
+			position = { x = @RECON y = @1943 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_spitfire_scout_equipment_2 = { 
+		custom_modifier_tooltip = tech_spitfire_scout_equipment_2_tooltip
+		allow_branch = { has_dlc = "La Resistance" }
+		
+		enable_equipments = {
+			spitfire_scout_equipment_2
+		}
+		
+		dependencies = {
+			tech_griffon_spitfire_equipment_1 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_spitfire_scout_equipment_2 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			supermarine_air
+			air_equipment
+		}
+		research_cost = 0.5
+		start_year = 1944
+		folder = {
+			name = britishair_folder
+			position = { x = @RECON y = @1944 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_mosquito_scout_equipment_3 = { 
+		custom_modifier_tooltip = tech_mosquito_scout_equipment_3_tooltip
+		allow_branch = { has_dlc = "La Resistance" }
+		
+		enable_equipments = {
+			mosquito_scout_equipment_3
+		}
+		
+		dependencies = {
+			tech_mosquito_scout_equipment_2 = 1
+			tech_mosquito_fsb_equipment_2 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_mosquito_scout_equipment_3 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			de_havilland_air
+			air_equipment
+		}
+		research_cost = 1
+		start_year = 1945
+		folder = {
+			name = britishair_folder
+			position = { x = @RECON y = @1945 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	### LIGHT BOMBERS ###
+	tech_vickers_valentia_equipment_1 = { 
+		custom_modifier_tooltip = tech_vickers_valentia_equipment_1_tooltip
+		
+		enable_equipments = {
+			vickers_valentia_equipment_1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:tactical_bomber }
+			set_temp_variable = { tech = token:tech_vickers_valentia_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			vickers_air
+			medium_air
+			tactical_bomber
+			air_equipment
+		}
+		research_cost = 1.2
+		start_year = 1935
+		folder = {
+			name = britishair_folder
+			position = { x = @L_BMB y = @1935 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_vickers_wellesley_equipment_1 = { 
+		custom_modifier_tooltip = tech_vickers_wellesley_equipment_1_tooltip
+		
+		enable_equipments = {
+			vickers_wellesley_equipment_1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:tactical_bomber }
+			set_temp_variable = { tech = token:tech_vickers_wellesley_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			vickers_air
+			medium_air
+			tactical_bomber
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1936
+		folder = {
+			name = britishair_folder
+			position = { x = @L_BMB y = @1936 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_bristol_blenheim_equipment_1 = { 
+		custom_modifier_tooltip = tech_bristol_blenheim_equipment_1_tooltip
+		
+		enable_equipments = {
+			bristol_blenheim_equipment_1
+		}
+		
+		path = {
+			leads_to_tech = tech_bristol_blenheim_equipment_2
+			research_cost_coeff = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:tactical_bomber }
+			set_temp_variable = { tech = token:tech_bristol_blenheim_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		
+		categories = {
+			bristol_air
+			medium_air
+			tactical_bomber
+			air_equipment
+		}
+		
+		research_cost = 1.5
+		start_year = 1937
+		folder = {
+			name = britishair_folder
+			position = { x = @L_BMB y = @1937 }
+		}
+		
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_bristol_blenheim_equipment_2 = { 
+		custom_modifier_tooltip = tech_bristol_blenheim_equipment_2_tooltip
+		
+		enable_equipments = {
+			bristol_blenheim_equipment_2
+		}
+		
+		path = {
+			leads_to_tech = tech_bristol_beaufort_equipment_1
+			research_cost_coeff = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:tactical_bomber }
+			set_temp_variable = { tech = token:tech_bristol_blenheim_equipment_2 }
+			on_air_tech_research_complete = yes
+		}
+		
+		categories = {
+			bristol_air
+			medium_air
+			tactical_bomber
+			air_equipment
+		}
+		
+		research_cost = 1.2
+		start_year = 1939
+		folder = {
+			name = britishair_folder
+			position = { x = @L_BMB y = @1939 }
+		}
+		
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_bristol_beaufort_equipment_1 = { 
+		custom_modifier_tooltip = tech_bristol_beaufort_equipment_1_tooltip
+		
+		enable_equipments = {
+			bristol_beaufort_equipment_1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:tactical_bomber }
+			set_temp_variable = { tech = token:tech_bristol_beaufort_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			bristol_air
+			medium_air
+			tactical_bomber
+			air_equipment
+		}
+		research_cost = 1.2
+		start_year = 1940
+		folder = {
+			name = britishair_folder
+			position = { x = @L_BMB y = @1940 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_bristol_buckingham_equipment_1 = { 
+		custom_modifier_tooltip = tech_bristol_buckingham_equipment_1_tooltip
+		
+		enable_equipments = {
+			bristol_buckingham_equipment_1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:tactical_bomber }
+			set_temp_variable = { tech = token:tech_bristol_buckingham_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			bristol_air
+			medium_air
+			tactical_bomber
+			air_equipment
+		}
+		research_cost = 2
+		start_year = 1943
+		folder = {
+			name = britishair_folder
+			position = { x = @L_BMB y = @1943 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	### FAST BOMBERS ###
+	tech_mosquito_fsb_equipment_1 = { 
+		custom_modifier_tooltip = tech_mosquito_fsb_equipment_1_tooltip
+		
+		enable_equipments = {
+			mosquito_fsb_equipment_1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:tactical_bomber }
+			set_temp_variable = { tech = token:tech_mosquito_fsb_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			de_havilland_air
+			medium_air
+			tactical_bomber
+			air_equipment
+		}
+		research_cost = 2
+		start_year = 1941
+		folder = {
+			name = britishair_folder
+			position = { x = @F_BMB y = @1941 }
+		}
+		path = {
+			leads_to_tech = tech_mosquito_fsb_equipment_2
+			research_cost_coeff = 1
+		}
+		
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_mosquito_fsb_equipment_2 = { 
+		custom_modifier_tooltip = tech_mosquito_fsb_equipment_2_tooltip
+		
+		enable_equipments = {
+			mosquito_fsb_equipment_2
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:tactical_bomber }
+			set_temp_variable = { tech = token:tech_mosquito_fsb_equipment_2 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			de_havilland_air
+			medium_air
+			tactical_bomber
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1943
+		folder = {
+			name = britishair_folder
+			position = { x = @F_BMB y = @1943 }
+		}
+		
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	### Carrier Fighters ###
+	tech_hawker_osprey_fighter_equipment_2 = { 
+		custom_modifier_tooltip = tech_hawker_osprey_fighter_equipment_2_tooltip
+		
+		enable_equipments = {
+			hawker_osprey_fighter_equipment_2
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_hawker_osprey_fighter_equipment_2 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			hawker_air
+			naval_air
+			light_fighter
+			air_equipment
+		}
+		research_cost = 1.2
+		start_year = 1935
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_FTR y = @1935 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_sea_gladiator_equipment_1 = { 
+		custom_modifier_tooltip = tech_sea_gladiator_equipment_1_tooltip
+		
+		enable_equipments = {
+			sea_gladiator_equipment_1
+		}
+
+		dependencies = {
+			tech_gladiator_fighter_equipment_1 = 1 
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_sea_gladiator_equipment_1 }
+			on_air_tech_research_complete = yes
+			
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_country_flag = ai_tech/cv_fighter_equipment
+				set_temp_variable = { selected_variant = token:sea_gladiator_equipment_1 }
+				# removed invalid effect: ai_create_variant/cv_fighter_equipment = yes
+			}
+		}
+		categories = {
+			gloster_air
+			naval_air
+			light_fighter
+			air_equipment
+		}
+		
+		research_cost = 1
+		start_year = 1937
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_FTR y = @1937 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_blackburn_roc_equipment_1 = { 
+		custom_modifier_tooltip = tech_blackburn_roc_equipment_1_tooltip
+		
+		enable_equipments = {
+			blackburn_roc_equipment_1
+		}
+		
+		dependencies = {
+			tech_blackburn_skua_equipment_1 = 1 
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_blackburn_roc_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:blackburn_roc_equipment_1 }
+				# removed invalid effect: ai_create_variant/cv_fighter_equipment = yes
+			}
+		}
+		categories = {
+			blackburn_air
+			naval_air
+			light_fighter
+			air_equipment
+		}
+		research_cost = 1
+		start_year = 1939
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_FTR y = @1939 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_hawker_sea_hurricane_equipment_1 = { 
+		custom_modifier_tooltip = tech_hawker_sea_hurricane_equipment_1_tooltip
+		
+		enable_equipments = {
+			hawker_sea_hurricane_equipment_1
+		}
+		dependencies = {
+			tech_hawker_hurricane_equipment_2 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_hawker_sea_hurricane_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:hawker_sea_hurricane_equipment_1 }
+				# removed invalid effect: ai_create_variant/cv_fighter_equipment = yes
+			}
+		}
+		categories = {
+			hawker_air
+			naval_air
+			light_fighter
+			air_equipment
+		}
+		
+		research_cost = 1.2
+		start_year = 1941
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_FTR y = @1941 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_supermarine_seafire_equipment_1 = { 
+		custom_modifier_tooltip = tech_supermarine_seafire_equipment_1_tooltip
+		
+		enable_equipments = {
+			supermarine_seafire_equipment_1
+		}
+		
+		dependencies = {
+			tech_mid_spitfire_equipment_1 = 1
+		}
+		path = {
+			leads_to_tech = tech_supermarine_seafire_iii_equipment_1
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_supermarine_seafire_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:supermarine_seafire_equipment_1 }
+				# removed invalid effect: ai_create_variant/cv_fighter_equipment = yes
+			}
+		}
+		categories = {
+			supermarine_air
+			naval_air
+			light_fighter
+			air_equipment
+		}
+		
+		research_cost = 1.2
+		start_year = 1942
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_FTR y = @1942 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_supermarine_seafire_iii_equipment_1 = { 
+		custom_modifier_tooltip = tech_supermarine_seafire_iii_equipment_1_tooltip
+		
+		enable_equipments = {
+			supermarine_seafire_iii_equipment_1
+		}
+		dependencies = {
+			tech_late_spitfire_equipment_1 = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_supermarine_seafire_xv_equipment_1
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_supermarine_seafire_iii_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:supermarine_seafire_iii_equipment_1 }
+				# removed invalid effect: ai_create_variant/cv_fighter_equipment = yes
+			}
+		}
+		categories = {
+			supermarine_air
+			naval_air
+			light_fighter
+			air_equipment
+		}
+		
+		research_cost = 1.2
+		start_year = 1943
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_FTR y = @1943 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_supermarine_seafire_xv_equipment_1 = { 
+		custom_modifier_tooltip = tech_supermarine_seafire_xv_equipment_1_tooltip
+		
+		enable_equipments = {
+			supermarine_seafire_xv_equipment_1
+		}
+		dependencies = {
+			tech_griffon_fighter_equipment_1 = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_sea_fire45_equipment_1
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_supermarine_seafire_xv_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:supermarine_seafire_xv_equipment_1 }
+				# removed invalid effect: ai_create_variant/cv_fighter_equipment = yes
+			}
+		}
+		categories = {
+			supermarine_air
+			naval_air
+			light_fighter
+			air_equipment
+		}
+		
+		research_cost = 1.2
+		start_year = 1944
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_FTR y = @1944 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_sea_fire45_equipment_1 = { 
+		custom_modifier_tooltip = tech_sea_fire45_equipment_1_tooltip
+		
+		enable_equipments = {
+			sea_fire45_equipment_1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_sea_fire45_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:sea_fire45_equipment_1 }
+				# removed invalid effect: ai_create_variant/cv_fighter_equipment = yes
+			}
+		}
+		categories = {
+			supermarine_air
+			naval_air
+			light_fighter
+			air_equipment
+		}
+		
+		research_cost = 1.5
+		start_year = 1946
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_FTR y = @1946 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	### Carrier Multirole ###
+	tech_fairey_fulmar_equipment_1 = { 
+		custom_modifier_tooltip = tech_fairey_fulmar_equipment_1_tooltip
+		
+		enable_equipments = {
+			fairey_fulmar_equipment_1
+		}
+		
+		path = {
+			leads_to_tech = tech_fairey_fulmar_equipment_2
+			research_cost_coeff = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_fairey_fulmar_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			fairey_air
+			naval_air
+			light_fighter
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1940
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_FTR_1 y = @1940 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_fairey_fulmar_equipment_2 = { 
+		custom_modifier_tooltip = tech_fairey_fulmar_equipment_2_tooltip
+		
+		enable_equipments = {
+			fairey_fulmar_equipment_2
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_fairey_fulmar_equipment_2 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			fairey_air
+			naval_air
+			light_fighter
+			air_equipment
+		}
+		research_cost = 1
+		start_year = 1941
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_FTR_1 y = @1941 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_fairey_firefly_equipment_1 = { 
+		custom_modifier_tooltip = tech_fairey_firefly_equipment_1_tooltip
+		
+		enable_equipments = {
+			fairey_firefly_equipment_1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_fairey_firefly_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			fairey_air
+			naval_air
+			light_fighter
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1943
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_FTR_1 y = @1943 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_hawker_seafury_equipment_1 = { 
+		custom_modifier_tooltip = tech_hawker_seafury_equipment_1_tooltip
+		
+		enable_equipments = {
+			hawker_seafury_equipment_1
+		}
+		
+		dependencies = {
+			tech_hawker_tempest_equipment_1 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:light_fighter }
+			set_temp_variable = { tech = token:tech_hawker_seafury_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			hawker_air
+			naval_air
+			light_fighter
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1946
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_FTR_1 y = @1946 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	### CV_CAS
+	tech_blackburn_skua_equipment_1 = { 
+		custom_modifier_tooltip = tech_blackburn_skua_equipment_1_tooltip
+		
+		enable_equipments = {
+			blackburn_skua_equipment_1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cas_bomber }
+			set_temp_variable = { tech = token:tech_blackburn_skua_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			blackburn_air
+			naval_air
+			cas_bomber
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1938
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_CAS y = @1938 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_fairey_barracuda_equipment_1 = { 
+		custom_modifier_tooltip = tech_fairey_barracuda_equipment_1_tooltip
+		
+		enable_equipments = {
+			fairey_barracuda_equipment_1
+		}
+		
+		path = {
+			leads_to_tech = tech_fairey_barracuda_equipment_2
+			research_cost_coeff = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cas_bomber }
+			set_temp_variable = { tech = token:tech_fairey_barracuda_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			fairey_air
+			naval_air
+			cas_bomber
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1942
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_CAS y = @1942 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_fairey_barracuda_equipment_2 = { 
+		custom_modifier_tooltip = tech_fairey_barracuda_equipment_2_tooltip
+		
+		enable_equipments = {
+			fairey_barracuda_equipment_2
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cas_bomber }
+			set_temp_variable = { tech = token:tech_fairey_barracuda_equipment_2 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			fairey_air
+			naval_air
+			cas_bomber
+			air_equipment
+		}
+		research_cost = 1
+		start_year = 1943
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_CAS y = @1943 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_blackburn_firebrand_equipment_1 = { 
+		custom_modifier_tooltip = tech_blackburn_firebrand_equipment_1_tooltip
+		
+		enable_equipments = {
+			blackburn_firebrand_equipment_1
+		}	
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cas_bomber }
+			set_temp_variable = { tech = token:tech_blackburn_firebrand_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			blackburn_air
+			naval_air
+			cas_bomber
+			air_equipment
+		}
+		research_cost = 2
+		start_year = 1945
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_CAS y = @1945 }
+		}
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	### CV TORPEDO BOMBER ###
+	tech_fairey_swordfish_equipment_1 = { 
+		custom_modifier_tooltip = tech_fairey_swordfish_equipment_1_tooltip
+		
+		enable_equipments = {
+			fairey_swordfish_equipment_1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:naval_bomber }
+			set_temp_variable = { tech = token:tech_fairey_swordfish_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_country_flag = ai_tech/cv_nav_bomber_equipment
+				set_temp_variable = { selected_variant = token:fairey_swordfish_equipment_1 }
+				# removed invalid effect: ai_create_variant/cv_nav_bomber_equipment = yes
+			}
+		}
+		categories = {
+			fairey_air
+			naval_air
+			naval_bomber
+			air_equipment
+		}
+		research_cost = 1.2
+		start_year = 1936
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_TB y = @1936 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_fairey_albacore_equipment_1 = { 
+		custom_modifier_tooltip = tech_fairey_albacore_equipment_1_tooltip
+		
+		enable_equipments = {
+			fairey_albacore_equipment_1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:naval_bomber }
+			set_temp_variable = { tech = token:tech_fairey_albacore_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:fairey_albacore_equipment_1 }
+				# removed invalid effect: ai_create_variant/cv_nav_bomber_equipment = yes
+			}
+		}
+		categories = {
+			fairey_air
+			naval_air
+			naval_bomber
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1940
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_TB y = @1940 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_supermarine_dumbo_equipment_1 = { 
+		custom_modifier_tooltip = tech_supermarine_dumbo_equipment_1_tooltip
+		
+		enable_equipments = {
+			supermarine_dumbo_equipment_1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:naval_bomber }
+			set_temp_variable = { tech = token:tech_supermarine_dumbo_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:supermarine_dumbo_equipment_1 }
+				# removed invalid effect: ai_create_variant/cv_nav_bomber_equipment = yes
+			}
+		}
+		categories = {
+			supermarine_air
+			naval_air
+			naval_bomber
+			air_equipment
+		}
+		research_cost = 2
+		start_year = 1943
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_TB y = @1943 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_fairey_spearfish_equipment_1 = { 
+		custom_modifier_tooltip = tech_fairey_spearfish_equipment_1_tooltip
+		
+		enable_equipments = {
+			fairey_spearfish_equipment_1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:naval_bomber }
+			set_temp_variable = { tech = token:tech_fairey_spearfish_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:fairey_spearfish_equipment_1 }
+				# removed invalid effect: ai_create_variant/cv_nav_bomber_equipment = yes
+			}
+		}
+		categories = {
+			fairey_air
+			naval_air
+			naval_bomber
+			air_equipment
+		}
+		research_cost = 2
+		start_year = 1946
+		folder = {
+			name = britishair_folder
+			position = { x = @CV_TB y = @1946 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	### MEDIUM BOMBERS ###
+	tech_handley_harrow_bomber_equipment_1 = { 
+		custom_modifier_tooltip = tech_handley_harrow_bomber_equipment_1_tooltip
+		
+		enable_equipments = {
+			handley_harrow_bomber_equipment_1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:tactical_bomber }
+			set_temp_variable = { tech = token:tech_handley_harrow_bomber_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			handley_page_air
+			medium_air
+			tactical_bomber
+			air_equipment
+		}
+		research_cost = 1.2
+		start_year = 1937
+		folder = {
+			name = britishair_folder
+			position = { x = @M_BMB y = @1937 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_vickers_wellington_bomber_equipment_1 = { 
+		custom_modifier_tooltip = tech_vickers_wellington_bomber_equipment_1_tooltip
+		
+		enable_equipments = {
+			vickers_wellington_bomber_equipment_1
+		}
+		path = {
+			leads_to_tech = tech_vickers_wellington_bomber_equipment_2
+			research_cost_coeff = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:tactical_bomber }
+			set_temp_variable = { tech = token:tech_vickers_wellington_bomber_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_country_flag = ai_tech/tac_bomber_equipment
+				set_temp_variable = { selected_variant = token:vickers_wellington_bomber_equipment_1 }
+				# removed invalid effect: ai_create_variant/tac_bomber_equipment = yes
+			}
+		}
+		categories = {
+			vickers_air
+			medium_air
+			tactical_bomber
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1938
+		folder = {
+			name = britishair_folder
+			position = { x = @M_BMB y = @1938 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_vickers_wellington_bomber_equipment_2 = { 
+		custom_modifier_tooltip = tech_vickers_wellington_bomber_equipment_2_tooltip
+		
+		enable_equipments = {
+			vickers_wellington_bomber_equipment_2
+		}
+		
+		path = {
+			leads_to_tech = tech_vickers_wellington_bomber_equipment_3
+			research_cost_coeff = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:tactical_bomber }
+			set_temp_variable = { tech = token:tech_vickers_wellington_bomber_equipment_2 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:vickers_wellington_bomber_equipment_2 }
+				# removed invalid effect: ai_create_variant/tac_bomber_equipment = yes
+			}
+		}
+		categories = {
+			vickers_air
+			medium_air
+			tactical_bomber
+			air_equipment
+		}
+		research_cost = 1.2
+		start_year = 1940
+		folder = {
+			name = britishair_folder
+			position = { x = @M_BMB y = @1940 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_vickers_wellington_bomber_equipment_3 = { 
+		custom_modifier_tooltip = tech_vickers_wellington_bomber_equipment_3_tooltip
+		
+		enable_equipments = {
+			vickers_wellington_bomber_equipment_3
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:tactical_bomber }
+			set_temp_variable = { tech = token:tech_vickers_wellington_bomber_equipment_3 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:vickers_wellington_bomber_equipment_3 }
+				# removed invalid effect: ai_create_variant/tac_bomber_equipment = yes
+			}
+		}
+		categories = {
+			vickers_air
+			medium_air
+			tactical_bomber
+			air_equipment
+		}
+		research_cost = 1.2
+		start_year = 1942
+		folder = {
+			name = britishair_folder
+			position = { x = @M_BMB y = @1942 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	### NAVAL BOMBER ###
+	tech_avro_anson_equipment_1 = { 
+		custom_modifier_tooltip = tech_avro_anson_equipment_1_tooltip
+		
+		enable_equipments = {
+			avro_anson_equipment_1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:naval_bomber }
+			set_temp_variable = { tech = token:tech_avro_anson_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			avro_air
+			naval_air
+			naval_bomber
+			air_equipment
+		}
+		research_cost = 1
+		start_year = 1937
+		folder = {
+			name = britishair_folder
+			position = { x = @N_BMB y = @1937 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_bristol_bolingbroke_equipment_1 = { 
+		custom_modifier_tooltip = tech_bristol_bolingbroke_equipment_1_tooltip
+		
+		enable_equipments = {
+			bristol_bolingbroke_equipment_1
+		}
+		
+		dependencies = {
+			tech_bristol_blenheim_equipment_2 = 1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:naval_bomber }
+			set_temp_variable = { tech = token:tech_bristol_bolingbroke_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			bristol_air
+			naval_air
+			naval_bomber
+			air_equipment
+		}
+		research_cost = 1
+		start_year = 1940
+		folder = {
+			name = britishair_folder
+			position = { x = @N_BMB y = @1940 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_vickers_wellington_gr_bomber_equipment_1 = { 
+		custom_modifier_tooltip = tech_vickers_wellington_gr_bomber_equipment_1_tooltip
+		
+		enable_equipments = {
+			vickers_wellington_gr_bomber_equipment_1
+		}
+		
+		path = {
+			leads_to_tech = tech_vickers_wellington_gr_bomber_equipment_2
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			tech_vickers_wellington_bomber_equipment_2 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:naval_bomber }
+			set_temp_variable = { tech = token:tech_vickers_wellington_gr_bomber_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_country_flag = ai_tech/nav_bomber_equipment
+				set_temp_variable = { selected_variant = token:vickers_wellington_gr_bomber_equipment_1 }
+				# removed invalid effect: ai_create_variant/nav_bomber_equipment = yes
+			}
+		}
+		categories = {
+			vickers_air
+			naval_air
+			naval_bomber
+			air_equipment
+		}
+		research_cost = 1.2
+		start_year = 1941
+		folder = {
+			name = britishair_folder
+			position = { x = @N_BMB y = @1941 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_vickers_wellington_gr_bomber_equipment_2 = { 
+		custom_modifier_tooltip = tech_vickers_wellington_gr_bomber_equipment_2_tooltip
+		
+		enable_equipments = {
+			vickers_wellington_gr_bomber_equipment_2
+		}
+		
+		dependencies = {
+			tech_vickers_wellington_bomber_equipment_3 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:naval_bomber }
+			set_temp_variable = { tech = token:tech_vickers_wellington_gr_bomber_equipment_2 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:vickers_wellington_gr_bomber_equipment_2 }
+				# removed invalid effect: ai_create_variant/nav_bomber_equipment = yes
+			}
+		}
+		categories = {
+			vickers_air
+			naval_air
+			naval_bomber
+			air_equipment
+		}
+		research_cost = 1
+		start_year = 1943
+		folder = {
+			name = britishair_folder
+			position = { x = @N_BMB y = @1943 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_vickers_warwick_equipment_1 = { 
+		custom_modifier_tooltip = tech_vickers_warwick_equipment_1_tooltip
+		
+		enable_equipments = {
+			vickers_warwick_equipment_1
+		}
+		dependencies = {
+			tech_vickers_wellington_bomber_equipment_3 = 1 
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:naval_bomber }
+			set_temp_variable = { tech = token:tech_vickers_warwick_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:vickers_warwick_equipment_1 }
+				# removed invalid effect: ai_create_variant/nav_bomber_equipment = yes
+			}
+		}
+		categories = {
+			vickers_air
+			naval_air
+			air_equipment
+			naval_bomber
+		}
+		research_cost = 1.5
+		start_year = 1944
+		folder = {
+			name = britishair_folder
+			position = { x = @N_BMB y = @1944 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	### HEAVY NAVAL BOMBERS
+	tech_aw_whitley_gr_equipment_1 = { 
+		custom_modifier_tooltip = tech_aw_whitley_gr_equipment_1_tooltip
+		
+		enable_equipments = {
+			aw_whitley_gr_equipment_1
+		}
+		
+		dependencies = {
+			tech_aw_whitley_equipment_1 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:naval_bomber }
+			set_temp_variable = { tech = token:tech_aw_whitley_gr_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			armstrong_air
+			naval_air
+			naval_bomber
+			air_equipment
+		}
+		research_cost = 1.2
+		start_year = 1939
+		folder = {
+			name = britishair_folder
+			position = { x = @NH_BMB y = @1939 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_handley_halifax_gr_equipment_1 = { 
+		custom_modifier_tooltip = tech_handley_halifax_gr_equipment_1_tooltip
+		
+		enable_equipments = {
+			handley_halifax_gr_equipment_1
+		}
+		
+		dependencies = {
+			tech_handley_halifax_equipment_1 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:naval_bomber }
+			set_temp_variable = { tech = token:tech_handley_halifax_gr_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			handley_page_air
+			naval_air
+			naval_bomber
+			air_equipment
+		}
+		research_cost = 1.2
+		start_year = 1941
+		folder = {
+			name = britishair_folder
+			position = { x = @NH_BMB y = @1941 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_avro_lancaster_gr_equipment_1 = { 
+		custom_modifier_tooltip = tech_avro_lancaster_gr_equipment_1_tooltip
+		
+		enable_equipments = {
+			avro_lancaster_gr_equipment_1
+		}
+		
+		dependencies = {
+			tech_avro_lancaster_equipment_1 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:naval_bomber }
+			set_temp_variable = { tech = token:tech_avro_lancaster_gr_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			avro_air
+			naval_air
+			naval_bomber
+			air_equipment
+		}
+		research_cost = 1.2
+		start_year = 1943
+		folder = {
+			name = britishair_folder
+			position = { x = @NH_BMB y = @1943 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	### STRATEGIC BOMBERS ###
+	tech_hendon_equipment_1 = { 
+		custom_modifier_tooltip = tech_hendon_equipment_1_tooltip
+		
+		enable_equipments = {
+			hendon_equipment_1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cat_strategic_bomber }
+			set_temp_variable = { tech = token:tech_hendon_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			fairey_air
+			heavy_air
+			air_equipment
+			cat_strategic_bomber
+		}
+		research_cost = 1.5
+		start_year = 1936
+		folder = {
+			name = britishair_folder
+			position = { x = @STRAT_BMB y = @1936 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_aw_whitley_equipment_1 = { 
+		custom_modifier_tooltip = tech_aw_whitley_equipment_1_tooltip
+		
+		enable_equipments = {
+			aw_whitley_equipment_1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cat_strategic_bomber }
+			set_temp_variable = { tech = token:tech_aw_whitley_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			armstrong_air
+			heavy_air
+			air_equipment
+			cat_strategic_bomber
+		}
+		research_cost = 1.5
+		start_year = 1937
+		folder = {
+			name = britishair_folder
+			position = { x = @STRAT_BMB y = @1937 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_handley_hampden_bomber_equipment_1 = { 
+		custom_modifier_tooltip = tech_handley_hampden_bomber_equipment_1_tooltip
+		
+		enable_equipments = {
+			handley_hampden_bomber_equipment_1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cat_strategic_bomber }
+			set_temp_variable = { tech = token:tech_handley_hampden_bomber_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			handley_page_air
+			heavy_air
+			air_equipment
+			cat_strategic_bomber
+		}
+		research_cost = 1.5
+		start_year = 1938
+		folder = {
+			name = britishair_folder
+			position = { x = @STRAT_BMB y = @1938 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_avro_manchester_bomber_equipment_1 = { 
+		custom_modifier_tooltip = tech_avro_manchester_bomber_equipment_1_tooltip
+		
+		enable_equipments = {
+			avro_manchester_bomber_equipment_1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cat_strategic_bomber }
+			set_temp_variable = { tech = token:tech_avro_manchester_bomber_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_country_flag = ai_tech/quad_engine_bomber_equipment
+				set_temp_variable = { selected_variant = token:avro_manchester_bomber_equipment_1 }
+				# removed invalid effect: ai_create_variant/quad_engine_bomber_equipment = yes
+			}
+		}
+		categories = {
+			avro_air
+			heavy_air
+			air_equipment
+			cat_strategic_bomber
+		}
+		research_cost = 1.5
+		start_year = 1940
+		folder = {
+			name = britishair_folder
+			position = { x = @STRAT_BMB y = @1940 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_short_stirling_equipment_1 = { 
+		custom_modifier_tooltip = tech_short_stirling_equipment_1_tooltip
+		
+		enable_equipments = {
+			short_stirling_equipment_1
+		}
+		dependencies = {
+			tech_short_sunderland_equipment_1 = 1 
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cat_strategic_bomber }
+			set_temp_variable = { tech = token:tech_short_stirling_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:short_stirling_equipment_1 }
+				# removed invalid effect: ai_create_variant/quad_engine_bomber_equipment = yes
+			}
+		}
+		categories = {
+			short_air
+			heavy_air
+			air_equipment
+			cat_strategic_bomber
+		}
+		research_cost = 1.5
+		start_year = 1940
+		folder = {
+			name = britishair_folder
+			position = { x = @STRAT_BMB_1 y = @1940 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_handley_halifax_equipment_1 = { 
+		custom_modifier_tooltip = tech_handley_halifax_equipment_1_tooltip
+		
+		enable_equipments = {
+			handley_halifax_equipment_1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cat_strategic_bomber }
+			set_temp_variable = { tech = token:tech_handley_halifax_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:handley_halifax_equipment_1 }
+				# removed invalid effect: ai_create_variant/quad_engine_bomber_equipment = yes
+			}
+		}
+		categories = {
+			handley_page_air
+			heavy_air
+			air_equipment
+			cat_strategic_bomber
+		}
+		research_cost = 1.5
+		start_year = 1941
+		folder = {
+			name = britishair_folder
+			position = { x = @STRAT_BMB y = @1941 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_avro_lancaster_equipment_1 = { 
+		custom_modifier_tooltip = tech_avro_lancaster_equipment_1_tooltip
+		
+		enable_equipments = {
+			avro_lancaster_equipment_1
+		}
+		
+		path = {
+			leads_to_tech = tech_avro_lancaster_equipment_2
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			tech_avro_manchester_bomber_equipment_1 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cat_strategic_bomber }
+			set_temp_variable = { tech = token:tech_avro_lancaster_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:avro_lancaster_equipment_1 }
+				# removed invalid effect: ai_create_variant/quad_engine_bomber_equipment = yes
+			}
+		}
+		
+		categories = {
+			avro_air
+			heavy_air
+			air_equipment
+			cat_strategic_bomber
+		}
+		
+		research_cost = 1.5
+		start_year = 1942
+		folder = {
+			name = britishair_folder
+			position = { x = @STRAT_BMB_1 y = @1942 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_avro_lancaster_equipment_2 = { 
+		custom_modifier_tooltip = tech_avro_lancaster_equipment_2_tooltip
+		
+		enable_equipments = {
+			avro_lancaster_equipment_2
+		}
+		path = {
+			leads_to_tech = tech_avro_lincoln_equipment_1
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cat_strategic_bomber }
+			set_temp_variable = { tech = token:tech_avro_lancaster_equipment_2 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:avro_lancaster_equipment_2 }
+				# removed invalid effect: ai_create_variant/quad_engine_bomber_equipment = yes
+			}
+		}
+		categories = {
+			avro_air
+			heavy_air
+			air_equipment
+			cat_strategic_bomber
+		}
+		research_cost = 1.5
+		start_year = 1944
+		folder = {
+			name = britishair_folder
+			position = { x = @STRAT_BMB_1 y = @1944 }
+		}
+		
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_avro_lincoln_equipment_1 = { 
+		custom_modifier_tooltip = tech_avro_lincoln_equipment_1_tooltip
+		
+		enable_equipments = {
+			avro_lincoln_equipment_1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:cat_strategic_bomber }
+			set_temp_variable = { tech = token:tech_avro_lincoln_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_temp_variable = { selected_variant = token:avro_lincoln_equipment_1 }
+				# removed invalid effect: ai_create_variant/quad_engine_bomber_equipment = yes
+			}
+		}
+		categories = {
+			avro_air
+			heavy_air
+			air_equipment
+			cat_strategic_bomber
+		}
+		research_cost = 1.5
+		start_year = 1945
+		folder = {
+			name = britishair_folder
+			position = { x = @STRAT_BMB_1 y = @1945 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	### FLYING BOATS
+	tech_supermarine_scapa_equipment_1 = { 
+		custom_modifier_tooltip = tech_supermarine_scapa_equipment_1_tooltip
+		
+		enable_equipments = {
+			supermarine_scapa_equipment_1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:naval_bomber }
+			set_temp_variable = { tech = token:tech_supermarine_scapa_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			supermarine_air
+			naval_air
+			naval_bomber
+			air_equipment
+		}
+		research_cost = 1.2
+		start_year = 1935
+		folder = {
+			name = britishair_folder
+			position = { x = @FLY_BTS y = @1935 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_saro_london_equipment_1 = { 
+		custom_modifier_tooltip = tech_saro_london_equipment_1_tooltip
+		
+		enable_equipments = {
+			saro_london_equipment_1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:naval_bomber }
+			set_temp_variable = { tech = token:tech_saro_london_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			saro_air
+			naval_air
+			naval_bomber
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1936
+		folder = {
+			name = britishair_folder
+			position = { x = @FLY_BTS y = @1936 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_short_sunderland_equipment_1 = { 
+		custom_modifier_tooltip = tech_short_sunderland_equipment_1_tooltip
+		
+		enable_equipments = {
+			short_sunderland_equipment_1
+		}
+		path = {
+			leads_to_tech = tech_short_sunderland_equipment_2
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:naval_bomber }
+			set_temp_variable = { tech = token:tech_short_sunderland_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			short_air
+			naval_air
+			naval_bomber
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1938
+		folder = {
+			name = britishair_folder
+			position = { x = @FLY_BTS y = @1938 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_short_sunderland_equipment_2 = { 
+		custom_modifier_tooltip = tech_short_sunderland_equipment_2_tooltip
+		
+		enable_equipments = {
+			short_sunderland_equipment_2
+		}
+		path = {
+			leads_to_tech = tech_short_seaford_equipment_1
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:naval_bomber }
+			set_temp_variable = { tech = token:tech_short_sunderland_equipment_2 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			short_air
+			naval_air
+			naval_bomber
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1942
+		folder = {
+			name = britishair_folder
+			position = { x = @FLY_BTS y = @1942 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_short_seaford_equipment_1 = { 
+		custom_modifier_tooltip = tech_short_seaford_equipment_1_tooltip
+		
+		enable_equipments = {
+			short_seaford_equipment_1
+		}
+		on_research_complete = {
+			set_temp_variable = { steal_category = token:naval_bomber }
+			set_temp_variable = { tech = token:tech_short_seaford_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			short_air
+			naval_air
+			naval_bomber
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1945
+		folder = {
+			name = britishair_folder
+			position = { x = @FLY_BTS y = @1945 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	### TRANSPORTS
+	tech_vickers_valentia_transport_equipment_1 = { 
+		custom_modifier_tooltip = tech_vickers_valentia_transport_equipment_1_tooltip
+		
+		enable_equipments = {
+			vickers_valentia_transport_equipment_1
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_vickers_valentia_transport_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			vickers_air
+			air_equipment
+		}
+		research_cost = 1
+		start_year = 1935
+		folder = {
+			name = britishair_folder
+			position = { x = @TRSP y = @1935 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_handley_harrow_transport_equipment_1 = { 
+		custom_modifier_tooltip = tech_handley_harrow_transport_equipment_1_tooltip
+		
+		enable_equipments = {
+			handley_harrow_transport_equipment_1
+		}
+		
+		dependencies = {
+			tech_handley_harrow_bomber_equipment_1 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_handley_harrow_transport_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			handley_page_air
+			air_equipment
+		}
+		research_cost = 1
+		start_year = 1937
+		folder = {
+			name = britishair_folder
+			position = { x = @TRSP y = @1937 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_bristol_bombay_transport_equipment_1 = { 
+		custom_modifier_tooltip = tech_bristol_bombay_transport_equipment_1_tooltip
+		
+		enable_equipments = {
+			bristol_bombay_transport_equipment_1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_bristol_bombay_transport_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			bristol_air
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1939
+		folder = {
+			name = britishair_folder
+			position = { x = @TRSP y = @1939 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_dehavilland_flamingo_transport_equipment_1 = { 
+		custom_modifier_tooltip = tech_dehavilland_flamingo_transport_equipment_1_tooltip
+		
+		enable_equipments = {
+			dehavilland_flamingo_transport_equipment_1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_dehavilland_flamingo_transport_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			de_havilland_air
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1940
+		folder = {
+			name = britishair_folder
+			position = { x = @TRSP y = @1940 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_armstrong_albemarle_transport_equipment_1 = { 
+		custom_modifier_tooltip = tech_armstrong_albemarle_transport_equipment_1_tooltip
+		
+		enable_equipments = {
+			armstrong_albemarle_transport_equipment_1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_armstrong_albemarle_transport_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			armstrong_air
+			air_equipment
+		}
+		research_cost = 1.5
+		start_year = 1941
+		folder = {
+			name = britishair_folder
+			position = { x = @TRSP y = @1941 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_vickers_wellington_transport_equipment_1 = { 
+		custom_modifier_tooltip = tech_vickers_wellington_transport_equipment_1_tooltip
+		
+		enable_equipments = {
+			vickers_wellington_transport_equipment_1
+		}
+		
+		dependencies = {
+			tech_vickers_wellington_bomber_equipment_1 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_vickers_wellington_transport_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			vickers_air
+			air_equipment
+		}
+		research_cost = 1
+		start_year = 1942
+		folder = {
+			name = britishair_folder
+			position = { x = @TRSP y = @1942 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_avro_york_transport_equipment_1 = { 
+		custom_modifier_tooltip = tech_avro_york_transport_equipment_1_tooltip
+		
+		enable_equipments = {
+			avro_york_transport_equipment_1
+		}
+		
+		dependencies = {
+			tech_avro_lancaster_equipment_1 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_avro_york_transport_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			avro_air
+			air_equipment
+		}
+		research_cost = 1
+		start_year = 1943
+		folder = {
+			name = britishair_folder
+			position = { x = @TRSP y = @1943 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_vickers_warwick_transport_equipment_1 = { 
+		custom_modifier_tooltip = tech_vickers_warwick_transport_equipment_1_tooltip
+		
+		enable_equipments = {
+			vickers_warwick_transport_equipment_1
+		}
+		
+		dependencies = {
+			tech_vickers_warwick_equipment_1 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_vickers_warwick_transport_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			vickers_air
+			air_equipment
+		}
+		research_cost = 1
+		start_year = 1944
+		folder = {
+			name = britishair_folder
+			position = { x = @TRSP y = @1944 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	tech_avro_lancastrian_transport_equipment_1 = { 
+		custom_modifier_tooltip = tech_avro_lancastrian_transport_equipment_1_tooltip
+		
+		enable_equipments = {
+			avro_lancastrian_transport_equipment_1
+		}
+		
+		dependencies = {
+			tech_avro_york_transport_equipment_1 = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_avro_lancastrian_transport_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+		categories = {
+			avro_air
+			air_equipment
+		}
+		research_cost = 1
+		start_year = 1945
+		folder = {
+			name = britishair_folder
+			position = { x = @TRSP y = @1945 }
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	### JET AIRCRAFT
+	
+	tech_gloster_meteor_equipment_1 = { 
+		custom_modifier_tooltip = tech_gloster_meteor_equipment_1_tooltip
+	
+		enable_equipments = { gloster_meteor_equipment_1 }
+		
+		dependencies = {
+			jet_aircraft_prototype = 1
+			tech_air_engine_jet = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_gloster_meteor_equipment_2
+			research_cost_coeff = 1 
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_gloster_meteor_equipment_1 }
+			on_air_tech_research_complete = yes
+		}	
+		categories = {
+			gloster_air
+			jet_aircraft
+			air_equipment
+		}
+		
+		
+		research_cost = 1.5
+		start_year = 1944
+		folder = {
+			name = britishair_folder
+			position = { x = @JET_FTR y = @JET_1944 }
+		}
+		
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	tech_gloster_meteor_equipment_2 = { 
+		custom_modifier_tooltip = tech_gloster_meteor_equipment_2_tooltip
+	
+		enable_equipments = { gloster_meteor_equipment_2 }
+		
+		dependencies = {
+			jet_aircraft_prototype = 1
+			tech_air_engine_jet = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_gloster_meteor_equipment_3
+			research_cost_coeff = 1 
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_gloster_meteor_equipment_2 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_country_flag = ai_tech/jet_mr_fighter_equipment
+			}
+		}	
+		categories = {
+			gloster_air
+			jet_aircraft
+			air_equipment
+		}
+		
+		
+		research_cost = 1.2
+		start_year = 1945
+		folder = {
+			name = britishair_folder
+			position = { x = @JET_MR y = @JET_1945 }
+		}
+		
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	tech_gloster_meteor_equipment_3 = { 
+		custom_modifier_tooltip = tech_gloster_meteor_equipment_3_tooltip
+	
+		enable_equipments = { gloster_meteor_equipment_3 }
+		
+		dependencies = {
+			jet_aircraft_prototype = 1
+			tech_air_engine_jet = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_gloster_meteor_equipment_3 }
+			on_air_tech_research_complete = yes
+		}	
+		categories = {
+			gloster_air
+			jet_aircraft
+			air_equipment
+		}
+		
+		
+		research_cost = 1.2
+		start_year = 1946
+		folder = {
+			name = britishair_folder
+			position = { x = @JET_MR y = @JET_1946 }
+		}
+		
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	tech_vampire_equipment_1 = { 
+		custom_modifier_tooltip = tech_vampire_equipment_1_tooltip
+	
+		enable_equipments = { vampire_equipment_1 }
+		
+		dependencies = {
+			jet_aircraft_prototype = 1
+			tech_air_engine_jet = 1
+		}
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_vampire_equipment_1 }
+			on_air_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_country_flag = ai_tech/jet_fighter_equipment
+			}
+		}	
+		categories = {
+			de_havilland_air
+			jet_aircraft
+			air_equipment
+		}
+		
+		
+		research_cost = 1.5
+		start_year = 1946
+		folder = {
+			name = britishair_folder
+			position = { x = @JET_FTR y = @JET_1946 }
+		}
+		
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	### STANDALONE HIDDEN
+	tech_hawker_fury_equipment_1 = {
+		enable_equipments = {
+			hawker_fury_equipment_1
+		}
+
+		start_year = 1930
+		
+		allow = {
+			always = no
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_hawker_fury_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+	}
+	tech_hawker_audax_scout_equipment_1 = {
+		allow_branch = { has_dlc = "La Resistance" }
+		
+		enable_equipments = {
+			hawker_audax_scout_equipment_1
+		}
+
+		start_year = 1930
+		
+		allow = {
+			always = no
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_hawker_audax_scout_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+	}
+	tech_nimrod_fighter_equipment_1 = {
+		
+		enable_equipments = {
+			nimrod_fighter_equipment_1
+		}
+
+		start_year = 1930
+		
+		allow = {
+			always = no
+		}
+
+		special_project_specialization = { specialization_air }
+
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_hawker_audax_scout_equipment_1 }
+			on_air_tech_research_complete = yes
+		}
+	}
+}

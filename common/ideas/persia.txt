@@ -1,0 +1,545 @@
+ideas = {
+	hidden_ideas = {
+		PER_politics = {
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+			modifier = {
+			 	political_power_factor = 0.10
+				political_minister_cost_factor = -0.20 
+			}
+		}	
+		PER_medicine = {
+			allowed = {
+				always = no
+			}
+			research_bonus = {
+				medical_tech = 0.03
+			}			
+			removal_cost = -1
+			modifier = {
+			 	#production_speed_hospital_factor = 0.25
+				MONTHLY_POPULATION = 0.10 
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_PER_medicine } }
+					set_country_flag = has_research_idea_PER_medicine
+					add_to_variable = { research_modifier@medical_tech = 0.03 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_PER_medicine }
+					clr_country_flag = has_research_idea_PER_medicine
+					subtract_from_variable = { research_modifier@medical_tech = 0.03 }
+				}
+			}
+		}
+		PER_religion = {
+			allowed = {
+				always = no
+			}			
+			removal_cost = -1
+			modifier = {
+			 	neutrality_drift = 0.03	
+				labor_laws_cost_factor = 0.25
+			}
+		}		
+	}
+	country = {
+		PER_neutral = {
+			name = neutrality_idea
+			picture = generic_neutrality_drift_bonus
+			allowed = {
+				always = no
+			}
+
+			cancel = {
+				has_war = yes
+				any_neighbor_country = {
+					is_in_faction_with = GER
+				}
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			
+			removal_cost = -1
+	
+			modifier = {
+				join_faction_tension = 1.00
+				send_volunteers_tension = 0.20
+				guarantee_tension = 1.0
+				ai_badass_factor = 0.01    # Will receive 1% of the threat from others
+				ai_get_ally_desire_factor = -1000
+			}
+		}
+		PER_aioc_idea = {
+			picture = PER_anglo_iranian_oil_ns
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+			
+			removal_cost = -1
+			research_bonus = {
+				medical_tech = 0.05
+				fuel_tech = 0.05
+				tool_tech = 0.03
+				electronics = 0.01
+			}
+			modifier = {
+				trade_laws_cost_factor = 0.20
+				fdi_regulations_cost_factor = 0.20
+				tariffs_cost_factor = 0.20
+				political_power_factor = -0.05
+				stability_factor = -0.10
+				opposition_party_drift = 0.02
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_PER_aioc_idea } }
+					set_country_flag = has_research_idea_PER_aioc_idea
+					add_to_variable = { research_modifier@medical_tech = 0.05 }
+					add_to_variable = { research_modifier@fuel_tech = 0.05 }
+					add_to_variable = { research_modifier@tool_tech = 0.03 }
+					add_to_variable = { research_modifier@electronics = 0.01 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_PER_aioc_idea }
+					clr_country_flag = has_research_idea_PER_aioc_idea
+					subtract_from_variable = { research_modifier@medical_tech = 0.05 }
+					subtract_from_variable = { research_modifier@fuel_tech = 0.05 }
+					subtract_from_variable = { research_modifier@tool_tech = 0.03 }
+					subtract_from_variable = { research_modifier@electronics = 0.01 }
+				}
+			}
+		}
+		PER_horsemen = {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = horses
+
+			modifier = {
+				cavalry_attack_factor	= 0.1
+				cavalry_defence_factor = 0.05
+				recon_factor = 0.01
+				fascism_drift = 0.01 
+			}
+		}
+		PER_uncounted = {
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = prc_low_popular_support2
+
+			modifier = {
+				conscription_factor = -0.25
+				opposition_party_drift = 0.01
+			}
+		}
+		PER_trade = {
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = generic_flexible_foreign_policy
+
+			modifier = {
+				consumer_goods_expected_value = -0.01
+			}
+		}
+		PER_paint_sales = {
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = generic_flexible_foreign_policy2
+
+			modifier = {
+				trade_opinion_factor = 0.10
+			}
+		}
+		PER_commie_plot = {
+			picture = SOV_collectivist_propaganda
+			allowed = {
+				always = no
+			}	
+			allowed_civil_war = {
+				always = no
+			}
+			modifier = {
+				communism_acceptance = 15
+				communism_drift = 0.05
+				political_power_cost = 0.05
+			}
+		}
+		PER_commie_plot2 = {
+			picture = trotskyite_plot
+			allowed = {
+				always = no
+			}	
+			allowed_civil_war = {
+				always = no
+			}
+			modifier = {
+				communism_acceptance = 5
+				communism_drift = 0.01
+				political_power_cost = 0.03
+			}
+		}
+		PER_german_investment = {
+			picture = industrial_support
+			allowed = {
+				always = no
+			}	
+			allowed_civil_war = {
+				or = {
+					has_government = paternal_autocrat
+					has_government = national_populist
+				}
+			}
+			research_bonus = {
+				electronics = 0.05
+				industry = 0.15
+			}				
+			modifier = {
+				political_power_gain = 0.02
+				consumer_goods_expected_value = -0.01
+				production_speed_buildings_factor = 0.03
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_PER_german_investment } }
+					set_country_flag = has_research_idea_PER_german_investment
+					add_to_variable = { research_modifier@electronics = 0.05 }
+					add_to_variable = { research_modifier@industry = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_PER_german_investment }
+					clr_country_flag = has_research_idea_PER_german_investment
+					subtract_from_variable = { research_modifier@electronics = 0.05 }
+					subtract_from_variable = { research_modifier@industry = 0.15 }
+				}
+			}
+		}
+		PER_german_investment2 = {
+			name = PER_german_investment
+			picture = industrial_support
+			allowed = {
+				always = no
+			}	
+			allowed_civil_war = {
+				or = {
+					has_government = paternal_autocrat
+					has_government = national_populist
+				}
+			}
+			research_bonus = {
+				electronics = 0.07
+				industry = 0.17
+			}				
+			modifier = {
+				political_power_gain = 0.02
+				consumer_goods_expected_value = -0.02
+				production_speed_buildings_factor = 0.05
+				fascism_drift = 0.01
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_PER_german_investment2 } }
+					set_country_flag = has_research_idea_PER_german_investment2
+					add_to_variable = { research_modifier@electronics = 0.07 }
+					add_to_variable = { research_modifier@industry = 0.17 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_PER_german_investment2 }
+					clr_country_flag = has_research_idea_PER_german_investment2
+					subtract_from_variable = { research_modifier@electronics = 0.07 }
+					subtract_from_variable = { research_modifier@industry = 0.17 }
+				}
+			}
+		}
+		PER_bad_industry = {
+			picture = industrial_crisis_bad
+			allowed = {
+				always = no
+			}	
+
+			research_bonus = {
+				electronics = -0.10
+				industry = -0.20
+			}				
+			modifier = {
+				consumer_goods_expected_value = 0.05
+				production_speed_buildings_factor = -0.05
+				tank_production_capacity = -2
+				air_production_capacity = -2
+				engine_production_capacity = -2
+				artillery_production_capacity = -2
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_PER_bad_industry } }
+					set_country_flag = has_research_idea_PER_bad_industry
+					add_to_variable = { research_modifier@electronics = -0.10 }
+					add_to_variable = { research_modifier@industry = -0.20 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_PER_bad_industry }
+					clr_country_flag = has_research_idea_PER_bad_industry
+					subtract_from_variable = { research_modifier@electronics = -0.10 }
+					subtract_from_variable = { research_modifier@industry = -0.20 }
+				}
+			}
+		}
+		PER_bad_industry2 = {
+			name = PER_bad_industry 
+			picture = industrial_crisis_bad
+			allowed = {
+				always = no
+			}	
+
+			research_bonus = {
+				electronics = -0.08
+				industry = -0.18
+			}				
+			modifier = {
+				consumer_goods_expected_value = 0.04
+				production_speed_buildings_factor = -0.05
+				tank_production_capacity = -1
+				air_production_capacity = -1
+				engine_production_capacity = -1
+				artillery_production_capacity = -1
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_PER_bad_industry2 } }
+					set_country_flag = has_research_idea_PER_bad_industry2
+					add_to_variable = { research_modifier@electronics = -0.08 }
+					add_to_variable = { research_modifier@industry = -0.18 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_PER_bad_industry2 }
+					clr_country_flag = has_research_idea_PER_bad_industry2
+					subtract_from_variable = { research_modifier@electronics = -0.08 }
+					subtract_from_variable = { research_modifier@industry = -0.18 }
+				}
+			}
+		}
+		PER_better_industry = {
+			picture = industrial_crisis
+			allowed = {
+				always = no
+			}	
+
+			research_bonus = {
+				electronics = -0.05
+				industry = -0.15
+			}				
+			modifier = {
+				consumer_goods_expected_value = 0.03
+				production_speed_buildings_factor = -0.03
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_PER_better_industry } }
+					set_country_flag = has_research_idea_PER_better_industry
+					add_to_variable = { research_modifier@electronics = -0.05 }
+					add_to_variable = { research_modifier@industry = -0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_PER_better_industry }
+					clr_country_flag = has_research_idea_PER_better_industry
+					subtract_from_variable = { research_modifier@electronics = -0.05 }
+					subtract_from_variable = { research_modifier@industry = -0.15 }
+				}
+			}
+		}
+		Per_crown = {
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = constitutional_monarchy
+
+			modifier = {
+				monarchism_drift = 0.02
+				political_power_gain = 0.05
+			}
+		}
+		Per_crown2 = {
+			name = Per_crown
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = constitutional_monarchy
+
+			modifier = {
+				monarchism_drift = 0.04
+				political_power_gain = 0.075
+				war_support_factor = 0.07
+			}
+		}
+		Per_culture = {
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = imro
+
+			modifier = {
+				party_popularity_stability_factor = 0.05
+				political_power_gain = 0.075
+				civilian_intel_factor = 0.05
+				education_cost_factor = -0.15
+			}
+		}		
+	}	
+	industrial_concern = {
+		PER_ats_fuel = {
+			picture = generic_refining_concern_1
+			allowed = {
+				original_tag = PER
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+			available = {
+				always = no
+			}
+			removal_cost = -1
+			research_bonus = {
+				fuel_tech = 0.16
+			}
+			modifier = {
+				max_fuel_factor = 0.25
+				fuel_gain_factor = 0.05
+			}
+			traits = { fuel_concern  industrial_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_PER_ats_fuel } }
+					set_country_flag = has_research_idea_PER_ats_fuel
+					add_to_variable = { research_modifier@fuel_tech = 0.16 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_PER_ats_fuel }
+					clr_country_flag = has_research_idea_PER_ats_fuel
+					subtract_from_variable = { research_modifier@fuel_tech = 0.16 }
+				}
+			}
+		}
+	}
+	electrical_concern = {
+		PER_reza_radmanesh = {
+			picture = gfx/interface/ideas/idea_generic_political_advisor_arab_2.dds
+			available = {
+				not = { always = no }
+			}
+			allowed = {
+				original_tag = PER
+			}
+			research_bonus = {
+				electronics = 0.05
+				rocketry = 0.05
+			}			
+			traits = { 
+				communist
+				theoretical_scientist
+				electrical_concern_trait
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_PER_reza_radmanesh } }
+					set_country_flag = has_research_idea_PER_reza_radmanesh
+					add_to_variable = { research_modifier@electronics = 0.05 }
+					add_to_variable = { research_modifier@rocketry = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_PER_reza_radmanesh }
+					clr_country_flag = has_research_idea_PER_reza_radmanesh
+					subtract_from_variable = { research_modifier@electronics = 0.05 }
+					subtract_from_variable = { research_modifier@rocketry = 0.05 }
+				}
+			}
+		}
+		PER_radio_iran = {
+			picture = radio_concern
+			available = {
+				always = no
+			}
+			allowed = {
+				original_tag = PER
+			}
+			cost = 125
+			research_bonus = {
+				radio_tech = 0.15
+			}
+			
+			traits = { 
+				monarchist
+				electronics_developer 
+				electrical_concern_trait
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_PER_radio_iran } }
+					set_country_flag = has_research_idea_PER_radio_iran
+					add_to_variable = { research_modifier@radio_tech = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_PER_radio_iran }
+					clr_country_flag = has_research_idea_PER_radio_iran
+					subtract_from_variable = { research_modifier@radio_tech = 0.15 }
+				}
+			}
+		}
+		
+	}
+}
+### EOF ###

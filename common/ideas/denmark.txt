@@ -1,0 +1,205 @@
+ideas = {
+	hidden_ideas = {
+		DEN_cryo_idea = {
+			name = DEN_cryo
+			allowed = {
+				always = no
+			}
+			
+			modifier = {
+				conversion_bauxite_input = -2
+			}
+		}
+	}
+	country = {
+		DEN_kipa_idea = {
+			picture = hol_the_foundations_of_defense
+			
+			allowed = {
+				always = no
+			}
+			
+			modifier = {
+				drift_defence_factor = 0.15
+				fascism_drift = -0.02
+				communism_drift = -0.02				
+			}
+
+		}
+		DEN_kipa2_idea = {
+			picture = hol_the_foundations_of_defense
+			name = DEN_kipa_idea
+			
+			allowed = {
+				always = no
+			}
+			
+			modifier = {
+				drift_defence_factor = 0.15
+				fascism_drift = -0.02
+				communism_drift = -0.02	
+				political_power_gain = 0.05
+			}
+		}
+		DEN_lottekorps_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				democratic_govt = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+			
+			modifier = {
+				conscription_factor = 0.07
+			}
+		}
+		DEN_ground = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = FRA_fortification_focus
+	
+			modifier = {
+				production_speed_bunker_factor = 0.2
+				production_speed_pillbox_factor = 0.1
+				max_dig_in = 1
+				army_core_defence_factor = 0.05
+			}
+		}
+		DEN_sea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = FRA_fortification_focus
+	
+			modifier = {
+				production_speed_coastal_bunker_factor = 0.2
+				production_speed_naval_base_factor = 0.1
+				naval_mines_damage_factor = 0.05
+				mines_planting_by_fleets_factor = 0.02
+			}
+		}
+	}
+	#Aircraft
+	aircraft_manufacturer = {
+		designer = yes
+		
+		htk_orlogsvaerftet = {
+			picture = generic_air_manufacturer_3
+
+			
+			allowed = {
+				original_tag = DEN
+			}
+			
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			
+			traits = { light_aircraft_manufacturer  aircraft_manufacturer_trait }
+			# recon and fighter aircraft
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_htk_orlogsvaerftet } }
+					set_country_flag = has_research_idea_htk_orlogsvaerftet
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_htk_orlogsvaerftet }
+					clr_country_flag = has_research_idea_htk_orlogsvaerftet
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+	}
+	#Naval
+	naval_manufacturer = { 
+		designer = yes
+		
+		burmeister_wain = {
+			picture = generic_naval_manufacturer_1
+
+			
+			allowed = {
+				original_tag = DEN
+			}
+			
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+			traits = { ships_manufacturer  naval_manufacturers_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_burmeister_wain } }
+					set_country_flag = has_research_idea_burmeister_wain
+					add_to_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_burmeister_wain }
+					clr_country_flag = has_research_idea_burmeister_wain
+					subtract_from_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+		}
+	}
+	#Materials
+	materiel_manufacturer = {
+		designer = yes
+		
+		disa = {
+			picture = generic_infantry_equipment_manufacturer_2
+
+			
+			allowed = {
+				original_tag = DEN
+			}
+			
+			research_bonus = {
+				infantry_weapons = 0.10
+			}
+			# rifles
+			traits = { infantry_equipment_manufacturer  materiel_manufacturer_trait }
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_disa } }
+					set_country_flag = has_research_idea_disa
+					add_to_variable = { research_modifier@infantry_weapons = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_disa }
+					clr_country_flag = has_research_idea_disa
+					subtract_from_variable = { research_modifier@infantry_weapons = 0.10 }
+				}
+			}
+		}
+	}
+}
+### EOF ###

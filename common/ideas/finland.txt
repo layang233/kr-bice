@@ -1,0 +1,292 @@
+ideas = {
+
+	country = {
+		FIN_con_war = {
+			name = last_hope
+			picture = FIN_opposition_to_winter_war
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+			modifier = {
+				offensive_war_stability_factor = 0.3
+				war_support_weekly = 0.002
+				stability_weekly = 0.001
+				army_core_attack_factor = 0.15
+				army_core_defence_factor = 0.15				
+			}
+		}
+		FIN_further_artillery_support = {
+			picture = generic_artillery_regiments
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+			modifier = {
+				army_artillery_attack_factor = 0.05	
+				army_artillery_defence_factor = 0.05		
+			}
+		}
+		sisu = {
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				army_morale_factor = 0.25
+				attrition = -0.2
+				army_core_attack_factor = 0.2
+				army_core_defence_factor = 0.2
+				stability_factor = 0.1
+				industry_air_damage_factor = -0.2
+				conscription_factor = 0.1
+				conscription = 0.002
+				energy_need_civilian_factor = -0.15
+				#ai_focus_defense_factor = 0.35
+			}
+		}
+		sisu_i = {
+			name = sisu
+			picture = sisu
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				army_morale_factor = 0.25
+				conscription = 0.02
+				attrition = -0.2
+				army_core_attack_factor = 0.2
+				army_core_defence_factor = 0.2
+				stability_factor = 0.1
+				industry_air_damage_factor = -0.2
+				conscription_factor = 0.1
+				energy_need_civilian_factor = -0.15
+				#ai_focus_defense_factor = 0.35
+			}
+		}
+		FIN_rebuild = {
+			allowed = {
+				always = no
+			}
+			picture = army_peace
+
+			removal_cost = -1
+			cancel = {
+				has_war = yes
+			}
+			modifier = {
+				weekly_manpower = 1000
+				industry_free_repair_factor = 2
+			}
+		}
+        FIN_propaganda = {
+			removal_cost = -1
+		
+			picture = SWE_save_finland
+
+			allowed = {
+				always = no
+			}
+			
+			allowed_civil_war = {
+				always = no
+			}
+			
+			modifier = {
+				stability_factor = 0.02
+				conscription = 0.002
+				army_core_defence_factor = 0.05
+			}
+		}
+		FIN_motitus_tactics = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = FIN_lone_wolf
+			
+			modifier = {
+				winter_attrition_factor = -0.3
+				out_of_supply_factor = -0.1
+				equipment_capture = 0.03
+			}
+		}
+		FIN_white_guard_idea = {
+			allowed_civil_war = {
+				always = yes
+			}
+			allowed = {
+				always = no
+			}			
+			removal_cost = -1
+
+			picture = FIN_finnish_march_of_conquest
+			
+			modifier = {
+				conscription = 0.005
+				enemy_army_bonus_air_superiority_factor = -0.25
+				recon_factor_while_entrenched = 0.10
+				max_dig_in = 3
+			}
+		}
+		FIN_mannerheim_legacy_idea = {
+			picture = FRA_fortification_focus
+		
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				production_speed_bunker_factor = 0.08
+				production_speed_pillbox_factor = 0.08
+			}
+		}
+		FIN_ransonering = {
+			name = ransonering
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			picture = SWE_hungershield
+			
+			modifier = {
+				consumer_goods_expected_value = -0.01
+				civilian_fuel_use_factor = -0.05
+				food_need_civilian = -0.05
+			}
+		}
+        civilian_kitchens_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = FIN_lotta_svard
+			
+			modifier = {
+				consumer_goods_expected_value = -0.03
+				supply_combat_penalties_on_core_factor = -0.3
+				food_gain_factor = 0.02
+			}
+		}
+		FIN_communism_banned = {
+			picture = anti_soviet_pact_red
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = totalist
+				}
+			}
+
+			modifier = {
+				communism_drift = -0.01
+				communism_acceptance = -35
+				war_support_factor = 0.05
+			}
+		}
+	}
+	#Designers
+	#Naval
+	naval_manufacturer = {
+		designer = yes
+		
+		crichton = {
+			picture = generic_naval_manufacturer_1
+			
+			allowed = {
+				original_tag = FIN
+			}
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+			# submarine and defence ship production
+			
+			traits = { ships_manufacturer  naval_manufacturers_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_crichton } }
+					set_country_flag = has_research_idea_crichton
+					add_to_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_crichton }
+					clr_country_flag = has_research_idea_crichton
+					subtract_from_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+		}
+	}
+	#Aircraft
+	aircraft_manufacturer = { 
+		designer = yes
+		
+		valtion_lentokonetehdas = {
+			picture = generic_air_manufacturer_3
+			
+			allowed = {
+				original_tag = FIN
+			}
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			
+			traits = { light_aircraft_manufacturer  aircraft_manufacturer_trait }
+			# assembled Junkers, fast bombers
+		
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_valtion_lentokonetehdas } }
+					set_country_flag = has_research_idea_valtion_lentokonetehdas
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_valtion_lentokonetehdas }
+					clr_country_flag = has_research_idea_valtion_lentokonetehdas
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+	}
+}
+### EOF ###

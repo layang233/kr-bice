@@ -1,0 +1,567 @@
+equipments = {
+
+	motorized_equipment = {
+		year = 1930
+
+		is_archetype = yes
+		picture = archetype_motorized_equipment
+
+		is_buildable = no
+		type = {
+			#infantry
+			motorized
+		}
+		group_by = archetype
+
+		upgrades = {
+			truck_armor_upgrade
+			truck_mobility_upgrade
+			truck_carry_upgrade
+		}
+
+		interface_category = interface_category_land
+
+		##BASE stats
+		maximum_speed = 9
+		reliability = 0.6
+		armor_value = 0.05
+		#defense = 0.5
+
+		##COMBAT stats
+		hardness = 0.02
+		#soft_attack = 0.1
+		#hard_attack = 0.1
+
+		##OTHER
+		#Space taken in convoy
+		lend_lease_cost = 0.8
+		build_cost_ic = 4
+		resources = {
+			#oil = 1
+			engine_production = 2
+			rubber = 1
+			steel = 3
+		}
+		fuel_capacity = 120
+		fuel_consumption = 0.9 #standardized for 50 equipment
+	}
+	# Light Vehicles
+	motorized_equipment_1 = {
+		year = 1936
+		archetype = motorized_equipment
+		priority = 231
+		visual_level = 1
+
+		##BASE stats
+		maximum_speed = 10
+		reliability = 0.6
+		hardness = 0.02
+
+		##OTHER
+		build_cost_ic = 5
+		fuel_capacity = 90
+	}
+	#Trucks
+	motorized_equipment_2 = {
+		year = 1938
+		archetype = motorized_equipment
+		parent = motorized_equipment_1
+		priority = 232
+		visual_level = 2
+
+		##BASE Stats
+		maximum_speed = 11
+		reliability = 0.65
+		hardness = 0.05
+
+		##OTHER
+		build_cost_ic = 5
+		fuel_capacity = 120
+	}
+	civilian_motorized_equipment = {
+		year = 1936
+		archetype = motorized_equipment
+		active = no
+		is_buildable = no
+		can_license = no
+		priority = 233
+		visual_level = 2
+
+		##BASE stats
+		maximum_speed = 10
+		reliability = 0.54
+
+		##OTHER
+		build_cost_ic = 5
+		fuel_capacity = 90
+	}
+
+################################# armored cars  ##############################
+	motorized_AC_equipment = {
+		year = 1918
+
+		is_archetype = yes
+		picture = archetype_motorized_AC_equipment
+		type = {
+			motorized
+		}
+		group_by = archetype
+
+		interface_category = interface_category_land
+		upgrades = {
+			ac_main_gun
+			ac_four_wheel_drive
+			ac_armor_upgrade
+			ac_engine_upgrade
+		}
+
+		##BASE stats
+		maximum_speed = 10
+		reliability = 0.5
+		#recon = 0.5
+
+		##COMBAT stats
+		soft_attack = 3
+		hard_attack = 0.5
+		air_attack = 0.05
+
+		breakthrough = 6
+		defense = 3
+		ap_attack = 3
+		armor_value = 6
+		hardness = 0.55
+
+		##OTHER
+		#Space taken in convoy
+		lend_lease_cost = 1
+		build_cost_ic = 7
+		resources = {
+			#oil = 1
+			tank_production = 1
+			engine_production = 2
+			rubber = 1
+			steel = 3
+		}
+		fuel_capacity = 72
+		fuel_consumption = 1.4 #standardized for 50 equipment
+	}
+	# pre armored cars #GER: Kfz. 13
+	motorized_AC_equipment_06 = {
+		year = 1920
+		archetype = motorized_AC_equipment
+		priority = 280
+		visual_level = 0
+	}
+	# early armored cars #GER: Sd.Kfz. 222
+	motorized_AC_equipment_07 = {
+		year = 1936
+		archetype = motorized_AC_equipment
+		parent = motorized_AC_equipment_06
+		priority = 281
+		visual_level = 1
+
+		##BASE stats
+		maximum_speed = 10.5
+		suppression = 0.03
+		reliability = 0.6
+		#recon = 0.6
+
+		##COMBAT stats
+		soft_attack = 4
+		hard_attack = 0.75
+		#air_attack = 0.2
+		breakthrough = 8
+		armor_value = 8
+		defense = 4
+		ap_attack = 3
+		hardness = 0.6
+
+		##OTHER
+		build_cost_ic = 7.5
+		
+		fuel_consumption = 1.4
+	}
+	# mid armored cars
+	motorized_AC_equipment_08 = {
+		year = 1939
+		archetype = motorized_AC_equipment
+		parent = motorized_AC_equipment_07
+		priority = 282
+		visual_level = 2
+
+		##BASE stats
+		maximum_speed = 11
+		suppression = 0.06
+		reliability = 0.65
+		
+		##COMBAT stats
+		soft_attack = 5
+		hard_attack = 1.5
+		breakthrough = 10
+		armor_value = 9
+		defense = 5
+		ap_attack = 10
+		hardness = 0.65
+
+		##OTHER
+		build_cost_ic = 8
+		
+		fuel_consumption = 1.5
+	}
+	# late armored cars
+	motorized_AC_equipment_09 = {
+		year = 1942
+		archetype = motorized_AC_equipment
+		parent = motorized_AC_equipment_08
+		priority = 283
+		visual_level = 3
+
+		##BASE stats
+		maximum_speed = 11.25
+		suppression = 0.08
+		reliability = 0.7
+		#recon = 0.8
+
+		##COMBAT stats
+		soft_attack = 6.5
+		hard_attack = 3
+		#air_attack = 0.2
+		defense = 6
+		breakthrough = 12
+		armor_value = 12
+		ap_attack = 14
+		hardness = 0.7
+
+		##OTHER
+		build_cost_ic = 9
+		resources = {
+			#oil = 1
+			tank_production = 1
+			engine_production = 2
+			artillery_production = 1
+			rubber = 1
+			steel = 4
+		}
+		
+		fuel_consumption = 1.6
+	}
+	# late armored cars
+	motorized_AC_equipment_099 = {
+		year = 1945
+
+		archetype = motorized_AC_equipment
+		parent = motorized_AC_equipment_09
+		priority = 284
+		visual_level = 4
+		maximum_speed = 11.5
+		suppression = 0.1
+		reliability = 0.7
+		#recon = 1
+		defense = 8
+		breakthrough = 15
+		soft_attack = 8.5
+		hard_attack = 5.5
+		ap_attack = 27
+		armor_value = 15
+		#air_attack = 0.2
+		hardness = 0.75
+
+		build_cost_ic = 11
+		resources = {
+			#oil = 1
+			tank_production = 2
+			engine_production = 2
+			artillery_production = 1
+			rubber = 1
+			steel = 4
+		}
+		
+		fuel_consumption = 1.8
+	}
+
+
+	################################ liaison vehicles ######################
+	motorized_lia_equipment = {
+		year = 1918
+		is_archetype = yes
+		picture = archetype_motorized_lia_equipment
+		is_buildable = no
+		type = {
+			motorized
+		}
+		group_by = archetype
+
+		interface_category = interface_category_land
+
+		upgrades = {
+			truck_mobility_upgrade
+			truck_carry_upgrade
+		}
+
+		##BASE stats
+		maximum_speed = 11
+		reliability = 0.55
+
+		##COMBAT stats
+		#initiative = 0.01
+
+		##OTHER
+		#Space taken in convoy
+		lend_lease_cost = 0.6
+		build_cost_ic = 3
+		resources = {
+			engine_production = 1
+			rubber = 1
+			steel = 3
+		}
+		fuel_capacity = 30
+		fuel_consumption = 0.2 #standardized for 20 equipment
+	}
+	#pre war liaison vehicles
+	motorized_lia_equipment_01 = {
+		year = 1934
+		archetype = motorized_lia_equipment
+		priority = 220
+		visual_level = 0
+
+		##BASE stats
+		maximum_speed = 11
+
+		##COMBAT stats
+		#initiative = 0.01
+
+		##OTHER
+		build_cost_ic = 3
+	}
+	#  early liaison vehicles
+	motorized_lia_equipment_02 = {
+		year = 1936
+		archetype = motorized_lia_equipment
+		parent = motorized_lia_equipment_01
+		priority = 221
+		visual_level = 1
+
+		##BASE stats
+		maximum_speed = 11.5
+		reliability = 0.6
+
+		##COMBAT stats
+		#initiative = 0.02
+
+		##OTHER
+		build_cost_ic = 3.05
+		fuel_consumption = 0.185
+	}
+	# mid liaison vehicles
+	motorized_lia_equipment_03 = {
+		year = 1939
+
+		archetype = motorized_lia_equipment
+		parent = motorized_lia_equipment_02
+
+		priority = 222
+		visual_level = 2
+
+		##BASE stats
+		maximum_speed = 12
+		reliability = 0.65
+		#recon = 0.5
+
+		##COMBAT stats
+		#initiative = 0.03
+
+		##OTHER
+		build_cost_ic = 3.1
+		fuel_consumption = 0.17
+	}
+	# late liaison vehicles
+	motorized_lia_equipment_04 = {
+		year = 1942
+		archetype = motorized_lia_equipment
+		parent = motorized_lia_equipment_03
+		priority = 223
+		visual_level = 3
+
+		##BASE stats
+		maximum_speed = 12
+		reliability = 0.7
+		#recon = 0.6
+
+		##COMBAT stats
+		#initiative = 0.03
+
+		##OTHER
+		build_cost_ic = 3
+		fuel_consumption = 0.16
+	}
+	civilian_motorized_lia_equipment = {
+		year = 1936
+		archetype = motorized_lia_equipment
+		parent = motorized_lia_equipment_01
+		active = no
+		is_buildable = no
+		can_license = no
+		priority = 224
+		visual_level = 3
+
+		##BASE stats
+		maximum_speed = 11.5
+		reliability = 0.54
+
+		##COMBAT stats
+		#initiative = 0.02
+
+		##OTHER
+		build_cost_ic = 3.05
+		fuel_consumption = 0.185
+	}
+	##### Radio equipment###############
+	radio_equipment = {
+		year = 1932
+
+		is_archetype = yes
+		picture = archetype_radio_equipment
+		is_buildable = no
+		type = {
+			infantry
+			support
+		}
+		group_by = archetype
+
+		interface_category = interface_category_land
+
+		active = no
+
+		#Space taken in convoy
+		lend_lease_cost = 0.15
+
+		build_cost_ic = 0.8
+		resources = {
+			aluminium = 1
+		}
+	}
+	radio_equipment_0 = {
+		year = 1936
+
+		archetype = radio_equipment
+		active = no
+		priority = 90
+		visual_level = 0
+
+		default_morale = 0.05
+
+		reliability = 0.50
+
+		max_organisation = 0.25
+	}
+	################################# Half tracks ########################################
+	#motorized_HT_equipment = {
+	#	is_archetype = yes
+	#	is_buildable = no
+	#	type = {
+	#		infantry
+	#		motorized
+	#	}
+	#	group_by = archetype
+
+	#	interface_category = interface_category_land
+	#
+	#	maximum_speed = 6
+	#	reliability = 0.5
+	#	hardness = 0.1
+
+	#	#Space taken in convoy
+	#	lend_lease_cost = 5
+
+	#	build_cost_ic = 2.5
+	#	resources = {
+	#		#oil = 1
+
+	#		steel = 1
+	#	}
+	#}
+	#pre war Half tracks ###################
+	#motorized_HT_equipment_11 = {
+	#	archetype = motorized_HT_equipment
+
+	#	priority = 30
+	#	visual_level = 0
+
+	#	maximum_speed = 6
+	#	reliability = 0.4
+	#	hardness = 0.3
+
+	#	#Space taken in convoy
+	#	lend_lease_cost = 5
+
+	#	build_cost_ic = 4
+	#	resources = {
+	#		#oil = 2
+	#		#rubber = 2
+	#		steel = 2
+	#	}
+	#}
+	##  early Half tracks
+	#motorized_HT_equipment_12 = {
+	#	archetype = motorized_HT_equipment
+	#	parent = motorized_HT_equipment_11
+	#
+	#	priority = 30
+	#	visual_level = 1
+	#	maximum_speed = 6.5
+	#	reliability = 0.6
+	#	hardness = 0.35
+
+	#	#Space taken in convoy
+	#	lend_lease_cost = 5
+#
+	#	build_cost_ic = 4.5
+	#	resources = {
+	#		#oil = 2
+	#		#rubber = 2
+	#		steel = 2
+	#	}
+	#}
+	# mid Half tracks
+	#motorized_HT_equipment_13 = {
+	#	archetype = motorized_HT_equipment
+	#	parent = motorized_HT_equipment_12
+	#
+	#	priority = 30
+	#	visual_level = 2
+	#	maximum_speed = 7
+	#	reliability = 0.7
+	#	hardness = 0.4
+
+	#	#Space taken in convoy
+	#	lend_lease_cost = 5
+#
+	#	build_cost_ic = 5
+	#	resources = {
+	#		#oil = 2
+	#		#rubber = 2
+	#		steel = 5
+	#	}
+	#}
+	## late Half tracks
+	#motorized_HT_equipment_14 = {
+	#	archetype = motorized_HT_equipment
+	#	parent = motorized_HT_equipment_13
+	#
+	#	priority = 30
+	#	visual_level = 3
+	#	maximum_speed = 8
+	#	reliability = 0.8
+	#	hardness = 0.5
+#
+	#	#Space taken in convoy
+	#	lend_lease_cost = 5
+#
+	#	build_cost_ic = 5.5
+	#	resources = {
+	#		#oil = 2
+	#		#rubber = 2
+	#		steel = 5
+	#	}
+	#}
+}

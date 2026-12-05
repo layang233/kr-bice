@@ -1,0 +1,1009 @@
+get_all_non_claimed_territory_from_hungary = {
+	HUN = {
+		every_owned_state = {
+			limit = {
+				NOT = { is_core_of = HUN }
+				has_state_flag = HUN_is_claimed_by_HUN
+			}
+			transfer_state_to = HUN
+		}
+	}
+}
+
+clear_hungarian_president_flags = {
+	clr_country_flag = HUN_daranyi_president
+	clr_country_flag = HUN_imredy_president
+	clr_country_flag = HUN_teleki_president
+	clr_country_flag = HUN_bethlen_president
+	clr_country_flag = HUN_bardossy_president
+	clr_country_flag = HUN_kallay_president
+	clr_country_flag = HUN_president_kept	
+}
+
+clear_horthy_inheritance = {
+	clr_country_flag = HUN_istvan_horthy_successor
+	clr_country_flag = HUN_istvan_horthy_jr_successor
+	clr_country_flag = HUN_victor_emmanuel_successor
+	clr_country_flag = HUN_wilhelm_hohenzollern_successor
+	clr_country_flag = HUN_otto_habsburg_successor
+}
+
+disable_elections_for_current_governing_party = {
+	if = {
+		limit = { has_government = paternal_autocrat }
+		set_politics = {
+			ruling_party = paternal_autocrat
+			elections_allowed = no
+		}
+	}
+	if = {
+		limit = { democratic_govt = yes }
+		set_politics = {
+			elections_allowed = no
+		}
+	}
+	if = {
+		limit = { has_government = totalist }
+		set_politics = {
+			ruling_party = totalist
+			elections_allowed = no
+		}
+	}
+	if = {
+		limit = { has_government = national_populist }
+		set_politics = {
+			ruling_party = national_populist
+			elections_allowed = no
+		}
+	}
+}
+
+clear_regional_election_flags = {
+	clr_country_flag = HUN_election_AUS_conservatives
+	clr_country_flag = HUN_election_AUS_socialists
+	clr_country_flag = HUN_election_AUS_independence
+	clr_country_flag = HUN_election_AUS_liberals
+	
+	clr_country_flag = HUN_election_HUN_conservatives
+	clr_country_flag = HUN_election_HUN_socialists
+	clr_country_flag = HUN_election_HUN_independence
+	clr_country_flag = HUN_election_HUN_liberals
+	
+	clr_country_flag = HUN_election_SLO_conservatives
+	clr_country_flag = HUN_election_SLO_socialists
+	clr_country_flag = HUN_election_SLO_independence
+	clr_country_flag = HUN_election_SLO_liberals
+	
+	clr_country_flag = HUN_election_BOH_conservatives
+	clr_country_flag = HUN_election_BOH_socialists
+	clr_country_flag = HUN_election_BOH_independence
+	clr_country_flag = HUN_election_BOH_liberals
+	
+	clr_country_flag = HUN_election_GAL_conservatives
+	clr_country_flag = HUN_election_GAL_socialists
+	clr_country_flag = HUN_election_GAL_independence
+	clr_country_flag = HUN_election_GAL_liberals
+	
+	clr_country_flag = HUN_election_TRA_conservatives
+	clr_country_flag = HUN_election_TRA_socialists
+	clr_country_flag = HUN_election_TRA_independence
+	clr_country_flag = HUN_election_TRA_liberals
+	
+	clr_country_flag = HUN_election_CRO_conservatives
+	clr_country_flag = HUN_election_CRO_socialists
+	clr_country_flag = HUN_election_CRO_independence
+	clr_country_flag = HUN_election_CRO_liberals
+	
+	clr_country_flag = HUN_election_CAR_conservatives
+	clr_country_flag = HUN_election_CAR_socialists
+	clr_country_flag = HUN_election_CAR_independence
+	clr_country_flag = HUN_election_CAR_liberals
+}
+
+print_regional_election_results = {
+	if = { limit = { has_country_flag = HUN_election_AUS_conservatives } 	custom_effect_tooltip = HUN_AUS_conservative_party }
+	if = { limit = { has_country_flag = HUN_election_AUS_socialists } 		custom_effect_tooltip = HUN_AUS_socialist_party }
+	if = { limit = { has_country_flag = HUN_election_AUS_independence } 	custom_effect_tooltip = HUN_AUS_independence_party }
+	if = { limit = { has_country_flag = HUN_election_AUS_liberals } 		custom_effect_tooltip = HUN_AUS_liberal_party }
+	custom_effect_tooltip = HUN_result_in_AUS		#has won in Austria
+	
+	if = { limit = { has_country_flag = HUN_election_HUN_conservatives } 	custom_effect_tooltip = HUN_HUN_conservative_party }
+	if = { limit = { has_country_flag = HUN_election_HUN_socialists } 		custom_effect_tooltip = HUN_HUN_socialist_party }
+	if = { limit = { has_country_flag = HUN_election_HUN_independence } 	custom_effect_tooltip = HUN_HUN_independence_party }
+	if = { limit = { has_country_flag = HUN_election_HUN_liberals } 		custom_effect_tooltip = HUN_HUN_liberal_party }
+	custom_effect_tooltip = HUN_result_in_HUN		#has won in Hungary
+	
+	if = {
+		limit = { has_country_flag = HUN_slovakia_is_state }
+		if = { limit = { has_country_flag = HUN_election_SLO_conservatives } 	custom_effect_tooltip = HUN_SLO_conservative_party }
+		if = { limit = { has_country_flag = HUN_election_SLO_socialists } 		custom_effect_tooltip = HUN_SLO_socialist_party }
+		if = { limit = { has_country_flag = HUN_election_SLO_independence } 	custom_effect_tooltip = HUN_SLO_independence_party }
+		if = { limit = { has_country_flag = HUN_election_SLO_liberals } 		custom_effect_tooltip = HUN_SLO_liberal_party }
+		custom_effect_tooltip = HUN_result_in_SLO		#has won in Slovakia
+	}
+
+	if = {
+		limit = { has_country_flag = HUN_bohemia_moravia_is_state }	
+		if = { limit = { has_country_flag = HUN_election_BOH_conservatives } 	custom_effect_tooltip = HUN_BOH_conservative_party }
+		if = { limit = { has_country_flag = HUN_election_BOH_socialists } 		custom_effect_tooltip = HUN_BOH_socialist_party }
+		if = { limit = { has_country_flag = HUN_election_BOH_independence } 	custom_effect_tooltip = HUN_BOH_independence_party }
+		if = { limit = { has_country_flag = HUN_election_BOH_liberals } 		custom_effect_tooltip = HUN_BOH_liberal_party }
+		custom_effect_tooltip = HUN_result_in_BOH		#has won in Bohemia-Moravia
+	}
+
+	if = {
+		limit = { has_country_flag = HUN_galicia_lodomeria_is_state }	
+		if = { limit = { has_country_flag = HUN_election_GAL_conservatives } 	custom_effect_tooltip = HUN_GAL_conservative_party }
+		if = { limit = { has_country_flag = HUN_election_GAL_socialists } 		custom_effect_tooltip = HUN_GAL_socialist_party }
+		if = { limit = { has_country_flag = HUN_election_GAL_independence } 	custom_effect_tooltip = HUN_GAL_independence_party }
+		if = { limit = { has_country_flag = HUN_election_GAL_liberals } 		custom_effect_tooltip = HUN_GAL_liberal_party }
+		custom_effect_tooltip = HUN_result_in_GAL		#has won in Galicia-Lodomeria
+	}
+
+	if = {
+		limit = { has_country_flag = HUN_transylvania_is_state }	
+		if = { limit = { has_country_flag = HUN_election_TRA_conservatives } 	custom_effect_tooltip = HUN_TRA_conservative_party }
+		if = { limit = { has_country_flag = HUN_election_TRA_socialists } 		custom_effect_tooltip = HUN_TRA_socialist_party }
+		if = { limit = { has_country_flag = HUN_election_TRA_independence } 	custom_effect_tooltip = HUN_TRA_independence_party }
+		if = { limit = { has_country_flag = HUN_election_TRA_liberals } 		custom_effect_tooltip = HUN_TRA_liberal_party }
+		custom_effect_tooltip = HUN_result_in_TRA		#has won in Transylvania
+	}
+
+	if = {
+		limit = { has_country_flag = HUN_croatia_bosnia_is_state }	
+		if = { limit = { has_country_flag = HUN_election_CRO_conservatives } 	custom_effect_tooltip = HUN_CRO_conservative_party }
+		if = { limit = { has_country_flag = HUN_election_CRO_socialists } 		custom_effect_tooltip = HUN_CRO_socialist_party }
+		if = { limit = { has_country_flag = HUN_election_CRO_independence } 	custom_effect_tooltip = HUN_CRO_independence_party }
+		if = { limit = { has_country_flag = HUN_election_CRO_liberals } 		custom_effect_tooltip = HUN_CRO_liberal_party }
+		custom_effect_tooltip = HUN_result_in_CRO		#has won in Croatia-Bosnia
+	}
+
+	if = {
+		limit = { has_country_flag = HUN_carinthia_venetia_is_state }	
+		if = { limit = { has_country_flag = HUN_election_CAR_conservatives } 	custom_effect_tooltip = HUN_CAR_conservative_party }
+		if = { limit = { has_country_flag = HUN_election_CAR_socialists } 		custom_effect_tooltip = HUN_CAR_socialist_party }
+		if = { limit = { has_country_flag = HUN_election_CAR_independence } 	custom_effect_tooltip = HUN_CAR_independence_party }
+		if = { limit = { has_country_flag = HUN_election_CAR_liberals } 		custom_effect_tooltip = HUN_CAR_liberal_party }
+		custom_effect_tooltip = HUN_result_in_CAR		#has won in Carinthia-Venetia
+	}
+}
+
+resolve_regional_election_results = {
+	
+	HUN = { set_variable = { HUN_representation_conservative = 0 } }
+	HUN = { set_variable = { HUN_representation_socialist = 0 } }
+	HUN = { set_variable = { HUN_representation_independence = 0 } }
+	HUN = { set_variable = { HUN_representation_liberal = 0 } }
+	HUN = { set_variable = { HUN_dominance_threshold = HUN_total_states } }
+	divide_variable = { var = HUN_dominance_threshold value = 2 }
+	
+	
+	#Austria
+	if = {
+		limit = { has_country_flag = HUN_election_AUS_conservatives } 
+		add_popularity = { ideology = social_conservative popularity = 0.02 }
+		add_to_variable = { var = HUN_representation_conservative value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = HUN_election_AUS_socialists } 
+		add_popularity = { ideology = totalist popularity = 0.02 }
+		add_to_variable = { var = HUN_representation_socialist value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = HUN_election_AUS_independence }
+		add_to_variable = { var = HUN_representation_independence value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = HUN_election_AUS_liberals } 
+		add_popularity = { ideology = social_liberal popularity = 0.02 }
+		add_to_variable = { var = HUN_representation_liberal value = 1 }
+	}
+	
+	#Hungary-Slovakia
+	if = {
+		limit = { has_country_flag = HUN_election_HUN_conservatives }
+		add_popularity = { ideology = social_conservative popularity = 0.02 }
+		add_to_variable = { var = HUN_representation_conservative value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = HUN_election_HUN_socialists } 
+		add_popularity = { ideology = syndicalist popularity = 0.02 }
+		add_to_variable = { var = HUN_representation_socialist value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = HUN_election_HUN_independence }
+		add_to_variable = { var = HUN_representation_independence value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = HUN_election_HUN_liberals } 
+		add_popularity = { ideology = social_liberal popularity = 0.02 }
+		add_to_variable = { var = HUN_representation_liberal value = 1 }
+	}
+	
+	#Bohemia-Moravia
+	if = {
+		limit = { has_country_flag = HUN_election_BOH_conservatives }
+		add_popularity = { ideology = social_conservative popularity = 0.02 }
+		add_to_variable = { var = HUN_representation_conservative value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = HUN_election_BOH_socialists } 
+		add_popularity = { ideology = syndicalist popularity = 0.02 }
+		add_to_variable = { var = HUN_representation_socialist value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = HUN_election_BOH_independence }
+		add_to_variable = { var = HUN_representation_independence value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = HUN_election_BOH_liberals } 
+		add_popularity = { ideology = social_liberal popularity = 0.02 }
+		add_to_variable = { var = HUN_representation_liberal value = 1 }
+	}
+	
+	#Galicia-Lodomeria
+	if = {
+		limit = { has_country_flag = HUN_election_GAL_conservatives }
+		add_popularity = { ideology = social_conservative popularity = 0.02 }
+		add_to_variable = { var = HUN_representation_conservative value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = HUN_election_GAL_socialists } 
+		add_popularity = { ideology = syndicalist popularity = 0.02 }
+		add_to_variable = { var = HUN_representation_socialist value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = HUN_election_GAL_independence }
+		add_to_variable = { var = HUN_representation_independence value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = HUN_election_GAL_liberals } 
+		add_popularity = { ideology = social_liberal popularity = 0.02 }
+		add_to_variable = { var = HUN_representation_liberal value = 1 }
+	}
+	
+	#Transylvania
+	if = {
+		limit = { has_country_flag = HUN_election_TRA_conservatives }
+		add_popularity = { ideology = social_conservative popularity = 0.02 }
+		add_to_variable = { var = HUN_representation_conservative value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = HUN_election_TRA_socialists } 
+		add_popularity = { ideology = syndicalist popularity = 0.02 }
+		add_to_variable = { var = HUN_representation_socialist value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = HUN_election_TRA_independence }
+		add_to_variable = { var = HUN_representation_independence value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = HUN_election_TRA_liberals } 
+		add_popularity = { ideology = social_liberal popularity = 0.02 }
+		add_to_variable = { var = HUN_representation_liberal value = 1 }
+	}
+	
+	#Croatia-Bosnia
+	if = {
+		limit = { has_country_flag = HUN_election_CRO_conservatives }
+		add_popularity = { ideology = social_conservative popularity = 0.02 }
+		add_to_variable = { var = HUN_representation_conservative value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = HUN_election_CRO_socialists } 
+		add_popularity = { ideology = syndicalist popularity = 0.02 }
+		add_to_variable = { var = HUN_representation_socialist value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = HUN_election_CRO_independence }
+		add_to_variable = { var = HUN_representation_independence value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = HUN_election_CRO_liberals } 
+		add_popularity = { ideology = social_liberal popularity = 0.02 }
+		add_to_variable = { var = HUN_representation_liberal value = 1 }
+	}
+}
+
+release_autonomous_austria = {
+	clr_country_flag = HUN_AUS_exists
+	if = {
+		limit = { AUS = { exists = yes } }
+		set_country_flag = HUN_AUS_exists
+	}
+	#Burgenland
+	789 = {	
+		if = { limit = { is_owned_by = HUN } }
+		AUS = { transfer_state = PREV add_state_core = PREV }
+	}
+
+	#Lower Austria
+	4 = {	
+		if = { limit = { is_owned_by = HUN } }
+		AUS = { transfer_state = PREV add_state_core = PREV }
+	}
+
+	#Upper Austria
+	152 = {	
+		if = { limit = { is_owned_by = HUN } }
+		AUS = { transfer_state = PREV add_state_core = PREV }
+	}
+
+	#Tirol
+	153 = {	
+		if = { limit = { is_owned_by = HUN } }
+		AUS = { transfer_state = PREV add_state_core = PREV }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = HUN_AUS_exists } }
+		set_autonomy = {
+			target = AUS
+			autonomous_state = autonomy_integrated_puppet
+			freedom_level = 0.5
+		}
+		AUS = {
+			#This cosmetic tag will make sure that the substate doesn't have any fancy names
+			set_cosmetic_tag = AUS_SUBSTATE
+			set_country_flag = HUN_is_substate_of_federation
+			#The cosmetic tag is dropped via an event, if the country becomes independent of the federation
+		}
+	}
+}
+
+release_autonomous_slovakia = {
+	clr_country_flag = HUN_SLO_exists
+	if = {
+		limit = { SLO = { exists = yes } }
+		set_country_flag = HUN_SLO_exists
+	}
+	#Western Slovakia
+	70 = {	
+		if = { limit = { is_owned_by = HUN } }
+		SLO = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	#Eastern Slovakia
+	71 = {	
+		if = { limit = { is_owned_by = HUN } }
+		SLO = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	#Sobrance
+	810 = {	
+		if = { limit = { is_owned_by = HUN } }
+		SLO = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	#Southern Slovakia
+	664 = {	
+		if = { limit = { is_owned_by = HUN } }
+		SLO = { transfer_state = PREV add_state_core = PREV }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = HUN_SLO_exists } }
+		set_autonomy = {
+			target = SLO
+			autonomous_state = autonomy_integrated_puppet
+			freedom_level = 0.5
+		}
+		SLO = {
+			#This cosmetic tag will make sure that the substate doesn't have any fancy names
+			set_cosmetic_tag = SLO_SUBSTATE
+			set_country_flag = HUN_is_substate_of_federation
+			#The cosmetic tag is dropped via an event, if the country becomes independent of the federation
+		}
+	}
+}
+
+release_autonomous_bohemia = {
+	clr_country_flag = HUN_CZE_exists
+	if = {
+		limit = { CZE = { exists = yes } }
+		set_country_flag = HUN_CZE_exists
+	}
+	#Bohemia
+	9 = {	
+		if = { limit = { is_owned_by = HUN } }
+		CZE = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	#Sudetenland
+	69 = {	
+		if = { limit = { is_owned_by = HUN } }
+		CZE = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	#Eastern Sudetenland
+	74 = {	
+		if = { limit = { is_owned_by = HUN } }
+		CZE = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	#Moravia
+	75 = {	
+		if = { limit = { is_owned_by = HUN } }
+		CZE = { transfer_state = PREV add_state_core = PREV }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = HUN_CZE_exists } }
+		set_autonomy = {
+			target = CZE
+			autonomous_state = autonomy_integrated_puppet
+			freedom_level = 0.5
+		}
+		CZE = {
+			#This cosmetic tag will make sure that the substate doesn't have any fancy names
+			set_cosmetic_tag = CZE_SUBSTATE
+			set_country_flag = HUN_is_substate_of_federation
+			#The cosmetic tag is dropped via an event, if the country becomes independent of the federation
+		}
+	}
+}
+
+release_autonomous_ukraine = {
+	
+}
+
+release_autonomous_yugoslavia = {
+	clr_country_flag = HUN_YUG_exists
+	if = {
+		limit = { SER = { exists = yes } }
+		set_country_flag = HUN_YUG_exists
+	}
+	#Croatia
+	795 = {	
+		if = { limit = { is_owned_by = HUN } }
+		SER = { transfer_state = PREV add_state_core = PREV }
+	}
+	#Istria
+	736 = {	
+		if = { limit = { is_owned_by = HUN } }
+		SER = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	#Slavonia
+	109 = {	
+		if = { limit = { is_owned_by = HUN } }
+		SER = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	#Fiume
+	793 = {	
+		if = { limit = { is_owned_by = HUN } }
+		SER = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	#Pag
+	805= {	
+		if = { limit = { is_owned_by = HUN } }
+		SER = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	#Zara
+	163 = {	
+		if = { limit = { is_owned_by = HUN } }
+		SER = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	#Dalmatia
+	103 = {	
+		if = { limit = { is_owned_by = HUN } }
+		SER = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	#Kotor
+	800 = {	
+		if = { limit = { is_owned_by = HUN } }
+		SER = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	#Bosnia
+	104 = {	
+		if = { limit = { is_owned_by = HUN } }
+		SER = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	#Srem
+	791 = {	
+		if = { limit = { is_owned_by = HUN } }
+		SER = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	if = {
+		limit = { NOT = { has_country_flag = HUN_YUG_exists } }
+		set_autonomy = {
+			target = CRO
+			autonomous_state = autonomy_integrated_puppet
+			freedom_level = 0.5
+		}
+		CRO = {
+			#This cosmetic tag will make sure that the substate doesn't have any fancy names
+			set_cosmetic_tag = CRO_SUBSTATE
+			set_country_flag = HUN_is_substate_of_federation
+			#The cosmetic tag is dropped via an event, if the country becomes independent of the federation
+		}
+	}
+}
+
+release_autonomous_italy = {
+	clr_country_flag = HUN_ITA_exists
+	if = {
+		limit = { ITA = { exists = yes } }
+		set_country_flag = HUN_ITA_exists
+	}
+	#Primorska
+	800 = {	
+		if = { limit = { is_owned_by = HUN } }
+		ITA = { transfer_state = PREV add_state_core = PREV }
+	}
+	#Trieste
+	806 = {	
+		if = { limit = { is_owned_by = HUN } }
+		ITA = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	#Veneto
+	160 = {	
+		if = { limit = { is_owned_by = HUN } }
+		ITA = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	if = {
+		limit = { NOT = { has_country_flag = HUN_ITA_exists } }
+		set_autonomy = {
+			target = ITA
+			autonomous_state = autonomy_integrated_puppet
+			freedom_level = 0.5
+		}
+		ITA = {
+			#This cosmetic tag will make sure that the substate doesn't have any fancy names
+			set_cosmetic_tag = ITA_SUBSTATE
+			set_country_flag = HUN_is_substate_of_federation
+			#The cosmetic tag is dropped via an event, if the country becomes independent of the federation
+		}
+	}
+}
+
+release_autonomous_slovenia = {
+	clr_country_flag = HUN_SLO_exists
+	if = {
+		limit = { SLO = { exists = yes } }
+		set_country_flag = HUN_SLO_exists
+	}
+	#Primorska
+	800 = {	
+		if = { limit = { is_owned_by = HUN } }
+		ITA = { transfer_state = PREV add_state_core = PREV }
+	}
+	#Trieste
+	806 = {	
+		if = { limit = { is_owned_by = HUN } }
+		ITA = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	#Veneto
+	160 = {	
+		if = { limit = { is_owned_by = HUN } }
+		ITA = { transfer_state = PREV add_state_core = PREV }
+	}
+	
+	if = {
+		limit = { NOT = { has_country_flag = HUN_SLO_exists } }
+		set_autonomy = {
+			target = SLO
+			autonomous_state = autonomy_integrated_puppet
+			freedom_level = 0.5
+		}
+		SLO = {
+			#This cosmetic tag will make sure that the substate doesn't have any fancy names
+			set_cosmetic_tag = SLO_SUBSTATE
+			set_country_flag = HUN_is_substate_of_federation
+			#The cosmetic tag is dropped via an event, if the country becomes independent of the federation
+		}
+	}
+}
+
+worsen_relations_with_HUN = {
+	#Reduces relations between ROOT and HUN by 15 (can stack up to -150)
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_9 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_9 }
+		add_opinion_modifier = { target = HUN modifier = HUN_aggression_10 }
+	}
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_8 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_8 }
+		add_opinion_modifier = { target = HUN modifier = HUN_aggression_9 }
+	}
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_7 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_7 }
+		add_opinion_modifier = { target = HUN modifier = HUN_aggression_8 }
+	}
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_6 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_6 }
+		add_opinion_modifier = { target = HUN modifier = HUN_aggression_7 }
+	}
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_5 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_5 }
+		add_opinion_modifier = { target = HUN modifier = HUN_aggression_6 }
+	}
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_4 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_4 }
+		add_opinion_modifier = { target = HUN modifier = HUN_aggression_5 }
+	}
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_3 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_3 }
+		add_opinion_modifier = { target = HUN modifier = HUN_aggression_4 }
+	}
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_2 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_2 }
+		add_opinion_modifier = { target = HUN modifier = HUN_aggression_3 }
+	}
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_1 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_1 }
+		add_opinion_modifier = { target = HUN modifier = HUN_aggression_2 }
+	}
+	if = {
+		limit = {
+			NOT = { has_opinion_modifier = HUN_aggression_1 }
+			NOT = { has_opinion_modifier = HUN_aggression_2 }
+			NOT = { has_opinion_modifier = HUN_aggression_3 }
+			NOT = { has_opinion_modifier = HUN_aggression_4 }
+			NOT = { has_opinion_modifier = HUN_aggression_5 }
+			NOT = { has_opinion_modifier = HUN_aggression_6 }
+			NOT = { has_opinion_modifier = HUN_aggression_7 }
+			NOT = { has_opinion_modifier = HUN_aggression_8 }
+			NOT = { has_opinion_modifier = HUN_aggression_9 }
+			NOT = { has_opinion_modifier = HUN_aggression_10 }
+		}
+		add_opinion_modifier = { target = HUN modifier = HUN_aggression_1 }
+	}
+}
+
+clear_aggression_opinion = {
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_10 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_10 }
+	}
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_9 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_9 }
+	}
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_8 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_8 }
+	}
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_7 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_7 }
+	}
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_6 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_6 }
+	}
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_5 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_5 }
+	}
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_4 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_4 }
+	}
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_3 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_3 }
+	}
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_2 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_2 }
+	}
+	if = {
+		limit = { has_opinion_modifier = HUN_aggression_1 }
+		remove_opinion_modifier = { target = HUN modifier = HUN_aggression_1 }
+	}
+	
+}
+
+add_received_territory_flag = {
+
+	#Adds one level of HUN_received_territory_during_partition flag (can scale from 1-5), used during the Yugoslavian partition event, to measure how much territory a nation has received
+	#Most states are worth one flag, but if the receiver considers it a core, or has an innate claim on it, a flag may not be given.
+	#Bigger states (like Bosnia) are worth 2 flags
+	#After the partition is done, the flags are converted to opinion modifiers, with one flag being worth +10 opinion
+	
+	#received_territory5
+	if = { 
+		limit = { has_country_flag = HUN_received_territory_during_partition4 }
+		clr_country_flag = HUN_received_territory_during_partition4
+		set_country_flag = HUN_received_territory_during_partition5
+	}
+	
+	#received_territory4
+	if = { 
+		limit = { has_country_flag = HUN_received_territory_during_partition3 }
+		clr_country_flag = HUN_received_territory_during_partition3
+		set_country_flag = HUN_received_territory_during_partition4
+	}
+	
+	#received_territory3
+	if = { 
+		limit = { has_country_flag = HUN_received_territory_during_partition2 }
+		clr_country_flag = HUN_received_territory_during_partition2
+		set_country_flag = HUN_received_territory_during_partition3
+	}
+	
+	#received_territory2
+	if = { 
+		limit = { has_country_flag = HUN_received_territory_during_partition1 }
+		clr_country_flag = HUN_received_territory_during_partition1
+		set_country_flag = HUN_received_territory_during_partition2
+	}
+	
+	#received_territory1
+	if = { 
+		limit = {
+			NOT = { has_country_flag = HUN_received_territory_during_partition5 }
+			NOT = { has_country_flag = HUN_received_territory_during_partition4 }
+			NOT = { has_country_flag = HUN_received_territory_during_partition3 }
+			NOT = { has_country_flag = HUN_received_territory_during_partition2 }
+			NOT = { has_country_flag = HUN_received_territory_during_partition1 }
+		}
+		set_country_flag = HUN_received_territory_during_partition1
+	}
+
+}
+
+#Worsens the malus from AHU multinationality
+upgrade_multinationality = {
+	if = {
+		limit = { has_idea = multinational_state9 }
+		swap_ideas = {
+			remove_idea = multinational_state9
+			add_idea = multinational_state10
+		}
+	}
+	if = {
+		limit = { has_idea = multinational_state8 }
+		swap_ideas = {
+			remove_idea = multinational_state8
+			add_idea = multinational_state9
+		}
+	}
+	if = {
+		limit = { has_idea = multinational_state7 }
+		swap_ideas = {
+			remove_idea = multinational_state7
+			add_idea = multinational_state8
+		}
+	}
+	if = {
+		limit = { has_idea = multinational_state6 }
+		swap_ideas = {
+			remove_idea = multinational_state6
+			add_idea = multinational_state7
+		}
+	}
+	if = {
+		limit = { has_idea = multinational_state5 }
+		swap_ideas = {
+			remove_idea = multinational_state5
+			add_idea = multinational_state6
+		}
+	}
+	if = {
+		limit = { has_idea = multinational_state4 }
+		swap_ideas = {
+			remove_idea = multinational_state4
+			add_idea = multinational_state5
+		}
+	}
+	if = {
+		limit = { has_idea = multinational_state3 }
+		swap_ideas = {
+			remove_idea = multinational_state3
+			add_idea = multinational_state4
+		}
+	}
+	if = {
+		limit = { has_idea = multinational_state2 }
+		swap_ideas = {
+			remove_idea = multinational_state2
+			add_idea = multinational_state3
+		}
+	}
+	if = {
+		limit = { has_idea = multinational_state1 }
+		swap_ideas = {
+			remove_idea = multinational_state1
+			add_idea = multinational_state2
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_idea = multinational_state1 }
+			NOT = { has_idea = multinational_state2 }
+			NOT = { has_idea = multinational_state3 }
+			NOT = { has_idea = multinational_state4 }
+			NOT = { has_idea = multinational_state5 }
+			NOT = { has_idea = multinational_state6 }
+			NOT = { has_idea = multinational_state7 }
+			NOT = { has_idea = multinational_state8 }
+			NOT = { has_idea = multinational_state9 }
+			NOT = { has_idea = multinational_state10 }
+		}
+		add_ideas = multinational_state1
+	}
+}
+
+#Lessens the malus from AHU multinationality
+downgrade_multinationality = {
+	if = {
+		limit = { has_idea = multinational_state1 }
+		remove_ideas = multinational_state1
+	}
+	if = {
+		limit = { has_idea = multinational_state2 }
+		swap_ideas = {
+			remove_idea = multinational_state2
+			add_idea = multinational_state1
+		}
+	}
+	if = {
+		limit = { has_idea = multinational_state3 }
+		swap_ideas = {
+			remove_idea = multinational_state3
+			add_idea = multinational_state2
+		}
+	}
+	if = {
+		limit = { has_idea = multinational_state4 }
+		swap_ideas = {
+			remove_idea = multinational_state4
+			add_idea = multinational_state3
+		}
+	}
+	if = {
+		limit = { has_idea = multinational_state5 }
+		swap_ideas = {
+			remove_idea = multinational_state5
+			add_idea = multinational_state4
+		}
+	}
+	if = {
+		limit = { has_idea = multinational_state6 }
+		swap_ideas = {
+			remove_idea = multinational_state6
+			add_idea = multinational_state5
+		}
+	}
+	if = {
+		limit = { has_idea = multinational_state7 }
+		swap_ideas = {
+			remove_idea = multinational_state7
+			add_idea = multinational_state6
+		}
+	}
+	if = {
+		limit = { has_idea = multinational_state8 }
+		swap_ideas = {
+			remove_idea = multinational_state8
+			add_idea = multinational_state7
+		}
+	}
+	if = {
+		limit = { has_idea = multinational_state9 }
+		swap_ideas = {
+			remove_idea = multinational_state9
+			add_idea = multinational_state8
+		}
+	}
+	if = {
+		limit = { has_idea = multinational_state10 }
+		swap_ideas = {
+			remove_idea = multinational_state10
+			add_idea = multinational_state9
+		}
+	}
+}
+
+#ARMY
+
+
+#NAVY
+create_navy_kalman_hardy = {
+	custom_override_tooltip = {
+		tooltip = {
+			localization_key = UNIT_LEADER_BECOME_NAVY_WITH_STATS
+			character = HUN_kalman_hardy
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			maneuvering_skill = 2
+			coordination_skill = 2
+		}
+		add_naval_commander_role = {
+			character = HUN_kalman_hardy
+			traits = { spotter blockade_runner navy_career_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			maneuvering_skill = 2
+			coordination_skill = 2
+		}
+	}
+}
+
+create_navy_odon_trunkwalter = {
+	custom_override_tooltip = {
+		tooltip = {
+			localization_key = UNIT_LEADER_BECOME_NAVY_WITH_STATS
+			character = HUN_odon_trunkwalter
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 1
+		}
+		add_naval_commander_role = {
+			character = HUN_odon_trunkwalter
+			traits = { ironside cuts_corners }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 1
+		}
+	}
+}
+create_navy_marijan_polic = {
+	custom_override_tooltip = {
+		tooltip = {
+			localization_key = UNIT_LEADER_BECOME_NAVY_WITH_STATS
+			character = YUG_marijan_polic
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			maneuvering_skill = 1
+			coordination_skill = 2
+		}
+		add_naval_commander_role = {
+			character = YUG_marijan_polic
+			traits = { old_guard_navy navy_career_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			maneuvering_skill = 1
+			coordination_skill = 2
+		}
+	}
+}
+create_navy_miklos_horthy = {
+	custom_override_tooltip = {
+		tooltip = {
+			localization_key = UNIT_LEADER_BECOME_NAVY_WITH_STATS
+			character = HUN_regent_miklos_horthy
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			maneuvering_skill = 3
+			coordination_skill = 2
+		}
+		add_naval_commander_role = {
+			character = HUN_regent_miklos_horthy
+			#gfx = GFX_Portrait_hungary_miklos_horthy_admiral
+			traits = { old_guard_navy superior_tactician gentlemanly }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			maneuvering_skill = 3
+			coordination_skill = 2
+		}
+	}
+}

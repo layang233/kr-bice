@@ -1,0 +1,889 @@
+# [ki] BICE 独有的动态修正（108_port_dynamic_modifiers.py 生成）——按名字差集，只加不覆盖
+
+ROM_foreign_industry_dynamic_modifier = { #Used as National Spirit
+	
+	icon = GFX_idea_man_five_year_plan_industry
+
+	political_power_gain = 0.05
+	production_speed_buildings_factor = ROM_foreign_industry_construction_speed_modifier
+	industrial_capacity_factory = -0.02
+	production_factory_efficiency_gain_factor = ROM_foreign_industry_production_efficiency_modifier
+	production_factory_max_efficiency_factor = ROM_foreign_industry_production_efficiency_modifier
+	consumer_goods_expected_value = ROM_foreign_industry_consumer_goods_modifier
+}
+
+player_offset_3 = {
+	political_power_factor = 0.1
+	production_factory_max_efficiency_factor = 0.1
+	industrial_capacity_factory_factor = 0.1
+	industrial_capacity_dockyard_factor = 0.1
+	production_lack_of_resource_penalty_factor = -0.1
+	opposition_party_drift = -0.02
+	
+	command_abilities_cost_factor = -0.5
+	max_planning_factor = 0.5
+	experience_loss_factor = -0.25
+	air_wing_xp_loss_when_killed_factor = -0.25
+}
+
+player_offset_4 = {
+	political_power_factor = 0.2
+	production_factory_max_efficiency_factor = 0.1
+	industrial_capacity_factory = 0.1
+	industrial_capacity_factory_factor = 0.20
+	industrial_capacity_dockyard_factor = 0.20
+	production_lack_of_resource_penalty_factor = -0.2
+	opposition_party_drift = -0.05
+	
+	command_abilities_cost_factor = -1
+	max_planning_factor = 1
+	experience_loss_factor = -0.5
+	air_wing_xp_loss_when_killed_factor = -0.5
+}
+
+energy_production = {
+	#icon = "GFX_idea_unknown"
+	country_resource_cost_coal = energy_input@coal
+	fuel_cost = fuel_use
+}
+
+lack_of_energy = {
+	#icon = "GFX_idea_unknown"
+	production_speed_buildings_factor = lack_of_energy@energy_civilian
+	industrial_capacity_factory_factor = lack_of_energy@energy_military
+	industrial_capacity_dockyard_factor = lack_of_energy@energy_naval
+}
+
+lack_of_food = {
+	#icon = "GFX_idea_unknown"
+	
+	stability_weekly = lof_stab
+	stability_factor = lof_stabf
+	offensive_war_stability_factor = lof_offwarstab
+	war_stability_factor = lof_warstab
+	war_support_weekly = lof_ws
+	war_support_factor = lof_wsf
+	
+	production_speed_buildings_factor = lof_construction
+	industrial_capacity_dockyard = lof_factoryoutput
+	industrial_capacity_factory = lof_dockyardoutput
+	
+	army_speed_factor = lof_speed
+	army_morale_factor = lof_morale
+	army_core_attack_factor = lof_attackcore
+	army_attack_factor = lof_attack
+	army_defence_factor = lof_defense
+	
+	ruling_party_drift = lof_drift
+	political_power_factor = lof_pp
+	crisis_chance = lof_crisis
+}
+
+lack_of_fuel = {
+	#icon = "GFX_idea_lack_of_fuel_2"
+	
+	stability_weekly = lofu_stab
+	ruling_party_drift = lofu_drift
+	industrial_capacity_factory_factor = lofu_prod
+	industrial_capacity_dockyard_factor = lofu_prodn
+	production_speed_buildings_factor = lofu_construction
+}
+
+resource_production = {
+	#icon = "GFX_idea_unknown"
+	country_resource_coal = resource_production@coal
+	country_resource_iron = resource_production@iron
+	country_resource_bauxite = resource_production@bauxite
+	country_resource_tungsten = resource_production@tungsten
+	country_resource_chromium = resource_production@chromium
+	country_resource_food = resource_production@food
+	country_resource_rubber = resource_production@rubber
+	country_resource_oil = resource_production@oil
+}
+
+steel_alloy = {
+	#icon = "GFX_idea_unknown"
+	country_resource_steel = extra_output_from_alloy
+}
+
+export_offset = {
+	#icon = "GFX_idea_unknown"
+	country_resource_cost_coal = export_offset@coal
+	country_resource_cost_iron = export_offset@iron
+	country_resource_cost_bauxite = export_offset@bauxite
+	country_resource_cost_food = export_offset@food
+}
+
+storage = {
+	#icon = "GFX_idea_unknown"
+	country_resource_coal = storage_output@coal
+	country_resource_iron = storage_output@iron
+	country_resource_bauxite = storage_output@bauxite
+	country_resource_aluminium = storage_output@aluminium
+	country_resource_steel = storage_output@steel
+	country_resource_tungsten = storage_output@tungsten
+	country_resource_chromium = storage_output@chromium
+	country_resource_rubber = storage_output@rubber
+}
+
+assembly_production = {
+	#icon = "GFX_idea_unknown"
+	country_resource_cost_air_production = assembly_production@air_production
+	country_resource_cost_tank_production = assembly_production@tank_production
+	country_resource_cost_artillery_production = assembly_production@artillery_production
+	country_resource_cost_engine_production = assembly_production@engine_production
+	country_resource_cost_shipyard_capital = assembly_production@shipyard_capital
+}
+
+assembly_tungsten = {
+	factory_energy_consumption = tungsten_factor
+}
+
+ruling_party_modifier = {
+	#icon = "GFX_idea_POL_ideology_drift_defence" #GFX_idea_unity_100
+	
+	special_forces_min = special_forces_adjustment
+	
+}
+
+output_factor = {
+	#icon = "GFX_idea_unity_100"
+	industrial_capacity_factory = factory_output_factor
+	industrial_capacity_dockyard = dockyard_output_factor
+}
+
+persian_command = {
+	icon = "GFX_idea_brotherhood"
+	command_power_gain_mult = Per_command
+	max_command_power_mult = Per_command_max
+	training_time_factor = Per_training	
+	max_planning = Per_planning
+	experience_loss_factor = Per_loss
+	
+}
+
+danish_economy = {
+	icon = "GFX_idea_danish_government_investments"
+	civilian_factory_use = DEN_facto_use
+	production_speed_industrial_complex_factor = DEN_civ_build
+	production_speed_arms_factory_factor = DEN_mil_build
+	production_speed_dockyard_factor = DEN_nic_build
+	party_popularity_stability_factor = DEN_stable
+	mobilization_speed = DEN_mob_speed
+
+}
+
+GER_aid_to_SPA = {
+	icon = "GFX_idea_SPA_national_recovery"
+	civilian_factory_use = GER_facto_use	
+	food_sent = GER_food_to_spain
+}
+
+SPA_aid_from_GER = {
+	icon = "GFX_idea_SPA_national_recovery"	
+	food_received = GER.GER_food_to_spain
+	# [ki] 1.19 has no fascism_acceptance
+}
+
+min_consumer_goods = {
+	#icon = "GFX_idea_brotherhood"
+	consumer_goods_expected_value = min_cons_goods_value
+}
+
+guard_forces_cap = { #this is only for the debuff
+	#icon = "GFX_idea_brotherhood"
+}
+
+officer_training_laws_modifier = {
+	#icon = generic_fascism_drift_2
+	
+	army_org_factor = officer_cadet_bonus
+	navy_org_factor = officer_cadet_bonus
+	army_morale_factor = officer_cadet_bonus
+}
+
+officers_purged = {
+	icon = "GFX_idea_officers_purged"
+	remove_trigger = { 
+		has_country_flag = officers_reformed
+	}
+	
+	training_time_army_factor = officers_purged_train
+	law_mobilization_switch_speed_factor = officers_purged_mobilization
+	mobilization_speed = officers_purged_mobilization
+	command_power_gain_mult = officers_purged_command
+	experience_gain_army_unit_factor = officers_purged_experience
+	experience_gain_army_factor = officers_purged_experience
+	max_army_experience = officers_purged_experience_cap
+	military_leader_cost_factor = 2.5
+	
+	custom_modifier_tooltip = red_army_purged_research_tt
+}
+
+red_army_purged = {
+	icon = "GFX_idea_red_army_purge_I"
+	remove_trigger = { 
+		has_country_flag = army_reformed
+	}
+	
+	army_defence_factor = army_purge_defence
+	army_org_factor = army_purge_org
+	army_morale_factor = army_purge_morale
+	breakthrough_factor = army_purge_breakthough
+	combat_width_factor = army_purge_width
+	attrition = army_purge_attrition
+	#army_armor_defence_factor = army_purge_tank_defense
+}
+
+red_air_purged = {
+	icon = "GFX_idea_red_airforce"
+	remove_trigger = { 
+		has_country_flag = air_reformed
+	}
+	experience_gain_air_factor = air_purge_xp
+	max_air_experience = air_purge_xp_max
+	air_superiority_efficiency = air_purge_sup
+	air_cas_efficiency = air_purge_cas
+	air_strategic_bomber_bombing_factor = air_purge_strat
+	air_escort_efficiency = air_purge_escort
+	air_intercept_efficiency = air_purge_intercept
+	air_nav_efficiency = air_purge_nav
+	air_ace_generation_chance_factor = air_purge_ace
+	air_accidents_factor = air_purge_accident
+	
+	custom_modifier_tooltip = red_air_purged_research_tt
+}
+
+red_fleet_purged = {
+	icon = "GFX_idea_red_fleet"
+	remove_trigger = { 
+		has_country_flag = navy_reformed
+	}
+	experience_gain_navy_factor = nav_purge_xp
+	convoy_raiding_efficiency_factor = nav_purge_convoy
+	naval_accidents_chance = nav_purge_accident
+	navy_capital_ship_attack_factor = nav_purge_caps
+	navy_capital_ship_defence_factor = nav_purge_caps
+	navy_submarine_attack_factor = nav_purge_sub
+	navy_submarine_defence_factor = nav_purge_sub
+	navy_submarine_detection_factor = nav_purge_sub
+	sortie_efficiency = nav_purge_sortie
+	navy_carrier_air_attack_factor = nav_purge_air
+	navy_carrier_air_targetting_factor nav_purge_air
+	navy_carrier_air_agility_factor = nav_purge_air
+	navy_org_factor = nav_purge_org
+	naval_hit_chance = nav_purge_hit
+	naval_strike = nav_purge_strike
+	naval_strike_attack_factor = nav_purge_strike
+	naval_strike_targetting_factor = nav_purge_strike
+	naval_strike_agility_factor = nav_purge_strike
+	naval_retreat_chance = nav_purge_retreat
+	naval_retreat_speed = nav_purge_retreat
+	navy_screen_attack_factor = nav_purge_screen
+	navy_screen_defence_factor = nav_purge_screen
+	
+	custom_modifier_tooltip = red_fleet_purged_research_tt
+}
+
+SOV_order_counterattack = {
+	#icon = "GFX_idea_red_army_purge_I"
+	
+	breakthrough_factor = army_purge_breakthough_offset
+}
+
+tractor_production_costs = {
+	icon = "GFX_idea_FRA_motorized_focus"
+	
+	country_resource_cost_steel = plants_cost
+	country_resource_tank_production = plants_facs
+	civilian_factory_use = SOV_tractor_plant_cic
+}
+
+scrap_metals_collected = {
+	icon = GFX_idea_scrap_metals
+	production_speed_buildings_factor = -0.05
+	country_resource_aluminium = aluminium_col
+	country_resource_chromium = chromium_col
+	country_resource_steel = steel_col
+	country_resource_tungsten = tungsten_col
+}
+
+usa_housing = {
+    #enable = {
+    #    tag = USA 
+    #    always = no
+    #}
+    remove_trigger = {
+        has_war = yes
+    }
+    civilian_factory_use = housing
+}
+
+license_cap = {
+	#icon = GFX_idea_scrap_metals
+	license_production_speed = license_cap
+}
+
+ai_diff = {
+	icon = "GFX_idea_air_war_plans_division_focus"
+
+	army_attack_factor = BI_AI_mod/army_attack_factor
+	army_defence_factor = BI_AI_mod/army_defence_factor
+	army_core_attack_factor = BI_AI_mod/army_core_attack_factor
+	army_core_defence_factor = BI_AI_mod/army_core_defence_factor
+	breakthrough_factor = BI_AI_mod/breakthrough_factor
+	army_speed_factor = BI_AI_mod/army_speed_factor
+	army_org_factor = BI_AI_mod/army_org_factor
+	army_morale_factor = BI_AI_mod/army_morale_factor
+	land_reinforce_rate = BI_AI_mod/land_reinforce_rate
+	dig_in_speed = BI_AI_mod/dig_in_speed
+	dig_in_speed_factor = BI_AI_mod/dig_in_speed_factor
+	max_planning = BI_AI_mod/max_planning
+	max_planning_factor = BI_AI_mod/max_planning_factor
+	planning_speed = BI_AI_mod/planning_speed
+	supply_consumption_factor = BI_AI_mod/supply_consumption_factor
+	out_of_supply_factor = BI_AI_mod/out_of_supply_factor
+	no_supply_grace = BI_AI_mod/no_supply_grace
+	attrition = BI_AI_mod/attrition
+	winter_attrition = BI_AI_mod/winter_attrition
+	heat_attrition = BI_AI_mod/heat_attrition
+	training_time_army_factor = BI_AI_mod/training_time_army_factor
+	special_forces_cap = BI_AI_mod/special_forces_cap
+	experience_gain_army_unit_factor = BI_AI_mod/experience_gain_air_factor
+	conscription = BI_AI_mod/conscription
+	conscription_factor = BI_AI_mod/conscription_factor
+	
+	
+	air_accidents_factor = BI_AI_mod/air_accidents_factor
+	air_ace_generation_chance_factor = BI_AI_mod/air_ace_generation_chance_factor
+	air_agility_factor = BI_AI_mod/air_agility_factor
+	air_attack_factor = BI_AI_mod/air_attack_factor
+	air_defence_factor = BI_AI_mod/air_defence_factor
+	air_bombing_targetting = BI_AI_mod/air_bombing_targetting
+	air_cas_efficiency = BI_AI_mod/air_cas_efficiency
+	air_cas_present_factor = BI_AI_mod/air_cas_present_factor
+	air_detection = BI_AI_mod/air_detection
+	air_escort_efficiency = BI_AI_mod/air_escort_efficiency
+	air_intercept_efficiency = BI_AI_mod/air_intercept_efficiency
+	air_mission_efficiency = BI_AI_mod/air_mission_efficiency
+	air_nav_efficiency = BI_AI_mod/air_nav_efficiency
+	air_night_penalty = BI_AI_mod/air_night_penalty
+	air_superiority_efficiency = BI_AI_mod/air_superiority_efficiency
+	army_bonus_air_superiority_factor  = BI_AI_mod/air_superiority_bonus_in_combat
+	experience_gain_air_factor = BI_AI_mod/air_mission_xp_gain_factor
+	
+	#naval_invasion_capacity = BI_AI_mod/naval_invasion_capacity
+	naval_invasion_penalty = BI_AI_mod/naval_invasion_penalty
+	naval_invasion_prep_speed = BI_AI_mod/naval_invasion_prep_speed
+	convoy_escort_efficiency = BI_AI_mod/convoy_escort_efficiency
+	convoy_raiding_efficiency_factor = BI_AI_mod/convoy_raiding_efficiency_factor
+	navy_capital_ship_attack_factor = BI_AI_mod/navy_capital_ship_attack_factor
+	navy_screen_attack_factor = BI_AI_mod/navy_screen_attack_factor
+	navy_org_factor = BI_AI_mod/navy_org_factor
+	positioning = BI_AI_mod/positioning
+	sortie_efficiency = BI_AI_mod/sortie_efficiency
+	screening_efficiency = BI_AI_mod/screening_efficiency
+	experience_gain_navy_unit_factor = BI_AI_mod/experience_gain_navy_unit_factor
+	refit_speed = BI_AI_mod/refit_speed
+	
+	
+	production_factory_max_efficiency_factor = BI_AI_mod/production_factory_max_efficiency_factor
+	line_change_production_efficiency_factor = BI_AI_mod/line_change_production_efficiency_factor
+	production_factory_efficiency_gain_factor = BI_AI_mod/production_factory_efficiency_gain_factor
+	production_factory_start_efficiency_factor = BI_AI_mod/production_factory_start_efficiency_factor
+	industrial_capacity_factory = BI_AI_mod/industrial_capacity_factory
+	industrial_capacity_dockyard = BI_AI_mod/industrial_capacity_dockyard
+	industry_air_damage_factor = BI_AI_mod/industry_air_damage_factor
+	industry_free_repair_factor = BI_AI_mod/industry_free_repair_factor
+	production_speed_buildings_factor = BI_AI_mod/production_speed_buildings_factor
+	consumer_goods_expected_value = BI_AI_mod/consumer_goods_expected_value
+	resources_factor = BI_AI_mod/resources_factor
+	research_speed_factor = BI_AI_mod/research_speed_factor
+	air_production_capacity = BI_AI_mod/air_production_capacity
+	tank_production_capacity = BI_AI_mod/tank_production_capacity
+	engine_production_capacity = BI_AI_mod/engine_production_capacity
+	artillery_production_capacity = BI_AI_mod/artillery_production_capacity
+	civilian_fuel_use_factor = BI_AI_mod/civilian_fuel_use_factor
+	global_building_slots  = BI_AI_mod/global_building_slots 
+	global_building_slots_factor = BI_AI_mod/global_building_slots_factor
+	
+	
+	ai_focus_aggressive_factor = BI_AI_mod/ai_focus_aggressive_factor
+	ai_focus_defense_factor = BI_AI_mod/ai_focus_defense_factor
+	ai_desired_units = BI_AI_mod/ai_desired_units
+	ai_desired_planes = BI_AI_mod/ai_desired_planes
+}
+
+CW_air_plan_costs = {
+	icon = "GFX_idea_average_air_force"
+	country_resource_cost_air_production = trainer_air_cost
+	country_resource_cost_engine_production = trainer_production
+	consumer_goods_expected_value = trainer_con_goods
+	conscription_factor = -0.02
+}
+
+ENG_the_colonies = {
+	icon = "GFX_idea_stiff_upper_lip"
+	political_power_cost = british_political_cost
+	faction_trade_opinion_factor = british_trade_factor
+	consumer_goods_factor = british_consumer_goods
+	stability_factor = british_stability
+}
+
+CAN_french_unity = {
+	icon = "GFX_idea_unity_divided_nation"
+	conscription_factor = french_conscription_factor
+	stability_weekly = french_stability
+}
+
+RAJ_colonial_boot = {
+	icon = "GFX_idea_generic_oppression"
+	conscription_factor = india_conscription_factor
+	stability_factor = india_stability_factor
+	stability_weekly = india_stability_weekly
+	conscription = india_conscription
+	army_org_factor = india_army_org_factor
+	consumer_goods_expected_value = india_consumer_goods_expected_value
+	air_production_capacity = india_air_production_capacity
+	tank_production_capacity = india_tank_production_capacity
+	engine_production_capacity = india_engine_production_capacity
+	artillery_production_capacity = india_artillery_production_capacity
+	food_resource_factor = india_food_resource_factor
+	mutinies_chance = -1
+}
+
+FRA_phoney_war = {
+	icon = GFX_idea_generic_victors_of_ww1
+	army_speed_factor = FRA_army_speed
+	surrender_limit = FRA_surrender_limit
+	army_morale_factor = FRA_org_regain
+	combat_width_factor = FRA_combat_width
+	org_loss_when_moving = FRA_org_loss
+	own_capitulation_capture = FRA_combat_width
+}
+
+agency_upgrade_cost = {
+	civilian_factory_use = agency_upgrade_cost
+}
+
+diplo_command_bonus = {
+	#icon = GFX_idea_generic_victors_of_ww1
+	command_power_gain = diplo_command_bonus
+}
+
+diplo_production_bonus = {
+	#icon = GFX_idea_generic_victors_of_ww1
+	industrial_capacity_factory = diplo_production_bonus
+}
+
+diplo_resource_bonus = {
+	#icon = GFX_idea_generic_victors_of_ww1
+	resources_factor = diplo_resource_bonus
+}
+
+diplo_experience_bonus = {
+	#icon = GFX_idea_generic_victors_of_ww1
+	experience_gain_army = diplo_experience_bonus_army
+	experience_gain_air = diplo_experience_bonus_air
+	experience_gain_navy = diplo_experience_bonus_navy
+}
+
+diplo_research_bonus = {
+	#icon = GFX_idea_generic_victors_of_ww1
+	research_speed_factor = diplo_research_bonus
+}
+
+diplo_naval_bonus = {
+	#icon = GFX_idea_generic_victors_of_ww1
+	industrial_capacity_dockyard = diplo_naval_bonus
+}
+
+pre_ww1_doctrine = {
+	#icon = GFX_idea_generic_victors_of_ww1
+	org_loss_when_moving = ww1/org_loss_when_moving
+	land_night_attack = ww1/land_night_attack
+	recon_factor = ww1/recon_factor
+	land_reinforce_rate = ww1/land_reinforce_rate
+	attrition = ww1/attrition
+	supply_consumption_factor = ww1/supply_consumption_factor
+	planning_speed = ww1/planning_speed
+	experience_loss_factor = ww1/experience_loss_factor
+	
+	air_ace_generation_chance_factor = ww1/air_ace_generation_chance_factor
+	air_mission_efficiency = ww1/air_mission_efficiency
+	air_superiority_detect_factor = ww1/air_superiority_detect_factor
+	air_detection = ww1/air_detection
+	air_strategic_bomber_bombing_factor = ww1/air_strategic_bomber_bombing_factor
+	naval_strike_attack_factor = ww1/naval_strike_attack_factor
+	air_cas_efficiency = ww1/air_cas_efficiency
+
+}
+
+war_support_weekly_tiered = {
+	#icon = GFX_idea_generic_victors_of_ww1
+	
+	war_support_weekly = war_support_weekly
+	
+	weekly_bombing_war_support = weekly_bombing_war_support
+	weekly_convoys_war_support = weekly_convoys_war_support
+	weekly_casualties_war_support = weekly_casualties_war_support
+	
+	remove_trigger = {
+		check_variable = { modifier@war_support_weekly_tiered = 0 }
+	}
+}
+
+KMT_weak_army = {
+	icon = GFX_idea_chi_incompetent_officers
+	
+	conscription_factor = KMT_weak_army_population
+	max_dig_in_factor = KMT_weak_army
+	max_planning_factor = KMT_weak_army
+	command_abilities_cost_factor = KMT_weak_army_cp
+	experience_gain_army_unit_factor = KMT_weak_army_xp
+	experience_gain_navy_unit_factor = KMT_weak_army_xp
+	air_mission_xp_gain_factor = KMT_weak_army_xp
+	air_training_xp_gain_factor = KMT_weak_army_xp
+}
+
+CHI_the_war_of_resistance = {
+	icon = GFX_idea_chi_war_of_resistance
+	
+	resistance_target_on_our_occupied_states = 0.05
+	resistance_growth_on_our_occupied_states = CHI_wor_resistance_growth
+	army_core_defence_factor = CHI_wor_core_defence
+	army_core_attack_factor = CHI_wor_core_attack
+	army_attack_factor = CHI_wor_attack
+	army_defence_factor = CHI_wor_defence
+	army_org_factor = CHI_wor_org
+	army_morale_factor = CHI_wor_morale
+	breakthrough_factor = CHI_wor_breakthrough
+	land_night_attack = CHI_wor_night
+	max_dig_in_factor = CHI_wor_max_dig_in
+	dig_in_speed_factor = CHI_wor_dig_in_speed
+	weekly_casualties_war_support = CHI_wor_casualties_war_support
+	supply_consumption_factor = CHI_wor_supply_consumption
+	experience_loss_factor = CHI_wor_experience_loss
+	max_planning_factor = CHI_wor_max_planning
+	planning_speed = CHI_wor_planning_speed
+	org_loss_when_moving = CHI_wor_org_loss_moving
+	land_reinforce_rate = CHI_wor_reinforce_rate
+}
+
+KMT_lure_them_in = {
+	icon = GFX_idea_chi_war_of_resistance3
+
+	war_support_factor = 0.1
+	command_power_gain = 0.1
+
+	army_retreat_speed_factor = KMT_lti_retreat_speed
+	equipment_capture = KMT_lti_equipment_capture
+	cas_damage_reduction = KMT_lti_cas_reduction
+	army_speed_factor = KMT_lti_army_speed
+	supply_consumption_factor = KMT_lti_supply_consumption
+}
+
+JAP_intervene_in_china_logistics = {
+	icon = GFX_idea_jap_intervene_in_china
+
+	enable = {
+		has_war = yes
+		NOT = {
+			has_war_with = USA
+			has_war_with = ENG
+			has_war_with = SOV
+		}
+	}
+
+	remove_trigger = {
+		NOT = { JAP_has_idea_JAP_intervene_in_china = yes }
+	}
+
+	air_mission_efficiency = JAP_china_air_mission_efficiency
+	attrition = JAP_china_attrition
+	no_supply_grace = JAP_china_no_supply_grace
+	supply_consumption_factor = JAP_china_supply_consumption
+	max_planning_factor = JAP_china_planning
+	planning_speed = JAP_china_planning
+}
+
+CHI_burma_road_output = {
+	icon = GFX_modifiers_CZE_industrial_subsidies
+	enable = {
+		is_burma_road_available = yes
+	}
+	industrial_capacity_factory = CHI_burma_road_output_value
+}
+
+CHI_hump_output = {
+	icon = GFX_modifiers_CZE_industrial_subsidies
+	enable = {
+		is_hump_available = yes
+	}
+	industrial_capacity_factory = CHI_hump_output_value
+}
+
+CHI_ledo_road_output = {
+	icon = GFX_modifiers_CZE_industrial_subsidies
+	enable = {
+		is_ledo_road_available = yes
+	}
+	industrial_capacity_factory = CHI_ledo_road_output_value
+}
+
+ITA_eth_supply = {
+	icon = "GFX_idea_unknown"
+	local_supplies_for_controller = 0.5
+}
+
+CW_overlord_state = { # state
+	icon = GFX_modifiers_generic_military_plans
+	amphibious_invasion_defence = ENG.overlord_landing
+	army_bonus_air_superiority_factor = ENG.overlord_air
+}
+
+CW_overlord_state_redeploy = { # state
+	icon = GFX_modifiers_generic_military_plans
+	disable_strategic_redeployment = 1
+}
+
+destroyed_state = { #state
+	icon = GFX_modifiers_sabotaged_resource
+	state_resources_factor = -0.25
+	compliance_growth = -0.05
+	state_production_speed_buildings_factor = -0.15
+}
+
+recent_state_change = { #state
+	icon = "GFX_state_switch"
+	local_resources = resource_state_change
+	
+}
+
+maginot_line = { #state
+	icon = GFX_modifiers_generic_defense
+	
+	cas_damage_reduction = 0.8
+    state_bunker_max_level_terrain_limit = 9
+}
+
+ai_border_war = {
+	army_speed_factor = 50
+}
+
+YUG_banovina_of_croatia = { #state
+	icon = GFX_modifiers_generic_local_self_management
+	
+	local_supplies = -0.80
+	local_factories = -0.75
+	recruitable_population_factor = -0.5
+	local_resources = -0.60
+	local_food_use = -0.50
+}
+
+SER_resistance = { #state
+	icon = GFX_modifiers_generic_resistance
+	resistance_target = SER.resistance_target
+	resistance_growth = SER.resistance_growth
+	
+	remove_trigger = {
+		has_resistance = no
+	}
+}
+
+generic_resistance_1 = { #state
+	icon = GFX_modifiers_generic_resistance
+	resistance_growth = 0.05
+	
+	remove_trigger = {
+		has_active_resistance = no
+	}
+}
+
+generic_resistance_2 = { #state
+	icon = GFX_modifiers_generic_resistance
+	resistance_target = 0.05
+	resistance_growth = 0.1
+	
+	remove_trigger = {
+		has_active_resistance = no
+	}
+}
+
+generic_resistance_3 = { #state
+	icon = GFX_modifiers_generic_resistance
+	resistance_target = 0.1
+	resistance_growth = 0.15
+	
+	remove_trigger = {
+		has_active_resistance = no
+	}
+}
+
+VIC_fortified_colony = {
+	icon = GFX_modifiers_generic_defense
+	
+	army_speed_factor_for_controller = 0.5
+	army_core_attack_factor = 1
+	army_core_defence_factor = 1
+	enemy_army_speed_factor = -0.5
+	cas_damage_reduction = 0.75
+}
+
+VIC_local_resistance = {
+	icon = GFX_modifiers_generic_resistance
+	
+	compliance_growth = -0.1
+	resistance_growth = 0.2
+	resistance_target = 0.2
+	resistance_decay = -0.5
+}
+
+CHI_impending_infrastructure = {
+	icon = GFX_modifiers_ETH_state_development
+	
+	custom_modifier_tooltip = CHI_impending_infrastructure_tt
+}
+
+KMT_the_big_rear_concept = {
+	icon = GFX_modifiers_CZE_industrial_subsidies
+	
+	state_production_speed_buildings_factor = CHI.KMT_the_big_rear_concept #0.1 start
+	local_building_slots_factor = CHI.KMT_the_big_rear_concept
+}
+
+KMT_the_big_rear_concept_2 = {
+	icon = GFX_modifiers_CZE_industrial_subsidies
+	
+	state_production_speed_buildings_factor = CHI.KMT_the_big_rear_concept #0.1 start
+	local_building_slots_factor = CHI.KMT_the_big_rear_concept
+	army_core_attack_factor = 0.1
+	army_core_defence_factor = 0.1
+	cas_damage_reduction = 0.25
+}
+
+KMT_lti_loyal_homefront = {
+	icon = GFX_modifier_generic_sabotage
+	
+	remove_trigger = {
+		OR = {
+			NOT = { is_owned_by = CHI }
+			NOT = { controller = { has_war_with = CHI } }
+		}
+	}
+	
+	local_supplies_for_controller = -0.5
+}
+
+KMT_defend_national_treasure = {
+	icon = GFX_modifiers_CHI_bog_defensive_modifier
+	
+	army_core_attack_factor = 0.05
+	army_core_defence_factor = 0.15
+}
+
+SOV_defense_of_moscow = {
+	icon = GFX_modifiers_SOV_defend_moscow
+	
+	army_core_attack_factor = 0.15
+	army_core_defence_factor = 0.15
+}
+
+SOV_industry_evacuation_site = {
+	icon = GFX_modifiers_CZE_industrial_subsidies
+	
+	state_production_speed_buildings_factor = SOV.urals_build_speed
+	local_building_slots_factor = SOV.urals_build_slots
+}
+
+generic_anti_air_efforts = {
+	icon = GFX_modifiers_generic_anti_air
+	
+	state_production_speed_anti_air_building_factor = 0.2
+}
+
+small_island_limit = {
+	icon = GFX_modifiers_small_island
+	
+	custom_modifier_tooltip = small_island_tt
+}
+
+medium_island_limit = {
+	icon = GFX_modifiers_medium_island
+	
+	custom_modifier_tooltip = medium_island_tt
+}
+
+operation_fort_layout = {
+	icon = GFX_fortification_disabled	
+	land_bunker_effectiveness_factor = operation_fort
+	coastal_bunker_effectiveness_factor = operation_fort
+}
+
+operation_fort_layout_critical = {
+	icon = GFX_repair_icon	
+	
+	state_repair_speed_bunker_factor = -0.75
+	state_repair_speed_coastal_bunker_factor = -0.75
+}
+
+operation_coordinated_strike_critical = {
+	icon = GFX_repair_icon	
+	
+	industry_repair_factor = -0.5
+	industry_free_repair_factor = -0.5
+}
+
+operation_resistance = {
+	icon = GFX_resistance_icon
+	
+	resistance_target = operation_resistance_target
+	resistance_growth = operation_resistance_growth
+
+}
+
+operation_compliance = {
+	icon = GFX_compliance_icon
+	
+	compliance_growth = operation_compliance_growth
+	compliance_gain = operation_compliance_gain
+
+}
+
+subasset_resistance_sabotage = {
+	icon = GFX_resistance_icon	
+	
+	resistance_activity = 0.4
+	resistance_garrison_penetration_chance = 0.15
+
+}
+
+subasset_resistance_offensive = {
+	icon = GFX_resistance_icon	
+	
+	resistance_damage_to_garrison = 0.35
+	resistance_damage_to_buildings = 0.2
+	resistance_damage_to_resources = 0.2
+
+}
+
+subasset_resistance_defensive = {
+	icon = GFX_resistance_icon	
+	
+	resistance_decay = -0.75
+
+}
+
+asset_setting_resistance_sabotage_industry = {
+	#icon = GFX_modifiers_sabotaged_resource	
+	
+	resistance_chance_buildings = 0.5
+
+}
+
+asset_setting_resistance_sabotage_resources = {
+	#icon = GFX_modifiers_sabotaged_resource	
+	
+	resistance_chance_resource = 0.5
+
+}

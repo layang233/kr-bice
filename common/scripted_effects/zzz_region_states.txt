@@ -1,0 +1,2368 @@
+
+d_print_character_token = {
+	every_possible_country = {
+		if = {
+			limit = {
+				any_character = {
+					has_variable = key
+				}
+			}
+				
+			log = "[This.GetTag] = {"
+			every_character = {
+				if = {
+					limit = {
+						has_variable = key
+					}
+					log = "    [?key.GetTokenKey] = { set_variable = { key = token:[?key.GetTokenKey] } }"
+				}
+			}
+			log = "}"
+		}
+	}
+}
+
+d_create_region_distance_arrays = { 
+
+	#Calculate global.region_nearby@var:v
+	for_loop_effect = {
+		end = 301
+		
+		if = {
+			limit = {
+				check_variable = { global.region_states@var:v^num > 0 }
+			}
+				
+			every_state = {
+				limit = {
+					#a region with any state that is less than 150pixels from any state in the original region gets added to this array
+					#this will also include states further away than 150pixels in a region!! keep it in mind when using this
+					any_of = { 
+						array = global.region_states@var:v
+						value = v2
+					
+						var:v2 = { check_variable = { distance_to@PREV < 150 } }
+					}
+				}
+				
+				if = {
+					limit = {
+						#NOT = { check_variable = { v = region } } #the original region ALSO is included in this array!!
+						NOT = { is_in_array = { global.region_nearby@var:v = region } }
+					}
+					add_to_array = { global.region_nearby@var:v = region }
+				}
+			}
+		}
+	}
+	
+	#create_continent_regions = yes
+}
+
+d_print_nearby_region = {
+	for_loop_effect = {
+		end = 301
+		
+		for_each_loop = {
+			array = global.region_nearby@var:v
+			value = state_id
+			
+			log = "add_to_array = { global.region_nearby@[?v] = [?state_id] }"
+		}
+	}
+}
+
+d_create_region_center_variables = {
+	every_state = {
+		if = {
+			limit = {
+				impassable = no
+			}
+			
+			add_to_temp_array = { region@var:region = THIS }
+		}
+	}
+	
+	for_loop_effect = {
+		end = 300
+		
+		set_temp_variable = { region_id = v }
+		
+		for_each_scope_loop = {
+			array = region@var:region_id
+			
+			for_each_scope_loop = {
+				array = region@var:region_id
+				
+				add_to_temp_variable = { average_distance = distance_to@PREV }
+			}
+			divide_temp_variable = { average_distance = region@var:region_id^num }
+			set_variable = { distance_check = average_distance }
+			
+		}
+	}
+		
+	for_loop_effect = {
+		end = 300
+		
+		set_temp_variable = { region_id = v }
+		
+		for_each_scope_loop = {
+			array = region@var:region_id
+			
+			if = {
+				limit = {
+					NOT = {
+						any_of_scopes = {
+							array = region@var:region_id
+							
+							check_variable = { distance_check < PREV.distance_check }
+						}
+					}
+				}
+				log = "set_variable = { global.region_center@[?region_id] = [?this.GetID] }"
+				#add_building_construction = { 
+				#	type = front_region_and_nearby
+				#	level = 1
+				#	instant_build = yes
+				#}
+			}
+		}
+	}	
+
+	
+}
+
+create_continent_regions = {
+	clear_array = global.continent_states@europe
+	clear_array = global.continent_states@asia
+	clear_array = global.continent_states@africa
+	clear_array = global.continent_states@middle_east
+	clear_array = global.continent_states@north_america
+	clear_array = global.continent_states@south_america
+	every_state = {
+		if = {
+			limit = {
+				NOT = { is_in_array = { checked = region } }
+			}
+			set_temp_variable = { continent = mtth:continent }
+			
+			add_to_temp_array = { checked = region }
+			add_to_array = { global.continent_states@var:continent = region }
+			
+		}
+	}
+	
+	remove_from_array = { global.continent_states@asia = 270 }
+	remove_from_array = { global.continent_states@asia = 133 }
+	remove_from_array = { global.continent_states@asia = 137 }
+	remove_from_array = { global.continent_states@asia = 40 }
+	remove_from_array = { global.continent_states@asia = 150 }
+	add_to_array = { global.continent_states@europe = 270 }
+	add_to_array = { global.continent_states@europe = 133 }
+	add_to_array = { global.continent_states@europe = 137 }
+	add_to_array = { global.continent_states@europe = 40 }
+	add_to_array = { global.continent_states@europe = 150 }
+	
+	remove_from_array = { global.continent_states@asia = 162 }
+	add_to_array = { global.continent_states@middle_east = 162 }
+	
+	remove_from_array = { global.continent_states@middle_east = 134 }
+	add_to_array = { global.continent_states@europe = 134 }
+	
+	remove_from_array = { global.continent_states@south_america = 34 }
+	add_to_array = { global.continent_states@north_america = 34 }
+	
+	for_each_loop = {
+		array = global.continent_states@europe
+		
+		set_variable = { global.region_continent@var:v = token:europe }
+	}
+	for_each_loop = {
+		array = global.continent_states@asia
+		
+		set_variable = { global.region_continent@var:v = token:asia }
+	}
+	for_each_loop = {
+		array = global.continent_states@middle_east
+		
+		set_variable = { global.region_continent@var:v = token:middle_east }
+	}
+	for_each_loop = {
+		array = global.continent_states@africa
+		
+		set_variable = { global.region_continent@var:v = token:africa }
+	}
+	for_each_loop = {
+		array = global.continent_states@north_america
+		
+		set_variable = { global.region_continent@var:v = token:north_america }
+	}
+	for_each_loop = {
+		array = global.continent_states@south_america
+		
+		set_variable = { global.region_continent@var:v = token:south_america }
+	}
+}
+
+set_region_variables = {
+	if = {
+		limit = {
+			region = 1
+		}
+		add_to_array = { global.region_states@1 = THIS }
+		set_variable = { region = 1}
+	}
+	else_if = {
+		limit = {
+			region = 2
+		}
+		add_to_array = { global.region_states@2 = THIS }
+		set_variable = { region = 2}
+	}
+	else_if = {
+		limit = {
+			region = 3
+		}
+		add_to_array = { global.region_states@3 = THIS }
+		set_variable = { region = 3}
+	}
+	else_if = {
+		limit = {
+			region = 4
+		}
+		add_to_array = { global.region_states@4 = THIS }
+		set_variable = { region = 4}
+	}
+	else_if = {
+		limit = {
+			region = 5
+		}
+		add_to_array = { global.region_states@5 = THIS }
+		set_variable = { region = 5}
+	}
+	else_if = {
+		limit = {
+			region = 6
+		}
+		add_to_array = { global.region_states@6 = THIS }
+		set_variable = { region = 6}
+	}
+	else_if = {
+		limit = {
+			region = 7
+		}
+		add_to_array = { global.region_states@7 = THIS }
+		set_variable = { region = 7}
+	}
+	else_if = {
+		limit = {
+			region = 8
+		}
+		add_to_array = { global.region_states@8 = THIS }
+		set_variable = { region = 8}
+	}
+	else_if = {
+		limit = {
+			region = 9
+		}
+		add_to_array = { global.region_states@9 = THIS }
+		set_variable = { region = 9}
+	}
+	else_if = {
+		limit = {
+			region = 10
+		}
+		add_to_array = { global.region_states@10 = THIS }
+		set_variable = { region = 10}
+	}
+	else_if = {
+		limit = {
+			region = 11
+		}
+		add_to_array = { global.region_states@11 = THIS }
+		set_variable = { region = 11}
+	}
+	else_if = {
+		limit = {
+			region = 12
+		}
+		add_to_array = { global.region_states@12 = THIS }
+		set_variable = { region = 12}
+	}
+	else_if = {
+		limit = {
+			region = 13
+		}
+		add_to_array = { global.region_states@13 = THIS }
+		set_variable = { region = 13}
+	}
+	else_if = {
+		limit = {
+			region = 14
+		}
+		add_to_array = { global.region_states@14 = THIS }
+		set_variable = { region = 14}
+	}
+	else_if = {
+		limit = {
+			region = 15
+		}
+		add_to_array = { global.region_states@15 = THIS }
+		set_variable = { region = 15}
+	}
+	else_if = {
+		limit = {
+			region = 16
+		}
+		add_to_array = { global.region_states@16 = THIS }
+		set_variable = { region = 16}
+	}
+	else_if = {
+		limit = {
+			region = 17
+		}
+		add_to_array = { global.region_states@17 = THIS }
+		set_variable = { region = 17}
+	}
+	else_if = {
+		limit = {
+			region = 18
+		}
+		add_to_array = { global.region_states@18 = THIS }
+		set_variable = { region = 18}
+	}
+	else_if = {
+		limit = {
+			region = 19
+		}
+		add_to_array = { global.region_states@19 = THIS }
+		set_variable = { region = 19}
+	}
+	else_if = {
+		limit = {
+			region = 20
+		}
+		add_to_array = { global.region_states@20 = THIS }
+		set_variable = { region = 20}
+	}
+	else_if = {
+		limit = {
+			region = 21
+		}
+		add_to_array = { global.region_states@21 = THIS }
+		set_variable = { region = 21}
+	}
+	else_if = {
+		limit = {
+			region = 22
+		}
+		add_to_array = { global.region_states@22 = THIS }
+		set_variable = { region = 22}
+	}
+	else_if = {
+		limit = {
+			region = 23
+		}
+		add_to_array = { global.region_states@23 = THIS }
+		set_variable = { region = 23}
+	}
+	else_if = {
+		limit = {
+			region = 24
+		}
+		add_to_array = { global.region_states@24 = THIS }
+		set_variable = { region = 24}
+	}
+	else_if = {
+		limit = {
+			region = 25
+		}
+		add_to_array = { global.region_states@25 = THIS }
+		set_variable = { region = 25}
+	}
+	else_if = {
+		limit = {
+			region = 26
+		}
+		add_to_array = { global.region_states@26 = THIS }
+		set_variable = { region = 26}
+	}
+	else_if = {
+		limit = {
+			region = 27
+		}
+		add_to_array = { global.region_states@27 = THIS }
+		set_variable = { region = 27}
+	}
+	else_if = {
+		limit = {
+			region = 28
+		}
+		add_to_array = { global.region_states@28 = THIS }
+		set_variable = { region = 28}
+	}
+	else_if = {
+		limit = {
+			region = 29
+		}
+		add_to_array = { global.region_states@29 = THIS }
+		set_variable = { region = 29}
+	}
+	else_if = {
+		limit = {
+			region = 30
+		}
+		add_to_array = { global.region_states@30 = THIS }
+		set_variable = { region = 30}
+	}
+	else_if = {
+		limit = {
+			region = 31
+		}
+		add_to_array = { global.region_states@31 = THIS }
+		set_variable = { region = 31}
+	}
+	else_if = {
+		limit = {
+			region = 32
+		}
+		add_to_array = { global.region_states@32 = THIS }
+		set_variable = { region = 32}
+	}
+	else_if = {
+		limit = {
+			region = 33
+		}
+		add_to_array = { global.region_states@33 = THIS }
+		set_variable = { region = 33}
+	}
+	else_if = {
+		limit = {
+			region = 34
+		}
+		add_to_array = { global.region_states@34 = THIS }
+		set_variable = { region = 34}
+	}
+	else_if = {
+		limit = {
+			region = 35
+		}
+		add_to_array = { global.region_states@35 = THIS }
+		set_variable = { region = 35}
+	}
+	else_if = {
+		limit = {
+			region = 36
+		}
+		add_to_array = { global.region_states@36 = THIS }
+		set_variable = { region = 36}
+	}
+	else_if = {
+		limit = {
+			region = 37
+		}
+		add_to_array = { global.region_states@37 = THIS }
+		set_variable = { region = 37}
+	}
+	else_if = {
+		limit = {
+			region = 38
+		}
+		add_to_array = { global.region_states@38 = THIS }
+		set_variable = { region = 38}
+	}
+	else_if = {
+		limit = {
+			region = 39
+		}
+		add_to_array = { global.region_states@39 = THIS }
+		set_variable = { region = 39}
+	}
+	else_if = {
+		limit = {
+			region = 40
+		}
+		add_to_array = { global.region_states@40 = THIS }
+		set_variable = { region = 40}
+	}
+	else_if = {
+		limit = {
+			region = 41
+		}
+		add_to_array = { global.region_states@41 = THIS }
+		set_variable = { region = 41}
+	}
+	else_if = {
+		limit = {
+			region = 42
+		}
+		add_to_array = { global.region_states@42 = THIS }
+		set_variable = { region = 42}
+	}
+	else_if = {
+		limit = {
+			region = 43
+		}
+		add_to_array = { global.region_states@43 = THIS }
+		set_variable = { region = 43}
+	}
+	else_if = {
+		limit = {
+			region = 44
+		}
+		add_to_array = { global.region_states@44 = THIS }
+		set_variable = { region = 44}
+	}
+	else_if = {
+		limit = {
+			region = 45
+		}
+		add_to_array = { global.region_states@45 = THIS }
+		set_variable = { region = 45}
+	}
+	else_if = {
+		limit = {
+			region = 46
+		}
+		add_to_array = { global.region_states@46 = THIS }
+		set_variable = { region = 46}
+	}
+	else_if = {
+		limit = {
+			region = 47
+		}
+		add_to_array = { global.region_states@47 = THIS }
+		set_variable = { region = 47}
+	}
+	else_if = {
+		limit = {
+			region = 48
+		}
+		add_to_array = { global.region_states@48 = THIS }
+		set_variable = { region = 48}
+	}
+	else_if = {
+		limit = {
+			region = 49
+		}
+		add_to_array = { global.region_states@49 = THIS }
+		set_variable = { region = 49}
+	}
+	else_if = {
+		limit = {
+			region = 50
+		}
+		add_to_array = { global.region_states@50 = THIS }
+		set_variable = { region = 50}
+	}
+	else_if = {
+		limit = {
+			region = 51
+		}
+		add_to_array = { global.region_states@51 = THIS }
+		set_variable = { region = 51}
+	}
+	else_if = {
+		limit = {
+			region = 52
+		}
+		add_to_array = { global.region_states@52 = THIS }
+		set_variable = { region = 52}
+	}
+	else_if = {
+		limit = {
+			region = 53
+		}
+		add_to_array = { global.region_states@53 = THIS }
+		set_variable = { region = 53}
+	}
+	else_if = {
+		limit = {
+			region = 54
+		}
+		add_to_array = { global.region_states@54 = THIS }
+		set_variable = { region = 54}
+	}
+	else_if = {
+		limit = {
+			region = 55
+		}
+		add_to_array = { global.region_states@55 = THIS }
+		set_variable = { region = 55}
+	}
+	else_if = {
+		limit = {
+			region = 56
+		}
+		add_to_array = { global.region_states@56 = THIS }
+		set_variable = { region = 56}
+	}
+	else_if = {
+		limit = {
+			region = 57
+		}
+		add_to_array = { global.region_states@57 = THIS }
+		set_variable = { region = 57}
+	}
+	else_if = {
+		limit = {
+			region = 58
+		}
+		add_to_array = { global.region_states@58 = THIS }
+		set_variable = { region = 58}
+	}
+	else_if = {
+		limit = {
+			region = 59
+		}
+		add_to_array = { global.region_states@59 = THIS }
+		set_variable = { region = 59}
+	}
+	else_if = {
+		limit = {
+			region = 60
+		}
+		add_to_array = { global.region_states@60 = THIS }
+		set_variable = { region = 60}
+	}
+	else_if = {
+		limit = {
+			region = 61
+		}
+		add_to_array = { global.region_states@61 = THIS }
+		set_variable = { region = 61}
+	}
+	else_if = {
+		limit = {
+			region = 62
+		}
+		add_to_array = { global.region_states@62 = THIS }
+		set_variable = { region = 62}
+	}
+	else_if = {
+		limit = {
+			region = 63
+		}
+		add_to_array = { global.region_states@63 = THIS }
+		set_variable = { region = 63}
+	}
+	else_if = {
+		limit = {
+			region = 64
+		}
+		add_to_array = { global.region_states@64 = THIS }
+		set_variable = { region = 64}
+	}
+	else_if = {
+		limit = {
+			region = 65
+		}
+		add_to_array = { global.region_states@65 = THIS }
+		set_variable = { region = 65}
+	}
+	else_if = {
+		limit = {
+			region = 66
+		}
+		add_to_array = { global.region_states@66 = THIS }
+		set_variable = { region = 66}
+	}
+	else_if = {
+		limit = {
+			region = 67
+		}
+		add_to_array = { global.region_states@67 = THIS }
+		set_variable = { region = 67}
+	}
+	else_if = {
+		limit = {
+			region = 68
+		}
+		add_to_array = { global.region_states@68 = THIS }
+		set_variable = { region = 68}
+	}
+	else_if = {
+		limit = {
+			region = 69
+		}
+		add_to_array = { global.region_states@69 = THIS }
+		set_variable = { region = 69}
+	}
+	else_if = {
+		limit = {
+			region = 70
+		}
+		add_to_array = { global.region_states@70 = THIS }
+		set_variable = { region = 70}
+	}
+	else_if = {
+		limit = {
+			region = 71
+		}
+		add_to_array = { global.region_states@71 = THIS }
+		set_variable = { region = 71}
+	}
+	else_if = {
+		limit = {
+			region = 72
+		}
+		add_to_array = { global.region_states@72 = THIS }
+		set_variable = { region = 72}
+	}
+	else_if = {
+		limit = {
+			region = 73
+		}
+		add_to_array = { global.region_states@73 = THIS }
+		set_variable = { region = 73}
+	}
+	else_if = {
+		limit = {
+			region = 74
+		}
+		add_to_array = { global.region_states@74 = THIS }
+		set_variable = { region = 74}
+	}
+	else_if = {
+		limit = {
+			region = 75
+		}
+		add_to_array = { global.region_states@75 = THIS }
+		set_variable = { region = 75}
+	}
+	else_if = {
+		limit = {
+			region = 76
+		}
+		add_to_array = { global.region_states@76 = THIS }
+		set_variable = { region = 76}
+	}
+	else_if = {
+		limit = {
+			region = 77
+		}
+		add_to_array = { global.region_states@77 = THIS }
+		set_variable = { region = 77}
+	}
+	else_if = {
+		limit = {
+			region = 78
+		}
+		add_to_array = { global.region_states@78 = THIS }
+		set_variable = { region = 78}
+	}
+	else_if = {
+		limit = {
+			region = 79
+		}
+		add_to_array = { global.region_states@79 = THIS }
+		set_variable = { region = 79}
+	}
+	else_if = {
+		limit = {
+			region = 80
+		}
+		add_to_array = { global.region_states@80 = THIS }
+		set_variable = { region = 80}
+	}
+	else_if = {
+		limit = {
+			region = 81
+		}
+		add_to_array = { global.region_states@81 = THIS }
+		set_variable = { region = 81}
+	}
+	else_if = {
+		limit = {
+			region = 82
+		}
+		add_to_array = { global.region_states@82 = THIS }
+		set_variable = { region = 82}
+	}
+	else_if = {
+		limit = {
+			region = 83
+		}
+		add_to_array = { global.region_states@83 = THIS }
+		set_variable = { region = 83}
+	}
+	else_if = {
+		limit = {
+			region = 84
+		}
+		add_to_array = { global.region_states@84 = THIS }
+		set_variable = { region = 84}
+	}
+	else_if = {
+		limit = {
+			region = 85
+		}
+		add_to_array = { global.region_states@85 = THIS }
+		set_variable = { region = 85}
+	}
+	else_if = {
+		limit = {
+			region = 86
+		}
+		add_to_array = { global.region_states@86 = THIS }
+		set_variable = { region = 86}
+	}
+	else_if = {
+		limit = {
+			region = 87
+		}
+		add_to_array = { global.region_states@87 = THIS }
+		set_variable = { region = 87}
+	}
+	else_if = {
+		limit = {
+			region = 88
+		}
+		add_to_array = { global.region_states@88 = THIS }
+		set_variable = { region = 88}
+	}
+	else_if = {
+		limit = {
+			region = 89
+		}
+		add_to_array = { global.region_states@89 = THIS }
+		set_variable = { region = 89}
+	}
+	else_if = {
+		limit = {
+			region = 90
+		}
+		add_to_array = { global.region_states@90 = THIS }
+		set_variable = { region = 90}
+	}
+	else_if = {
+		limit = {
+			region = 91
+		}
+		add_to_array = { global.region_states@91 = THIS }
+		set_variable = { region = 91}
+	}
+	else_if = {
+		limit = {
+			region = 92
+		}
+		add_to_array = { global.region_states@92 = THIS }
+		set_variable = { region = 92}
+	}
+	else_if = {
+		limit = {
+			region = 93
+		}
+		add_to_array = { global.region_states@93 = THIS }
+		set_variable = { region = 93}
+	}
+	else_if = {
+		limit = {
+			region = 94
+		}
+		add_to_array = { global.region_states@94 = THIS }
+		set_variable = { region = 94}
+	}
+	else_if = {
+		limit = {
+			region = 95
+		}
+		add_to_array = { global.region_states@95 = THIS }
+		set_variable = { region = 95}
+	}
+	else_if = {
+		limit = {
+			region = 96
+		}
+		add_to_array = { global.region_states@96 = THIS }
+		set_variable = { region = 96}
+	}
+	else_if = {
+		limit = {
+			region = 97
+		}
+		add_to_array = { global.region_states@97 = THIS }
+		set_variable = { region = 97}
+	}
+	else_if = {
+		limit = {
+			region = 98
+		}
+		add_to_array = { global.region_states@98 = THIS }
+		set_variable = { region = 98}
+	}
+	else_if = {
+		limit = {
+			region = 99
+		}
+		add_to_array = { global.region_states@99 = THIS }
+		set_variable = { region = 99}
+	}
+	else_if = {
+		limit = {
+			region = 100
+		}
+		add_to_array = { global.region_states@100 = THIS }
+		set_variable = { region = 100}
+	}
+	else_if = {
+		limit = {
+			region = 101
+		}
+		add_to_array = { global.region_states@101 = THIS }
+		set_variable = { region = 101}
+	}
+	else_if = {
+		limit = {
+			region = 102
+		}
+		add_to_array = { global.region_states@102 = THIS }
+		set_variable = { region = 102}
+	}
+	else_if = {
+		limit = {
+			region = 103
+		}
+		add_to_array = { global.region_states@103 = THIS }
+		set_variable = { region = 103}
+	}
+	else_if = {
+		limit = {
+			region = 104
+		}
+		add_to_array = { global.region_states@104 = THIS }
+		set_variable = { region = 104}
+	}
+	else_if = {
+		limit = {
+			region = 105
+		}
+		add_to_array = { global.region_states@105 = THIS }
+		set_variable = { region = 105}
+	}
+	else_if = {
+		limit = {
+			region = 106
+		}
+		add_to_array = { global.region_states@106 = THIS }
+		set_variable = { region = 106}
+	}
+	else_if = {
+		limit = {
+			region = 107
+		}
+		add_to_array = { global.region_states@107 = THIS }
+		set_variable = { region = 107}
+	}
+	else_if = {
+		limit = {
+			region = 108
+		}
+		add_to_array = { global.region_states@108 = THIS }
+		set_variable = { region = 108}
+	}
+	else_if = {
+		limit = {
+			region = 109
+		}
+		add_to_array = { global.region_states@109 = THIS }
+		set_variable = { region = 109}
+	}
+	else_if = {
+		limit = {
+			region = 110
+		}
+		add_to_array = { global.region_states@110 = THIS }
+		set_variable = { region = 110}
+	}
+	else_if = {
+		limit = {
+			region = 111
+		}
+		add_to_array = { global.region_states@111 = THIS }
+		set_variable = { region = 111}
+	}
+	else_if = {
+		limit = {
+			region = 112
+		}
+		add_to_array = { global.region_states@112 = THIS }
+		set_variable = { region = 112}
+	}
+	else_if = {
+		limit = {
+			region = 113
+		}
+		add_to_array = { global.region_states@113 = THIS }
+		set_variable = { region = 113}
+	}
+	else_if = {
+		limit = {
+			region = 114
+		}
+		add_to_array = { global.region_states@114 = THIS }
+		set_variable = { region = 114}
+	}
+	else_if = {
+		limit = {
+			region = 115
+		}
+		add_to_array = { global.region_states@115 = THIS }
+		set_variable = { region = 115}
+	}
+	else_if = {
+		limit = {
+			region = 116
+		}
+		add_to_array = { global.region_states@116 = THIS }
+		set_variable = { region = 116}
+	}
+	else_if = {
+		limit = {
+			region = 117
+		}
+		add_to_array = { global.region_states@117 = THIS }
+		set_variable = { region = 117}
+	}
+	else_if = {
+		limit = {
+			region = 118
+		}
+		add_to_array = { global.region_states@118 = THIS }
+		set_variable = { region = 118}
+	}
+	else_if = {
+		limit = {
+			region = 119
+		}
+		add_to_array = { global.region_states@119 = THIS }
+		set_variable = { region = 119}
+	}
+	else_if = {
+		limit = {
+			region = 120
+		}
+		add_to_array = { global.region_states@120 = THIS }
+		set_variable = { region = 120}
+	}
+	else_if = {
+		limit = {
+			region = 121
+		}
+		add_to_array = { global.region_states@121 = THIS }
+		set_variable = { region = 121}
+	}
+	else_if = {
+		limit = {
+			region = 122
+		}
+		add_to_array = { global.region_states@122 = THIS }
+		set_variable = { region = 122}
+	}
+	else_if = {
+		limit = {
+			region = 123
+		}
+		add_to_array = { global.region_states@123 = THIS }
+		set_variable = { region = 123}
+	}
+	else_if = {
+		limit = {
+			region = 124
+		}
+		add_to_array = { global.region_states@124 = THIS }
+		set_variable = { region = 124}
+	}
+	else_if = {
+		limit = {
+			region = 125
+		}
+		add_to_array = { global.region_states@125 = THIS }
+		set_variable = { region = 125}
+	}
+	else_if = {
+		limit = {
+			region = 126
+		}
+		add_to_array = { global.region_states@126 = THIS }
+		set_variable = { region = 126}
+	}
+	else_if = {
+		limit = {
+			region = 127
+		}
+		add_to_array = { global.region_states@127 = THIS }
+		set_variable = { region = 127}
+	}
+	else_if = {
+		limit = {
+			region = 128
+		}
+		add_to_array = { global.region_states@128 = THIS }
+		set_variable = { region = 128}
+	}
+	else_if = {
+		limit = {
+			region = 129
+		}
+		add_to_array = { global.region_states@129 = THIS }
+		set_variable = { region = 129}
+	}
+	else_if = {
+		limit = {
+			region = 130
+		}
+		add_to_array = { global.region_states@130 = THIS }
+		set_variable = { region = 130}
+	}
+	else_if = {
+		limit = {
+			region = 131
+		}
+		add_to_array = { global.region_states@131 = THIS }
+		set_variable = { region = 131}
+	}
+	else_if = {
+		limit = {
+			region = 132
+		}
+		add_to_array = { global.region_states@132 = THIS }
+		set_variable = { region = 132}
+	}
+	else_if = {
+		limit = {
+			region = 133
+		}
+		add_to_array = { global.region_states@133 = THIS }
+		set_variable = { region = 133}
+	}
+	else_if = {
+		limit = {
+			region = 134
+		}
+		add_to_array = { global.region_states@134 = THIS }
+		set_variable = { region = 134}
+	}
+	else_if = {
+		limit = {
+			region = 135
+		}
+		add_to_array = { global.region_states@135 = THIS }
+		set_variable = { region = 135}
+	}
+	else_if = {
+		limit = {
+			region = 136
+		}
+		add_to_array = { global.region_states@136 = THIS }
+		set_variable = { region = 136}
+	}
+	else_if = {
+		limit = {
+			region = 137
+		}
+		add_to_array = { global.region_states@137 = THIS }
+		set_variable = { region = 137}
+	}
+	else_if = {
+		limit = {
+			region = 138
+		}
+		add_to_array = { global.region_states@138 = THIS }
+		set_variable = { region = 138}
+	}
+	else_if = {
+		limit = {
+			region = 139
+		}
+		add_to_array = { global.region_states@139 = THIS }
+		set_variable = { region = 139}
+	}
+	else_if = {
+		limit = {
+			region = 140
+		}
+		add_to_array = { global.region_states@140 = THIS }
+		set_variable = { region = 140}
+	}
+	else_if = {
+		limit = {
+			region = 141
+		}
+		add_to_array = { global.region_states@141 = THIS }
+		set_variable = { region = 141}
+	}
+	else_if = {
+		limit = {
+			region = 142
+		}
+		add_to_array = { global.region_states@142 = THIS }
+		set_variable = { region = 142}
+	}
+	else_if = {
+		limit = {
+			region = 143
+		}
+		add_to_array = { global.region_states@143 = THIS }
+		set_variable = { region = 143}
+	}
+	else_if = {
+		limit = {
+			region = 144
+		}
+		add_to_array = { global.region_states@144 = THIS }
+		set_variable = { region = 144}
+	}
+	else_if = {
+		limit = {
+			region = 145
+		}
+		add_to_array = { global.region_states@145 = THIS }
+		set_variable = { region = 145}
+	}
+	else_if = {
+		limit = {
+			region = 146
+		}
+		add_to_array = { global.region_states@146 = THIS }
+		set_variable = { region = 146}
+	}
+	else_if = {
+		limit = {
+			region = 147
+		}
+		add_to_array = { global.region_states@147 = THIS }
+		set_variable = { region = 147}
+	}
+	else_if = {
+		limit = {
+			region = 148
+		}
+		add_to_array = { global.region_states@148 = THIS }
+		set_variable = { region = 148}
+	}
+	else_if = {
+		limit = {
+			region = 149
+		}
+		add_to_array = { global.region_states@149 = THIS }
+		set_variable = { region = 149}
+	}
+	else_if = {
+		limit = {
+			region = 150
+		}
+		add_to_array = { global.region_states@150 = THIS }
+		set_variable = { region = 150}
+	}
+	else_if = {
+		limit = {
+			region = 151
+		}
+		add_to_array = { global.region_states@151 = THIS }
+		set_variable = { region = 151}
+	}
+	else_if = {
+		limit = {
+			region = 152
+		}
+		add_to_array = { global.region_states@152 = THIS }
+		set_variable = { region = 152}
+	}
+	else_if = {
+		limit = {
+			region = 153
+		}
+		add_to_array = { global.region_states@153 = THIS }
+		set_variable = { region = 153}
+	}
+	else_if = {
+		limit = {
+			region = 154
+		}
+		add_to_array = { global.region_states@154 = THIS }
+		set_variable = { region = 154}
+	}
+	else_if = {
+		limit = {
+			region = 155
+		}
+		add_to_array = { global.region_states@155 = THIS }
+		set_variable = { region = 155}
+	}
+	else_if = {
+		limit = {
+			region = 156
+		}
+		add_to_array = { global.region_states@156 = THIS }
+		set_variable = { region = 156}
+	}
+	else_if = {
+		limit = {
+			region = 157
+		}
+		add_to_array = { global.region_states@157 = THIS }
+		set_variable = { region = 157}
+	}
+	else_if = {
+		limit = {
+			region = 158
+		}
+		add_to_array = { global.region_states@158 = THIS }
+		set_variable = { region = 158}
+	}
+	else_if = {
+		limit = {
+			region = 159
+		}
+		add_to_array = { global.region_states@159 = THIS }
+		set_variable = { region = 159}
+	}
+	else_if = {
+		limit = {
+			region = 160
+		}
+		add_to_array = { global.region_states@160 = THIS }
+		set_variable = { region = 160}
+	}
+	else_if = {
+		limit = {
+			region = 161
+		}
+		add_to_array = { global.region_states@161 = THIS }
+		set_variable = { region = 161}
+	}
+	else_if = {
+		limit = {
+			region = 162
+		}
+		add_to_array = { global.region_states@162 = THIS }
+		set_variable = { region = 162}
+	}
+	else_if = {
+		limit = {
+			region = 163
+		}
+		add_to_array = { global.region_states@163 = THIS }
+		set_variable = { region = 163}
+	}
+	else_if = {
+		limit = {
+			region = 164
+		}
+		add_to_array = { global.region_states@164 = THIS }
+		set_variable = { region = 164}
+	}
+	else_if = {
+		limit = {
+			region = 165
+		}
+		add_to_array = { global.region_states@165 = THIS }
+		set_variable = { region = 165}
+	}
+	else_if = {
+		limit = {
+			region = 166
+		}
+		add_to_array = { global.region_states@166 = THIS }
+		set_variable = { region = 166}
+	}
+	else_if = {
+		limit = {
+			region = 167
+		}
+		add_to_array = { global.region_states@167 = THIS }
+		set_variable = { region = 167}
+	}
+	else_if = {
+		limit = {
+			region = 168
+		}
+		add_to_array = { global.region_states@168 = THIS }
+		set_variable = { region = 168}
+	}
+	else_if = {
+		limit = {
+			region = 169
+		}
+		add_to_array = { global.region_states@169 = THIS }
+		set_variable = { region = 169}
+	}
+	else_if = {
+		limit = {
+			region = 170
+		}
+		add_to_array = { global.region_states@170 = THIS }
+		set_variable = { region = 170}
+	}
+	else_if = {
+		limit = {
+			region = 171
+		}
+		add_to_array = { global.region_states@171 = THIS }
+		set_variable = { region = 171}
+	}
+	else_if = {
+		limit = {
+			region = 172
+		}
+		add_to_array = { global.region_states@172 = THIS }
+		set_variable = { region = 172}
+	}
+	else_if = {
+		limit = {
+			region = 173
+		}
+		add_to_array = { global.region_states@173 = THIS }
+		set_variable = { region = 173}
+	}
+	else_if = {
+		limit = {
+			region = 174
+		}
+		add_to_array = { global.region_states@174 = THIS }
+		set_variable = { region = 174}
+	}
+	else_if = {
+		limit = {
+			region = 175
+		}
+		add_to_array = { global.region_states@175 = THIS }
+		set_variable = { region = 175}
+	}
+	else_if = {
+		limit = {
+			region = 176
+		}
+		add_to_array = { global.region_states@176 = THIS }
+		set_variable = { region = 176}
+	}
+	else_if = {
+		limit = {
+			region = 177
+		}
+		add_to_array = { global.region_states@177 = THIS }
+		set_variable = { region = 177}
+	}
+	else_if = {
+		limit = {
+			region = 178
+		}
+		add_to_array = { global.region_states@178 = THIS }
+		set_variable = { region = 178}
+	}
+	else_if = {
+		limit = {
+			region = 179
+		}
+		add_to_array = { global.region_states@179 = THIS }
+		set_variable = { region = 179}
+	}
+	else_if = {
+		limit = {
+			region = 180
+		}
+		add_to_array = { global.region_states@180 = THIS }
+		set_variable = { region = 180}
+	}
+	else_if = {
+		limit = {
+			region = 181
+		}
+		add_to_array = { global.region_states@181 = THIS }
+		set_variable = { region = 181}
+	}
+	else_if = {
+		limit = {
+			region = 182
+		}
+		add_to_array = { global.region_states@182 = THIS }
+		set_variable = { region = 182}
+	}
+	else_if = {
+		limit = {
+			region = 183
+		}
+		add_to_array = { global.region_states@183 = THIS }
+		set_variable = { region = 183}
+	}
+	else_if = {
+		limit = {
+			region = 184
+		}
+		add_to_array = { global.region_states@184 = THIS }
+		set_variable = { region = 184}
+	}
+	else_if = {
+		limit = {
+			region = 185
+		}
+		add_to_array = { global.region_states@185 = THIS }
+		set_variable = { region = 185}
+	}
+	else_if = {
+		limit = {
+			region = 186
+		}
+		add_to_array = { global.region_states@186 = THIS }
+		set_variable = { region = 186}
+	}
+	else_if = {
+		limit = {
+			region = 187
+		}
+		add_to_array = { global.region_states@187 = THIS }
+		set_variable = { region = 187}
+	}
+	else_if = {
+		limit = {
+			region = 188
+		}
+		add_to_array = { global.region_states@188 = THIS }
+		set_variable = { region = 188}
+	}
+	else_if = {
+		limit = {
+			region = 189
+		}
+		add_to_array = { global.region_states@189 = THIS }
+		set_variable = { region = 189}
+	}
+	else_if = {
+		limit = {
+			region = 190
+		}
+		add_to_array = { global.region_states@190 = THIS }
+		set_variable = { region = 190}
+	}
+	else_if = {
+		limit = {
+			region = 191
+		}
+		add_to_array = { global.region_states@191 = THIS }
+		set_variable = { region = 191}
+	}
+	else_if = {
+		limit = {
+			region = 192
+		}
+		add_to_array = { global.region_states@192 = THIS }
+		set_variable = { region = 192}
+	}
+	else_if = {
+		limit = {
+			region = 193
+		}
+		add_to_array = { global.region_states@193 = THIS }
+		set_variable = { region = 193}
+	}
+	else_if = {
+		limit = {
+			region = 194
+		}
+		add_to_array = { global.region_states@194 = THIS }
+		set_variable = { region = 194}
+	}
+	else_if = {
+		limit = {
+			region = 195
+		}
+		add_to_array = { global.region_states@195 = THIS }
+		set_variable = { region = 195}
+	}
+	else_if = {
+		limit = {
+			region = 196
+		}
+		add_to_array = { global.region_states@196 = THIS }
+		set_variable = { region = 196}
+	}
+	else_if = {
+		limit = {
+			region = 197
+		}
+		add_to_array = { global.region_states@197 = THIS }
+		set_variable = { region = 197}
+	}
+	else_if = {
+		limit = {
+			region = 198
+		}
+		add_to_array = { global.region_states@198 = THIS }
+		set_variable = { region = 198}
+	}
+	else_if = {
+		limit = {
+			region = 199
+		}
+		add_to_array = { global.region_states@199 = THIS }
+		set_variable = { region = 199}
+	}
+	else_if = {
+		limit = {
+			region = 200
+		}
+		add_to_array = { global.region_states@200 = THIS }
+		set_variable = { region = 200}
+	}
+	else_if = {
+		limit = {
+			region = 201
+		}
+		add_to_array = { global.region_states@201 = THIS }
+		set_variable = { region = 201}
+	}
+	else_if = {
+		limit = {
+			region = 202
+		}
+		add_to_array = { global.region_states@202 = THIS }
+		set_variable = { region = 202}
+	}
+	else_if = {
+		limit = {
+			region = 203
+		}
+		add_to_array = { global.region_states@203 = THIS }
+		set_variable = { region = 203}
+	}
+	else_if = {
+		limit = {
+			region = 204
+		}
+		add_to_array = { global.region_states@204 = THIS }
+		set_variable = { region = 204}
+	}
+	else_if = {
+		limit = {
+			region = 205
+		}
+		add_to_array = { global.region_states@205 = THIS }
+		set_variable = { region = 205}
+	}
+	else_if = {
+		limit = {
+			region = 206
+		}
+		add_to_array = { global.region_states@206 = THIS }
+		set_variable = { region = 206}
+	}
+	else_if = {
+		limit = {
+			region = 207
+		}
+		add_to_array = { global.region_states@207 = THIS }
+		set_variable = { region = 207}
+	}
+	else_if = {
+		limit = {
+			region = 208
+		}
+		add_to_array = { global.region_states@208 = THIS }
+		set_variable = { region = 208}
+	}
+	else_if = {
+		limit = {
+			region = 209
+		}
+		add_to_array = { global.region_states@209 = THIS }
+		set_variable = { region = 209}
+	}
+	else_if = {
+		limit = {
+			region = 210
+		}
+		add_to_array = { global.region_states@210 = THIS }
+		set_variable = { region = 210}
+	}
+	else_if = {
+		limit = {
+			region = 211
+		}
+		add_to_array = { global.region_states@211 = THIS }
+		set_variable = { region = 211}
+	}
+	else_if = {
+		limit = {
+			region = 212
+		}
+		add_to_array = { global.region_states@212 = THIS }
+		set_variable = { region = 212}
+	}
+	else_if = {
+		limit = {
+			region = 213
+		}
+		add_to_array = { global.region_states@213 = THIS }
+		set_variable = { region = 213}
+	}
+	else_if = {
+		limit = {
+			region = 214
+		}
+		add_to_array = { global.region_states@214 = THIS }
+		set_variable = { region = 214}
+	}
+	else_if = {
+		limit = {
+			region = 215
+		}
+		add_to_array = { global.region_states@215 = THIS }
+		set_variable = { region = 215}
+	}
+	else_if = {
+		limit = {
+			region = 216
+		}
+		add_to_array = { global.region_states@216 = THIS }
+		set_variable = { region = 216}
+	}
+	else_if = {
+		limit = {
+			region = 217
+		}
+		add_to_array = { global.region_states@217 = THIS }
+		set_variable = { region = 217}
+	}
+	else_if = {
+		limit = {
+			region = 218
+		}
+		add_to_array = { global.region_states@218 = THIS }
+		set_variable = { region = 218}
+	}
+	else_if = {
+		limit = {
+			region = 219
+		}
+		add_to_array = { global.region_states@219 = THIS }
+		set_variable = { region = 219}
+	}
+	else_if = {
+		limit = {
+			region = 220
+		}
+		add_to_array = { global.region_states@220 = THIS }
+		set_variable = { region = 220}
+	}
+	else_if = {
+		limit = {
+			region = 221
+		}
+		add_to_array = { global.region_states@221 = THIS }
+		set_variable = { region = 221}
+	}
+	else_if = {
+		limit = {
+			region = 222
+		}
+		add_to_array = { global.region_states@222 = THIS }
+		set_variable = { region = 222}
+	}
+	else_if = {
+		limit = {
+			region = 223
+		}
+		add_to_array = { global.region_states@223 = THIS }
+		set_variable = { region = 223}
+	}
+	else_if = {
+		limit = {
+			region = 224
+		}
+		add_to_array = { global.region_states@224 = THIS }
+		set_variable = { region = 224}
+	}
+	else_if = {
+		limit = {
+			region = 225
+		}
+		add_to_array = { global.region_states@225 = THIS }
+		set_variable = { region = 225}
+	}
+	else_if = {
+		limit = {
+			region = 226
+		}
+		add_to_array = { global.region_states@226 = THIS }
+		set_variable = { region = 226}
+	}
+	else_if = {
+		limit = {
+			region = 227
+		}
+		add_to_array = { global.region_states@227 = THIS }
+		set_variable = { region = 227}
+	}
+	else_if = {
+		limit = {
+			region = 228
+		}
+		add_to_array = { global.region_states@228 = THIS }
+		set_variable = { region = 228}
+	}
+	else_if = {
+		limit = {
+			region = 229
+		}
+		add_to_array = { global.region_states@229 = THIS }
+		set_variable = { region = 229}
+	}
+	else_if = {
+		limit = {
+			region = 230
+		}
+		add_to_array = { global.region_states@230 = THIS }
+		set_variable = { region = 230}
+	}
+	else_if = {
+		limit = {
+			region = 231
+		}
+		add_to_array = { global.region_states@231 = THIS }
+		set_variable = { region = 231}
+	}
+	else_if = {
+		limit = {
+			region = 232
+		}
+		add_to_array = { global.region_states@232 = THIS }
+		set_variable = { region = 232}
+	}
+	else_if = {
+		limit = {
+			region = 233
+		}
+		add_to_array = { global.region_states@233 = THIS }
+		set_variable = { region = 233}
+	}
+	else_if = {
+		limit = {
+			region = 234
+		}
+		add_to_array = { global.region_states@234 = THIS }
+		set_variable = { region = 234}
+	}
+	else_if = {
+		limit = {
+			region = 235
+		}
+		add_to_array = { global.region_states@235 = THIS }
+		set_variable = { region = 235}
+	}
+	else_if = {
+		limit = {
+			region = 236
+		}
+		add_to_array = { global.region_states@236 = THIS }
+		set_variable = { region = 236}
+	}
+	else_if = {
+		limit = {
+			region = 237
+		}
+		add_to_array = { global.region_states@237 = THIS }
+		set_variable = { region = 237}
+	}
+	else_if = {
+		limit = {
+			region = 238
+		}
+		add_to_array = { global.region_states@238 = THIS }
+		set_variable = { region = 238}
+	}
+	else_if = {
+		limit = {
+			region = 239
+		}
+		add_to_array = { global.region_states@239 = THIS }
+		set_variable = { region = 239}
+	}
+	else_if = {
+		limit = {
+			region = 240
+		}
+		add_to_array = { global.region_states@240 = THIS }
+		set_variable = { region = 240}
+	}
+	else_if = {
+		limit = {
+			region = 241
+		}
+		add_to_array = { global.region_states@241 = THIS }
+		set_variable = { region = 241}
+	}
+	else_if = {
+		limit = {
+			region = 242
+		}
+		add_to_array = { global.region_states@242 = THIS }
+		set_variable = { region = 242}
+	}
+	else_if = {
+		limit = {
+			region = 243
+		}
+		add_to_array = { global.region_states@243 = THIS }
+		set_variable = { region = 243}
+	}
+	else_if = {
+		limit = {
+			region = 244
+		}
+		add_to_array = { global.region_states@244 = THIS }
+		set_variable = { region = 244}
+	}
+	else_if = {
+		limit = {
+			region = 245
+		}
+		add_to_array = { global.region_states@245 = THIS }
+		set_variable = { region = 245}
+	}
+	else_if = {
+		limit = {
+			region = 246
+		}
+		add_to_array = { global.region_states@246 = THIS }
+		set_variable = { region = 246}
+	}
+	else_if = {
+		limit = {
+			region = 247
+		}
+		add_to_array = { global.region_states@247 = THIS }
+		set_variable = { region = 247}
+	}
+	else_if = {
+		limit = {
+			region = 248
+		}
+		add_to_array = { global.region_states@248 = THIS }
+		set_variable = { region = 248}
+	}
+	else_if = {
+		limit = {
+			region = 249
+		}
+		add_to_array = { global.region_states@249 = THIS }
+		set_variable = { region = 249}
+	}
+	else_if = {
+		limit = {
+			region = 250
+		}
+		add_to_array = { global.region_states@250 = THIS }
+		set_variable = { region = 250}
+	}
+	else_if = {
+		limit = {
+			region = 251
+		}
+		add_to_array = { global.region_states@251 = THIS }
+		set_variable = { region = 251}
+	}
+	else_if = {
+		limit = {
+			region = 252
+		}
+		add_to_array = { global.region_states@252 = THIS }
+		set_variable = { region = 252}
+	}
+	else_if = {
+		limit = {
+			region = 253
+		}
+		add_to_array = { global.region_states@253 = THIS }
+		set_variable = { region = 253}
+	}
+	else_if = {
+		limit = {
+			region = 254
+		}
+		add_to_array = { global.region_states@254 = THIS }
+		set_variable = { region = 254}
+	}
+	else_if = {
+		limit = {
+			region = 255
+		}
+		add_to_array = { global.region_states@255 = THIS }
+		set_variable = { region = 255}
+	}
+	else_if = {
+		limit = {
+			region = 256
+		}
+		add_to_array = { global.region_states@256 = THIS }
+		set_variable = { region = 256}
+	}
+	else_if = {
+		limit = {
+			region = 257
+		}
+		add_to_array = { global.region_states@257 = THIS }
+		set_variable = { region = 257}
+	}
+	else_if = {
+		limit = {
+			region = 258
+		}
+		add_to_array = { global.region_states@258 = THIS }
+		set_variable = { region = 258}
+	}
+	else_if = {
+		limit = {
+			region = 259
+		}
+		add_to_array = { global.region_states@259 = THIS }
+		set_variable = { region = 259}
+	}
+	else_if = {
+		limit = {
+			region = 260
+		}
+		add_to_array = { global.region_states@260 = THIS }
+		set_variable = { region = 260}
+	}
+	else_if = {
+		limit = {
+			region = 261
+		}
+		add_to_array = { global.region_states@261 = THIS }
+		set_variable = { region = 261}
+	}
+	else_if = {
+		limit = {
+			region = 262
+		}
+		add_to_array = { global.region_states@262 = THIS }
+		set_variable = { region = 262}
+	}
+	else_if = {
+		limit = {
+			region = 263
+		}
+		add_to_array = { global.region_states@263 = THIS }
+		set_variable = { region = 263}
+	}
+	else_if = {
+		limit = {
+			region = 264
+		}
+		add_to_array = { global.region_states@264 = THIS }
+		set_variable = { region = 264}
+	}
+	else_if = {
+		limit = {
+			region = 265
+		}
+		add_to_array = { global.region_states@265 = THIS }
+		set_variable = { region = 265}
+	}
+	else_if = {
+		limit = {
+			region = 266
+		}
+		add_to_array = { global.region_states@266 = THIS }
+		set_variable = { region = 266}
+	}
+	else_if = {
+		limit = {
+			region = 267
+		}
+		add_to_array = { global.region_states@267 = THIS }
+		set_variable = { region = 267}
+	}
+	else_if = {
+		limit = {
+			region = 268
+		}
+		add_to_array = { global.region_states@268 = THIS }
+		set_variable = { region = 268}
+	}
+	else_if = {
+		limit = {
+			region = 269
+		}
+		add_to_array = { global.region_states@269 = THIS }
+		set_variable = { region = 269}
+	}
+	else_if = {
+		limit = {
+			region = 270
+		}
+		add_to_array = { global.region_states@270 = THIS }
+		set_variable = { region = 270}
+	}
+	else_if = {
+		limit = {
+			region = 271
+		}
+		add_to_array = { global.region_states@271 = THIS }
+		set_variable = { region = 271}
+	}
+	else_if = {
+		limit = {
+			region = 272
+		}
+		add_to_array = { global.region_states@272 = THIS }
+		set_variable = { region = 272}
+	}
+	else_if = {
+		limit = {
+			region = 273
+		}
+		add_to_array = { global.region_states@273 = THIS }
+		set_variable = { region = 273}
+	}
+	else_if = {
+		limit = {
+			region = 274
+		}
+		add_to_array = { global.region_states@274 = THIS }
+		set_variable = { region = 274}
+	}
+	else_if = {
+		limit = {
+			region = 275
+		}
+		add_to_array = { global.region_states@275 = THIS }
+		set_variable = { region = 275}
+	}
+	else_if = {
+		limit = {
+			region = 276
+		}
+		add_to_array = { global.region_states@276 = THIS }
+		set_variable = { region = 276}
+	}
+	else_if = {
+		limit = {
+			region = 277
+		}
+		add_to_array = { global.region_states@277 = THIS }
+		set_variable = { region = 277}
+	}
+	else_if = {
+		limit = {
+			region = 278
+		}
+		add_to_array = { global.region_states@278 = THIS }
+		set_variable = { region = 278}
+	}
+	else_if = {
+		limit = {
+			region = 279
+		}
+		add_to_array = { global.region_states@279 = THIS }
+		set_variable = { region = 279}
+	}
+	else_if = {
+		limit = {
+			region = 280
+		}
+		add_to_array = { global.region_states@280 = THIS }
+		set_variable = { region = 280}
+	}
+	else_if = {
+		limit = {
+			region = 281
+		}
+		add_to_array = { global.region_states@281 = THIS }
+		set_variable = { region = 281}
+	}
+	else_if = {
+		limit = {
+			region = 282
+		}
+		add_to_array = { global.region_states@282 = THIS }
+		set_variable = { region = 282}
+	}
+	else_if = {
+		limit = {
+			region = 283
+		}
+		add_to_array = { global.region_states@283 = THIS }
+		set_variable = { region = 283}
+	}
+	else_if = {
+		limit = {
+			region = 284
+		}
+		add_to_array = { global.region_states@284 = THIS }
+		set_variable = { region = 284}
+	}
+	else_if = {
+		limit = {
+			region = 285
+		}
+		add_to_array = { global.region_states@285 = THIS }
+		set_variable = { region = 285}
+	}
+	else_if = {
+		limit = {
+			region = 286
+		}
+		add_to_array = { global.region_states@286 = THIS }
+		set_variable = { region = 286}
+	}
+	else_if = {
+		limit = {
+			region = 287
+		}
+		add_to_array = { global.region_states@287 = THIS }
+		set_variable = { region = 287}
+	}
+	else_if = {
+		limit = {
+			region = 288
+		}
+		add_to_array = { global.region_states@288 = THIS }
+		set_variable = { region = 288}
+	}
+}
+
+create_country_state_group_flags = {
+	every_collection_element = {
+		input = {
+			input = constant:country_groups.arab
+			name = COLLECTION_ARAB
+		}
+		
+		set_country_flag = is_arab
+	}
+	
+	clear_array = global.chinese_nations
+	every_collection_element = {
+		input = {
+			input = constant:country_groups.chinese
+			name = COLLECTION_CHINESE_NATIONS
+		}
+		
+		set_country_flag = is_chinese
+
+		add_to_array = { global.chinese_nations = THIS }
+	}
+	
+	every_collection_element = {
+		input = {
+			input = constant:country_groups.chinese_warlords
+			name = COLLECTION_CHINESE_WARLORD
+		}
+		
+		set_country_flag = is_chinese_warlord
+	}
+	
+	every_collection_element = {
+		input = {
+			input = constant:state_groups.SOV_border_war_states
+			name = none
+		}
+		
+		add_to_array = { global.SOV_border_war_states = THIS }
+	}
+	
+	every_collection_element = {
+		input = {
+			input = constant:state_groups.JAP_border_war_states
+			name = none
+		}
+		
+		add_to_array = { global.JAP_border_war_states = THIS }
+	}
+	
+	every_collection_element = {
+		input = {
+			input = constant:state_groups.SOV_evac_site
+			name = none
+		}
+		
+		add_to_array = { SOV.soviet_evac_site = THIS }
+	}
+	
+	every_collection_element = {
+		input = {
+			input = constant:state_groups.resource_prospecting_state
+			name = none
+		}
+		
+		set_state_flag = resource_prospecting_state
+	}
+	
+	every_collection_element = {
+		input = {
+			input = constant:state_groups.small_airbase
+			name = none
+		}
+		
+		add_dynamic_modifier = {
+			modifier = small_island_limit
+		}
+		set_state_flag = small_airbase
+		
+		add_building_construction = {
+			type = radar_station_fake
+			level = 5
+			instant_build = yes
+		}
+		add_building_construction = {
+			type = air_base_fake
+			level = 13
+			instant_build = yes
+		}
+	}
+	
+	every_collection_element = {
+		input = {
+			input = constant:state_groups.medium_airbase
+			name = none
+		}
+		
+		add_dynamic_modifier = {
+			modifier = medium_island_limit
+		}
+		set_state_flag = medium_airbase
+		
+		add_building_construction = {
+			type = radar_station_fake
+			level = 4
+			instant_build = yes
+		}
+		add_building_construction = {
+			type = air_base_fake
+			level = 10
+			instant_build = yes
+		}
+	}
+	
+	every_collection_element = {
+		input = {
+			input = constant:state_groups.ai_radar_location
+			name = none
+		}
+		
+		set_state_flag = ai_radar_location
+		add_to_array = { global.ai_radar_states = THIS }
+	}
+	
+	every_collection_element = {
+		input = {
+			input = constant:state_groups.ai_priority_radar_location
+			name = none
+		}
+		
+		set_state_flag = ai_radar_priority_state
+	}
+	
+	every_collection_element = {
+		input = {
+			input = constant:state_groups.research_centre
+			name = none
+		}
+		
+		set_state_flag = preset_research_centre_state
+	}
+}
+

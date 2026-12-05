@@ -1,0 +1,2795 @@
+technologies = {
+	#Vertical position
+	@1925 = 0
+	@1930 = 2
+	@1933 = 4
+	@1934 = 6
+	@1935 = 8
+	@1936 = 10
+	@1937 = 12
+	@1938 = 14
+	@1939 = 16
+	@1940 = 18
+	@1941 = 20
+	@1942 = 22
+	@1943 = 24
+	@1944 = 26
+	@1945 = 28
+	@1946 = 30
+	#Horizontal position
+	@GUN_COL0 = 0
+	@GUN_COL1 = 1
+	@GUN_COL2 = 2
+	@GUN_COL3 = 3
+	@GUN_COL4 = 4
+	@GUN_COL5 = 5
+	@GUN_COL6 = 6
+	@GUN_COL7 = 7
+	
+	@AMMO_COL1 = 8
+	@AMMO_COL2 = 9
+	
+	@CHASSIS_TANKETTE0 = 10
+	@CHASSIS_TANKETTE1 = 11
+	@CHASSIS_TANKETTE2 = 12
+	
+	@CHASSIS_LIGHT1 = 13
+	@CHASSIS_LIGHT2 = 14
+	@CHASSIS_LIGHT3 = 15
+	@CHASSIS_LIGHT4 = 16
+	
+	@CHASSIS_CAVALRY1 = 17
+	@CHASSIS_CAVALRY2 = 18
+		
+	@CHASSIS_MEDIUM1 = 19
+	@CHASSIS_MEDIUM2 = 20
+	@CHASSIS_MEDIUM3 = 21
+	@CHASSIS_MEDIUM4 = 22
+	@CHASSIS_MEDIUM5 = 23
+	@CHASSIS_MEDIUM6 = 24
+	
+	@CHASSIS_HEAVY1 = 25
+	@CHASSIS_HEAVY2 = 26
+	@CHASSIS_HEAVY3 = 27
+	@CHASSIS_HEAVY4 = 28
+	@CHASSIS_HEAVY5 = 29
+	@CHASSIS_HEAVY6 = 30
+	@CHASSIS_HEAVY7 = 31
+	
+	tech_trm_soviet_armour = {
+		
+		enable_equipments = {
+			trm_light_tank_chassis_sov_t18_1
+		}
+		
+		enable_equipment_modules = {
+			trm_transmission_brake_front
+			trm_transmission_brake_rear
+			trm_transmission_twin_drive_front
+			trm_transmission_twin_drive_rear
+
+			trm_suspension_spring_leaf
+			trm_suspension_spring_coil
+			trm_suspension_christie
+
+			trm_armour_design_light_partial_sloped
+
+			trm_armour_construction_welded
+			trm_turret_construction_opentop_welded
+			trm_turret_construction_enclosed_welded
+
+			trm_ergonomics_light_poor
+			
+			trm_ergonomics_poor
+			
+			trm_ergonomics_heavy_poor
+
+			trm_gearbox_simple
+
+			trm_tank_construction_standard
+			
+			trm_weapon_mg_sov_dt
+			trm_weapon_mg_sov_dt_x2
+
+			trm_weapon_mg_sov_dk
+
+			trm_weapon_c_sov_37_m28
+			trm_weapon_c_sov_37_5k
+
+			trm_weapon_coax_mg_sov_dt
+			trm_weapon_hull_mg_sov_dt
+			
+			trm_special_aamg_sov_dt
+			
+			trm_special_offset_mg_sov_dt
+			trm_special_offset_mg_sov_dk
+			
+			trm_special_turret_mg_sov_dt
+			
+			trm_light_tank_sov_t18_turret_1
+		}
+		
+		show_equipment_icon = yes
+
+		path = {
+			leads_to_tech = tech_trm_tankette_tank_chassis_sov_t27_1
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_light_tank_chassis_sov_t26_1
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_cavalry_tank_chassis_sov_bt2_1
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_infantry_tank_chassis_sov_t28_1
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_heavy_tank_chassis_sov_t35_1
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 1.6
+		start_year = 1925
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_LIGHT2 y = @1925 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_soviet_armour }
+			on_tank_tech_research_complete = yes
+		}
+	}
+	
+	## CHASSIS/TURRETS
+	
+	#T-27 Chassis
+	tech_trm_tankette_tank_chassis_sov_t27_1 = { 
+		custom_modifier_tooltip = tech_trm_tankette_tank_chassis_sov_t27_1_tooltip
+		
+		enable_equipments = {
+			trm_tankette_tank_chassis_sov_t27_1
+		}
+		
+		enable_equipment_modules = {
+			trm_tankette_tank_sov_t27_casemate_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_tankette_tank_chassis_sov_t37_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1930
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_TANKETTE1 y = @1930 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_tankette_tank_chassis_sov_t27_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+			cat_amph_armor
+		}
+	}
+	
+	#T-37 Chassis
+	tech_trm_tankette_tank_chassis_sov_t37_1 = { 
+		custom_modifier_tooltip = tech_trm_tankette_tank_chassis_sov_t37_1_tooltip
+		
+		enable_equipments = {
+			trm_tankette_tank_chassis_sov_t37_1
+		}
+		
+		enable_equipment_modules = {
+			trm_tankette_tank_sov_t37_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_tankette_tank_chassis_sov_t38_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1933
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_TANKETTE1 y = @1933 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_tankette_tank_chassis_sov_t37_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+			cat_amph_armor
+		}
+	}
+	
+	#T-38 Chassis
+	tech_trm_tankette_tank_chassis_sov_t38_1 = { 
+		custom_modifier_tooltip = tech_trm_tankette_tank_chassis_sov_t38_1_tooltip
+		
+		enable_equipments = {
+			trm_tankette_tank_chassis_sov_t38_1
+		}
+		
+		enable_equipment_modules = {
+			trm_tankette_tank_sov_t38_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_light_tank_chassis_sov_t40_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1937
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_TANKETTE1 y = @1937 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_tankette_tank_chassis_sov_t38_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+			cat_amph_armor
+		}
+	}
+	
+	#T-40 Chassis
+	tech_trm_light_tank_chassis_sov_t40_1 = { 
+		custom_modifier_tooltip = tech_trm_light_tank_chassis_sov_t40_1_tooltip
+		
+		enable_equipments = {
+			trm_light_tank_chassis_sov_t40_1
+		}
+		
+		enable_equipment_modules = {
+			trm_light_tank_sov_t40_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_light_tank_chassis_sov_t60_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1940
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_LIGHT1 y = @1940 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_light_tank_chassis_sov_t40_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+			cat_amph_armor
+		}
+	}
+	
+	#T-26 M31 Chassis
+	tech_trm_light_tank_chassis_sov_t26_1 = { 
+		custom_modifier_tooltip = tech_trm_light_tank_chassis_sov_t26_1_tooltip
+		
+		enable_equipments = {
+			trm_light_tank_chassis_sov_t26_1
+		}
+		
+		enable_equipment_modules = {
+			trm_light_tank_sov_t26_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_light_tank_chassis_sov_t26_2
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1930
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_LIGHT2 y = @1930 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_light_tank_chassis_sov_t26_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+
+	#T-26 M33 Chassis
+	tech_trm_light_tank_chassis_sov_t26_2 = { 
+		custom_modifier_tooltip = tech_trm_light_tank_chassis_sov_t26_2_tooltip
+		
+		enable_equipments = {
+			trm_light_tank_chassis_sov_t26_2
+		}
+		
+		enable_equipment_modules = {
+			trm_light_tank_sov_t26_turret_2
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_light_tank_chassis_sov_t26_3
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1933
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_LIGHT2 y = @1933 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_light_tank_chassis_sov_t26_2 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	#T-26 M37 Chassis
+	tech_trm_light_tank_chassis_sov_t26_3 = { 
+		custom_modifier_tooltip = tech_trm_light_tank_chassis_sov_t26_3_tooltip
+		
+		enable_equipments = {
+			trm_light_tank_chassis_sov_t26_3
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1937
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_LIGHT2 y = @1937 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_light_tank_chassis_sov_t26_3 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	#T-50 Chassis
+	tech_trm_light_tank_chassis_sov_t50_1 = { 
+		custom_modifier_tooltip = tech_trm_light_tank_chassis_sov_t50_1_tooltip
+		
+		enable_equipments = {
+			trm_light_tank_chassis_sov_t50_1
+		}
+		
+		enable_equipment_modules = {
+			trm_light_tank_sov_t50_turret_1
+		}
+		
+		dependencies = {
+			tech_trm_light_tank_chassis_sov_t26_3 = 1
+			tech_trm_cavalry_tank_chassis_sov_bt7_1 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1941
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_LIGHT4 y = @1941 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_light_tank_chassis_sov_t50_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	#T-60 Chassis
+	tech_trm_light_tank_chassis_sov_t60_1 = { 
+		custom_modifier_tooltip = tech_trm_light_tank_chassis_sov_t60_1_tooltip
+		
+		enable_equipments = {
+			trm_light_tank_chassis_sov_t60_1
+		}
+		
+		enable_equipment_modules = {
+			trm_light_tank_sov_t60_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_light_tank_chassis_sov_t70_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1941
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_LIGHT1 y = @1941 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_light_tank_chassis_sov_t60_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	#T-70 Chassis
+	tech_trm_light_tank_chassis_sov_t70_1 = { 
+		custom_modifier_tooltip = tech_trm_light_tank_chassis_sov_t70_1_tooltip
+		
+		enable_equipments = {
+			trm_light_tank_chassis_sov_t70_1
+		}
+		
+		enable_equipment_modules = {
+			trm_light_tank_sov_t70_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_light_tank_chassis_sov_t80_1
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_light_tank_sov_t70_superstructure_open_1
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_light_tank_sov_t70_aa_open_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1942
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_LIGHT1 y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_light_tank_chassis_sov_t70_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	#T-70 Open AA Mount
+	tech_trm_light_tank_sov_t70_aa_open_1 = { 
+		custom_modifier_tooltip = tech_trm_light_tank_sov_t70_aa_open_1_tooltip
+
+		enable_equipment_modules = {
+			trm_light_tank_sov_t70_aa_open_1
+		}
+		
+		research_cost = 0.4
+		start_year = 1943
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_LIGHT3 y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_light_tank_sov_t70_aa_open_1 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_light_armor_component
+		}
+	}
+	
+	#T-70 Open Superstructure
+	tech_trm_light_tank_sov_t70_superstructure_open_1 = { 
+		custom_modifier_tooltip = tech_trm_light_tank_sov_t70_superstructure_open_1_tooltip
+
+		enable_equipment_modules = {
+			trm_light_tank_sov_t70_superstructure_open_1
+		}
+		
+		research_cost = 0.4
+		start_year = 1942
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_LIGHT4 y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_light_tank_sov_t70_superstructure_open_1 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_light_armor_component
+		}
+	}
+	
+	#T-80 Chassis
+	tech_trm_light_tank_chassis_sov_t80_1 = { 
+		custom_modifier_tooltip = tech_trm_light_tank_chassis_sov_t80_1_tooltip
+		
+		enable_equipments = {
+			trm_light_tank_chassis_sov_t80_1
+		}
+		
+		enable_equipment_modules = {
+			trm_light_tank_sov_t80_turret_1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1943
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_LIGHT1 y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_light_tank_chassis_sov_t80_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	#Komsomolets Chassis
+	tech_trm_light_tank_chassis_sov_komsomolets_1 = { 
+		custom_modifier_tooltip = tech_trm_light_tank_chassis_sov_komsomolets_1_tooltip
+		
+		enable_equipments = {
+			trm_light_tank_chassis_sov_komsomolets_1
+		}
+		
+		enable_equipment_modules = {
+			trm_light_tank_sov_komsomolets_superstructure_open_1
+		}
+		
+		dependencies = {
+			mechanised_infantry = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1941
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_TANKETTE0 y = @1941 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_light_tank_chassis_sov_komsomolets_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+
+	#BT-2 Chassis
+	tech_trm_cavalry_tank_chassis_sov_bt2_1 = { 
+		custom_modifier_tooltip = tech_trm_cavalry_tank_chassis_sov_bt2_1_tooltip
+		
+		enable_equipments = {
+			trm_cavalry_tank_chassis_sov_bt2_1
+		}
+		
+		enable_equipment_modules = {
+			trm_cavalry_tank_sov_bt2_turret_1
+			trm_cavalry_tank_sov_bt2_turret_2
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_cavalry_tank_chassis_sov_bt5_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1930
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_CAVALRY1 y = @1930 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_cavalry_tank_chassis_sov_bt2_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	#BT-5 Chassis
+	tech_trm_cavalry_tank_chassis_sov_bt5_1 = { 
+		custom_modifier_tooltip = tech_trm_cavalry_tank_chassis_sov_bt5_1_tooltip
+		
+		enable_equipments = {
+			trm_cavalry_tank_chassis_sov_bt5_1
+		}
+		
+		enable_equipment_modules = {
+			trm_cavalry_tank_sov_bt5_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_cavalry_tank_chassis_sov_bt7_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1933
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_CAVALRY1 y = @1933 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_cavalry_tank_chassis_sov_bt5_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	#BT-7 Chassis
+	tech_trm_cavalry_tank_chassis_sov_bt7_1 = { 
+		custom_modifier_tooltip = tech_trm_cavalry_tank_chassis_sov_bt7_1_tooltip
+		
+		enable_equipments = {
+			trm_cavalry_tank_chassis_sov_bt7_1
+		}
+		
+		enable_equipment_modules = {
+			trm_cavalry_tank_sov_bt7_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_cavalry_tank_sov_bt7_turret_2
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_tank_chassis_sov_t34_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1935
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_CAVALRY1 y = @1935 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_cavalry_tank_chassis_sov_bt7_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	#BT-7 CS Turret
+	tech_trm_cavalry_tank_sov_bt7_turret_2 = { 
+		custom_modifier_tooltip = tech_trm_cavalry_tank_sov_bt7_turret_2_tooltip
+
+		enable_equipment_modules = {
+			trm_cavalry_tank_sov_bt7_turret_2
+		}
+		
+		research_cost = 0.8
+		start_year = 1937
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_CAVALRY1 y = @1937 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_cavalry_tank_sov_bt7_turret_2 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_light_armor_component
+		}
+	}
+	
+	#T-34 M40 Chassis
+	tech_trm_medium_tank_chassis_sov_t34_1 = { 
+		custom_modifier_tooltip = tech_trm_medium_tank_chassis_sov_t34_1_tooltip
+		
+		enable_equipments = {
+			trm_medium_tank_chassis_sov_t34_1
+		}
+		
+		enable_equipment_modules = {
+			trm_medium_tank_sov_t34_turret_1
+		}
+		
+		dependencies = {
+			tech_trm_cavalry_tank_chassis_sov_bt7_1 = 1
+			tech_trm_infantry_tank_chassis_sov_t28_2 = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_tank_chassis_sov_t34_2
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 2.0
+		start_year = 1940
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_MEDIUM2 y = @1940 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_chassis_sov_t34_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_medium_armor
+		}
+	}
+	
+	#T-34 M41 Chassis
+	tech_trm_medium_tank_chassis_sov_t34_2 = { 
+		custom_modifier_tooltip = tech_trm_medium_tank_chassis_sov_t34_2_tooltip
+		
+		enable_equipments = {
+			trm_medium_tank_chassis_sov_t34_2
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_tank_chassis_sov_t34_3
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1941
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_MEDIUM2 y = @1941 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_chassis_sov_t34_2 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_medium_armor
+		}
+	}
+	
+	#T-34 M42 Chassis
+	tech_trm_medium_tank_chassis_sov_t34_3 = { 
+		custom_modifier_tooltip = tech_trm_medium_tank_chassis_sov_t34_3_tooltip
+		
+		enable_equipments = {
+			trm_medium_tank_chassis_sov_t34_3
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_tank_sov_t34_turret_2
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_tank_sov_t34_casemate_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1942
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_MEDIUM2 y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_chassis_sov_t34_3 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_medium_armor
+		}
+	}
+	
+	#T-34 Casemate
+	tech_trm_medium_tank_sov_t34_casemate_1 = { 
+		custom_modifier_tooltip = tech_trm_medium_tank_sov_t34_casemate_1_tooltip
+
+		enable_equipment_modules = {
+			trm_medium_tank_sov_t34_casemate_1
+		}
+		
+		research_cost = 0.8
+		start_year = 1942
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_CAVALRY2 y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_sov_t34_casemate_1 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_medium_armor_component
+		}
+	}
+	
+	#T-34 Hex Turret
+	tech_trm_medium_tank_sov_t34_turret_2 = { 
+		custom_modifier_tooltip = tech_trm_medium_tank_sov_t34_turret_2_tooltip
+
+		enable_equipment_modules = {
+			trm_medium_tank_sov_t34_turret_2
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_tank_chassis_sov_t34_4
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 0.8
+		start_year = 1942
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_MEDIUM5 y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_sov_t34_turret_2 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_medium_armor_component
+		}
+	}
+	
+	#T-34 M43 Chassis
+	tech_trm_medium_tank_chassis_sov_t34_4 = { 
+		custom_modifier_tooltip = tech_trm_medium_tank_chassis_sov_t34_4_tooltip
+		
+		enable_equipments = {
+			trm_medium_tank_chassis_sov_t34_4
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_tank_sov_t34_turret_3
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1943
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_MEDIUM5 y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_chassis_sov_t34_4 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_medium_armor
+		}
+	}
+	
+	#T-34/85 Turret
+	tech_trm_medium_tank_sov_t34_turret_3 = { 
+		custom_modifier_tooltip = tech_trm_medium_tank_sov_t34_turret_3_tooltip
+
+		enable_equipment_modules = {
+			trm_medium_tank_sov_t34_turret_3
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_advanced_tank_chassis_sov_t44_1
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 0.8
+		start_year = 1944
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_MEDIUM5 y = @1944 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_sov_t34_turret_3 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_medium_armor_component
+		}
+	}
+	
+	#T-44 Chassis
+	tech_trm_medium_advanced_tank_chassis_sov_t44_1 = { 
+		custom_modifier_tooltip = tech_trm_medium_advanced_tank_chassis_sov_t44_1_tooltip
+		
+		enable_equipments = {
+			trm_medium_advanced_tank_chassis_sov_t44_1
+		}
+		
+		enable_equipment_modules = {
+			trm_medium_advanced_tank_sov_t44_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_advanced_tank_chassis_sov_t54_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1945
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_MEDIUM5 y = @1945 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_advanced_tank_chassis_sov_t44_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_medium_armor
+		}
+	}
+	
+	#T-54 Chassis
+	tech_trm_medium_advanced_tank_chassis_sov_t54_1 = { 
+		custom_modifier_tooltip = tech_trm_medium_advanced_tank_chassis_sov_t54_1_tooltip
+		
+		enable_equipments = {
+			trm_medium_advanced_tank_chassis_sov_t54_1
+		}
+		
+		enable_equipment_modules = {
+			trm_medium_advanced_tank_sov_t54_turret_1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 2.0
+		start_year = 1946
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_MEDIUM5 y = @1946 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_advanced_tank_chassis_sov_t54_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_medium_armor
+		}
+	}
+	
+	#T-28 M34 Chassis
+	tech_trm_infantry_tank_chassis_sov_t28_1 = { 
+		custom_modifier_tooltip = tech_trm_infantry_tank_chassis_sov_t28_1_tooltip
+		
+		enable_equipments = {
+			trm_infantry_tank_chassis_sov_t28_1
+		}
+		
+		enable_equipment_modules = {
+			trm_infantry_tank_sov_t28_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_infantry_tank_chassis_sov_t28_2
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1934
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_MEDIUM5 y = @1934 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_infantry_tank_chassis_sov_t28_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_medium_armor
+		}
+	}
+	
+	#T-28 M38 Chassis
+	tech_trm_infantry_tank_chassis_sov_t28_2 = { 
+		custom_modifier_tooltip = tech_trm_infantry_tank_chassis_sov_t28_2_tooltip
+		
+		enable_equipments = {
+			trm_infantry_tank_chassis_sov_t28_2
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_tank_chassis_sov_t34_1
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_heavy_tank_chassis_sov_kv1_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1938
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_MEDIUM5 y = @1938 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_infantry_tank_chassis_sov_t28_2 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_medium_armor
+		}
+	}
+	
+	#T-35 Chassis
+	tech_trm_heavy_tank_chassis_sov_t35_1 = { 
+		custom_modifier_tooltip = tech_trm_heavy_tank_chassis_sov_t35_1_tooltip
+		
+		enable_equipments = {
+			trm_heavy_tank_chassis_sov_t35_1
+		}
+		
+		enable_equipment_modules = {
+			trm_heavy_tank_sov_t35_turret_1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1935
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_HEAVY2 y = @1935 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_heavy_tank_chassis_sov_t35_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_heavy_armor
+		}
+	}
+	
+	#KV-1 M39 Chassis
+	tech_trm_heavy_tank_chassis_sov_kv1_1 = { 
+		custom_modifier_tooltip = tech_trm_heavy_tank_chassis_sov_kv1_1_tooltip
+		
+		enable_equipments = {
+			trm_heavy_tank_chassis_sov_kv1_1
+		}
+		
+		enable_equipment_modules = {
+			trm_heavy_tank_sov_kv1_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_heavy_tank_chassis_sov_kv1_2
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_heavy_tank_sov_kv2_turret_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1939
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_HEAVY2 y = @1939 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_heavy_tank_chassis_sov_kv1_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_heavy_armor
+		}
+	}
+	
+	#KV-2 Turret
+	tech_trm_heavy_tank_sov_kv2_turret_1 = { 
+		custom_modifier_tooltip = tech_trm_heavy_tank_sov_kv2_turret_1_tooltip
+
+		enable_equipment_modules = {
+			trm_heavy_tank_sov_kv2_turret_1
+		}
+		
+		research_cost = 0.8
+		start_year = 1940
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_HEAVY3 y = @1940 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_heavy_tank_sov_kv2_turret_1 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_heavy_armor_component
+		}
+	}
+	
+	#KV-1 M41 Chassis
+	tech_trm_heavy_tank_chassis_sov_kv1_2 = { 
+		custom_modifier_tooltip = tech_trm_heavy_tank_chassis_sov_kv1_2_tooltip
+		
+		enable_equipments = {
+			trm_heavy_tank_chassis_sov_kv1_2
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_heavy_tank_chassis_sov_kv1_3
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1941
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_HEAVY2 y = @1941 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_heavy_tank_chassis_sov_kv1_2 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_heavy_armor
+		}
+	}
+	
+	#KV-1 M42 Chassis
+	tech_trm_heavy_tank_chassis_sov_kv1_3 = { 
+		custom_modifier_tooltip = tech_trm_heavy_tank_chassis_sov_kv1_3_tooltip
+		
+		enable_equipments = {
+			trm_heavy_tank_chassis_sov_kv1_3
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_heavy_tank_sov_kv1_turret_2
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_heavy_tank_sov_kv1_casemate_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1942
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_HEAVY2 y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_heavy_tank_chassis_sov_kv1_3 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_heavy_armor
+		}
+	}
+	
+	#KV-1 Casemate
+	tech_trm_heavy_tank_sov_kv1_casemate_1 = { 
+		custom_modifier_tooltip = tech_trm_heavy_tank_sov_kv1_casemate_1_tooltip
+
+		enable_equipment_modules = {
+			trm_heavy_tank_sov_kv1_casemate_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_heavy_tank_sov_is_casemate_1
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 0.8
+		start_year = 1942
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_HEAVY7 y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_heavy_tank_sov_kv1_casemate_1 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_heavy_armor_component
+		}
+	}
+	
+	#KV-85 Turret
+	tech_trm_heavy_tank_sov_kv1_turret_2 = { 
+		custom_modifier_tooltip = tech_trm_heavy_tank_sov_kv1_turret_2_tooltip
+
+		enable_equipment_modules = {
+			trm_heavy_tank_sov_kv1_turret_2
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_heavy_tank_chassis_sov_is_1
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 0.8
+		start_year = 1943
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_HEAVY2 y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_heavy_tank_sov_kv1_turret_2 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_heavy_armor_component
+		}
+	}
+	
+	#IS-1/2 M43 Chassis
+	tech_trm_heavy_tank_chassis_sov_is_1 = { 
+		custom_modifier_tooltip = tech_trm_heavy_tank_chassis_sov_is_1_tooltip
+		
+		enable_equipments = {
+			trm_heavy_tank_chassis_sov_is_1
+		}
+		
+		enable_equipment_modules = {
+			trm_heavy_tank_sov_is_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_heavy_tank_chassis_sov_is_2
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_heavy_tank_sov_is_casemate_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1943
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_HEAVY5 y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_heavy_tank_chassis_sov_is_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_heavy_armor
+		}
+	}
+	
+	#IS-1/2 Casemate
+	tech_trm_heavy_tank_sov_is_casemate_1 = { 
+		custom_modifier_tooltip = tech_trm_heavy_tank_sov_is_casemate_1_tooltip
+
+		enable_equipment_modules = {
+			trm_heavy_tank_sov_is_casemate_1
+		}
+		
+		dependencies = {
+			tech_trm_heavy_tank_chassis_sov_is_1 = 1
+			tech_trm_heavy_tank_sov_kv1_casemate_1 = 1
+		}
+		
+		research_cost = 0.6
+		start_year = 1943
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_HEAVY7 y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_heavy_tank_sov_is_casemate_1 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_heavy_armor_component
+		}
+	}
+	
+	#IS-2 M44 Chassis
+	tech_trm_heavy_tank_chassis_sov_is_2 = { 
+		custom_modifier_tooltip = tech_trm_heavy_tank_chassis_sov_is_2_tooltip
+		
+		enable_equipments = {
+			trm_heavy_tank_chassis_sov_is_2
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_heavy_tank_chassis_sov_is3_1
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_heavy_tank_chassis_sov_is4_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1944
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_HEAVY5 y = @1944 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_heavy_tank_chassis_sov_is_2 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_heavy_armor
+		}
+	}
+	
+	#IS-3 Chassis
+	tech_trm_heavy_tank_chassis_sov_is3_1 = { 
+		custom_modifier_tooltip = tech_trm_heavy_tank_chassis_sov_is3_1_tooltip
+		
+		enable_equipments = {
+			trm_heavy_tank_chassis_sov_is3_1
+		}
+		
+		enable_equipment_modules = {
+			trm_heavy_tank_sov_is3_turret_1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1945
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_HEAVY7 y = @1945 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_heavy_tank_chassis_sov_is3_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_heavy_armor
+		}
+	}
+	
+	#IS-4 Chassis
+	tech_trm_heavy_tank_chassis_sov_is4_1 = { 
+		custom_modifier_tooltip = tech_trm_heavy_tank_chassis_sov_is4_1_tooltip
+		
+		enable_equipments = {
+			trm_heavy_tank_chassis_sov_is4_1
+		}
+		
+		enable_equipment_modules = {
+			trm_heavy_tank_sov_is4_turret_1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1946
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @CHASSIS_HEAVY5 y = @1946 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_heavy_tank_chassis_sov_is4_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_heavy_armor
+		}
+	}
+	
+	## WEAPONS
+
+	#DShK MG
+	tech_trm_weapon_mg_sov_dshk = { 
+		custom_modifier_tooltip = tech_trm_weapon_mg_sov_dshk_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_mg_sov_dshk
+			trm_weapon_coax_mg_sov_dshk
+			trm_special_aamg_sov_dshk
+			trm_special_offset_mg_sov_dshk
+		}
+		
+		dependencies = {
+			hmg_2 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.4
+		start_year = 1938
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL1 y = @1938 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_mg_sov_dshk }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#20mm TNSh
+	tech_trm_weapon_ac_sov_20_tnsh = { 
+		custom_modifier_tooltip = tech_trm_weapon_ac_sov_20_tnsh_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_ac_sov_20_tnsh
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.6
+		start_year = 1940
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL2 y = @1940 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_ac_sov_20_tnsh }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#45mm 20-K Mod.32
+	tech_trm_weapon_c_sov_45_20k32 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_45_20k32_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_45_20k32
+			trm_special_turret_c_sov_45_20k32
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_c_sov_45_20k34
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1933
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL2 y = @1933 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_45_20k32 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#45mm 20-K Mod.34
+	tech_trm_weapon_c_sov_45_20k34 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_45_20k34_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_45_20k34
+		}
+		
+		dependencies = {
+			interwar_antitank = 1
+		}
+
+		path = {
+			leads_to_tech = tech_trm_weapon_c_sov_45_20k38
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1936
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL2 y = @1936 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_45_20k34 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+
+	#45mm 20-K Mod.38
+	tech_trm_weapon_c_sov_45_20k38 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_45_20k38_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_45_20k38
+		}
+		
+		dependencies = {
+			antitank1 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1939
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL2 y = @1939 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_45_20k38 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#57mm Zis-2
+	tech_trm_weapon_c_sov_57_zis2 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_57_zis2_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_57_zis2
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_c_sov_57_zis4
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			antitank2 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1941
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL2 y = @1941 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_57_zis2 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#57mm Zis-4
+	tech_trm_weapon_c_sov_57_zis4 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_57_zis4_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_57_zis4
+		}
+		
+		dependencies = {
+			antitank3 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1941
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL3 y = @1941 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_57_zis4 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#76mm KT-28
+	tech_trm_weapon_c_sov_76_kt28 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_76_kt28_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_76_kt28
+		}
+		
+		dependencies = {
+			infantry_guns1 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1933
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL4 y = @1933 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_76_kt28 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#76mm L-10
+	tech_trm_weapon_c_sov_76_l10 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_76_l10_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_76_l10
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_c_sov_76_l11
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			HVantiair2 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1937
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL4 y = @1937 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_76_l10 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#76mm L-11
+	tech_trm_weapon_c_sov_76_l11 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_76_l11_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_76_l11
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_c_sov_76_f32
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1939
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL4 y = @1939 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_76_l11 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#76mm F-32
+	tech_trm_weapon_c_sov_76_f32 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_76_f32_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_76_f32
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_c_sov_76_f34
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			HVantiair3 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1940
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL4 y = @1940 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_76_f32 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#76mm F-34
+	tech_trm_weapon_c_sov_76_f34 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_76_f34_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_76_f34
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1941
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL4 y = @1941 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_76_f34 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#85mm D-5
+	tech_trm_weapon_c_sov_85_d5 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_85_d5_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_85_d5
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_c_sov_85_ziss53
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_c_sov_100_d10
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			HVantiair4 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1942
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL4 y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_85_d5 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#85mm ZiS-S-53
+	tech_trm_weapon_c_sov_85_ziss53 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_85_ziss53_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_85_ziss53
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1944
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL4 y = @1944 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_85_ziss53 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#100mm D-10
+	tech_trm_weapon_c_sov_100_d10 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_100_d10_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_100_d10
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_c_sov_100_lb1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1944
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL5 y = @1944 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_100_d10 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#100mm LB-1
+	tech_trm_weapon_c_sov_100_lb1 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_100_lb1_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_100_lb1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1945
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL5 y = @1945 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_100_lb1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#107mm ZiS-6
+	tech_trm_weapon_c_sov_107_zis6 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_107_zis6_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_107_zis6
+		}
+		
+		dependencies = {
+			medartillery4 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1942
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL5 y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_107_zis6 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#122mm M-30
+	tech_trm_weapon_c_sov_122_m30 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_122_m30_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_122_m30
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_c_sov_122_a19
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			medartillery5 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1942
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL6 y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_122_m30 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#122mm A-19
+	tech_trm_weapon_c_sov_122_a19 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_122_a19_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_122_a19
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_c_sov_122_d25
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1943
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL6 y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_122_a19 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#122mm D-25
+	tech_trm_weapon_c_sov_122_d25 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_122_d25_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_122_d25
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1944
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL6 y = @1944 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_122_d25 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#152mm M-10
+	tech_trm_weapon_c_sov_152_m10 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_152_m10_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_152_m10
+		}
+		
+		dependencies = {
+			Hvartillery2 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1940
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL7 y = @1940 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_152_m10 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#152mm ML-20
+	tech_trm_weapon_c_sov_152_ml20 = { 
+		custom_modifier_tooltip = tech_trm_weapon_c_sov_152_ml20_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_sov_152_ml20
+		}
+		
+		dependencies = {
+			Hvartillery5 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1943
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL7 y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_sov_152_ml20 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#12.7mm DShK AA
+	tech_trm_weapon_aa_mg_sov_12_dshk = { 
+		custom_modifier_tooltip = tech_trm_weapon_aa_mg_sov_12_dshk_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_aa_mg_sov_12_dshk
+			trm_weapon_aa_mg_sov_12_dshk_x2
+		}
+		
+		dependencies = {
+			tech_trm_weapon_mg_sov_dshk = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.6
+		start_year = 1941
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL1 y = @1941 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_aa_mg_sov_12_dshk }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#25mm 72-K AA
+	tech_trm_weapon_aa_ac_sov_25_72k = { 
+		custom_modifier_tooltip = tech_trm_weapon_aa_ac_sov_25_72k_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_aa_ac_sov_25_72k
+		}
+		
+		dependencies = {
+			antiair1 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1940
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL1 y = @1940 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_aa_ac_sov_25_72k }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#37mm 61-K AA
+	tech_trm_weapon_aa_ac_sov_37_61k = { 
+		custom_modifier_tooltip = tech_trm_weapon_aa_ac_sov_37_61k_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_aa_ac_sov_37_61k
+		}
+		
+		dependencies = {
+			antiair2 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1942
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @GUN_COL1 y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_aa_ac_sov_37_61k }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	## AMMO
+	
+	#45mm/57mm APCR
+	tech_trm_ammo_sov_apcr_small = { 
+		custom_modifier_tooltip = tech_trm_ammo_sov_apcr_small_tooltip
+		
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.25
+		
+		enable_equipment_modules = {
+			trm_ammo_c_sov_45_20k32
+			trm_ammo_c_sov_45_20k34
+			trm_ammo_c_sov_45_20k38
+			trm_ammo_c_sov_57_zis2
+			trm_ammo_c_sov_57_zis4
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_ammo_sov_apcr_large
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		dependencies = {
+			advanced_machine_tools = 1
+		}
+		
+		research_cost = 1.2
+		start_year = 1942
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @AMMO_COL1 y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_ammo_sov_apcr_small }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_ammo
+		}
+	}
+	
+	#76mm/85mm APCR
+	tech_trm_ammo_sov_apcr_large = { 
+		custom_modifier_tooltip = tech_trm_ammo_sov_apcr_large_tooltip
+		
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.25
+		
+		enable_equipment_modules = {
+			trm_ammo_c_sov_76_f34
+			trm_ammo_c_sov_85_d5
+			trm_ammo_c_sov_85_ziss53
+		}
+		
+		show_equipment_icon = yes
+		
+		dependencies = {
+			assembly_line_production = 1
+		}
+		
+		research_cost = 1.6
+		start_year = 1944
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @AMMO_COL1 y = @1944 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_ammo_sov_apcr_large }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_ammo
+		}
+	}
+	
+	#122mm/152mm HEAT
+	tech_trm_ammo_sov_heat = { 
+		custom_modifier_tooltip = tech_trm_ammo_sov_heat_tooltip
+		
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.25
+		
+		enable_equipment_modules = {
+			trm_ammo_c_sov_122_m30
+			trm_ammo_c_sov_152_ml20
+		}
+		
+		show_equipment_icon = yes
+		
+		dependencies = {
+			chemical_industry_ii = 1
+		}
+		
+		research_cost = 1.2
+		start_year = 1944
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = @AMMO_COL2 y = @1944 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_ammo_sov_apcr_large }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_ammo
+		}
+	}
+}
+### EOF ###

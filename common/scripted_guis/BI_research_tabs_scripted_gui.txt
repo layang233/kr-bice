@@ -1,0 +1,127 @@
+
+
+scripted_gui = {
+	BI_research_slot_tab = {
+		context_type = player_context
+		
+		window_name = "research_tab_container"
+		parent_window_name = "countrytechtreeview"
+	}
+	BI_request_armor_tab = {
+		context_type = player_context
+		 
+		window_name = "BI_request_armor_tab_container"	
+		parent_window_name = "countrytechtreeview"
+		
+		visible = {
+			NOT = {
+				has_country_flag = GER_armor
+				has_country_flag = ITA_armor
+				has_country_flag = JAP_armor
+				has_country_flag = ENG_armor
+				has_country_flag = FRA_armor
+				has_country_flag = USA_armor
+				has_country_flag = SOV_armor
+				has_country_flag = CZE_armor
+				has_country_flag = POL_armor
+				has_country_flag = HUN_armor
+				has_country_flag = SWE_armor
+			}
+		}
+		
+		properties = {
+			flag = {
+				image = "[This.GetFlag]"
+			}
+		}
+		
+		dynamic_lists = {
+			request_armor_list = {
+				array = request_armor_list
+				change_scope = yes
+				entry_container = "request_armor_entry"
+			}
+		}
+		
+		triggers = {    
+			flag_click_enabled = {
+				if = {
+					limit = {
+						NOT = { has_global_flag = allowarmorrequest }
+					}
+					ROOT = {
+						OR = {
+							tank_production > 29
+							tank_assembly > 5
+							custom_trigger_tooltip = {
+								tooltip = HAS_PRODUCED_200_TANKS
+								check_variable = { total_equipment_produced_armor > 199 }
+							}
+						}
+					}
+					OR = {
+						has_opinion = {
+							target = ROOT
+							value > 49
+						}
+						is_licensing_any_to = ROOT
+					}
+					if = {
+						limit = {
+							always = no
+						}
+# [ki] removed (effect position, ideology communism does not exist in KR): 						ROOT = { has_government = totalist }
+					}
+					else_if = {
+						limit = {
+							democratic_govt = yes
+						}
+						if = {
+							limit = {
+								NOT = {
+									AND = {
+										tag = USA
+										ROOT = { tag = CHI always = no }
+									}
+								}
+							}
+							
+							ROOT = { democratic_govt = yes }
+						}
+					}
+				}
+			}
+			bg_visible = {
+				check_variable = { request_armor_list^num > 0 }
+			}
+		}
+		
+		effects = {
+			request_armor_click = {
+				if = {
+					limit = {
+						check_variable = { request_armor_list^num = 0 }
+					}
+					add_to_array = { request_armor_list = GER }
+					add_to_array = { request_armor_list = ITA }
+					add_to_array = { request_armor_list = JAP }
+					add_to_array = { request_armor_list = ENG }
+					add_to_array = { request_armor_list = FRA }
+					add_to_array = { request_armor_list = USA }
+					add_to_array = { request_armor_list = SOV }
+				}
+				else = {
+					clear_array = request_armor_list
+				}
+			}
+			flag_click = {
+				
+				custom_effect_tooltip = generic_skip_one_line_tt
+				country_event = blackiceevents.164
+				custom_effect_tooltip = needs_approval
+				event_option_tooltip = blackiceevents.164.a
+			}
+		}
+	}
+	
+}

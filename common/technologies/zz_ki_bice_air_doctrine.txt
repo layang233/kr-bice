@@ -1,0 +1,2216 @@
+technologies = {
+
+@PRIORITY = 500
+
+	air_superiority = { 
+		custom_modifier_tooltip = air_superiority_tooltip
+		# EFFECT ########
+		air_superiority_detect_factor = 0.1
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		
+		xor = { 
+			force_rotation
+			formation_flying
+		}
+		dependencies = {
+			WW1_air_naval = 1
+			WW1_air_ground = 1
+		}		
+		path = {
+			leads_to_tech = infrastructure_destruction
+			research_cost_coeff = 1
+		}		
+		on_research_complete = {
+			set_temp_variable = { tech = token:air_superiority }
+			on_air_doctrine_research_complete = yes
+			
+		}
+		path = {
+			leads_to_tech = home_defence
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2
+		start_year = 1936
+		
+		categories = {
+			air_doctrine
+			cat_strategic_destruction
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 0 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0 
+				
+				ai_strategic_destruction_pick = no 
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+		allow = { NOT = { has_tech = force_rotation } NOT = { has_tech = formation_flying } }
+	}
+
+	infrastructure_destruction = {
+		custom_modifier_tooltip = infrastructure_destruction_tooltip
+
+		# EFFECT ########
+		air_cas_present_factor = 0.1
+		tac_bomber = {
+			air_bombing = 0.05
+		}
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		
+		path = {
+			leads_to_tech = naval_strike_tactics
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1937
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:infrastructure_destruction }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_strategic_destruction
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = -2 y = 2 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}	
+	
+	home_defence = { 
+		custom_modifier_tooltip = home_defence_tooltip
+
+		# EFFECT ########
+		air_interception_detect_factor = 0.1
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		path = {
+			leads_to_tech = naval_strike_tactics
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1937
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:home_defence }
+			on_air_doctrine_research_complete = yes
+		}			
+		categories = {
+			air_doctrine
+			cat_strategic_destruction
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 2 y = 2 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+	
+	naval_strike_tactics = { 
+		custom_modifier_tooltip = naval_strike_tactics_tooltip
+
+		# EFFECT ########
+		air_nav_efficiency = 0.10
+		cv_cas = {
+			naval_strike_attack = 0.05
+			naval_strike_targetting = 0.05
+		}
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		
+		path = {
+			leads_to_tech = fighter_sweeps
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = dogfighting_experience
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1938
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:naval_strike_tactics }
+			on_air_doctrine_research_complete = yes
+		}			
+		categories = {
+			air_doctrine
+			cat_strategic_destruction
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 4 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	fighter_sweeps = { 
+		custom_modifier_tooltip = fighter_sweeps_tooltip
+
+		# EFFECT ########
+		air_superiority_efficiency = 0.08
+		air_intercept_efficiency = 0.04
+		air_escort_efficiency = 0.06
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		
+		xor={
+			dogfighting_experience
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:fighter_sweeps }
+			on_air_doctrine_research_complete = yes
+		}	
+		path = {
+			leads_to_tech = multialtitude_flying
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1939
+		
+		categories = {
+			air_doctrine
+			cat_strategic_destruction
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = -2 y = 6 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0 
+				
+				ai_figher_sweeps_pick = no 
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+		allow = { NOT = { has_tech = dogfighting_experience } }
+	}
+
+	dogfighting_experience = { 
+		custom_modifier_tooltip = dogfighting_experience_tooltip
+
+		# EFFECT ########
+		air_superiority_efficiency = 0.06
+		air_intercept_efficiency = 0.06
+		experience_gain_air_factor = 0.05
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		
+		xor={
+			fighter_sweeps
+		}
+
+		path = {
+			leads_to_tech = multialtitude_flying
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1939
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:dogfighting_experience }
+			on_air_doctrine_research_complete = yes
+		}			
+		categories = {
+			air_doctrine
+			cat_strategic_destruction
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 2 y = 6 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0 
+				
+				ai_dogfighting_experience_pick = no 
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+		allow = { NOT = { has_tech = fighter_sweeps } }
+	}
+
+	multialtitude_flying = { 
+		custom_modifier_tooltip = multialtitude_flying_tooltip
+
+		# EFFECT ########
+		#equipment_bonus = {
+		category_fighter = {
+			air_agility = 0.03
+		}
+		category_heavy_fighter = {
+			air_agility = 0.03
+		}
+		#}
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		
+		path = {
+			leads_to_tech = logistical_bombing
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1940
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:multialtitude_flying }
+			on_air_doctrine_research_complete = yes
+		}			
+		categories = {
+			air_doctrine
+			cat_strategic_destruction
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 8 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	logistical_bombing = { 
+		custom_modifier_tooltip = logistical_bombing_tooltip
+
+		# EFFECT ########
+		army_bonus_air_superiority_factor = 0.25
+		air_cas_efficiency = 0.05
+		air_cas_present_factor = 0.05
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		
+		path = {
+			leads_to_tech = night_bombing
+			research_cost_coeff = 1
+		}
+				
+		path = {
+			leads_to_tech = day_bombing
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1941
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:logistical_bombing }
+			on_air_doctrine_research_complete = yes
+		}			
+		categories = {
+			air_doctrine
+			cat_strategic_destruction
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 10 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	night_bombing = { 
+		custom_modifier_tooltip = night_bombing_tooltip
+	
+		# EFFECT ########
+		air_strategic_bomber_night_penalty = -0.5
+		###########		
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		
+		XOR = {
+			day_bombing
+		}
+
+		path = {
+			leads_to_tech = massed_bomber_formations
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1942
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:night_bombing }
+			on_air_doctrine_research_complete = yes
+		}			
+		categories = {
+			air_doctrine
+			cat_strategic_destruction
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = -2 y = 12 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0 
+				
+				ai_night_bombing_pick = no 
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	
+		allow = { NOT = { has_tech = day_bombing } }
+	}
+
+	day_bombing = { 
+		custom_modifier_tooltip = day_bombing_tooltip
+	
+		# EFFECT ########
+		air_strategic_bomber_bombing_factor = 0.3
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		
+		XOR = {
+			night_bombing
+		}
+		
+		path = {
+			leads_to_tech = air_offense
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1942
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:day_bombing }
+			on_air_doctrine_research_complete = yes
+		}			
+		categories = {
+			air_doctrine
+			cat_strategic_destruction
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 2 y = 12 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0 
+				
+				ai_day_bombing_pick = no 
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	
+		allow = { NOT = { has_tech = night_bombing } }
+	}	
+
+	massed_bomber_formations = { 
+		custom_modifier_tooltip = massed_bomber_formations_tooltip
+
+		# EFFECT ########
+		air_strategic_bomber_bombing_factor = 0.2
+		###########
+		
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		
+		path = {
+			leads_to_tech = flying_fortress
+			research_cost_coeff = 1
+		}
+
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1943
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:massed_bomber_formations }
+			on_air_doctrine_research_complete = yes
+		}			
+		categories = {
+			air_doctrine
+			cat_strategic_destruction
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = -2 y = 14 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	air_offense = { 
+		custom_modifier_tooltip = air_offense_tooltip
+
+		# EFFECT ########
+		air_escort_efficiency = 0.15
+		air_cas_efficiency = 0.05
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		
+		path = {
+			leads_to_tech = flying_fortress
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1943
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:air_offense }
+			on_air_doctrine_research_complete = yes
+		}			
+		categories = {
+			air_doctrine
+			cat_strategic_destruction
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 2 y = 14 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	flying_fortress = { 
+		custom_modifier_tooltip = flying_fortress_tooltip
+
+		# EFFECT ########
+		air_strategic_bomber_defence_factor = 0.2
+		
+		category_strat_bomber = {
+			air_attack = 0.05
+			air_agility = 0.05
+		}
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		
+		path = {
+			leads_to_tech = offensive_formations
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = mass_destruction
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1944
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:flying_fortress }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_strategic_destruction
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 16 }
+		}
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	offensive_formations = { 
+		custom_modifier_tooltip = offensive_formations_tooltip
+
+		# EFFECT ########
+		army_bonus_air_superiority_factor = 0.2
+		ground_attack_factor = 0.05
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1945
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:offensive_formations }
+			on_air_doctrine_research_complete = yes
+		}			
+		categories = {
+			air_doctrine
+			cat_strategic_destruction
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = -2 y = 18 }
+		}
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}		
+
+	mass_destruction = { 
+		custom_modifier_tooltip = mass_destruction_tooltip
+
+		# EFFECT ########
+		air_strategic_bomber_bombing_factor = 0.2
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50	
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1945
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:mass_destruction }
+			on_air_doctrine_research_complete = yes
+		}			
+		categories = {
+			air_doctrine
+			cat_strategic_destruction
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 2 y = 18 }
+		}
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	####################################
+	############ END TREE ##############
+	####################################
+
+	formation_flying = { 
+		custom_modifier_tooltip = formation_flying_tooltip
+
+		dependencies = {
+			WW1_air_naval = 1
+			WW1_air_ground = 1
+		}
+		xor = { force_rotation air_superiority }
+		on_research_complete = {
+			set_temp_variable = { tech = token:formation_flying }
+			on_air_doctrine_research_complete = yes
+			
+		}
+		# EFFECT ########
+		air_superiority_detect_factor = 0.15
+		
+		category_fighter = {
+			air_agility = 0.03
+		}
+		category_heavy_fighter = {
+			air_agility = 0.03
+		}
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		path = {
+			leads_to_tech = dive_bombing
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2
+		start_year = 1936
+			
+		categories = {
+			air_doctrine
+			cat_battlefield_support
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 0 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0 
+				
+				ai_battlefield_support_pick = no 
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+		allow = { NOT = { has_tech = force_rotation } NOT = { has_tech = air_superiority } }
+	}
+
+	dive_bombing = { 
+		custom_modifier_tooltip = dive_bombing_tooltip
+
+		# EFFECT ########
+		air_cas_efficiency = 0.05
+		ground_attack_factor = 0.05
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		path = {
+			leads_to_tech = direct_ground_support
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1937
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:dive_bombing }
+			on_air_doctrine_research_complete = yes
+		}			
+		categories = {
+			air_doctrine
+			cat_battlefield_support
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 2 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	direct_ground_support = { 
+		custom_modifier_tooltip = direct_ground_support_tooltip
+
+		# EFFECT ########
+		air_cas_present_factor = 0.15
+		army_bonus_air_superiority_factor = 0.1
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		path = {
+			leads_to_tech = formation_fighting
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = fighter_ace_initiative
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1938
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:direct_ground_support }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_battlefield_support
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 4 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	formation_fighting = { 
+		custom_modifier_tooltip = formation_fighting_tooltip
+
+		# EFFECT ########
+		air_superiority_efficiency = 0.08
+		air_intercept_efficiency = 0.04
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		xor = {
+			fighter_ace_initiative
+		}
+
+		path = {
+			leads_to_tech = hunt_and_destroy
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1939
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:formation_fighting }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_battlefield_support
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = -2 y = 6 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0 
+				
+				ai_formation_flying_pick = no 
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+		allow = { NOT = { has_tech = fighter_ace_initiative } }
+	}
+	
+	fighter_ace_initiative = { 
+		custom_modifier_tooltip = fighter_ace_initiative_tooltip
+
+		# EFFECT ########
+		air_ace_generation_chance_factor = 0.25
+		air_superiority_efficiency = 0.04
+		air_intercept_efficiency = 0.02
+		air_wing_xp_loss_when_killed_factor = 0.05
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		xor = {
+			formation_fighting
+		}
+
+		path = {
+			leads_to_tech = hunt_and_destroy
+			research_cost_coeff = 1
+		}		
+
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1939
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:fighter_ace_initiative }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_battlefield_support
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 2 y = 6 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0 
+				
+				ai_fighter_ace_initiative_pick = no 
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+		allow = { NOT = { has_tech = formation_fighting } }
+	}
+
+	hunt_and_destroy = { 
+		custom_modifier_tooltip = hunt_and_destroy_tooltip
+
+		# EFFECT ########
+		air_cas_efficiency = 0.05
+		ground_attack_factor = 0.05
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		path = {
+			leads_to_tech = combat_unit_destruction
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1940
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:hunt_and_destroy }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_battlefield_support
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 8 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	combat_unit_destruction = { 
+		custom_modifier_tooltip = combat_unit_destruction_tooltip
+
+		# EFFECT ########
+		category_cas = {
+			air_agility = 0.05
+		}
+		army_bonus_air_superiority_factor = 0.1
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		path = {
+			leads_to_tech = battlefield_support
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = keypoint_bombing
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = ground_support_integration
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1941
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:combat_unit_destruction }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_battlefield_support
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 10 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	battlefield_support = { 
+		custom_modifier_tooltip = battlefield_support_tooltip
+
+		# EFFECT ########
+		army_bonus_air_superiority_factor = 0.15
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		
+		path = {
+			leads_to_tech = naval_strike_torpedo_tactics
+			research_cost_coeff = 1
+		}
+
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1942
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:battlefield_support }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_battlefield_support
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = -2 y = 12 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}	
+	
+	keypoint_bombing = { 
+		custom_modifier_tooltip = keypoint_bombing_tooltip
+
+		# EFFECT ########
+		tac_bomber = {
+			air_bombing = 0.10
+		}
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		
+		path = {
+			leads_to_tech = naval_strike_torpedo_tactics
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1942
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:keypoint_bombing }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_battlefield_support
+		}
+
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 12 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	ground_support_integration = { 
+		custom_modifier_tooltip = ground_support_integration_tooltip
+
+		# EFFECT ########
+		air_cas_present_factor = 0.15
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		path = {
+			leads_to_tech = naval_strike_torpedo_tactics
+			research_cost_coeff = 1
+		}		
+			
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1942
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:ground_support_integration }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_battlefield_support
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 2 y = 12 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	naval_strike_torpedo_tactics = { 
+		custom_modifier_tooltip = naval_strike_torpedo_tactics_tooltip
+
+		# EFFECT ########
+		air_nav_efficiency = 0.1
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		path = {
+			leads_to_tech = strategic_destruction
+			research_cost_coeff = 1
+		}		
+			
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1943
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:naval_strike_torpedo_tactics }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_battlefield_support
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 14 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	strategic_destruction = { 
+		custom_modifier_tooltip = strategic_destruction_tooltip
+
+		# EFFECT ########
+		air_strategic_bomber_bombing_factor = 0.15
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		
+		path = {
+			leads_to_tech = forward_interception
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1944
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:strategic_destruction }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_battlefield_support
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 16 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}	
+
+	forward_interception = { 
+		custom_modifier_tooltip = forward_interception_tooltip
+
+		# EFFECT ########
+		air_interception_detect_factor = 0.15
+		air_intercept_efficiency = 0.05
+		
+		category_fighter = {
+			air_agility = 0.01
+		}
+		category_heavy_fighter = {
+			air_agility = 0.01
+		}
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1945
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:forward_interception }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_battlefield_support
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 18 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	####################################
+	############ END TREE ##############
+	####################################
+
+	force_rotation = { 
+		custom_modifier_tooltip = force_rotation_tooltip
+		
+		dependencies = {
+			WW1_air_naval = 1
+			WW1_air_ground = 1
+		}
+		xor = {
+			formation_flying 
+			air_superiority
+		}	
+		on_research_complete = {
+			set_temp_variable = { tech = token:force_rotation }
+			on_air_doctrine_research_complete = yes
+			
+		}
+		# EFFECT ########
+		air_interception_detect_factor = 0.20
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		path = {
+			leads_to_tech = fighter_baiting
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2
+		start_year = 1936
+		
+		categories = {
+			air_doctrine
+			cat_operational_integrity
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 0 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+			modifier = {
+				factor = 0 
+				
+				ai_operational_integrity_pick = no 
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+		allow = { NOT = { has_tech = formation_flying } NOT = { has_tech = air_superiority } }
+	}
+	
+	fighter_baiting = { 
+		custom_modifier_tooltip = fighter_baiting_tooltip
+
+		# EFFECT ########
+		air_intercept_efficiency = 0.06
+		air_superiority_efficiency = 0.04
+		air_ace_generation_chance_factor = 0.15
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		path = {
+			leads_to_tech = low_echelon_support
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1937
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:fighter_baiting }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_operational_integrity
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 2 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	low_echelon_support = { 
+		custom_modifier_tooltip = low_echelon_support_tooltip
+
+		# EFFECT ########
+		air_cas_present_factor = 0.1
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		
+		path = {
+			leads_to_tech = dispersed_fighting
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1938
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:low_echelon_support }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_operational_integrity
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 4 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	dispersed_fighting = { 
+		custom_modifier_tooltip = dispersed_fighting_tooltip
+
+		# EFFECT ########
+		air_superiority_detect_factor = 0.2
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		path = {
+			leads_to_tech = operational_destruction
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1939
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:dispersed_fighting }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_operational_integrity
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 6 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	operational_destruction = { 
+		custom_modifier_tooltip = operational_destruction_tooltip
+
+		# EFFECT ########
+		army_bonus_air_superiority_factor = 0.15
+		air_cas_present_factor = 0.10
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		path = {
+			leads_to_tech = fighter_veteran_initiative
+			research_cost_coeff = 1
+		}		
+
+		path = {
+			leads_to_tech = cas_veteran_initiative
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1940
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:operational_destruction }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_operational_integrity
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 8 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	fighter_veteran_initiative = { 
+		custom_modifier_tooltip = fighter_veteran_initiative_tooltip
+
+		# EFFECT ########
+		category_fighter = {
+			air_agility = 0.03
+		}
+		category_heavy_fighter = {
+			air_agility = 0.03
+		}
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		path = {
+			leads_to_tech = naval_strike_torpedo_tactics_oi
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1941
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:fighter_veteran_initiative }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_operational_integrity
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = -2 y = 10 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	naval_strike_torpedo_tactics_oi = { 
+		custom_modifier_tooltip = naval_strike_torpedo_tactics_oi_tooltip
+
+		#same as naval_strike_torpedo_tactics
+		# EFFECT ########
+		air_nav_efficiency = 0.1
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		path = {
+			leads_to_tech = infiltration_bombing
+			research_cost_coeff = 1
+		}		
+			
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1942
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:naval_strike_torpedo_tactics_oi }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_battlefield_support
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = -2 y = 12 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+
+	cas_veteran_initiative = { 
+		custom_modifier_tooltip = cas_veteran_initiative_tooltip
+
+		# EFFECT ########
+		air_cas_efficiency = 0.05
+		ground_attack_factor = 0.05
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		path = {
+			leads_to_tech = carousel_bombing
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1941
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:cas_veteran_initiative }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_operational_integrity
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 2 y = 10 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	carousel_bombing = { 
+		custom_modifier_tooltip = carousel_bombing_tooltip
+
+		# EFFECT ########
+		tac_bomber = {
+			air_bombing = 0.1
+		}
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		path = {
+			leads_to_tech = infiltration_bombing
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1942
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:carousel_bombing }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_operational_integrity
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 2 y = 12 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	infiltration_bombing = { 
+		custom_modifier_tooltip = infiltration_bombing_tooltip
+
+		# EFFECT ########
+		strategic_bomb_visibility = -0.5 #Strat bombers are harder to detect, both in night and day.
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		path = {
+			leads_to_tech = air_skirmish
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1943
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:infiltration_bombing }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_operational_integrity
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 14 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	air_skirmish = { 
+		custom_modifier_tooltip = air_skirmish_tooltip
+
+		# EFFECT ########
+		air_superiority_efficiency = 0.06
+		air_intercept_efficiency = 0.04
+		air_ace_generation_chance_factor = 0.1
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		path = {
+			leads_to_tech = high_level_bombing
+			research_cost_coeff = 1
+		}
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1944
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:air_skirmish }
+			on_air_doctrine_research_complete = yes
+		}	
+		categories = {
+			air_doctrine
+			cat_operational_integrity
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 16 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+	high_level_bombing = { 
+		custom_modifier_tooltip = high_level_bombing_tooltip
+
+		# EFFECT ########
+		air_strategic_bomber_defence_factor = 0.2
+		###########
+		xp_research_type = air
+		xp_boost_cost = 100
+		xp_research_bonus = 0.50
+		
+		#doctrine = yes	
+		research_cost = 2.5
+		start_year = 1945
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:air_skirmish }
+			on_air_doctrine_research_complete = yes
+		}		
+		categories = {
+			air_doctrine
+			cat_operational_integrity
+		}
+		
+		folder = {
+			name = air_doctrine_folder
+			position = { x = 0 y = 18 }
+		}
+		
+		ai_will_do = {
+			base = @PRIORITY
+			
+			modifier = {
+				factor = ai_air_doctrine_tech_need
+			}
+		}
+		
+		
+		hidden_modifier = { air_doctrine_level = 1 }
+	}
+
+
+#	
+#	air_defence = {
+#
+#		# EFFECT ########
+#		air_interception_attack_factor = 0.05
+#		###########
+#		xp_research_type = air
+#		xp_boost_cost = 100
+#		xp_research_bonus = 0.50
+#		path = {
+#			leads_to_tech = dispersed_fighting
+#			research_cost_coeff = 1
+#		}
+#		
+#		#doctrine = yes	
+#		research_cost = 2
+#		
+#		categories = {
+#			air_doctrine
+#			cat_strategic_destruction
+#		}
+#		
+#		folder = {
+#			name = air_doctrine_folder
+#			position = { x = 2 y = 4 }
+#		}
+#		
+#		ai_will_do = {
+#			factor = 1
+#		}
+#		
+#	}
+#
+#	battlefield_destruction = {
+#
+#		# EFFECT ########
+#		#air_cas_ground_attack_factor = 0.25
+#		###########
+#		xp_research_type = air
+#		xp_boost_cost = 100
+#		xp_research_bonus = 0.50
+#		path = {
+#			leads_to_tech = dive_bombing
+#			research_cost_coeff = 1
+#		}
+#		
+#		#doctrine = yes	
+#		research_cost = 2.5
+#		
+#		categories = {
+#			air_doctrine
+#			cat_battlefield_support
+#		}
+#		
+#		folder = {
+#			name = air_doctrine_folder
+#			position = { x = 0 y = 0 }
+#		}
+#		
+#		ai_will_do = {
+#			factor = 1
+#		}
+#		
+#	}
+#
+#	cas_ace_initiative = {
+#
+#		# EFFECT ########
+#		cas_ace_chance = 1.0
+#		###########
+#		xp_research_type = air
+#		xp_boost_cost = 100
+#		xp_research_bonus = 0.50
+#		#doctrine = yes	
+#		research_cost = 2.5
+#		
+#		categories = {
+#			air_doctrine
+#			cat_battlefield_support
+#		}
+#		
+#		folder = {
+#			name = air_doctrine_folder
+#			position = { x = -2 y = 8 }
+#		}
+#		
+#		ai_will_do = {
+#			factor = 1
+#		}
+#		
+#	}
+#
+#	bomber_veteran_initiative = {
+#
+#		# EFFECT ########
+#		air_strategic_bomber_defence_factor = 0.2
+#		###########
+#		
+#		path = {
+#			leads_to_tech = bomber_ace_initiative
+#			research_cost_coeff = 1
+#		}
+#		
+#		#doctrine = yes	
+#		research_cost = 2.5
+#		
+#		categories = {
+#			air_doctrine
+#			operational_integrity_tree
+#		}
+#		
+#		folder = {
+#			name = air_doctrine_folder
+#			position = { x = -1 y = 8 }
+#		}
+#		
+#		ai_will_do = {
+#			factor = 1
+#		}
+#		
+#	}
+#	
+#	bomber_ace_initiative = {
+#
+#		# EFFECT ########
+#		bomber_ace_chance = 1.0
+#		###########
+#		
+#		#doctrine = yes	
+#		research_cost = 2.5
+#		
+#		categories = {
+#			air_doctrine
+#			operational_integrity_tree
+#		}
+#		
+#		folder = {
+#			name = air_doctrine_folder
+#			position = { x = -1 y = 10 }
+#		}
+#		
+#		ai_will_do = {
+#			factor = 1
+#		}
+#		
+#	}
+#	
+#	dead_reckoning_bombing = {
+#
+#		# EFFECT ########
+#		air_strategic_bomber_night_penalty = -0.6
+#		###########
+#		
+#		path = {
+#			leads_to_tech = infiltration_bombing
+#			research_cost_coeff = 1
+#		}
+#		
+#		#doctrine = yes	
+#		research_cost = 2.5
+#		
+#		categories = {
+#			air_doctrine
+#			cat_strategic_destruction
+#		}
+#		
+#		
+#		
+#		folder = {
+#			name = air_doctrine_folder
+#			position = { x = -2 y = 8 }
+#		}
+#		
+#		ai_will_do = {
+#			factor = 1
+#		}
+#		
+#	}
+#	
+#	pathfinder_groups = {
+#
+#		# EFFECT ########
+#		air_strategic_bomber_night_penalty = -0.9
+#		###########
+#			
+#		#doctrine = yes	
+#		research_cost = 2.5
+#		
+#		categories = {
+#			air_doctrine
+#			cat_strategic_destruction
+#		}
+#		
+#		folder = {
+#			name = air_doctrine_folder
+#			position = { x = -2 y = 12 }
+#		}
+#		
+#		ai_will_do = {
+#			factor = 1
+#		}
+#		
+#	}
+#	
+#	escort_relay_system = {
+#
+#		# EFFECT ########
+#		air_strategic_bomber_defence_factor = 0.2
+#		###########
+#		
+#		path = {
+#			leads_to_tech = flying_fortress
+#			research_cost_coeff = 1
+#		}
+#		
+#		#doctrine = yes	
+#		research_cost = 2.5
+#		
+#		categories = {
+#			air_doctrine
+#			cat_strategic_destruction
+#		}
+#		
+#		folder = {
+#			name = air_doctrine_folder
+#			position = { x = 2 y = 8 }
+#		}
+#		
+#		ai_will_do = {
+#			factor = 1
+#		}
+#		
+#	}
+#
+}

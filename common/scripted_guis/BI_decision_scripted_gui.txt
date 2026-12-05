@@ -1,0 +1,807 @@
+scripted_gui = {
+
+# [ki] dead scripted_gui (window `usa_congress_decision_ui_window` not defined in effective gui stack)
+# 	usa_congress_decision_ui = {
+# 		context_type = decision_category
+# 		window_name = "usa_congress_decision_ui_window"
+
+# 		properties = {
+# 			senate_icon = {
+# 				frame = current_senate_icon_frame
+# 			}
+
+# 			house_icon = {
+# 				frame = current_house_icon_frame
+# 			}
+# 		}
+# 	}
+
+	
+	ROM_kings_strife_for_power_scripted_gui = {
+		context_type = decision_category
+		window_name = "rom_internal_factions_decision_ui_window"
+		
+		triggers = {
+			ROM_democratic_government_glow_visible = {
+				OR = {
+					always = no # [ki] KR 无 socialism 意识形态
+					always = no # [ki] KR 无 liberalism 意识形态
+				}
+			}
+			ROM_institute_royal_dictatorship_glow_visible = {
+				check_variable = { highest_party_popularity < 0.4 }
+			}
+			ROM_nationalist_government_glow_visible = {
+				always = no # [ki] KR 无 fascism 意识形态
+			}
+		}
+		
+		effects = {
+			ROM_democratic_government_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|ROM_kings_strife_for_power_scripted_gui|ROM_democratic_government_click"
+				effect_tooltip = {
+					if = {
+						limit = {
+							OR = {
+								always = no # [ki] KR 无 socialism 意识形态
+								always = no # [ki] KR 无 liberalism 意识形态
+							}
+						}
+						custom_effect_tooltip = ROM_democratic_government_true
+					}
+					else = {
+						custom_effect_tooltip = ROM_democratic_government_false
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					unlock_national_focus = ROM_democratic_government
+				}
+			}
+			ROM_institute_royal_dictatorship_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|ROM_kings_strife_for_power_scripted_gui|ROM_institute_royal_dictatorship_click"
+				effect_tooltip = {
+					if = {
+						limit = {
+							check_variable = { highest_party_popularity < 0.4 }
+						}
+						custom_effect_tooltip = ROM_institute_royal_dictatorship_true
+					}
+					else = {
+						custom_effect_tooltip = ROM_institute_royal_dictatorship_false
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					unlock_national_focus = ROM_institute_royal_dictatorship
+				}
+			}
+			ROM_nationalist_government_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|ROM_kings_strife_for_power_scripted_gui|ROM_nationalist_government_click"
+				effect_tooltip = {
+					if = {
+						limit = {
+							always = no # [ki] KR 无 fascism 意识形态
+						}
+						custom_effect_tooltip = ROM_nationalist_government_true
+					}
+					else = {
+						custom_effect_tooltip = ROM_nationalist_government_false
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					unlock_national_focus = ROM_nationalist_government
+				}
+			}
+			
+		}
+	}
+	
+	MTG_naval_treaties_gui = {  
+		context_type = decision_category
+		  
+		window_name = "MTG_treaty_container"
+ 
+		properties = {
+			flag = {
+				image = "[This.GetFlag]"
+			}
+		}
+		
+		dirty = global.num_days
+		
+		dynamic_lists = {
+			treaty_participants_list = {
+				array = global.MTG_naval_treaty
+				change_scope = yes
+				entry_container = "naval_treaty_participant_entry"
+			}
+		} 
+	}
+	CW_the_plan_window = {  
+		context_type = decision_category
+		  
+		window_name = "CW_the_plan_container"
+		
+		properties = {
+			progress = {
+				frame = ENG.CW_plan_progress
+			}
+		}
+		
+		effects = {
+			cost_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|CW_the_plan_window|cost_click"
+				custom_effect_tooltip = CW_COST_TITLE
+				
+				ENG = { 
+					if = {
+						limit = {
+							has_country_flag = CW_THE_PLAN
+						}
+						custom_effect_tooltip = CW_COST_TOOLTIP 
+					}
+				}
+				IMP = { 
+					if = {
+						limit = {
+							has_country_flag = CW_THE_PLAN
+						}
+						custom_effect_tooltip = CW_COST_TOOLTIP 
+					}
+				}
+				AST = { 
+					if = {
+						limit = {
+							has_country_flag = CW_THE_PLAN
+						}
+						custom_effect_tooltip = CW_COST_TOOLTIP 
+					}
+				}
+				NZL = { 
+					if = {
+						limit = {
+							has_country_flag = CW_THE_PLAN
+						}
+						custom_effect_tooltip = CW_COST_TOOLTIP 
+					}
+				}
+				SAF = { 
+					if = {
+						limit = {
+							has_country_flag = CW_THE_PLAN
+						}
+						custom_effect_tooltip = CW_COST_TOOLTIP 
+					}
+				}
+			}
+			bonus_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|CW_the_plan_window|bonus_click"
+				custom_effect_tooltip = CW_INITIAL_UNLOCK
+				if = {
+					limit = {
+						has_idea = CW_british_commonwealth_air_training_plan
+					}
+					show_ideas_tooltip = CW_british_commonwealth_air_training_plan
+					
+					set_temp_variable = { plan_target = ENG.PLAN_level_2 }
+					custom_effect_tooltip = CW_NEXT_BONUS
+					effect_tooltip = {
+						swap_ideas = {
+							add_idea = CW_british_commonwealth_air_training_plan2
+							remove_idea = CW_british_commonwealth_air_training_plan
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_idea = CW_british_commonwealth_air_training_plan2
+					}
+					show_ideas_tooltip = CW_british_commonwealth_air_training_plan2
+					
+					set_temp_variable = { plan_target = ENG.PLAN_level_3 }
+					custom_effect_tooltip = CW_NEXT_BONUS
+					effect_tooltip = {
+						swap_ideas = {
+							add_idea = CW_british_commonwealth_air_training_plan3
+							remove_idea = CW_british_commonwealth_air_training_plan2
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_idea = CW_british_commonwealth_air_training_plan3
+					}
+					show_ideas_tooltip = CW_british_commonwealth_air_training_plan3
+					
+					set_temp_variable = { plan_target = ENG.PLAN_level_4 }
+					custom_effect_tooltip = CW_NEXT_BONUS
+					effect_tooltip = {
+						swap_ideas = {
+							add_idea = CW_british_commonwealth_air_training_plan4
+							remove_idea = CW_british_commonwealth_air_training_plan3
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_idea = CW_british_commonwealth_air_training_plan4
+					}
+					show_ideas_tooltip = CW_british_commonwealth_air_training_plan4
+					
+					set_temp_variable = { plan_target = ENG.PLAN_level_5 }
+					custom_effect_tooltip = CW_NEXT_BONUS
+					effect_tooltip = {
+						swap_ideas = {
+							add_idea = CW_british_commonwealth_air_training_plan5
+							remove_idea = CW_british_commonwealth_air_training_plan4
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_idea = CW_british_commonwealth_air_training_plan5
+					}
+					show_ideas_tooltip = CW_british_commonwealth_air_training_plan5
+					
+					set_temp_variable = { plan_target = ENG.PLAN_level_6 }
+					custom_effect_tooltip = CW_NEXT_BONUS
+					effect_tooltip = {
+						swap_ideas = {
+							add_idea = CW_british_commonwealth_air_training_plan6
+							remove_idea = CW_british_commonwealth_air_training_plan5
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_idea = CW_british_commonwealth_air_training_plan6
+					}
+					show_ideas_tooltip = CW_british_commonwealth_air_training_plan6
+				}
+				else = {
+					set_temp_variable = { plan_target = ENG.PLAN_level_1 }
+					custom_effect_tooltip = CW_NEXT_BONUS
+					effect_tooltip = {
+						add_ideas = CW_british_commonwealth_air_training_plan
+					}
+				}
+			}
+			
+			progress_1_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|CW_the_plan_window|progress_1_click"
+				custom_effect_tooltip = CW_UNLOCK_LEVEL
+				effect_tooltip = {
+					add_ideas = CW_british_commonwealth_air_training_plan
+				}
+			}
+			progress_2_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|CW_the_plan_window|progress_2_click"
+				custom_effect_tooltip = CW_UNLOCK_LEVEL
+				effect_tooltip = {
+					add_ideas = CW_british_commonwealth_air_training_plan2
+				}
+			}
+			progress_3_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|CW_the_plan_window|progress_3_click"
+				custom_effect_tooltip = CW_UNLOCK_LEVEL
+				effect_tooltip = {
+					add_ideas = CW_british_commonwealth_air_training_plan3
+				}
+			}
+			progress_4_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|CW_the_plan_window|progress_4_click"
+				custom_effect_tooltip = CW_UNLOCK_LEVEL
+				effect_tooltip = {
+					add_ideas = CW_british_commonwealth_air_training_plan4
+				}
+			}
+			progress_5_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|CW_the_plan_window|progress_5_click"
+				custom_effect_tooltip = CW_UNLOCK_LEVEL
+				effect_tooltip = {
+					add_ideas = CW_british_commonwealth_air_training_plan5
+				}
+			}
+			progress_6_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|CW_the_plan_window|progress_6_click"
+				custom_effect_tooltip = CW_UNLOCK_LEVEL
+				effect_tooltip = {
+					add_ideas = CW_british_commonwealth_air_training_plan6
+				}
+			}
+			
+			## Only for tooltips
+			progress_bg_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|CW_the_plan_window|progress_bg_click"
+				effect_tooltip = {
+					air_plan_training_pilots_update = yes
+				}
+			}
+			progress_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|CW_the_plan_window|progress_click"
+				effect_tooltip = {
+					air_plan_training_aircraft_update = yes
+				}
+			}
+			daily_breakdown_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|CW_the_plan_window|daily_breakdown_click"
+				effect_tooltip = {
+					air_plan_daily_update = yes
+				}
+			
+			}
+		}
+		
+		triggers = {
+			progress_1_click_enabled = {
+				custom_trigger_tooltip = {
+					tooltip = CW_AIR_PLAN_LEVEL_1_TRIGGER
+					
+					check_variable = { pilots_trained > PLAN_level_1 }
+				}
+			}
+			progress_2_click_enabled = {
+				custom_trigger_tooltip = {
+					tooltip = CW_AIR_PLAN_LEVEL_2_TRIGGER
+					
+					check_variable = { pilots_trained > PLAN_level_2 }
+				}
+			}
+			progress_3_click_enabled = {
+				custom_trigger_tooltip = {
+					tooltip = CW_AIR_PLAN_LEVEL_3_TRIGGER
+					
+					check_variable = { pilots_trained > PLAN_level_3 }
+				}
+			}
+			progress_4_click_enabled = {
+				custom_trigger_tooltip = {
+					tooltip = CW_AIR_PLAN_LEVEL_4_TRIGGER
+					
+					check_variable = { pilots_trained > PLAN_level_4 }
+				}
+			}
+			progress_5_click_enabled = {
+				custom_trigger_tooltip = {
+					tooltip = CW_AIR_PLAN_LEVEL_5_TRIGGER
+					
+					check_variable = { pilots_trained > PLAN_level_5 }
+				}
+			}
+			progress_6_click_enabled = {
+				custom_trigger_tooltip = {
+					tooltip = CW_AIR_PLAN_LEVEL_6_TRIGGER
+					
+					check_variable = { pilots_trained > PLAN_level_6 }
+				}
+			}
+		}
+	}
+	government_in_exiles_window = {  
+		context_type = decision_category
+		  
+		window_name = "government_in_exiles_decision_container"
+		
+		effects = {
+			
+		}
+		
+		properties = {
+			flag = {
+				image = "[This.GetFlag]" 
+			}
+		}
+		
+		triggers = {
+			icon_visible = {
+				check_variable = { ROOT.exile_decision_target = THIS }
+			}
+		}
+		
+		effects = {
+			flag_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|government_in_exiles_window|flag_click"
+				if = {
+					limit = {
+						check_variable = { ROOT.exile_decision_target = THIS }
+					}
+				}
+				else = {
+					var:ROOT.exile_decision_target = {
+						ROOT = {
+							if = { limit = { NOT = { has_country_flag = purge_infiltrators@PREV } }
+# [ki] unported targeted decision purge_infiltrators: 								remove_targeted_decision = {
+# [ki] unported targeted decision purge_infiltrators: 									target = PREV
+# [ki] unported targeted decision purge_infiltrators: 									decision = purge_infiltrators
+# [ki] unported targeted decision purge_infiltrators: 								}
+							}
+							if = { limit = { NOT = { has_country_flag = weapons_for_the_resistance@PREV } }
+								remove_targeted_decision = {
+									target = PREV
+									decision = weapons_for_the_resistance
+								}
+							}
+							if = { limit = { NOT = { has_country_flag = unity_parade@PREV } }
+								remove_targeted_decision = {
+									target = PREV
+									decision = unity_parade
+								}
+							}
+							if = { limit = { NOT = { has_country_flag = joint_training_exercise@PREV } }
+								remove_targeted_decision = {
+									target = PREV
+									decision = joint_training_exercise
+								}
+							}
+							if = { limit = { NOT = { has_country_flag = request_control_of_navy@PREV } }
+								remove_targeted_decision = {
+									target = PREV
+									decision = request_control_of_navy
+								}
+							}
+							if = { limit = { NOT = { has_country_flag = exile_extraction_campaign@PREV } }
+								remove_targeted_decision = {
+									target = PREV
+									decision = exile_extraction_campaign
+								}
+							}
+							if = { limit = { NOT = { has_country_flag = grant_parliamentary_audience@PREV } }
+								remove_targeted_decision = {
+									target = PREV
+									decision = grant_parliamentary_audience
+								}
+							}
+							if = { limit = { NOT = { has_country_flag = expatriate_donations@PREV } }
+								remove_targeted_decision = {
+									target = PREV
+									decision = expatriate_donations
+								}
+							}
+						}
+					}
+					set_variable = { ROOT.exile_decision_target = THIS }
+					ROOT = {
+# [ki] unported targeted decision purge_infiltrators: 						activate_targeted_decision = {
+# [ki] unported targeted decision purge_infiltrators: 							target = PREV
+# [ki] unported targeted decision purge_infiltrators: 							decision = purge_infiltrators
+# [ki] unported targeted decision purge_infiltrators: 						}
+						activate_targeted_decision = {
+							target = PREV
+							decision = weapons_for_the_resistance
+						}
+						activate_targeted_decision = {
+							target = PREV
+							decision = unity_parade
+						}
+						activate_targeted_decision = {
+							target = PREV
+							decision = joint_training_exercise
+						}
+						activate_targeted_decision = {
+							target = PREV
+							decision = exile_extraction_campaign
+						}
+						activate_targeted_decision = {
+							target = PREV
+							decision = grant_parliamentary_audience
+						}
+						activate_targeted_decision = {
+							target = PREV
+							decision = expatriate_donations
+						}
+						if = { limit = { NOT = { has_country_flag = request_control_of_navy@PREV } }
+							activate_targeted_decision = {
+								target = PREV
+								decision = request_control_of_navy
+							}
+						}
+					}
+				}
+			}
+		}
+		
+		dynamic_lists = {
+			exile_list = {
+				array = exiles
+				change_scope = yes
+				entry_container = "flag_medium_entry"
+			}
+		} 
+	}
+	spanish_civil_war = {  
+		context_type = decision_category
+		  
+		window_name = "spanish_civil_war_container"
+ 
+		properties = {
+			flag = {
+				image = "[This.GetFlag]"
+			}
+			spr_flag = {
+				image = "[SPR.GetFlag]"
+			}
+			spa_flag = {
+				image = "[SPA.GetFlag]"
+			}
+			progress = { frame = global.spanish_progress }
+		}
+		
+		dynamic_lists = { 
+			treaty_participants_list = {
+				array = SPR.volunteers_send
+				change_scope = yes
+				entry_container = "naval_treaty_participant_entry"
+			}
+			nationalist_list = {
+				array = SPA.volunteers_send
+				change_scope = yes 
+				entry_container = "nationalist_entry"
+			} 
+		} 
+		
+		triggers = {
+		}
+	}
+	
+	ENG_league_of_nations_window = {  
+		context_type = decision_category
+		  
+		window_name = "ENG_league_of_nations_container"
+ 
+		properties = {
+			flag = {
+				image = "[This.GetFlag]"
+			}
+		}
+		
+		dirty = global.num_days
+		
+		dynamic_lists = {  
+			treaty_participants_list = {
+				array = global.league_member
+				change_scope = yes
+				entry_container = "naval_treaty_participant_entry"
+			}
+		} 
+		
+	}
+	
+	FRA_battle_of_france_window = {  
+		context_type = decision_category
+		  
+		window_name = "FRA_battle_of_france_container"
+ 
+		effects = {  
+			idea_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|FRA_battle_of_france_window|idea_click"
+				effect_tooltip = {
+					set_temp_variable = { t = -0.1 tooltip = FRA_air_power_TT }
+					set_temp_variable = { t = FRA_army_speed tooltip = FRA_army_speed_TT }
+					set_temp_variable = { t = FRA_surrender_limit tooltip = FRA_surrender_limit_TT }
+					set_temp_variable = { t = FRA_org_regain tooltip = FRA_org_regain_TT }
+					set_temp_variable = { t = FRA_combat_width tooltip = FRA_combat_width_TT }
+					set_temp_variable = { t = FRA_org_loss tooltip = FRA_org_loss_TT }
+					set_temp_variable = { t = FRA_combat_width tooltip = FRA_capitulation_TT }
+				}
+			}
+		}
+		
+		triggers = {
+			phoney_decrease_visible = {
+				NOT = { has_country_flag = FRA_phoney_decay }
+			}
+			phoney_increase_visible = {
+				has_country_flag = FRA_phoney_decay
+			}
+		}
+		
+	}
+	
+	SOV_tractor_scripted_gui = {  
+		context_type = decision_category
+		#context_type = player_context
+		  
+		window_name = "SOV_tractors_container"
+ 
+	}
+	
+	SOV_four_year_plan_scripted_gui = {  
+		context_type = decision_category
+		#context_type = player_context
+		  
+		window_name = "SOV_four_year_plan_container"
+		
+		triggers = {
+			green_pointer_visible = {
+				check_variable = { SOV_plan_failure > 0 }
+				check_variable = { SOV_plan_failure < 3 }
+			}
+			yellow_pointer_visible = {
+				check_variable = { SOV_plan_failure > 2 }
+				check_variable = { SOV_plan_failure < 6 }
+			}
+			orange_pointer_visible = {
+				check_variable = { SOV_plan_failure > 5 }
+				check_variable = { SOV_plan_failure < 10 }
+			}
+			red_pointer_visible = {
+				check_variable = { SOV_plan_failure > 9 }
+			}
+		}
+		
+		effects = {
+			red_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|SOV_four_year_plan_scripted_gui|red_click"
+				custom_effect_tooltip = SOV_2nd_year_plan_result_red_range
+				event_option_tooltip = soviet.3.g
+			}
+			orange_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|SOV_four_year_plan_scripted_gui|orange_click"
+				custom_effect_tooltip = SOV_2nd_year_plan_result_orange_range
+				custom_effect_tooltip = SOV_2nd_year_plan_result_tt
+				custom_effect_tooltip = SOV_2nd_year_plan_result_a
+				event_option_tooltip = soviet.3.e 
+				custom_effect_tooltip = SOV_2nd_year_plan_result_b
+				event_option_tooltip = soviet.3.f
+			}
+			yellow_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|SOV_four_year_plan_scripted_gui|yellow_click"
+				custom_effect_tooltip = SOV_2nd_year_plan_result_yellow_range
+				custom_effect_tooltip = SOV_2nd_year_plan_result_tt
+				custom_effect_tooltip = SOV_2nd_year_plan_result_a
+				event_option_tooltip = soviet.3.c 
+				custom_effect_tooltip = SOV_2nd_year_plan_result_b
+				event_option_tooltip = soviet.3.d
+			}
+			green_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|SOV_four_year_plan_scripted_gui|green_click"
+				custom_effect_tooltip = SOV_2nd_year_plan_result_green_range
+				custom_effect_tooltip = SOV_2nd_year_plan_result_tt
+				custom_effect_tooltip = SOV_2nd_year_plan_result_a
+				event_option_tooltip = soviet.3.a 
+				custom_effect_tooltip = SOV_2nd_year_plan_result_b
+				event_option_tooltip = soviet.3.b
+			}
+			super_green_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|SOV_four_year_plan_scripted_gui|super_green_click"
+				custom_effect_tooltip = SOV_2nd_year_plan_result_super_green_range
+				custom_effect_tooltip = SOV_2nd_year_plan_success_tt
+				effect_tooltip = {
+					SOV_2nd_5_year_plan_reward = yes
+				}
+			}
+		}
+	}
+	
+	JAP_pearl_harbor_scripted_gui = {  
+		context_type = decision_category
+		#context_type = player_context
+		  
+		window_name = "JAP_pearl_harbor_container"
+		
+		triggers = {
+			super_green_pointer_visible = {
+				check_variable = { pearl_score > 15 }
+			}
+			green_pointer_visible = {
+				check_variable = { pearl_score > 11 }
+				NOT = { check_variable = { pearl_score > 15 } }
+			}
+			yellow_pointer_visible = {
+				check_variable = { pearl_score > 7 }
+				NOT = { check_variable = { pearl_score > 11 } }
+			}
+			orange_pointer_visible = {
+				check_variable = { pearl_score > 3 }
+				NOT = { check_variable = { pearl_score > 7 } }
+			}
+			red_pointer_visible = {
+				NOT = { check_variable = { pearl_score > 3 } }
+			}
+		}
+		
+		effects = {
+			red_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|JAP_pearl_harbor_scripted_gui|red_click"
+				custom_effect_tooltip = JAP_pearl_1
+				event_option_tooltip = usa.3.a
+			}
+			orange_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|JAP_pearl_harbor_scripted_gui|orange_click"
+				custom_effect_tooltip = JAP_pearl_2
+				event_option_tooltip = usa.3.b
+			}
+			yellow_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|JAP_pearl_harbor_scripted_gui|yellow_click"
+				custom_effect_tooltip = JAP_pearl_3
+				event_option_tooltip = usa.3.c
+			}
+			green_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|JAP_pearl_harbor_scripted_gui|green_click"
+				custom_effect_tooltip = JAP_pearl_4
+				event_option_tooltip = usa.3.e
+			}
+			super_green_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|JAP_pearl_harbor_scripted_gui|super_green_click"
+				custom_effect_tooltip = JAP_pearl_5
+				event_option_tooltip = usa.3.f
+			}
+		}
+	}
+	
+	SOV_industry_evac_scripted_gui = {  
+		context_type = decision_category
+		#context_type = player_context
+		  
+		window_name = "SOV_industry_evac_container"
+		
+		dynamic_lists = {
+			evac_building_list = {
+				array = industry_evacuation_order
+				change_scope = yes
+				entry_container = "evac_building_container"
+			}
+		}
+		
+		properties = {
+			building = {
+				frame = global.building_frame@var:v
+				y = building_y
+			}
+			evacuated = {
+				y = text_y
+			}
+		}
+		
+		triggers = {
+			building_click_enabled = {
+				set_temp_variable = { 
+					building_y = {
+						value = i
+						multiply = 5
+					}
+				}
+				set_temp_variable = { 
+					text_y = {
+						value = i
+						multiply = 5
+						add = 50
+					}
+				}
+			}
+		}
+		
+		effects = {
+			building_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|SOV_industry_evac_scripted_gui|building_click"
+				if = {
+					limit = {
+						check_variable = { i > 0 }
+					}
+					set_variable = { save_v = v }
+					set_variable = { save_i = i }
+					country_event = BI_on_action.455
+				}
+				clear_variable = save_v
+				clear_variable = save_i
+			}
+			#building_right_click = { #works but if you spam click + right click it bugs out (???)
+			#	if = {
+			#		limit = {
+			#			check_variable = { i < 9 }
+			#		}
+			#		set_variable = { save_v = v }
+			#		set_variable = { save_i = i }
+			#		country_event = BI_on_action.456
+			#	}
+			#	clear_variable = save_v
+			#	clear_variable = save_i
+			#}
+			building_shift_click = {
+				log = "[KI-SPY] BI_decision_scripted_gui.txt|SOV_industry_evac_scripted_gui|building_shift_click"
+				set_variable = { save_v = v }
+				set_variable = { save_i = i }
+				country_event = BI_on_action.454
+				clear_variable = save_v
+				clear_variable = save_i
+			}
+		}
+	}
+}
+

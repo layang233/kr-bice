@@ -1,0 +1,845 @@
+ideas = {
+	country = {
+		POR_volunteers_in_the_war_republican = {
+			picture = por_volunteers_in_the_war2
+			name = POR_volunteers_in_the_war
+			allowed = {
+				original_tag = POR
+			}
+		
+			allowed_civil_war = {
+				tag = POR
+			}
+			removal_cost = -1
+			
+			modifier = {
+				send_volunteer_divisions_required = -0.75
+				send_volunteer_size = 3
+				send_volunteers_tension = -1
+			} 
+		}
+		POR_math_society = {
+			picture = jap_supremacy_of_will
+			allowed = {
+				original_tag = POR
+			}
+
+			allowed_civil_war = {
+				tag = POR
+			}
+			removal_cost = -1
+			
+			modifier = {
+				political_power_factor = -0.10
+				neutrality_drift = -0.01
+			}
+			research_bonus = {
+				electronics = 0.06
+				computing_tech = 0.03
+				rocketry = 0.04
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_POR_math_society } }
+					set_country_flag = has_research_idea_POR_math_society
+					add_to_variable = { research_modifier@electronics = 0.06 }
+					add_to_variable = { research_modifier@computing_tech = 0.03 }
+					add_to_variable = { research_modifier@rocketry = 0.04 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_POR_math_society }
+					clr_country_flag = has_research_idea_POR_math_society
+					subtract_from_variable = { research_modifier@electronics = 0.06 }
+					subtract_from_variable = { research_modifier@computing_tech = 0.03 }
+					subtract_from_variable = { research_modifier@rocketry = 0.04 }
+				}
+			}
+		}
+
+		POR_colonial_assimilation_policy = {
+			picture = por_colonial_assimilation
+			allowed = {
+				original_tag = POR
+			}
+
+			allowed_civil_war = {
+				tag = POR
+			}
+			removal_cost = -1
+			
+			modifier = {
+				non_core_manpower = 0.01
+			}
+		}
+
+		POR_colonial_assimilation_policy_2 = {
+			picture = por_colonial_assimilation
+			name = POR_colonial_assimilation_policy
+			allowed = {
+				original_tag = POR
+			}
+
+			allowed_civil_war = {
+				tag = POR
+			}
+			removal_cost = -1
+			
+			modifier = {
+				non_core_manpower = 0.015
+				conscription_factor = 0.01
+			}
+		}
+
+		POR_colonial_assimilation_policy_3 = {
+			picture = por_colonial_assimilation
+			name = POR_colonial_assimilation_policy
+			allowed = {
+				original_tag = POR
+			}
+
+			allowed_civil_war = {
+				tag = POR
+			}
+			removal_cost = -1
+			
+			modifier = {
+				non_core_manpower = 0.02
+				conscription_factor = 0.2
+			}
+		}
+
+		POR_colonial_army = {
+			picture = por_colonial_army
+			allowed = {
+				original_tag = POR
+			}
+
+			allowed_civil_war = {
+				tag = POR
+			}
+			removal_cost = -1
+			
+			modifier = {
+				non_core_manpower = 0.01
+			}
+		}
+		POR_unreliable_army = {
+			picture = generic_army_problems
+			allowed = {
+				original_tag = POR
+			}
+
+			allowed_civil_war = {
+				tag = POR
+			}
+			removal_cost = -1
+			
+			modifier = {
+				army_org_factor = -0.10
+				conscription_factor = -0.25
+				war_support_factor = -0.05
+				army_attack_factor = -0.05			
+			}
+		}
+		POR_corpo_do_estado_maior = {
+			picture = generic_manpower_bonus
+			allowed = {
+				original_tag = POR
+			}
+
+			allowed_civil_war = {
+				tag = POR
+			}
+			removal_cost = -1
+			
+			modifier = {
+				army_leader_cost_factor = -0.5
+				army_leader_start_planning_level = 1
+			}
+		}			
+		POR_standardization = {
+			picture = generic_central_management
+			allowed = {
+				original_tag = POR
+			}
+		
+			allowed_civil_war = {
+				tag = POR
+			}
+			removal_cost = -1
+			
+			modifier = {
+				production_factory_start_efficiency_factor = 0.05
+			} 
+		}
+		POR_endless_sea = {
+			picture = generic_sea_focused_navy 
+			allowed = {
+				original_tag = POR
+			}
+
+			allowed_civil_war = {
+				tag = POR
+			}
+			removal_cost = -1
+			
+			modifier = {
+				industrial_capacity_dockyard = 0.02
+				convoy_escort_efficiency = 0.05
+				naval_speed_factor = 0.05
+				navy_max_range_factor = 0.07
+				experience_gain_navy = 0.02
+			}
+		}
+		POR_the_capital_of_espionage = {
+			picture = generic_spy_intel
+			allowed = {
+				original_tag = POR
+			}
+
+			allowed_civil_war = {
+				tag = POR
+			}
+			removal_cost = -1
+			
+			modifier = {
+				operative_slot = 1
+				civilian_intel_factor = 0.05
+				army_intel_factor = 0.05
+				navy_intel_factor = 0.05
+				airforce_intel_factor = 0.05
+				enemy_operative_capture_chance_factor = 0.10
+				intelligence_agency_defense = -0.25
+			}
+		}
+		POR_convoy_build_efficiency = {
+			picture = generic_coastal_defense_ships2
+			allowed = {
+				original_tag = POR
+			}
+
+			allowed_civil_war = {
+				tag = POR
+			}
+			removal_cost = -1
+			
+			equipment_bonus = {
+				convoy = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+			}
+		}
+		por_estado_novo = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = paternal_autocrat
+			}
+
+			removal_cost = -1
+
+			picture = vittoria_mutilata
+			
+			modifier = {
+				industrial_capacity_factory = 0.2
+				industrial_capacity_dockyard = 0.2
+				enemy_justify_war_goal_time = 0.25
+				neutrality_drift = 0.01
+			}
+		}
+		por_pvde = {
+			picture = generic_intel_bonus
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no # Added via focus
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					democratic_govt = yes
+				}
+			}
+			
+			modifier = {
+				#enemy_##partisan_effect = -0.2
+				subversive_activites_upkeep = -0.5
+				neutrality_drift = 0.01
+			}
+		}
+		por_spain_trouble = {
+			picture = SPR_crush_the_revolution
+
+			removal_cost = -1
+			
+			allowed = {
+				always = no 
+			}
+
+
+			modifier = {
+				communism_drift = 0.02
+				socialism_drift = 0.01
+			}
+		}
+		por_military_youth_focus = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				OR = {
+					has_government = totalist
+					has_government = national_populist
+				}
+			}
+			
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+	
+			modifier = {
+				conscription = 0.002
+				fascism_drift = 0.01
+			}
+		}
+		por_dpfamilia = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = paternal_autocrat
+			}
+
+			removal_cost = -1
+
+			picture = triumphant_will
+			
+			modifier = {
+				stability_factor = 0.05
+				production_speed_arms_factory_factor = 0.05
+				production_speed_buildings_factor = 0.05
+			}
+		}
+	}
+	
+	#Designers
+	#Armor
+	tank_manufacturer = {
+		designer = yes
+	
+		fiat_p = {
+			picture = fiat
+			
+			allowed = {
+				original_tag = POR
+			}
+			
+			research_bonus = {
+				armor_tech = 0.05
+				armor_tech_engine = 0.05
+				armor_tech_transmission = 0.05
+			}
+			equipment_bonus = {
+				armor = {
+					reliability = 0.01
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_tankette tank_manufacturer_discount_light }
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_fiat_p } }
+					set_country_flag = has_research_idea_fiat_p
+					add_to_variable = { research_modifier@armor_tech = 0.05 }
+					add_to_variable = { research_modifier@armor_tech_engine = 0.05 }
+					add_to_variable = { research_modifier@armor_tech_transmission = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_fiat_p }
+					clr_country_flag = has_research_idea_fiat_p
+					subtract_from_variable = { research_modifier@armor_tech = 0.05 }
+					subtract_from_variable = { research_modifier@armor_tech_engine = 0.05 }
+					subtract_from_variable = { research_modifier@armor_tech_transmission = 0.05 }
+				}
+			}
+		}
+		man_p = {
+			picture = MAN
+
+			allowed = {
+				original_tag = POR
+			}
+			
+			research_bonus = {
+				armor_tech = 0.07
+			}
+			equipment_bonus = {
+				armor = {
+					soft_attack = 0.02 hard_attack = 0.02
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_tankette tank_manufacturer_discount_light }
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_man_p } }
+					set_country_flag = has_research_idea_man_p
+					add_to_variable = { research_modifier@armor_tech = 0.07 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_man_p }
+					clr_country_flag = has_research_idea_man_p
+					subtract_from_variable = { research_modifier@armor_tech = 0.07 }
+				}
+			}
+		}
+	}
+	#Materials
+	materiel_manufacturer = {
+		designer = yes
+		
+		fabrica_material_guerra = {
+			picture = beretta
+			
+			allowed = {
+				original_tag = POR
+			}
+			
+			research_bonus = {
+				infantry_weapons = 0.10
+			}
+			
+			traits = { infantry_equipment_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_fabrica_material_guerra } }
+					set_country_flag = has_research_idea_fabrica_material_guerra
+					add_to_variable = { research_modifier@infantry_weapons = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_fabrica_material_guerra }
+					clr_country_flag = has_research_idea_fabrica_material_guerra
+					subtract_from_variable = { research_modifier@infantry_weapons = 0.10 }
+				}
+			}
+		}
+		ogme = {
+				
+			picture = por_ogme
+					
+			allowed = {
+				original_tag = POR
+				has_dlc = "La Resistance"
+			}
+			available = {
+				always = no
+			}
+	
+			research_bonus = {
+				motorized_equipment = 0.10
+			}
+				
+			equipment_bonus = {
+				# rifles (mauser 98k) and light artillery
+			}
+				
+			traits = { motorized_equipment_manufacturer materiel_manufacturer_trait }
+				
+			modifier = {
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ogme } }
+					set_country_flag = has_research_idea_ogme
+					add_to_variable = { research_modifier@motorized_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ogme }
+					clr_country_flag = has_research_idea_ogme
+					subtract_from_variable = { research_modifier@motorized_equipment = 0.10 }
+				}
+			}
+		}
+		lancia_p = {
+			picture = lancia
+			
+			allowed = {
+				original_tag = POR
+			}
+			
+			research_bonus = {
+				motorized_equipment = 0.10
+			}
+			
+			traits = { motorized_equipment_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_lancia_p } }
+					set_country_flag = has_research_idea_lancia_p
+					add_to_variable = { research_modifier@motorized_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_lancia_p }
+					clr_country_flag = has_research_idea_lancia_p
+					subtract_from_variable = { research_modifier@motorized_equipment = 0.10 }
+				}
+			}
+		}
+		fbp = {
+			picture = famh
+			
+			allowed = {
+				original_tag = POR
+			}
+			
+			available = {
+				always = no
+			}
+			
+			research_bonus = {
+				artillery = 0.10
+			}
+			
+			traits = { artillery_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_fbp } }
+					set_country_flag = has_research_idea_fbp
+					add_to_variable = { research_modifier@artillery = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_fbp }
+					clr_country_flag = has_research_idea_fbp
+					subtract_from_variable = { research_modifier@artillery = 0.10 }
+				}
+			}
+		}
+	}
+	#Aircraft
+	aircraft_manufacturer = {
+		designer = yes
+		
+		POR_omga = {
+			picture = macchi
+			
+			allowed = {
+				original_tag = POR
+			}
+			
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			
+			traits = { light_aircraft_manufacturer  aircraft_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_POR_omga } }
+					set_country_flag = has_research_idea_POR_omga
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_POR_omga }
+					clr_country_flag = has_research_idea_POR_omga
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+		junkers_p = { 
+			picture = junkers
+
+			allowed = {
+				original_tag = POR
+			}
+			
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			
+			traits = { CAS_manufacturer  aircraft_manufacturer_trait }
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_junkers_p } }
+					set_country_flag = has_research_idea_junkers_p
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_junkers_p }
+					clr_country_flag = has_research_idea_junkers_p
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}	
+		amiot_p = {
+			picture = amiot
+
+			allowed = {
+				original_tag = POR
+			}
+			
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			
+			traits = { medium_aircraft_manufacturer  aircraft_manufacturer_trait }
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_amiot_p } }
+					set_country_flag = has_research_idea_amiot_p
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_amiot_p }
+					clr_country_flag = has_research_idea_amiot_p
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+		ana_p = {
+			picture = generic_air_manufacturer_1
+
+			allowed = {
+				original_tag = POR
+			}
+				
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			
+			traits = { naval_aircraft_manufacturer  aircraft_manufacturer_trait }
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ana_p } }
+					set_country_flag = has_research_idea_ana_p
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ana_p }
+					clr_country_flag = has_research_idea_ana_p
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+	}
+	aircraft_manufacturer = {
+		heinkel_p = {
+			picture = heinkel
+
+			allowed = {
+				original_tag = POR
+			}
+			
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			
+			traits = { heavy_aircraft_manufacturer  aircraft_manufacturer_trait }
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_heinkel_p } }
+					set_country_flag = has_research_idea_heinkel_p
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_heinkel_p }
+					clr_country_flag = has_research_idea_heinkel_p
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+	}
+	#Naval
+	naval_manufacturer = {
+		designer = yes
+		
+		lisnave = {
+			picture = maizuru_naval_arsenal
+
+			allowed = {
+				original_tag = POR
+			}
+			
+			research_bonus = {
+				naval_equipment = 0.05
+			}
+			
+			traits = { atlantic_fleet_naval_manufacturer  naval_manufacturers_trait }
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_lisnave } }
+					set_country_flag = has_research_idea_lisnave
+					add_to_variable = { research_modifier@naval_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_lisnave }
+					clr_country_flag = has_research_idea_lisnave
+					subtract_from_variable = { research_modifier@naval_equipment = 0.05 }
+				}
+			}
+		}
+		nautiber = {
+			picture = mas
+
+			allowed = {
+				original_tag = POR
+			}
+			
+			research_bonus = {
+				naval_equipment = 0.05
+			}
+			
+			traits = { raiding_fleet_naval_manufacturer  naval_manufacturers_trait }
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_nautiber } }
+					set_country_flag = has_research_idea_nautiber
+					add_to_variable = { research_modifier@naval_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_nautiber }
+					clr_country_flag = has_research_idea_nautiber
+					subtract_from_variable = { research_modifier@naval_equipment = 0.05 }
+				}
+			}
+		}
+	}
+	#Industrial
+	industrial_concern = {
+
+		cuf = {
+			picture = krupp
+
+			allowed = {
+				original_tag = POR
+			}
+			
+			research_bonus = {
+				industry = 0.10
+				
+			}
+			
+			traits = { industrial_concern  industrial_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_cuf } }
+					set_country_flag = has_research_idea_cuf
+					add_to_variable = { research_modifier@industry = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_cuf }
+					clr_country_flag = has_research_idea_cuf
+					subtract_from_variable = { research_modifier@industry = 0.10 }
+				}
+			}
+		}
+		POR_companhia_uniao_fabril = {
+	
+			picture = generic_industrial_concern_2
+				
+			allowed = {
+				original_tag = POR
+				has_dlc = "La Resistance"
+			}
+				
+			research_bonus = {
+				industry = 0.09
+				synth_resources = 0.03
+			}
+				
+			traits = { industrial_concern industrial_concern_trait }
+				
+			modifier = {
+				production_speed_synthetic_rubber_refinery_factor = 0.05
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_POR_companhia_uniao_fabril } }
+					set_country_flag = has_research_idea_POR_companhia_uniao_fabril
+					add_to_variable = { research_modifier@industry = 0.09 }
+					add_to_variable = { research_modifier@synth_resources = 0.03 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_POR_companhia_uniao_fabril }
+					clr_country_flag = has_research_idea_POR_companhia_uniao_fabril
+					subtract_from_variable = { research_modifier@industry = 0.09 }
+					subtract_from_variable = { research_modifier@synth_resources = 0.03 }
+				}
+			}
+		}		
+	}
+	electrical_concern = {
+		eca = {
+			picture = danieli
+
+			allowed = {
+				original_tag = POR
+			}
+			
+			research_bonus = {
+				electronics = 0.10
+				
+			}
+			
+			traits = { electronics_concern  electrical_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_eca } }
+					set_country_flag = has_research_idea_eca
+					add_to_variable = { research_modifier@electronics = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_eca }
+					clr_country_flag = has_research_idea_eca
+					subtract_from_variable = { research_modifier@electronics = 0.10 }
+				}
+			}
+		}
+	}
+}
+### EOF ###

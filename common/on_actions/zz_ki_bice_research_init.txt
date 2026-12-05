@@ -1,0 +1,26 @@
+on_actions = {
+	# 322: BICE builds the per-country `research_slots` array in research_on_startup.
+	# Without it the research screen draws zero slots.
+	on_startup = {
+		effect = {
+			every_country = {
+				research_on_startup = yes
+			}
+		}
+	}
+	# old saves never fire on_startup again -> one-shot fallback
+	on_daily = {
+		effect = {
+			if = {
+				limit = { NOT = { has_country_flag = ki_research_initialized } }
+				set_country_flag = ki_research_initialized
+				research_on_startup = yes
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			research_on_startup = yes
+		}
+	}
+}

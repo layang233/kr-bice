@@ -1,0 +1,438 @@
+ideas = {
+
+	country = {
+		SAF_ossewabrandwag = { 
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = saf_ossewabrandwag
+
+			modifier = {
+				fascism_drift = 0.02
+				industrial_capacity_factory = -0.12
+				industrial_capacity_dockyard = -0.10
+			}
+		}
+		SAF_ossewabrandwag_2 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = saf_ossewabrandwag_2
+
+			modifier = {
+				industrial_capacity_factory = -0.10
+				industrial_capacity_dockyard = -0.10
+				opposition_party_drift = 0.01
+				fascism_drift = 0.01
+			}
+		}
+		SAF_history_of_segregation = { 
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = saf_history_of_segregation
+
+			modifier = {
+				conscription_factor = -0.55
+				opposition_party_drift = 0.03
+			}
+		}
+		SAF_history_of_segregation_2 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = saf_history_of_segregation_2
+
+			modifier = {
+				conscription_factor = -0.40
+				agrarianism_drift = 0.01
+				opposition_party_drift = 0.01
+			}
+		}
+		SAF_emergency_workers = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_production_bonus
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.07
+				production_speed_arms_factory_factor = 0.07
+				production_speed_infrastructure_factor = 0.07
+				production_speed_rail_way_factor = 0.035
+			}
+		}
+		SAF_cheap_labor_1 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+
+			modifier = {
+				industrial_capacity_factory = 0.03
+				industrial_capacity_dockyard = 0.03
+				conscription_factor = -0.05
+			}
+		}
+		SAF_cheap_labor_2 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+
+			modifier = {
+				industrial_capacity_factory = 0.03
+				industrial_capacity_dockyard = 0.03
+				consumer_goods_expected_value = -0.03
+				conscription_factor = -0.05
+			}
+		}
+		SAF_cheap_labor_3 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+
+			modifier = {
+				industrial_capacity_factory = 0.06
+				industrial_capacity_dockyard = 0.06
+				consumer_goods_expected_value = -0.08
+				conscription_factor = -0.05
+			}
+		}
+		SAF_voortrekker_monument = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = triumphant_will
+
+			modifier = {
+				stability_factor = 0.07
+				autonomy_gain = 0.5
+			}
+		}
+		SAF_voortrekker_monument_2 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = triumphant_will
+
+			modifier = {
+				stability_factor = 0.07
+				conscription = 0.005
+				autonomy_gain = 0.75
+			}
+		}
+		SAF_desert_equipment = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_intel_bonus
+
+			modifier = {
+				heat_attrition_factor = -0.5
+				acclimatization_hot_climate_gain_factor = 0.1
+			}
+		}
+		SAF_gold_exports = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_expected_value = -0.05
+			}
+		}
+	}
+
+	#Designers
+	#Armor
+	tank_manufacturer = {
+		SAF_dorman = {
+			available = {
+				always = no
+			}
+			
+			allowed = {
+				original_TAG = SAF
+			}
+			
+			picture = generic_tank_manufacturer_2
+			
+			research_bonus = {
+				armor_tech = 0.07
+			}
+			equipment_bonus = {
+				motorized_AC_equipment = {
+					build_cost_ic = -0.02
+				}
+				armor = {
+					build_cost_ic = -0.02
+				}
+			}
+			
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_tankette tank_manufacturer_discount_light }
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_SAF_dorman } }
+					set_country_flag = has_research_idea_SAF_dorman
+					add_to_variable = { research_modifier@armor_tech = 0.07 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_SAF_dorman }
+					clr_country_flag = has_research_idea_SAF_dorman
+					subtract_from_variable = { research_modifier@armor_tech = 0.07 }
+				}
+			}
+		}		
+
+	}
+	industrial_concern = {
+		iscor = {
+			picture = generic_tank_manufacturer_3
+
+			allowed = {
+				original_TAG = SAF
+			}
+			
+			research_bonus = {
+				tool_tech = 0.15
+			}
+			
+			traits = { tool_concern  industrial_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_iscor } }
+					set_country_flag = has_research_idea_iscor
+					add_to_variable = { research_modifier@tool_tech = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_iscor }
+					clr_country_flag = has_research_idea_iscor
+					subtract_from_variable = { research_modifier@tool_tech = 0.15 }
+				}
+			}
+		}
+		SAF_board = {
+			picture = generic_industrial_concern_2
+			available = {
+				always = no
+			}			
+			allowed = {
+				original_TAG = SAF
+			}
+
+			research_bonus = {
+				industry = 0.10
+			}
+			traits = { industrial_concern  industrial_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_SAF_board } }
+					set_country_flag = has_research_idea_SAF_board
+					add_to_variable = { research_modifier@industry = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_SAF_board }
+					clr_country_flag = has_research_idea_SAF_board
+					subtract_from_variable = { research_modifier@industry = 0.10 }
+				}
+			}
+		}
+		SAF_univesity = {
+			picture = medical_concern
+			available = {
+				always = no
+			}				
+			allowed = {
+				original_tag = SAF
+			}
+				
+			research_bonus = {
+				medical_tech = 0.15
+			}
+				
+			traits = { health_concern  industrial_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_SAF_univesity } }
+					set_country_flag = has_research_idea_SAF_univesity
+					add_to_variable = { research_modifier@medical_tech = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_SAF_univesity }
+					clr_country_flag = has_research_idea_SAF_univesity
+					subtract_from_variable = { research_modifier@medical_tech = 0.15 }
+				}
+			}
+		}		
+		
+	}
+	electrical_concern = {
+		SAF_broadcasting = {
+			picture = radio_concern
+			allowed = {
+				original_tag = SAF
+			}
+			cost = 150
+			research_bonus = {
+				radio_tech = 0.14
+			}
+			
+			traits = { 
+				electronics_developer 
+				electrical_concern_trait
+			}
+			modifier = {
+				political_power_gain = 0.02
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_SAF_broadcasting } }
+					set_country_flag = has_research_idea_SAF_broadcasting
+					add_to_variable = { research_modifier@radio_tech = 0.14 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_SAF_broadcasting }
+					clr_country_flag = has_research_idea_SAF_broadcasting
+					subtract_from_variable = { research_modifier@radio_tech = 0.14 }
+				}
+			}
+		}
+		SAF_basil = {
+			allowed = {
+				original_TAG = SAF
+			}		
+			available = {
+				always = no
+			}			
+			picture = GFX_idea_generic_political_advisor_europe_2
+			
+			cost = 150
+			removal_cost = 10
+			
+			research_bonus = {
+				electronics = 0.09
+				radar_tech = 0.02
+				nuclear = 0.02
+			}
+			traits = { military_intel  electrical_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_SAF_basil } }
+					set_country_flag = has_research_idea_SAF_basil
+					add_to_variable = { research_modifier@electronics = 0.09 }
+					add_to_variable = { research_modifier@radar_tech = 0.02 }
+					add_to_variable = { research_modifier@nuclear = 0.02 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_SAF_basil }
+					clr_country_flag = has_research_idea_SAF_basil
+					subtract_from_variable = { research_modifier@electronics = 0.09 }
+					subtract_from_variable = { research_modifier@radar_tech = 0.02 }
+					subtract_from_variable = { research_modifier@nuclear = 0.02 }
+				}
+			}
+		}		
+		
+	}
+}
+### EOF ###

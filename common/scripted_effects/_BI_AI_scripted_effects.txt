@@ -1,0 +1,560 @@
+############################################
+##### SCRIPTED EFFECTS USED BY AI CODE #####
+############################################
+
+initiate_player_from_ai_country = {
+	initialize_idea_research_modifiers = yes
+	every_army_leader = {
+		set_unit_leader_flag = player
+		set_variable = { player = 1 }
+		remove_unit_leader_trait = ai_trait
+		remove_unit_leader_trait = basic_hq
+		remove_unit_leader_trait = interservice_hq
+		remove_unit_leader_trait = brigade_hq
+		remove_unit_leader_trait = corps_hq
+		remove_unit_leader_trait = army_hq
+		remove_unit_leader_trait = army_group_hq
+		if = {
+			limit = {
+				PREV = { has_tech = army_group_hq }
+			}
+			add_unit_leader_trait = army_group_hq
+		}
+		else_if = {
+			limit = {
+				PREV = { has_tech = army_hq }
+			}
+			add_unit_leader_trait = army_hq
+		}
+		else_if = {
+			limit = {
+				PREV = { has_tech = corps_hq }
+			}
+			add_unit_leader_trait = corps_hq
+		}
+		else_if = {
+			limit = {
+				PREV = { has_tech = brigade_hq }
+			}
+			add_unit_leader_trait = brigade_hq
+		}
+		else_if = {
+			limit = {
+				PREV = { has_tech = interservice_hq }
+			}
+			add_unit_leader_trait = interservice_hq
+		}
+		else = {
+			add_unit_leader_trait = basic_hq
+		}
+	}
+	
+	set_technology = { BICE_airrange_balance = 0 }
+	
+	if = {
+		limit = {
+			check_variable = { ai_saved_slots > 0 }
+		}
+		subtract_from_variable = { global.slots_saved = ai_saved_slots }
+		add_research_slot = ai_saved_slots
+		clear_variable = ai_saved_slots
+	}
+	
+	if = {
+		limit = {
+			check_variable = { ai_slot_offset > 0 }
+		}
+		add_research_slot = var:ai_slot_offset
+	}
+	
+	add_dynamic_modifier = { #player only
+		modifier = min_consumer_goods
+	}
+	
+	remove_ideas = {
+		BI_difficulty_ai_modifier/static
+		
+		BI_difficulty_ai_modifier/0
+		BI_difficulty_ai_modifier/1
+		BI_difficulty_ai_modifier/2
+		BI_difficulty_ai_modifier/3
+		BI_difficulty_ai_modifier/4
+		
+		BI_difficulty_ai_modifier/enemy_player/0
+		BI_difficulty_ai_modifier/enemy_player/1
+		BI_difficulty_ai_modifier/enemy_player/2
+		BI_difficulty_ai_modifier/enemy_player/3
+		BI_difficulty_ai_modifier/enemy_player/4
+		
+		ai_useless_country
+		ai_disable_supply
+	}
+	
+	if = {
+		limit = {
+			check_variable = { global.setting_status@difficulty_player = 2 }
+		}
+		meta_effect = {
+			text = {
+				add_dynamic_modifier = {
+					modifier = player_offset_[X]
+				}
+			}
+			X = "[?global.difficulty]"
+		}
+	}
+	update_decision_ai_to_player = yes
+	initiate_resource_conversion = yes
+}
+
+d_log_irrelevant_supply_node = {
+	every_country = {
+		limit = { has_idea = ai_disable_supply }
+		
+		log = "[This.GetTag] has supply nodes disabled"
+	}
+}
+
+update_irrelevant_supply_node = {
+
+	if = {
+		limit = {
+			has_country_flag = ai_is_useless_country
+		
+			# When should an AI country disable its nodes?
+			
+			has_war = no
+			
+			NOT = {
+				any_of_scopes = {
+					array = global.players
+					
+					OR = {
+						is_ally_with = PREV
+						has_military_access_to = PREV
+					}
+				}
+			}
+		}
+		
+		add_ideas = ai_disable_supply
+	}
+	else_if = {
+		limit = {
+			has_idea = ai_disable_supply
+		}
+		remove_ideas = ai_disable_supply
+	}
+	
+}
+
+d_print_ai_intel_network_target = {
+	get_sorted_scored_countries_temp = {
+		scorer = ai_generic_operation_target_scorer
+		array = intel_targets
+		scores = intel_targets_score
+	}
+	
+	for_each_loop = {
+		array = intel_targets
+		
+		var:v = { log = "[This.GetTag] | [?intel_targets_score^i]" }
+	}
+}
+
+ai_update_intelligence_agency = {
+	update_current_agency_upgrades = yes 
+	
+	if = {
+		limit = {
+			ai_can_upgrade_agency = yes
+			ai_agency_upgrade_type_score = yes 
+		}
+		
+		for_each_loop = {
+			array = global.agency_upgrades
+			break = no_break
+			
+			if = {
+				limit = {
+					NOT = { is_in_array = { current_upgrade_array = v } }
+					meta_trigger = {
+						text = {
+							NOT = { has_done_agency_upgrade = [V] }
+							[V] = yes 
+						}
+						V = "[?v.GetTokenKey]"
+					}
+					
+				}
+				## calculate score for best upgrades
+				
+				if = {
+					limit = {
+						check_variable = { ai_score > 0 }
+					}
+					add_to_temp_variable = { ai_score = ai_type_weight@var:ai_type }
+				}
+				
+				#set_temp_variable = { cost_weight = cost }
+				#multiply_temp_variable = { cost_weight = 0.01 }
+				#
+				#set_temp_variable = { score_cost_mult = 1 }
+				#subtract_from_temp_variable = { score_cost_mult = cost_weight }
+				#multiply_temp_variable = { ai_score = score_cost_mult }
+				
+				multiply_temp_variable = {
+					ai_score = {
+						value = 1
+						subtract = {
+							value = cost
+							multiply = 0.01
+						}
+					}
+				}
+				
+				for_each_loop = { array = agency_upgrade_score value = s
+
+					if = { limit = { check_variable = { ai_score > s } }
+
+						add_to_temp_array = { array = agency_upgrade index = i value = v }
+						add_to_temp_array = { array = agency_upgrade_score index = i value = ai_score }
+						set_temp_variable = { break = 1 }
+					}
+				}
+
+				if = { limit = { check_variable = { break = 0 } }
+					
+					add_to_temp_array = { array = agency_upgrade value = v }
+					add_to_temp_array = { array = agency_upgrade_score value = ai_score }
+				}
+				else = { set_temp_variable = { break = 0 } }
+						
+			}
+		}
+		
+		for_each_loop = {
+			array = agency_upgrade
+			
+			if = {
+				limit = {
+					check_variable = { modifier@agency_upgrades > current_upgrade_array^num }
+				}
+				
+				#log = "BEST UPGRADE: [?v.GetTokenKey] | [?agency_upgrade_score^i] score"
+				add_agency_upgrade_to_queue = yes
+			}
+			
+		}
+			
+			
+	}
+}
+
+d_test_intel_assets = {
+	add_to_array = { GER.intel_networks = FRA }
+	set_variable = { intel_army_asset_level@FRA = 1 }
+	set_variable = { intel_air_asset_level@FRA = 1 }
+	set_variable = { intel_navy_asset_level@FRA = 1 }
+	set_variable = { intel_civilian_asset_level@FRA = 1 }
+
+	clear_array = intel_resistance_asset_area@FRA
+	add_to_array = { intel_resistance_asset_area@FRA = 459 }
+	add_to_array = { intel_resistance_asset_area@FRA = 556 }
+	
+	459 = {
+		set_variable = { resistance_leader = GER }
+		clear_array = resistance_actions@var:resistance_leader
+	}
+	556 = {
+		set_variable = { resistance_leader = GER }
+		clear_array = resistance_actions@var:resistance_leader
+	}
+	
+	add_operation_token = {
+		tag = FRA
+		token = token_resistance_contacts
+	}
+	add_operation_token = {
+		tag = FRA
+		token = token_army
+	}
+	add_operation_token = {
+		tag = FRA
+		token = token_airforce
+	}
+	add_operation_token = {
+		tag = FRA
+		token = token_navy
+	}
+	add_operation_token = {
+		tag = FRA
+		token = token_civilian
+	}
+	
+	create_operative_leader = {
+		name = "Elouda"
+		GFX = GFX_portrait_jacques_duclos
+		traits = { }
+		bypass_recruitment = no
+		nationalities = { GER }
+	}
+	create_operative_leader = {
+		name = "Aquillo"
+		GFX = GFX_portrait_jacques_duclos
+		traits = { }
+		bypass_recruitment = no
+		nationalities = { GER }
+	}
+	create_operative_leader = {
+		name = "Sol"
+		GFX = GFX_portrait_jacques_duclos
+		traits = { }
+		bypass_recruitment = no
+		nationalities = { GER }
+	}
+}
+	
+initiate_ai_from_player_country = {
+	every_army_leader = {
+		clear_variable = player 
+		clr_unit_leader_flag = player
+	}
+
+	set_technology = { BICE_airrange_balance = 1 }
+	
+	if = {
+		limit = {
+			has_dynamic_modifier = {
+				modifier = min_consumer_goods 
+			}
+		}
+		remove_dynamic_modifier = {
+			modifier = min_consumer_goods
+		}
+		clear_variable = min_cons_goods_value
+	}
+	if = {
+		limit = {
+			has_dynamic_modifier = {
+				modifier = export_offset 
+			}
+		}
+		remove_dynamic_modifier = {
+			modifier = export_offset
+		}
+	}
+	if = {
+		limit = {
+			has_dynamic_modifier = {
+				modifier = energy_production 
+			}
+		}
+		remove_dynamic_modifier = {
+			modifier = energy_production
+		}
+	}
+	if = {
+		limit = {
+			has_dynamic_modifier = {
+				modifier = player_offset_3 
+			}
+		}
+		remove_dynamic_modifier = {
+			modifier = player_offset_3
+		}
+	}
+	if = {
+		limit = {
+			has_dynamic_modifier = {
+				modifier = player_offset_4 
+			}
+		}
+		remove_dynamic_modifier = {
+			modifier = player_offset_4
+		}
+	}
+}
+
+## do stuff to set a consider_weak ai startegy towards enemy countries
+# doctrines, unit composition, techs, industry, losses, surrender ratio, player or ai, etc
+@AI_FRONT_COMPARISON_DOCTRINE_LVL = 1.5
+
+@AI_FRONT_COMPARISON_UNIT_STRENGTH_MAX = 2.5
+@AI_FRONT_COMPARISON_UNIT_STRENGTH_MIN = 0.0
+@AI_FRONT_COMPARISON_STRENGTH_PER_UNIT = 2.0 #army_strength/num_divisions*this
+
+@AI_FRONT_COMPARISON_MILITARY_FACTORY_MAX = 1.2
+@AI_FRONT_COMPARISON_MILITARY_FACTORY_MIN = 0.4
+@AI_FRONT_COMPARISON_MILITARY_FACTORY = 1.0
+
+@AI_MAX_CONSIDER_WEAK_VALUE = 50
+@AI_MIN_CONSIDER_WEAK_VALUE = -50
+@AI_COMPARE_SCORE_TO_STRATEGY_MULT = -50
+
+
+update_all_subunits = {
+	
+}
+
+ai_tech_unlock_inf_at = {
+	if = {
+		limit = { check_variable = { global.ai_difficulty = 2 } }
+		set_temp_variable = { total = total_need_ai }
+		multiply_temp_variable = { total = 300 }
+		divide_temp_variable = { total = 1000 }
+		round_temp_variable = total
+		add_equipment_to_stockpile = { type = handheld_at_equipment_0 amount = total }
+	}
+	else_if = {
+		limit = { check_variable = { global.ai_difficulty = 3 } }
+		set_temp_variable = { total = total_need_ai }
+		multiply_temp_variable = { total = 600 }
+		divide_temp_variable = { total = 1000 }
+		round_temp_variable = total
+		add_equipment_to_stockpile = { type = handheld_at_equipment_0 amount = total }
+	}
+	else_if = {
+		limit = { check_variable = { global.ai_difficulty = 4 } }
+		set_temp_variable = { total = total_need_ai }
+		multiply_temp_variable = { total = 900 }
+		divide_temp_variable = { total = 1000 }
+		round_temp_variable = total
+		add_equipment_to_stockpile = { type = handheld_at_equipment_0 amount = total }
+	}
+}
+
+ai_tech_unlock_mortar = {
+	if = {
+		limit = { check_variable = { global.ai_difficulty = 2 } }
+		set_temp_variable = { total = total_need_ai }
+		multiply_temp_variable = { total = 300 }
+		divide_temp_variable = { total = 1000 }
+		round_temp_variable = total
+		add_equipment_to_stockpile = { type = mortar_equipment_0 amount = total }
+	}
+	else_if = {
+		limit = { check_variable = { global.ai_difficulty = 3 } }
+		set_temp_variable = { total = total_need_ai }
+		multiply_temp_variable = { total = 600 }
+		divide_temp_variable = { total = 1000 }
+		round_temp_variable = total
+		add_equipment_to_stockpile = { type = mortar_equipment_0 amount = total }
+	}
+	else_if = {
+		limit = { check_variable = { global.ai_difficulty = 4 } }
+		set_temp_variable = { total = total_need_ai }
+		multiply_temp_variable = { total = 900 }
+		divide_temp_variable = { total = 1000 }
+		round_temp_variable = total
+		add_equipment_to_stockpile = { type = mortar_equipment_0 amount = total }
+	}
+}
+
+ai_tech_unlock_hmg = {
+	if = {
+		limit = { check_variable = { global.ai_difficulty = 2 } }
+		set_temp_variable = { total = total_need_ai }
+		multiply_temp_variable = { total = 300 }
+		divide_temp_variable = { total = 1000 }
+		round_temp_variable = total
+		add_equipment_to_stockpile = { type = HMG_equipment_0 amount = total }
+	}
+	else_if = {
+		limit = { check_variable = { global.ai_difficulty = 3 } }
+		set_temp_variable = { total = total_need_ai }
+		multiply_temp_variable = { total = 600 }
+		divide_temp_variable = { total = 1000 }
+		round_temp_variable = total
+		add_equipment_to_stockpile = { type = HMG_equipment_0 amount = total }
+	}
+	else_if = {
+		limit = { check_variable = { global.ai_difficulty = 4 } }
+		set_temp_variable = { total = total_need_ai }
+		multiply_temp_variable = { total = 900 }
+		divide_temp_variable = { total = 1000 }
+		round_temp_variable = total
+		add_equipment_to_stockpile = { type = HMG_equipment_0 amount = total }
+	}
+}
+
+ai_tech_unlock_inf_gun = {
+	if = {
+		limit = { check_variable = { global.ai_difficulty = 2 } }
+		set_temp_variable = { total = total_need_ai }
+		multiply_temp_variable = { total = 300 }
+		divide_temp_variable = { total = 1000 }
+		round_temp_variable = total
+		add_equipment_to_stockpile = { type = infantrygun_equipment_0 amount = total }
+	}
+	else_if = {
+		limit = { check_variable = { global.ai_difficulty = 3 } }
+		set_temp_variable = { total = total_need_ai }
+		multiply_temp_variable = { total = 600 }
+		divide_temp_variable = { total = 1000 }
+		round_temp_variable = total
+		add_equipment_to_stockpile = { type = infantrygun_equipment_0 amount = total }
+	}
+	else_if = {
+		limit = { check_variable = { global.ai_difficulty = 4 } }
+		set_temp_variable = { total = total_need_ai }
+		multiply_temp_variable = { total = 900 }
+		divide_temp_variable = { total = 1000 }
+		round_temp_variable = total
+		add_equipment_to_stockpile = { type = infantrygun_equipment_0 amount = total }
+	}
+}
+
+ai_tech_unlock_radio = {
+	if = {
+		limit = { check_variable = { global.ai_difficulty = 2 } }
+		set_temp_variable = { total = total_need_ai }
+		multiply_temp_variable = { total = 300 }
+		divide_temp_variable = { total = 1000 }
+		round_temp_variable = total
+		add_equipment_to_stockpile = { type = radio_equipment_0 amount = total }
+	}
+	else_if = {
+		limit = { check_variable = { global.ai_difficulty = 3 } }
+		set_temp_variable = { total = total_need_ai }
+		multiply_temp_variable = { total = 600 }
+		divide_temp_variable = { total = 1000 }
+		round_temp_variable = total
+		add_equipment_to_stockpile = { type = radio_equipment_0 amount = total }
+	}
+	else_if = {
+		limit = { check_variable = { global.ai_difficulty = 4 } }
+		set_temp_variable = { total = total_need_ai }
+		multiply_temp_variable = { total = 900 }
+		divide_temp_variable = { total = 1000 }
+		round_temp_variable = total
+		add_equipment_to_stockpile = { type = radio_equipment_0 amount = total }
+	}
+}
+
+ai_tech_unlock_command_tank = {
+	if = {
+		limit = { check_variable = { global.ai_difficulty = 2 } }
+		set_temp_variable = { total = total_need_ai }
+		multiply_temp_variable = { total = 300 }
+		divide_temp_variable = { total = 1000 }
+		round_temp_variable = total
+		add_equipment_to_stockpile = { type = command_tank_equipment_0 amount = total }
+	}
+	else_if = {
+		limit = { check_variable = { global.ai_difficulty = 3 } }
+		set_temp_variable = { total = total_need_ai }
+		multiply_temp_variable = { total = 600 }
+		divide_temp_variable = { total = 1000 }
+		round_temp_variable = total
+		add_equipment_to_stockpile = { type = command_tank_equipment_0 amount = total }
+	}
+	else_if = {
+		limit = { check_variable = { global.ai_difficulty = 4 } }
+		set_temp_variable = { total = total_need_ai }
+		multiply_temp_variable = { total = 900 }
+		divide_temp_variable = { total = 1000 }
+		round_temp_variable = total
+		add_equipment_to_stockpile = { type = command_tank_equipment_0 amount = total }
+	}
+}

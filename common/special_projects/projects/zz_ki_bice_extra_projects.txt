@@ -1,0 +1,3302 @@
+# BlackICE special_projects 差集（projects）
+# 只收录 KR/原版没有定义的顶层块，id 保持与 BICE 一致，供 ki 内的 sp: 引用解析。
+# 由 _analysis/402_port_special_projects.py 生成，勿手改。
+
+# ---- sp_air_advanced_avionics (from projects\air_projects.txt) ----
+sp_air_advanced_avionics = {
+	specialization = specialization_air 	
+	icon = GFX_sp_air_advanced_avionics
+
+	project_tags = {
+		sp_tag_aircraft
+	}
+
+	available = { 
+		FROM = {
+			has_tech = radio_technology
+			has_tech = avionics_improvements
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_air = 1
+	}
+	
+	resource_cost = {
+		resources = {
+			steel = 2
+			aluminium = 8
+			chromium = 2
+			rubber = 2
+		}
+	}
+
+	prototype_time = sp_time.prototype.short	
+
+	complexity = sp_complexity.medium 
+
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {	
+				tooltip = tech_effect|advanced_avionics
+				set_technology = {
+					advanced_avionics = 1
+					popup = no
+				}
+			}
+		}		
+	}	
+
+	generic_prototype_rewards = {
+		sp_air_political_interference_generic_reward
+		#sp_air_generic_aerodynamics_advancements_reward
+		sp_air_generic_reward_scientist_xp_1
+		sp_air_generic_reward_scientist_xp_2
+		#sp_air_generic_reward_scientist_xp_3
+		sp_air_generic_reward_air_xp_1
+		#sp_air_generic_reward_air_xp_2
+		#sp_air_generic_reward_air_xp_3
+		sp_air_generic_reward_major_progress_1
+		sp_air_generic_reward_major_progress_2
+		#sp_air_generic_reward_major_progress_3
+		#sp_air_generic_reward_test_failure_1
+		#sp_air_generic_reward_test_failure_2
+		#sp_air_generic_reward_test_failure_3		
+	}
+}
+
+# ---- sp_air_anti_air_rocket (from projects\air_projects.txt) ----
+sp_air_anti_air_rocket = {
+	specialization = specialization_air 	
+	icon = GFX_sp_rockets_surface_to_air_missiles
+
+	project_tags = {
+		sp_tag_rocket
+	}
+	
+	available = {
+		FROM = {
+			has_tech = rocket_artillery4
+			has_tech = advanced_machine_tools
+		}
+	}
+	
+	breakthrough_cost = {
+		specialization_air = 2
+	}
+	
+	resource_cost = {
+		resources = {
+			steel = 2
+			aluminium = 6
+			rubber = 2
+			tungsten = 2
+			air_production = 4
+		}
+	}
+	
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			custom_effect_tooltip = sp_air_anti_air_rocket_custom_tt
+			set_country_flag = unlock_plane_anti_air_rocket_upgrade
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_air_political_interference_generic_reward
+		sp_air_generic_aerodynamics_advancements_reward
+		sp_air_generic_reward_scientist_xp_1
+		sp_air_generic_reward_scientist_xp_2
+		#sp_air_generic_reward_scientist_xp_3
+		sp_air_generic_reward_air_xp_1
+		sp_air_generic_reward_air_xp_2
+		#sp_air_generic_reward_air_xp_3
+		sp_air_generic_reward_major_progress_1
+		sp_air_generic_reward_major_progress_2
+		#sp_air_generic_reward_major_progress_3
+		sp_air_generic_reward_test_failure_1
+		sp_air_generic_reward_test_failure_2
+		#sp_air_generic_reward_test_failure_3		
+	}
+}
+
+# ---- sp_air_computing_bombsight (from projects\air_projects.txt) ----
+sp_air_computing_bombsight = {
+	specialization = specialization_air 	
+	icon = GFX_sp_air_computing_bombsight
+
+	project_tags = {
+		sp_tag_aircraft
+	}
+
+	special_project_parent = {
+		sp_air_advanced_avionics
+		sp_electronics_computing_machine
+	}
+	
+	available = { 
+		FROM = { has_tech = electronic_computing_machine }
+	}
+
+	breakthrough_cost = {
+		specialization_air = 1
+		specialization_electronics = 1
+	}
+	
+	resource_cost = {
+		resources = {
+			steel = 2
+			aluminium = 6
+			chromium = 6
+			rubber = 2
+		}
+	}
+
+	prototype_time = sp_time.prototype.medium	
+
+	complexity = sp_complexity.medium 
+
+	project_output = {
+		country_effects = {
+			add_ideas = sp_air_computing_bombsight_tech
+		}		
+	}	
+
+	generic_prototype_rewards = {
+		sp_air_political_interference_generic_reward
+		#sp_air_generic_aerodynamics_advancements_reward
+		sp_air_generic_reward_scientist_xp_1
+		sp_air_generic_reward_scientist_xp_2
+		#sp_air_generic_reward_scientist_xp_3
+		sp_air_generic_reward_air_xp_1
+		#sp_air_generic_reward_air_xp_2
+		#sp_air_generic_reward_air_xp_3
+		sp_air_generic_reward_major_progress_1
+		sp_air_generic_reward_major_progress_2
+		#sp_air_generic_reward_major_progress_3
+		#sp_air_generic_reward_test_failure_1
+		#sp_air_generic_reward_test_failure_2
+		#sp_air_generic_reward_test_failure_3		
+	}
+}
+
+# ---- sp_air_guided_bombs (from projects\air_projects.txt) ----
+sp_air_guided_bombs = {
+	specialization = specialization_air 	
+	icon = GFX_sp_rockets_surface_to_air_missiles
+
+	project_tags = {
+		sp_tag_guided_bomb
+	}
+
+	allowed = {
+		FROM = {
+			OR = {
+				tag = USA
+				tag = GER
+			}
+		}
+	}
+
+	available = {
+		FROM = {
+			has_tech = early_guidance_systems
+			has_tech = advanced_machine_tools
+			has_tech = chemical_industry_ii
+		}
+	}
+	
+	special_project_parent = {
+		sp_electronics_radar_centimetric
+	}
+	
+	breakthrough_cost = {
+		specialization_air = 2
+		specialization_electronics = 1
+	}
+	
+	resource_cost = {
+		resources = {
+			steel = 4
+			aluminium = 8
+			chromium = 2
+			tungsten = 2
+			air_production = 4
+		}
+	}
+	
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			custom_effect_tooltip = sp_air_guided_bombs_custom_tt
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_air_political_interference_generic_reward
+		sp_air_generic_aerodynamics_advancements_reward
+		sp_air_generic_reward_scientist_xp_1
+		sp_air_generic_reward_scientist_xp_2
+		#sp_air_generic_reward_scientist_xp_3
+		sp_air_generic_reward_air_xp_1
+		sp_air_generic_reward_air_xp_2
+		#sp_air_generic_reward_air_xp_3
+		sp_air_generic_reward_major_progress_1
+		sp_air_generic_reward_major_progress_2
+		#sp_air_generic_reward_major_progress_3
+		sp_air_generic_reward_test_failure_1
+		sp_air_generic_reward_test_failure_2
+		#sp_air_generic_reward_test_failure_3		
+	}
+}
+
+# ---- sp_air_motorjet_engine (from projects\air_projects.txt) ----
+sp_air_motorjet_engine = {
+	specialization = specialization_air 	
+	icon = GFX_sp_air_jet_engine
+
+	project_tags = {
+		sp_tag_jet
+	}
+	
+	allowed = {
+		FROM = {
+			original_tag = ITA
+		}
+	}
+
+	available = { 
+		FROM = {
+			has_tech = jet_engines
+			has_tech = advanced_machine_tools
+			has_tech = chemical_industry_ii
+		}	
+	}
+	
+	breakthrough_cost = {
+		specialization_air = 2
+	}
+
+	resource_cost = {
+		resources = {
+			chromium = 6
+			aluminium = 9
+			steel = 3
+			rubber = 1
+			tungsten = 3
+			air_production = 6
+		}
+	}
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.large
+
+	project_output = {
+
+		country_effects = {
+			custom_override_tooltip = {	
+				tooltip = tech_effect|tech_air_engine_motorjet
+				set_technology = {
+					tech_air_engine_motorjet = 1
+					popup = no
+				}
+			}
+		}	
+	}
+
+	generic_prototype_rewards = {
+		sp_air_political_interference_generic_reward
+		sp_air_generic_aerodynamics_advancements_reward
+		sp_air_generic_reward_scientist_xp_1
+		sp_air_generic_reward_scientist_xp_2
+		sp_air_generic_reward_scientist_xp_3
+		sp_air_generic_reward_air_xp_1
+		sp_air_generic_reward_air_xp_2
+		sp_air_generic_reward_air_xp_3
+		sp_air_generic_reward_major_progress_1
+		sp_air_generic_reward_major_progress_2
+		sp_air_generic_reward_major_progress_3
+		sp_air_generic_reward_test_failure_1
+		sp_air_generic_reward_test_failure_2
+		sp_air_generic_reward_test_failure_3		
+	}
+}
+
+# ---- sp_blackout_lights (from projects\land_projects.txt) ----
+sp_blackout_lights = {
+	specialization = specialization_land
+	icon = GFX_sp_blackout_lights
+	project_tags = sp_tag_army_equipment
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.small
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+
+	available = { 
+		FROM = { 
+			has_tech = tech_liaison_cars_3
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 2
+			rubber = 2
+			engine_production = 1
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1940.1.1
+		}
+	}
+
+	
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {	
+				tooltip = tech_effect|black_out_lights
+				set_technology = {
+					black_out_lights = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_army_xp_2
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+	}
+}
+
+# ---- sp_electronics_aa_proximity_fuze (from projects\electronics_projects.txt) ----
+sp_electronics_aa_proximity_fuze = {
+	specialization = specialization_electronics
+	icon = GFX_sp_naval_proximity_fuze
+	project_tags = sp_tag_radar
+
+	prototype_time = sp_time.prototype.very_long
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_electronics = 3
+	}
+
+	special_project_parent = {
+		sp_electronics_radar_centimetric
+	}
+
+	available = { 
+		FROM = { has_tech = improved_centimetric_radar }
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 6
+			aluminium = 10
+			chromium = 4
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1943.1.1
+		}
+	}
+
+	
+	project_output = {
+		country_effects = {
+			add_ideas = sp_electronics_aa_proximity_fuze_tech
+			add_unit_bonus = {
+				name = sp_electronics_aa_proximity_fuze
+				category_all_heavy_anti_air = {
+					air_attack = 0.30
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_electronics_generic_reward_scientist_xp_1
+		sp_electronics_generic_reward_scientist_xp_2
+		sp_electronics_generic_reward_scientist_xp_3
+		sp_electronics_generic_reward_major_progress_1
+		sp_electronics_generic_reward_major_progress_2
+		sp_electronics_generic_reward_major_progress_3
+		sp_electronics_generic_reward_test_failure_1
+		sp_electronics_generic_reward_test_failure_2
+		sp_electronics_generic_reward_test_failure_3
+	}
+}
+
+# ---- sp_electronics_advanced_computing_machine (from projects\electronics_projects.txt) ----
+sp_electronics_advanced_computing_machine = {
+	specialization = specialization_electronics
+	icon = GFX_sp_electronics_advanced_computing_machine
+	project_tags = sp_tag_computing
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_electronics = 1
+	}
+
+	special_project_parent = {
+		sp_electronics_computing_machine
+	}
+	
+	available = { 
+		FROM = { has_tech = improved_computing_machine }
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 6
+			aluminium = 6
+			chromium = 6
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1942.1.1
+		}
+	}
+
+	
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {	
+				tooltip = tech_effect|advanced_computing_machine
+				set_technology = {
+					advanced_computing_machine = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_electronics_generic_reward_scientist_xp_1
+		sp_electronics_generic_reward_scientist_xp_2
+		sp_electronics_generic_reward_scientist_xp_3
+		sp_electronics_generic_reward_major_progress_1
+		sp_electronics_generic_reward_major_progress_2
+		sp_electronics_generic_reward_major_progress_3
+		sp_electronics_generic_reward_test_failure_1
+		sp_electronics_generic_reward_test_failure_2
+		sp_electronics_generic_reward_test_failure_3
+	}
+}
+
+# ---- sp_electronics_artillery_proximity_fuze (from projects\electronics_projects.txt) ----
+sp_electronics_artillery_proximity_fuze = {
+	specialization = specialization_electronics
+	icon = GFX_sp_naval_proximity_fuze
+	project_tags = sp_tag_radar
+
+	prototype_time = sp_time.prototype.short
+
+	complexity = sp_complexity.small
+
+	breakthrough_cost = {
+		specialization_electronics = 1
+	}
+
+	special_project_parent = {
+		sp_electronics_aa_proximity_fuze
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 6
+			aluminium = 10
+			chromium = 4
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1944.1.1
+		}
+	}
+
+	
+	project_output = {
+		country_effects = {
+			add_unit_bonus = {
+				name = sp_electronics_artillery_proximity_fuze
+				category_artillery = {
+					soft_attack = 0.1
+				}
+				category_all_sp_artillery = {
+				   soft_attack = 0.1
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_electronics_generic_reward_scientist_xp_1
+		sp_electronics_generic_reward_scientist_xp_2
+		sp_electronics_generic_reward_scientist_xp_3
+		sp_electronics_generic_reward_major_progress_1
+		sp_electronics_generic_reward_major_progress_2
+		sp_electronics_generic_reward_major_progress_3
+		sp_electronics_generic_reward_test_failure_1
+		sp_electronics_generic_reward_test_failure_2
+		sp_electronics_generic_reward_test_failure_3
+	}
+}
+
+# ---- sp_electronics_computing_machine (from projects\electronics_projects.txt) ----
+sp_electronics_computing_machine = {
+	specialization = specialization_electronics
+	icon = GFX_sp_electronics_computing_machine
+	project_tags = sp_tag_computing
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_electronics = 1
+	}
+
+	available = { 
+		FROM = { has_tech = electronic_computing_machine }
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 4
+			aluminium = 4
+			chromium = 4
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1938.1.1
+		}
+	}
+
+	
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {	
+				tooltip = tech_effect|computing_machine
+				set_technology = {
+					computing_machine = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_electronics_generic_reward_scientist_xp_1
+		sp_electronics_generic_reward_scientist_xp_2
+		sp_electronics_generic_reward_scientist_xp_3
+		sp_electronics_generic_reward_major_progress_1
+		sp_electronics_generic_reward_major_progress_2
+		sp_electronics_generic_reward_major_progress_3
+		sp_electronics_generic_reward_test_failure_1
+		sp_electronics_generic_reward_test_failure_2
+		sp_electronics_generic_reward_test_failure_3
+	}
+}
+
+# ---- sp_electronics_kaplan_turbines (from projects\electronics_projects.txt) ----
+sp_electronics_kaplan_turbines = {
+	specialization = specialization_electronics
+	icon = GFX_sp_air_helicopter
+	#project_tags = sp_tag_army_equipment
+
+	prototype_time = sp_time.prototype.long
+
+	complexity = sp_complexity.small
+
+	breakthrough_cost = {
+		specialization_electronics = 1
+	}
+	available = {
+		FROM = { 
+			has_tech = improved_power_grid_ii	
+			
+		}
+	}
+	visible = { 
+		FROM = {
+			hydro_power > 0	
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 8
+			chromium = 5
+			tungsten = 2
+			engine_production = 2
+		}
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 2
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			ROOT = {
+				hydro_power > 3
+			}
+		}
+	}
+
+	
+	project_output = {
+		country_effects = {
+			add_ideas = {
+				sp_electronics_hydro
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_electronics_generic_reward_scientist_xp_1
+		sp_electronics_generic_reward_scientist_xp_2
+		sp_electronics_generic_reward_scientist_xp_3
+		sp_electronics_generic_reward_major_progress_1
+		sp_electronics_generic_reward_major_progress_2
+		sp_electronics_generic_reward_major_progress_3
+		sp_electronics_generic_reward_test_failure_1
+		sp_electronics_generic_reward_test_failure_2
+		sp_electronics_generic_reward_test_failure_3
+	}
+}
+
+# ---- sp_electronics_plastics_iii (from projects\electronics_projects.txt) ----
+sp_electronics_plastics_iii = {
+	specialization = specialization_electronics
+	icon = GFX_sp_plastic
+	#project_tags = sp_tag_army_equipment
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.small
+
+	breakthrough_cost = {
+		specialization_electronics = 1
+	}
+	available = {
+		FROM = { 
+			has_tech = plastics_ii	
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 3
+			chromium = 2
+			tungsten = 2
+		}
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1941.1.1
+		}
+	}
+
+	
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {	
+				tooltip = tech_effect|plastics_iii
+				set_technology = {
+					plastics_iii = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_electronics_generic_reward_scientist_xp_1
+		sp_electronics_generic_reward_scientist_xp_2
+		sp_electronics_generic_reward_scientist_xp_3
+		sp_electronics_generic_reward_major_progress_1
+		sp_electronics_generic_reward_major_progress_2
+		sp_electronics_generic_reward_major_progress_3
+		sp_electronics_generic_reward_test_failure_1
+		sp_electronics_generic_reward_test_failure_2
+		sp_electronics_generic_reward_test_failure_3
+	}
+}
+
+# ---- sp_electronics_radar_centimetric (from projects\electronics_projects.txt) ----
+sp_electronics_radar_centimetric = {
+	specialization = specialization_electronics
+	icon = GFX_sp_electronics_radar_centimetric
+	project_tags = sp_tag_radar
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_electronics = 2
+	}
+
+	special_project_parent = {
+		sp_electronics_radar_early
+	}
+
+	available = { 
+		FROM = { has_tech = improved_decimetric_radar }
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 6
+			aluminium = 10
+			chromium = 4
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1942.1.1
+		}
+	}
+
+	
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {	
+				tooltip = tech_effect|centimetric_radar
+				set_technology = {
+					centimetric_radar = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_electronics_generic_reward_scientist_xp_1
+		sp_electronics_generic_reward_scientist_xp_2
+		sp_electronics_generic_reward_scientist_xp_3
+		sp_electronics_generic_reward_major_progress_1
+		sp_electronics_generic_reward_major_progress_2
+		sp_electronics_generic_reward_major_progress_3
+		sp_electronics_generic_reward_test_failure_1
+		sp_electronics_generic_reward_test_failure_2
+		sp_electronics_generic_reward_test_failure_3
+	}
+}
+
+# ---- sp_electronics_radar_early (from projects\electronics_projects.txt) ----
+sp_electronics_radar_early = {
+	specialization = specialization_electronics
+	icon = GFX_sp_electronics_radar_early
+	project_tags = sp_tag_radar
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_electronics = 2
+	}
+
+	available = { 
+		FROM = { 
+			has_tech = radio_detection
+			has_tech = mechanical_computing
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 6
+			aluminium = 8
+			chromium = 2
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1939.1.1
+		}
+	}
+
+	
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {	
+				tooltip = {
+					localization_key = SP_UNLOCK_BUILDING_ICON_DESC
+					BUILDING = radar_station
+					BUILDING_DESCRIPTION = radar_station_desc
+					ICON_FRAME = 4
+				}
+				set_technology = {
+					early_radar = 1
+					popup = no
+				}
+			}
+		}
+		facility_state_effects = {
+			set_building_level = {
+				type = radar_station
+				level = 1
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_electronics_generic_reward_scientist_xp_1
+		sp_electronics_generic_reward_scientist_xp_2
+		sp_electronics_generic_reward_scientist_xp_3
+		sp_electronics_generic_reward_major_progress_1
+		sp_electronics_generic_reward_major_progress_2
+		sp_electronics_generic_reward_major_progress_3
+		sp_electronics_generic_reward_test_failure_1
+		sp_electronics_generic_reward_test_failure_2
+		sp_electronics_generic_reward_test_failure_3
+	}
+}
+
+# ---- sp_land_amphibious_mechanized (from projects\land_projects.txt) ----
+sp_land_amphibious_mechanized = {
+	specialization = specialization_land
+	icon = GFX_sp_land_amphibious_mechanized
+	project_tags = sp_tag_tank
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.small
+
+	breakthrough_cost = {
+		specialization_land = 2
+	}
+
+	allowed = {
+		FROM = { NOT = { tag = USA } }
+	}
+
+	available = { 
+		FROM = { 
+			has_tech = marines2
+			has_tech = mechanised_infantry
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 8
+			chromium = 2
+			aluminium = 4
+			rubber = 4
+			tank_production = 4
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1941.1.1
+		}
+	}
+
+	
+	project_output = {
+		enable_equipments = {
+			amphibious_mechanized_equipment_1
+		}
+		enable_subunits = {
+			amphibious_mechanized
+		}
+		country_effects = {
+			hidden_effect = {
+				set_technology = {
+					amphibious_mechanized_infantry = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_army_xp_2
+		sp_land_generic_reward_army_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		sp_land_generic_reward_major_progress_3
+		sp_land_generic_reward_test_failure_1
+		sp_land_generic_reward_test_failure_2
+		sp_land_generic_reward_test_failure_3
+		#sp_land_generic_reward_artillery_tech_1
+		#sp_land_generic_reward_artillery_tech_2
+		#sp_land_generic_reward_artillery_tech_3
+		#sp_land_generic_reward_artillery_bonus_1
+		#sp_land_generic_reward_artillery_bonus_2
+		#sp_land_generic_reward_artillery_bonus_3
+		#sp_land_generic_reward_resource_scarcity
+	}
+}
+
+# ---- sp_land_amphibious_mechanized_usa (from projects\land_projects.txt) ----
+sp_land_amphibious_mechanized_usa = {
+	specialization = specialization_land
+	icon = GFX_sp_land_amphibious_mechanized
+	project_tags = sp_tag_tank
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.small
+
+	breakthrough_cost = {
+		specialization_land = 2
+	}
+
+	allowed = {
+		FROM = { tag = USA }
+	}
+
+	available = { 
+		FROM = { 
+			has_tech = marines2
+			has_tech = mechanised_infantry
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 8
+			chromium = 2
+			aluminium = 4
+			rubber = 4
+			tank_production = 4
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1941.1.1
+		}
+	}
+
+	
+	project_output = {
+		enable_equipments = {
+			amph_american_lv_equipment_1
+		}
+		enable_subunits = {
+			american_amph_lv
+		}
+		country_effects = {
+			hidden_effect = {	
+				set_technology = {
+					tech_amph_american_lv_equipment_1 = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_army_xp_2
+		sp_land_generic_reward_army_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		sp_land_generic_reward_major_progress_3
+		sp_land_generic_reward_test_failure_1
+		sp_land_generic_reward_test_failure_2
+		sp_land_generic_reward_test_failure_3
+		#sp_land_generic_reward_artillery_tech_1
+		#sp_land_generic_reward_artillery_tech_2
+		#sp_land_generic_reward_artillery_tech_3
+		#sp_land_generic_reward_artillery_bonus_1
+		#sp_land_generic_reward_artillery_bonus_2
+		#sp_land_generic_reward_artillery_bonus_3
+		#sp_land_generic_reward_resource_scarcity
+	}
+}
+
+# ---- sp_land_assault_rifle (from projects\land_projects.txt) ----
+sp_land_assault_rifle = {
+	specialization = specialization_land
+	icon = GFX_sp_land_assault_rifle
+	project_tags = sp_tag_army_equipment
+
+	prototype_time = sp_time.prototype.long
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_land = 3
+	}
+	
+	available = {
+		FROM = { 
+			if = {
+				limit = {
+					has_country_flag = sp_land_assault_rifle_early
+				}
+				has_tech = assembly_line_production
+			}
+			else = {
+				has_tech = modern_machine_tools
+			}
+			has_tech = SMG_team2
+			has_tech = advanced_infantry_weapons
+		}
+		
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 6
+			chromium = 2
+			tungsten = 2
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1945.1.1
+		}
+	}
+
+	
+	project_output = {
+		enable_equipments = {
+			assault_rifle_equipment_0
+		}
+		country_effects = {
+			hidden_effect = {
+				set_technology = {
+					assault_rifle = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_army_xp_2
+		sp_land_generic_reward_army_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		sp_land_generic_reward_major_progress_3
+		sp_land_generic_reward_test_failure_1
+		sp_land_generic_reward_test_failure_2
+		sp_land_generic_reward_test_failure_3
+		#sp_land_generic_reward_artillery_tech_1
+		#sp_land_generic_reward_artillery_tech_2
+		#sp_land_generic_reward_artillery_tech_3
+		#sp_land_generic_reward_artillery_bonus_1
+		#sp_land_generic_reward_artillery_bonus_2
+		#sp_land_generic_reward_artillery_bonus_3
+		#sp_land_generic_reward_resource_scarcity
+	}
+}
+
+# ---- sp_land_commando_team (from projects\land_projects.txt) ----
+sp_land_commando_team = {
+	specialization = specialization_land
+	icon = GFX_sp_land_commando_team
+	project_tags = sp_tag_army_equipment
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_land = 2
+	}
+
+	available = { 
+		FROM = { 
+			has_tech = paratroopers
+			has_tech = tech_mountaineers
+			has_tech = marines
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 4
+			aluminium = 2
+			rubber = 2
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1942.1.1
+		}
+		modifier = {
+			factor = ai_tech_need/commando_team?1
+		}
+	}
+
+	
+	project_output = {
+		enable_subunits = {
+			commando
+		}
+		country_effects = {
+			hidden_effect = {	
+				set_technology = {
+					commando_team = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		#sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_army_xp_2
+		#sp_land_generic_reward_army_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		#sp_land_generic_reward_major_progress_3
+		#sp_land_generic_reward_test_failure_1
+		#sp_land_generic_reward_test_failure_2
+		#sp_land_generic_reward_test_failure_3
+		#sp_land_generic_reward_artillery_tech_1
+		#sp_land_generic_reward_artillery_tech_2
+		#sp_land_generic_reward_artillery_tech_3
+		#sp_land_generic_reward_artillery_bonus_1
+		#sp_land_generic_reward_artillery_bonus_2
+		#sp_land_generic_reward_artillery_bonus_3
+		#sp_land_generic_reward_resource_scarcity
+	}
+}
+
+# ---- sp_land_engineers_bridges (from projects\land_projects.txt) ----
+sp_land_engineers_bridges = {
+	specialization = specialization_land
+	icon = GFX_sp_land_engineers_bridges
+	project_tags = sp_tag_army_equipment
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.small
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+
+	available = { 
+		FROM = { 
+			has_tech = tech_engineers2
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 8
+			aluminium = 2
+			rubber = 2
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1940.1.1
+		}
+	}
+
+	
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {	
+				tooltip = tech_effect|tech_engineers_bridges
+				set_technology = {
+					tech_engineers_bridges = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		#sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_army_xp_2
+		#sp_land_generic_reward_army_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		#sp_land_generic_reward_major_progress_3
+		#sp_land_generic_reward_test_failure_1
+		#sp_land_generic_reward_test_failure_2
+		#sp_land_generic_reward_test_failure_3
+		#sp_land_generic_reward_artillery_tech_1
+		#sp_land_generic_reward_artillery_tech_2
+		#sp_land_generic_reward_artillery_tech_3
+		#sp_land_generic_reward_artillery_bonus_1
+		#sp_land_generic_reward_artillery_bonus_2
+		#sp_land_generic_reward_artillery_bonus_3
+		#sp_land_generic_reward_resource_scarcity
+	}
+}
+
+# ---- sp_land_fuel_cans (from projects\land_projects.txt) ----
+sp_land_fuel_cans = {
+	specialization = specialization_land
+	icon = GFX_sp_land_fuel_cans
+	#project_tags = sp_tag_industry
+
+	prototype_time = sp_time.prototype.short
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+
+	available = { 
+		FROM = { 
+			if = {
+				limit = {
+					has_country_flag = sp_land_fuel_cans_early
+				}
+				has_tech = fuel_silos
+			}
+			else = {
+				has_tech = fuel_silos3
+			}
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 8
+		}
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1940.6.1
+		}
+		modifier = {
+			factor = 2
+			ROOT = { tag = GER }
+		}
+	}
+
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {	
+				tooltip = tech_effect|fuel_cans
+				set_technology = {
+					fuel_cans = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_army_xp_2
+		sp_land_generic_reward_army_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		sp_land_generic_reward_major_progress_3
+		sp_land_generic_reward_test_failure_1
+		sp_land_generic_reward_test_failure_2
+		sp_land_generic_reward_test_failure_3
+	}
+}
+
+# ---- sp_land_improved_handheld_at (from projects\land_projects.txt) ----
+sp_land_improved_handheld_at = {
+	specialization = specialization_land
+	icon = GFX_sp_land_improved_handheld_at
+	project_tags = sp_tag_army_equipment
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_land = 2
+	}
+
+	available = { 
+		FROM = { 
+			has_tech = infantry_at_1
+			has_tech = chemical_industry_ii
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 4
+			chromium = 2
+			tungsten = 2
+			rubber = 2
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1942.1.1
+		}
+	}
+
+	
+	project_output = {
+		enable_equipments = {
+			handheld_at_equipment_1
+		}
+		country_effects = {
+			hidden_effect = {	
+				set_technology = {
+					infantry_at_2 = 1
+					popup = no
+				}
+				add_unit_bonus = {
+					marine = {
+						need = {
+							handheld_at_equipment = 9
+						}
+					}
+					marine_assault = {
+						need = {
+							handheld_at_equipment = 9
+						}
+					}
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		#sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_army_xp_2
+		#sp_land_generic_reward_army_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		#sp_land_generic_reward_major_progress_3
+		sp_land_generic_reward_test_failure_1
+		sp_land_generic_reward_test_failure_2
+		#sp_land_generic_reward_test_failure_3
+		#sp_land_generic_reward_artillery_tech_1
+		#sp_land_generic_reward_artillery_tech_2
+		#sp_land_generic_reward_artillery_tech_3
+		#sp_land_generic_reward_artillery_bonus_1
+		#sp_land_generic_reward_artillery_bonus_2
+		#sp_land_generic_reward_artillery_bonus_3
+		#sp_land_generic_reward_resource_scarcity
+	}
+}
+
+# ---- sp_land_night_vision (from projects\land_projects.txt) ----
+sp_land_night_vision = {
+	specialization = specialization_land
+	icon = GFX_sp_land_night_vision_equipment
+	project_tags = sp_tag_army_equipment
+
+	prototype_time = sp_time.prototype.long
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_land = 3
+		specialization_electronics = 1
+	}
+
+	available = { 
+		FROM = { 
+			has_tech = chemical_industry_iii
+			has_tech = improved_infantry_weapons_2
+			has_tech = assembly_line_production
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 4
+			chromium = 4
+			rubber = 2
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1943.1.1
+		}
+	}
+
+	
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {	
+				tooltip = tech_effect|night_vision
+				set_technology = {
+					night_vision = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_army_xp_2
+		sp_land_generic_reward_army_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		sp_land_generic_reward_major_progress_3
+		sp_land_generic_reward_test_failure_1
+		sp_land_generic_reward_test_failure_2
+		sp_land_generic_reward_test_failure_3
+		#sp_land_generic_reward_artillery_tech_1
+		#sp_land_generic_reward_artillery_tech_2
+		#sp_land_generic_reward_artillery_tech_3
+		#sp_land_generic_reward_artillery_bonus_1
+		#sp_land_generic_reward_artillery_bonus_2
+		#sp_land_generic_reward_artillery_bonus_3
+		#sp_land_generic_reward_resource_scarcity
+	}
+}
+
+# ---- sp_land_night_vision_improved (from projects\land_projects.txt) ----
+sp_land_night_vision_improved = {
+	specialization = specialization_land
+	icon = GFX_sp_land_night_vision_equipment
+	project_tags = sp_tag_army_equipment
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_land = 2
+		specialization_electronics = 1
+	}
+
+	available = { 
+		FROM = { 
+			has_tech = chemical_industry_iv
+			has_tech = advanced_infantry_weapons2
+			has_tech = modern_machine_tools
+		}
+	}
+	
+	special_project_parent = {
+		sp_land_night_vision
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 4
+			chromium = 4
+			rubber = 2
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1945.1.1
+		}
+	}
+
+	
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {	
+				tooltip = tech_effect|night_vision2
+				set_technology = {
+					night_vision2 = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_army_xp_2
+		sp_land_generic_reward_army_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		sp_land_generic_reward_major_progress_3
+		sp_land_generic_reward_test_failure_1
+		sp_land_generic_reward_test_failure_2
+		sp_land_generic_reward_test_failure_3
+		#sp_land_generic_reward_artillery_tech_1
+		#sp_land_generic_reward_artillery_tech_2
+		#sp_land_generic_reward_artillery_tech_3
+		#sp_land_generic_reward_artillery_bonus_1
+		#sp_land_generic_reward_artillery_bonus_2
+		#sp_land_generic_reward_artillery_bonus_3
+		#sp_land_generic_reward_resource_scarcity
+	}
+}
+
+# ---- sp_land_recovery_tanks (from projects\land_projects.txt) ----
+sp_land_recovery_tanks = {
+	specialization = specialization_land
+	icon = GFX_sp_land_military_engineering_vehicles
+	project_tags = sp_tag_tank
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.small
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+
+	available = { 
+		FROM = { 
+			has_tech = tech_maintenance_company2
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 8
+			chromium = 2
+			rubber = 2
+			tank_production = 4
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1939.1.1
+		}
+		modifier = {
+			factor = ai_tech_need/tech_recovery_tanks?1
+		}
+	}
+
+	
+	project_output = {
+		enable_equipments = {
+			recovery_tank_equipment_0
+		}
+		enable_subunits = {
+			maintenance_company_arm
+			engineer_arm
+			combat_engineer_arm
+		}
+		country_effects = {
+			hidden_effect = {	
+				set_technology = {
+					tech_recovery_tanks = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		#sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_army_xp_2
+		#sp_land_generic_reward_army_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		#sp_land_generic_reward_major_progress_3
+		#sp_land_generic_reward_test_failure_1
+		#sp_land_generic_reward_test_failure_2
+		#sp_land_generic_reward_test_failure_3
+		#sp_land_generic_reward_artillery_tech_1
+		#sp_land_generic_reward_artillery_tech_2
+		#sp_land_generic_reward_artillery_tech_3
+		#sp_land_generic_reward_artillery_bonus_1
+		#sp_land_generic_reward_artillery_bonus_2
+		#sp_land_generic_reward_artillery_bonus_3
+		#sp_land_generic_reward_resource_scarcity
+	}
+}
+
+# ---- sp_land_standardized_mass_production_truck (from projects\land_projects.txt) ----
+sp_land_standardized_mass_production_truck = {
+	specialization = specialization_land
+	icon = GFX_sp_standardized_design
+	project_tags = sp_tag_army_equipment
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_land = 2
+	}
+
+	available = { 
+		FROM = { 
+			has_tech = assembly_line_production
+			has_tech = motorised_infantry
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 8
+			engine_production = 8
+			rubber = 2
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1941.1.1
+		}
+	}
+
+	
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {	
+				tooltip = tech_effect|standardized_truck_design
+				set_technology = {
+					standardized_truck_design = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		#sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_army_xp_2
+		#sp_land_generic_reward_army_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		#sp_land_generic_reward_major_progress_3
+		sp_land_generic_reward_test_failure_1
+		sp_land_generic_reward_test_failure_2
+		#sp_land_generic_reward_test_failure_3
+		#sp_land_generic_reward_artillery_tech_1
+		#sp_land_generic_reward_artillery_tech_2
+		#sp_land_generic_reward_artillery_tech_3
+		#sp_land_generic_reward_artillery_bonus_1
+		#sp_land_generic_reward_artillery_bonus_2
+		#sp_land_generic_reward_artillery_bonus_3
+		#sp_land_generic_reward_resource_scarcity
+	}
+}
+
+# ---- sp_land_tank_recon (from projects\land_projects.txt) ----
+sp_land_tank_recon = {
+	specialization = specialization_land
+	icon = GFX_sp_land_tank_recon
+	project_tags = sp_tag_tank
+
+	prototype_time = sp_time.prototype.short
+
+	complexity = sp_complexity.small
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+
+	available = { 
+		FROM = { 
+			has_tech = tech_mot_recon3
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 6
+			chromium = 2
+			rubber = 2
+			tank_production = 4
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1940.1.1
+		}
+	}
+
+	
+	project_output = {
+		enable_subunits = {
+			trm_light_armor_recon
+			trm_light_amphibious_armor_recon
+			trm_cavalry_armor_recon
+			trm_cavalry_amphibious_armor_recon
+			trm_amphibious_armor_recon
+			trm_para_armor_recon
+		}
+		country_effects = {
+			hidden_effect = {	
+				set_technology = {
+					tech_trm_tank_recon = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		#sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_army_xp_2
+		#sp_land_generic_reward_army_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		#sp_land_generic_reward_major_progress_3
+		#sp_land_generic_reward_test_failure_1
+		#sp_land_generic_reward_test_failure_2
+		#sp_land_generic_reward_test_failure_3
+		#sp_land_generic_reward_artillery_tech_1
+		#sp_land_generic_reward_artillery_tech_2
+		#sp_land_generic_reward_artillery_tech_3
+		#sp_land_generic_reward_artillery_bonus_1
+		#sp_land_generic_reward_artillery_bonus_2
+		#sp_land_generic_reward_artillery_bonus_3
+		#sp_land_generic_reward_resource_scarcity
+	}
+}
+
+# ---- sp_naval_advanced_noise_reduction (from projects\naval_projects.txt) ----
+sp_naval_advanced_noise_reduction = {
+	specialization = specialization_naval
+	icon = GFX_sp_naval_anechoic_tiles
+	project_tags = sp_tag_submarine
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_naval = 2
+	}
+	
+	available = { 
+		FROM = { 
+			has_tech = advanced_ship_hull_submarine
+			has_tech = heliarc_welding
+			has_tech = advanced_machine_tools
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 4
+			rubber = 6
+			chromium = 2
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 10
+			ROOT = { tag = GER }
+		}
+		modifier = {
+			factor = 2
+			date > 1943.1.1
+		}
+	}
+
+	
+	project_output = {
+		enable_equipment_modules = { 
+			nrm_submarine_noise_3
+		}
+		country_effects = {
+			hidden_effect = {
+				set_technology = {
+					advanced_submarine_noise = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_naval_generic_reward_scientist_xp_1
+		sp_naval_generic_reward_scientist_xp_2
+		sp_naval_generic_reward_scientist_xp_3
+		sp_naval_generic_reward_navy_xp_1
+		sp_naval_generic_reward_navy_xp_2
+		sp_naval_generic_reward_navy_xp_3
+		sp_naval_generic_reward_major_progress_1
+		sp_naval_generic_reward_major_progress_2
+		sp_naval_generic_reward_major_progress_3
+		sp_naval_generic_reward_test_failure_1
+		sp_naval_generic_reward_test_failure_2
+		sp_naval_generic_reward_test_failure_3
+		#sp_naval_generic_failure_torpedo_accident
+	}
+}
+
+# ---- sp_naval_advanced_sub_diesel (from projects\naval_projects.txt) ----
+sp_naval_advanced_sub_diesel = {
+	specialization = specialization_naval
+	icon = GFX_sp_naval_aip_engine
+	project_tags = sp_tag_submarine
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_naval = 2
+	}
+	
+	available = { 
+		FROM = { 
+			has_tech = improved_sub_diesel
+			has_tech = chemical_industry_iii
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 8
+			rubber = 2
+			chromium = 4
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 10
+			ROOT = { tag = GER }
+		}
+		modifier = {
+			factor = 2
+			date > 1943.1.1
+		}
+	}
+
+	
+	project_output = {
+		enable_equipment_modules = {
+			nrm_submarine_engine_D3_004
+			nrm_submarine_engine_D3_006
+			nrm_submarine_engine_D3_008
+			nrm_submarine_engine_D3_010
+			nrm_submarine_engine_D3_012
+			nrm_submarine_engine_D3_016
+			nrm_submarine_engine_D3_020
+			nrm_submarine_engine_D3_025
+			nrm_submarine_engine_D3_030
+			nrm_submarine_engine_D3_035
+			nrm_submarine_engine_D3_040
+			nrm_submarine_engine_D3_045
+			nrm_submarine_engine_D3_050
+			nrm_submarine_engine_D3_055
+			nrm_submarine_engine_D3_060
+			nrm_submarine_engine_D3_070
+			nrm_submarine_engine_D3_080
+			nrm_submarine_engine_D3_090
+			nrm_submarine_engine_D3_100
+			nrm_submarine_engine_D3_110
+			nrm_submarine_engine_D3_120
+		}
+		country_effects = {
+			hidden_effect = {
+				set_technology = {
+					advanced_sub_diesel = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_naval_generic_reward_scientist_xp_1
+		sp_naval_generic_reward_scientist_xp_2
+		sp_naval_generic_reward_scientist_xp_3
+		sp_naval_generic_reward_navy_xp_1
+		sp_naval_generic_reward_navy_xp_2
+		sp_naval_generic_reward_navy_xp_3
+		sp_naval_generic_reward_major_progress_1
+		sp_naval_generic_reward_major_progress_2
+		sp_naval_generic_reward_major_progress_3
+		sp_naval_generic_reward_test_failure_1
+		sp_naval_generic_reward_test_failure_2
+		sp_naval_generic_reward_test_failure_3
+		#sp_naval_generic_failure_torpedo_accident
+	}
+}
+
+# ---- sp_naval_asw_projector (from projects\naval_projects.txt) ----
+sp_naval_asw_projector = {
+	specialization = specialization_naval
+	icon = GFX_sp_naval_asw_projector
+	project_tags = sp_tag_asw
+
+	prototype_time = sp_time.prototype.long
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_naval = 2
+	}
+
+	available = { 
+		FROM = {
+			has_tech = improved_depth_charges_2
+			has_tech = nrm_destroyer_hunter_killer
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 4
+			aluminium = 4
+			rubber = 2
+			chromium = 2
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 10
+			OR = {
+				ROOT = { tag = USA }
+				ROOT = { tag = ENG }
+			}
+		}
+		modifier = {
+			factor = 2
+			date > 1942.1.1
+		}
+	}
+
+	project_output = {
+		enable_equipment_modules = { 
+			nrm_support_cruiser_ASW_3
+			nrm_support_destroyer_ASW_3
+		}
+		country_effects = {
+			custom_override_tooltip = {	
+				tooltip = tech_effect|advanced_depth_charges
+				set_technology = {
+					advanced_depth_charges = 1
+					popup = no
+
+
+
+
+
+
+
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_naval_generic_reward_scientist_xp_1
+		sp_naval_generic_reward_scientist_xp_2
+		sp_naval_generic_reward_scientist_xp_3
+		sp_naval_generic_reward_navy_xp_1
+		sp_naval_generic_reward_navy_xp_2
+		sp_naval_generic_reward_navy_xp_3
+		sp_naval_generic_reward_major_progress_1
+		sp_naval_generic_reward_major_progress_2
+		sp_naval_generic_reward_major_progress_3
+		sp_naval_generic_reward_test_failure_1
+		sp_naval_generic_reward_test_failure_2
+		sp_naval_generic_reward_test_failure_3
+		#sp_naval_generic_failure_torpedo_accident
+	}
+}
+
+# ---- sp_naval_carrier_super (from projects\naval_projects.txt) ----
+sp_naval_carrier_super = {
+	specialization = specialization_naval
+	icon = GFX_sp_naval_modern_carrier
+	project_tags = sp_tag_surface_ship
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.large
+
+	breakthrough_cost = {
+		specialization_naval = 3
+	}
+	
+	available = { 
+		FROM = {
+			has_tech = advanced_ship_hull_carrier
+			has_tech = advanced_carrier_armor_scheme
+			has_tech = nrm_carrier_operations
+			has_tech = nrm_carrier_deck_operations
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 12
+			chromium = 6
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 25
+			OR = {
+				ROOT = { tag = USA }
+				ROOT = { tag = ENG }
+				ROOT = { tag = JAP }
+			}
+		}
+	}
+
+	project_output = {
+		enable_equipments = {
+			nrm_ship_hull_carrier_super
+		}
+		country_effects = {
+			hidden_effect = {	
+				set_technology = {
+					advanced_ship_hull_carrier_super = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_naval_generic_reward_scientist_xp_1
+		sp_naval_generic_reward_scientist_xp_2
+		sp_naval_generic_reward_scientist_xp_3
+		sp_naval_generic_reward_navy_xp_1
+		sp_naval_generic_reward_navy_xp_2
+		sp_naval_generic_reward_navy_xp_3
+		sp_naval_generic_reward_major_progress_1
+		sp_naval_generic_reward_major_progress_2
+		sp_naval_generic_reward_major_progress_3
+		sp_naval_generic_reward_test_failure_1
+		sp_naval_generic_reward_test_failure_2
+		sp_naval_generic_reward_test_failure_3
+		#sp_naval_generic_failure_torpedo_accident
+	}
+}
+
+# ---- sp_naval_floating_dock (from projects\naval_projects.txt) ----
+sp_naval_floating_dock = {
+	specialization = specialization_naval
+	icon = GFX_sp_naval_floating_dock
+	project_tags = sp_tag_surface_ship
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_naval = 1
+	}
+	
+	available = { 
+		FROM = { 
+			has_tech = mtg_tank_landing_craft
+			has_tech = amphibious_equipment2
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 8
+			rubber = 4
+			chromium = 2
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 2
+			date > 1944.1.1
+		}
+	}
+
+	
+	project_output = {
+		enable_equipments = {
+			floating_harbor_equipment_1
+		}
+		country_effects = {
+			hidden_effect = {
+				set_technology = {
+					mtg_floating_dock = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_naval_generic_reward_scientist_xp_1
+		sp_naval_generic_reward_scientist_xp_2
+		#sp_naval_generic_reward_scientist_xp_3
+		sp_naval_generic_reward_navy_xp_1
+		sp_naval_generic_reward_navy_xp_2
+		#sp_naval_generic_reward_navy_xp_3
+		sp_naval_generic_reward_major_progress_1
+		sp_naval_generic_reward_major_progress_2
+		#sp_naval_generic_reward_major_progress_3
+		sp_naval_generic_reward_test_failure_1
+		#sp_naval_generic_reward_test_failure_2
+		#sp_naval_generic_reward_test_failure_3
+		#sp_naval_generic_failure_torpedo_accident
+	}
+}
+
+# ---- sp_naval_modern_submarine (from projects\naval_projects.txt) ----
+sp_naval_modern_submarine = {
+	specialization = specialization_naval
+	icon = GFX_sp_naval_fleet_submarine
+	project_tags = sp_tag_submarine
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.large
+
+	breakthrough_cost = {
+		specialization_naval = 2
+	}
+	
+	available = { 
+		FROM = { 
+			has_tech = advanced_ship_hull_submarine
+			has_tech = heliarc_welding
+			has_tech = advanced_machine_tools
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 12
+			rubber = 2
+			chromium = 6
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 10
+			ROOT = { tag = GER }
+		}
+		modifier = {
+			factor = 2
+			date > 1944.1.1
+		}
+	}
+
+	
+	project_output = {
+		enable_equipments = {
+			nrm_ship_hull_submarine_5
+			nrm_ship_hull_submarine_cruiser_5
+			nrm_ship_hull_submarine_small_5
+		}
+		enable_equipment_modules = { 
+			nrm_submarine_hull_5
+		
+			nrm_submarine_noise_2
+		}
+		country_effects = {
+			hidden_effect = {	
+				set_technology = {
+					modern_ship_hull_submarine = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_naval_generic_reward_scientist_xp_1
+		sp_naval_generic_reward_scientist_xp_2
+		sp_naval_generic_reward_scientist_xp_3
+		sp_naval_generic_reward_navy_xp_1
+		sp_naval_generic_reward_navy_xp_2
+		sp_naval_generic_reward_navy_xp_3
+		sp_naval_generic_reward_major_progress_1
+		sp_naval_generic_reward_major_progress_2
+		sp_naval_generic_reward_major_progress_3
+		sp_naval_generic_reward_test_failure_1
+		sp_naval_generic_reward_test_failure_2
+		sp_naval_generic_reward_test_failure_3
+		#sp_naval_generic_failure_torpedo_accident
+	}
+}
+
+# ---- sp_naval_shell_hardening (from projects\naval_projects.txt) ----
+sp_naval_shell_hardening = {
+	specialization = specialization_naval
+	icon = GFX_sp_naval_shell
+	project_tags = sp_tag_surface_ship
+
+	prototype_time = sp_time.prototype.long
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_naval = 1
+	}
+	
+	available = { 
+		FROM = {
+			has_tech = advanced_heavy_shell
+			has_tech = modern_machine_tools
+			has_tech = heliarc_welding
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 8
+			chromium = 4
+			tungsten = 4
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 50
+			ROOT = { tag = USA }
+		}
+	}
+
+	project_output = {
+		country_effects = {
+			add_unit_bonus = {
+				name = sp_naval_shell_hardening
+				battleship = {
+					hg_armor_piercing = 0.05
+				}
+				battle_cruiser = {
+					hg_armor_piercing = 0.05
+				}
+				large_cruiser = {
+					hg_armor_piercing = 0.05
+				}
+				pocket_battleship = {
+					hg_armor_piercing = 0.05
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_naval_generic_reward_scientist_xp_1
+		sp_naval_generic_reward_scientist_xp_2
+		#sp_naval_generic_reward_scientist_xp_3
+		sp_naval_generic_reward_navy_xp_1
+		sp_naval_generic_reward_navy_xp_2
+		#sp_naval_generic_reward_navy_xp_3
+		sp_naval_generic_reward_major_progress_1
+		sp_naval_generic_reward_major_progress_2
+		#sp_naval_generic_reward_major_progress_3
+		sp_naval_generic_reward_test_failure_1
+		sp_naval_generic_reward_test_failure_2
+		#sp_naval_generic_reward_test_failure_3
+		#sp_naval_generic_failure_torpedo_accident
+	}
+}
+
+# ---- sp_naval_sonar_advanced (from projects\naval_projects.txt) ----
+sp_naval_sonar_advanced = {
+	specialization = specialization_naval
+	icon = GFX_sp_naval_sonar_advanced
+	project_tags = sp_tag_asw
+
+	prototype_time = sp_time.prototype.long
+
+	complexity = sp_complexity.large
+
+	breakthrough_cost = {
+		specialization_naval = 2
+		specialization_electronics = 1
+	}
+
+	available = { 
+		FROM = {
+			has_tech = improved_sonar_3
+			has_tech = improved_computing_machine
+			has_tech = chemical_industry_ii
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 4
+			aluminium = 4
+			rubber = 2
+			chromium = 2
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 10
+			OR = {
+				ROOT = { tag = USA }
+				ROOT = { tag = ENG }
+			}
+		}
+		modifier = {
+			factor = 2
+			date > 1944.1.1
+		}
+	}
+
+	project_output = {
+		enable_equipment_modules = { 
+			nrm_sonar_5
+			nrm_support_cruiser_SNR_5
+			nrm_submarine_sonar_5
+		}
+		country_effects = {
+			custom_override_tooltip = {	
+				tooltip = tech_effect|improved_sonar_4
+				set_technology = {
+					improved_sonar_4 = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_naval_generic_reward_scientist_xp_1
+		sp_naval_generic_reward_scientist_xp_2
+		sp_naval_generic_reward_scientist_xp_3
+		sp_naval_generic_reward_navy_xp_1
+		sp_naval_generic_reward_navy_xp_2
+		sp_naval_generic_reward_navy_xp_3
+		sp_naval_generic_reward_major_progress_1
+		sp_naval_generic_reward_major_progress_2
+		sp_naval_generic_reward_major_progress_3
+		sp_naval_generic_reward_test_failure_1
+		sp_naval_generic_reward_test_failure_2
+		sp_naval_generic_reward_test_failure_3
+		#sp_naval_generic_failure_torpedo_accident
+	}
+}
+
+# ---- sp_naval_torpedo_electric (from projects\naval_projects.txt) ----
+sp_naval_torpedo_electric = {
+	specialization = specialization_naval
+	icon = GFX_sp_naval_torpedo_electric
+	project_tags = sp_tag_torpedo
+
+	prototype_time = sp_time.prototype.medium
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_naval = 1
+	}
+
+	available = { 
+		FROM = {
+			has_tech = basic_torpedo
+			has_tech = chemical_industry_i
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 4
+			chromium = 2
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 10
+			ROOT = { tag = USA }
+		}
+		modifier = {
+			factor = 2
+			date > 1940.1.1
+		}
+	}
+	
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {	
+				tooltip = tech_effect|electric_torpedo
+				set_technology = {
+					electric_torpedo = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_naval_generic_reward_scientist_xp_1
+		sp_naval_generic_reward_scientist_xp_2
+		#sp_naval_generic_reward_scientist_xp_3
+		sp_naval_generic_reward_navy_xp_1
+		sp_naval_generic_reward_navy_xp_2
+		#sp_naval_generic_reward_navy_xp_3
+		sp_naval_generic_reward_major_progress_1
+		sp_naval_generic_reward_major_progress_2
+		#sp_naval_generic_reward_major_progress_3
+		sp_naval_generic_reward_test_failure_1
+		sp_naval_generic_reward_test_failure_2
+		#sp_naval_generic_reward_test_failure_3
+		sp_naval_generic_failure_torpedo_accident
+	}
+}
+
+# ---- sp_naval_torpedo_homing (from projects\naval_projects.txt) ----
+sp_naval_torpedo_homing = {
+	specialization = specialization_naval
+	icon = GFX_sp_naval_torpedo_homing
+	project_tags = sp_tag_torpedo
+
+	prototype_time = sp_time.prototype.long
+
+	complexity = sp_complexity.medium
+
+	breakthrough_cost = {
+		specialization_naval = 2
+		specialization_electronics = 1
+	}
+
+	available = { 
+		FROM = {
+			has_tech = homing_torpedo
+		}
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 6
+			chromium = 3
+		 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { is_major = yes }
+		}
+		modifier = {
+			factor = 10
+			OR = {
+				ROOT = { tag = GER }
+				ROOT = { tag = USA }
+			}
+		}
+		modifier = {
+			factor = 2
+			date > 1945.1.1
+		}
+	}
+
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {	
+				tooltip = tech_effect|improved_homing_torpedo
+				set_technology = {
+					improved_homing_torpedo = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_naval_generic_reward_scientist_xp_1
+		sp_naval_generic_reward_scientist_xp_2
+		sp_naval_generic_reward_scientist_xp_3
+		sp_naval_generic_reward_navy_xp_1
+		sp_naval_generic_reward_navy_xp_2
+		sp_naval_generic_reward_navy_xp_3
+		sp_naval_generic_reward_major_progress_1
+		sp_naval_generic_reward_major_progress_2
+		sp_naval_generic_reward_major_progress_3
+		sp_naval_generic_reward_test_failure_1
+		sp_naval_generic_reward_test_failure_2
+		sp_naval_generic_reward_test_failure_3
+		sp_naval_generic_failure_torpedo_accident
+	}
+}
+
+# ---- sp_rockets_early_ballistic_missile (from projects\rocket_projects.txt) ----
+sp_rockets_early_ballistic_missile = {
+	specialization = specialization_air 
+	icon = GFX_sp_rockets_ballistic_missile
+	
+	breakthrough_cost = {
+		specialization_air = 3
+	}
+	
+	project_tags = sp_tag_rocket
+
+	complexity = sp_complexity.large
+	
+	prototype_time = sp_time.prototype.medium
+	
+	resource_cost = {
+		resources = {
+			steel = 12
+			aluminium = 12
+			chromium = 6
+			rubber = 6
+		}
+	}
+
+	available = { 
+		FROM = {
+			has_tech = early_guidance_systems
+			has_tech = rocket_engines
+			has_tech = experimental_rockets
+		}
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 2
+			ROOT = { tag = GER }
+		}
+		modifier = {
+			factor = 0.5
+			ROOT = { is_major = no }
+		}
+		modifier = {
+			factor = 0.5 # Play a bit safe until we have radar
+			ROOT = { NOT = { has_tech = radio_detection } }
+		}
+	}
+
+	project_output = {
+		enable_equipments = {
+			limit = {
+				has_dlc = "Gotterdammerung"
+			}
+			ballistic_missile_equipment_1
+		}
+		enable_equipments = {
+			limit = {
+				NOT = { has_dlc = "Gotterdammerung" }
+			}
+			guided_missile_equipment_3
+		}
+		
+	}
+
+	generic_prototype_rewards = {
+		sp_rockets_scientist_xp_generic_reward
+		sp_rockets_political_interference_generic_reward
+		sp_rockets_onsite_explosion_generic_reward
+		sp_rockets_generic_major_breakthrough_reward
+		sp_rockets_generic_avionics_advancements_reward
+		sp_air_generic_reward_scientist_xp_1
+		sp_air_generic_reward_scientist_xp_2
+		sp_air_generic_reward_scientist_xp_3
+		sp_air_generic_reward_air_xp_1
+		sp_air_generic_reward_air_xp_2
+		sp_air_generic_reward_air_xp_3
+		sp_air_generic_reward_major_progress_1
+		sp_air_generic_reward_major_progress_2
+		sp_air_generic_reward_major_progress_3
+		sp_air_generic_reward_test_failure_1
+		sp_air_generic_reward_test_failure_2
+		sp_air_generic_reward_test_failure_3	
+	}
+
+	unique_prototype_rewards = {
+		sp_rocket_wind_tunnel_choice_reward = {
+			fire_only_once = yes
+
+			threshold = { 
+				min = 0
+				max = 20
+			}
+
+			weight = {
+				base = 1000.0
+			}
+
+			option = {
+				token = sp_rocket_wind_tunnel_choice_reward_reject
+				
+				iteration_output = {
+					country_effects = {
+						
+					}
+				}
+			}
+
+			option = {
+				token = sp_rocket_wind_tunnel_choice_reward_agree
+				
+				iteration_output = {
+					country_effects = {
+						add_timed_idea = {
+							idea = special_project_consumer_costs_medium
+							days = 365
+						}
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.low }
+					}
+				}
+			}
+		}
+	}
+}
+
+# ---- sp_rockets_flying_bomb_pulsejet (from projects\rocket_projects.txt) ----
+sp_rockets_flying_bomb_pulsejet = {
+	specialization = specialization_air 
+	icon = GFX_sp_rockets_flying_bomb
+
+	project_tags = {
+		sp_tag_guided_bomb
+	}
+
+	breakthrough_cost = {
+		specialization_air = 2
+	}
+
+	resource_cost = {
+		resources = { 
+			steel = 8
+			aluminium = 8
+			tungsten = 4
+			rubber = 4
+		 }
+	}
+	
+	complexity = sp_complexity.medium
+
+	prototype_time = sp_time.prototype.medium
+	
+	available = { 
+		FROM = {
+			has_tech = early_guidance_systems
+			has_tech = advanced_machine_tools
+			has_tech = chemical_industry_ii
+		}
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 3
+			ROOT = { tag = GER }
+		}
+		modifier = {
+			factor = 0.5
+			ROOT = { is_major = no }
+		}
+		modifier = {
+			factor = 0.5 # Play a bit safe until we have radar
+			ROOT = { NOT = { has_tech = radio_detection } }
+		}
+	}
+
+	project_output = {
+		enable_equipments = {
+			guided_missile_equipment_1
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_rockets_scientist_xp_generic_reward
+		sp_rockets_political_interference_generic_reward
+		sp_rockets_onsite_explosion_generic_reward
+		sp_rockets_generic_major_breakthrough_reward
+		sp_rockets_generic_avionics_advancements_reward
+		sp_air_generic_reward_scientist_xp_1
+		sp_air_generic_reward_scientist_xp_2
+		sp_air_generic_reward_scientist_xp_3
+		sp_air_generic_reward_air_xp_1
+		sp_air_generic_reward_air_xp_2
+		sp_air_generic_reward_air_xp_3
+		sp_air_generic_reward_major_progress_1
+		sp_air_generic_reward_major_progress_2
+		sp_air_generic_reward_major_progress_3
+		sp_air_generic_reward_test_failure_1
+		sp_air_generic_reward_test_failure_2
+		sp_air_generic_reward_test_failure_3
+	}
+
+	unique_prototype_rewards = {
+		
+		# Design Choice
+		sp_rocket_design_choice_reward = {
+			fire_only_once = yes
+
+			threshold = { 
+				min = 0
+				max = 50
+			}
+
+			weight = {
+				base = 50
+			}
+			
+			option = {
+				token = sp_rocket_design_choice_reward_balanced
+				
+				iteration_output = {
+	
+				}
+			}
+
+			option = {
+				token = sp_rocket_design_choice_reward_range
+				
+				iteration_output = {
+					equipment_bonus = {
+						guided_missile_equipment = {
+							maximum_speed = 0.05
+							air_range = 0.1
+							air_bombing = -0.075
+						}
+					}
+				}
+			}
+			option = {
+				token = sp_rocket_design_choice_reward_payload
+				
+				iteration_output = {
+					equipment_bonus = {
+						guided_missile_equipment = {
+							air_bombing = 0.1
+							air_range = -0.05
+						}
+					}
+				}
+			}
+
+		}
+
+		# Pulsejet Design
+		sp_rockets_flying_bomb_technical_breakthrough_in_pulsejet_design_reward = {
+			fire_only_once = yes
+			
+			threshold = { 
+				min = 0
+				max = 50
+			}
+			
+			weight = {
+				base = 1
+			}
+			
+			option = {
+				token = sp_rockets_flying_bomb_technical_breakthrough_in_pulsejet_design_reward_option
+						
+				iteration_output = {
+					equipment_bonus = {
+						guided_missile_equipment = {
+							maximum_speed = 0.02
+							air_range = 0.02
+						}
+					}
+				}
+			}
+		}
+
+		# Launch ramp innovations
+		sp_rockets_flying_bomb_launch_ramp_innovations_reward = {
+			fire_only_once = yes
+			
+			threshold = { 
+				min = 0
+				max = 75
+			}
+			
+			weight = {
+				base = 1
+			}
+			
+			option = {
+				token = sp_rockets_flying_bomb_launch_ramp_innovations_reward_option
+						
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.low }
+					}
+				}
+			}
+		}
+
+		# Mass Production
+		sp_rockets_flying_bomb_mass_production_scaling_reward = {
+			fire_only_once = yes
+			
+			threshold = { 
+				min = 0
+				max = 75
+			}
+			
+			weight = {
+				base = 1
+			}
+			
+			option = {
+				token = sp_rockets_flying_bomb_mass_production_scaling_reward_option
+						
+				iteration_output = {
+					equipment_bonus = {
+						guided_missile_equipment = {
+							build_cost_ic = -0.05
+						}
+					}
+				}
+			}
+		}
+
+		# Engine Optimization
+		sp_rockets_flying_bomb_engine_optimization_breakthrough_reward = {
+			fire_only_once = yes
+			
+			threshold = { 
+				min = 0
+				max = 75
+			}
+			
+			weight = {
+				base = 1
+			}
+			
+			option = {
+				token = sp_rockets_flying_bomb_engine_optimization_breakthrough_reward_option
+						
+				iteration_output = {
+					equipment_bonus = {
+						guided_missile_equipment = {
+							air_range = 0.03
+						}
+					}
+				}
+			}
+		}
+
+		# Technological Innovations
+		sp_rockets_flying_bomb_technological_innovation_in_guidance_systems_reward = {
+			fire_only_once = yes
+			
+			threshold = { 
+				min = 0
+				max = 75
+			}
+			
+			weight = {
+				base = 1
+			}
+			
+			option = {
+				token = sp_rockets_flying_bomb_technological_innovation_in_guidance_systems_reward_option
+						
+				iteration_output = {
+					equipment_bonus = {
+						guided_missile_equipment = {
+							air_range = 0.02
+							air_bombing = 0.02
+						}
+					}
+				}
+			}
+		}
+		# Test Flight Failures
+		sp_rockets_flying_bomb_test_flight_failures_reward = {
+			fire_only_once = yes
+			
+			threshold = { 
+				min = 0
+				max = 75
+			}
+			
+			weight = {
+				base = 1
+			}
+			
+			option = {
+				token = sp_rockets_flying_bomb_test_flight_failures_reward_option
+						
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.loss.low }
+					}
+					scientist_effects = {
+						add_scientist_xp = {
+							experience = constant:sp_scientist_xp_gain.very_high
+							specialization = specialization_air
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# ---- sp_rockets_improved_ballistic_missile (from projects\rocket_projects.txt) ----
+sp_rockets_improved_ballistic_missile = {
+	specialization = specialization_air 
+	icon = GFX_sp_rockets_medium_range_ballistic_missiles
+	
+	breakthrough_cost = {
+		specialization_air = 2
+	}
+	
+	project_tags = sp_tag_rocket
+
+	complexity = sp_complexity.large
+	
+	prototype_time = sp_time.prototype.medium	
+
+	resource_cost = {
+		resources = {
+			steel = 12
+			aluminium = 12
+			chromium = 6
+			rubber = 6
+		}
+	}
+
+	special_project_parent = {
+		sp_rockets_early_ballistic_missile
+	}
+
+	available = { 
+		FROM = {
+			has_tech = improved_rocket_engines
+		}
+	}
+
+	ai_will_do = {
+		base = 1
+	}
+
+	project_output = {
+		enable_equipments = {
+			limit = {
+				has_dlc = "Gotterdammerung"
+			}
+			ballistic_missile_equipment_2
+		}
+		enable_equipments = {
+			limit = {
+				NOT = { has_dlc = "Gotterdammerung" }
+			}
+			guided_missile_equipment_4
+		}
+		
+	}
+
+	generic_prototype_rewards = {
+		sp_rockets_scientist_xp_generic_reward
+		sp_rockets_political_interference_generic_reward
+		sp_rockets_onsite_explosion_generic_reward
+		sp_rockets_generic_major_breakthrough_reward
+		sp_rockets_generic_avionics_advancements_reward
+		sp_air_generic_reward_scientist_xp_1
+		sp_air_generic_reward_scientist_xp_2
+		sp_air_generic_reward_scientist_xp_3
+		sp_air_generic_reward_air_xp_1
+		sp_air_generic_reward_air_xp_2
+		sp_air_generic_reward_air_xp_3
+		sp_air_generic_reward_major_progress_1
+		sp_air_generic_reward_major_progress_2
+		sp_air_generic_reward_major_progress_3
+		sp_air_generic_reward_test_failure_1
+		sp_air_generic_reward_test_failure_2
+		sp_air_generic_reward_test_failure_3		
+	}
+
+	unique_prototype_rewards = {
+		sp_rocket_turbo_pump_froth_reward = {
+			fire_only_once = yes
+
+			threshold = { 
+				min = 40
+				max = 70
+			}
+
+			weight = {
+				base = 10
+			}
+
+			option = {
+				token = sp_rocket_turbo_pump_froth_reward_accept
+				
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.loss.medium }
+					}
+					scientist_effects = {
+						add_scientist_xp = {
+							experience = constant:sp_scientist_xp_gain.low
+							specialization = specialization_air
+						}
+					}
+				}
+			}
+		}	
+
+		sp_rocket_relay_failure_reward = {
+			fire_only_once = yes
+
+			threshold = { 
+				min = 70
+				max = 95
+			}
+
+			weight = {
+				base = 10
+			}
+
+			option = {
+				token = sp_rocket_relay_failure_reward_accept
+				
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.loss.low }
+					}
+				}
+			}
+
+			option = {
+				token = sp_rocket_relay_failure_reward_reject
+				iteration_output = {
+					country_effects = {
+						hidden_effect = {
+							set_country_flag = refused_to_replace_relay_flag
+						}
+					}
+				}
+			}
+		}
+	}
+}
+

@@ -1,0 +1,146 @@
+ideas = {
+	#Controls how much fuel the population gets
+	hidden_ideas = {
+		very_low_civ_fuel_usage = {
+			allowed = { always = no }
+			research_bonus = { 
+				fuel_tech = 0.05 
+			}			
+			modifier = {
+				opposition_party_drift = 0.01
+				political_power_factor = -0.06
+				stability_weekly = -0.002
+				war_support_weekly = -0.001
+				resources_factor = 0.05
+				civilian_fuel_use_factor = -0.35
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:civ_fuel_usage
+					}
+					remove_ideas = var:global.law@token:civ_fuel_usage^law_level@token:civ_fuel_usage 
+				}
+				set_variable = { law_level@token:civ_fuel_usage = 0 }
+				very_low_civ_fuel_usage_data=yes
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_very_low_civ_fuel_usage } }
+					set_country_flag = has_research_idea_very_low_civ_fuel_usage
+					add_to_variable = { research_modifier@fuel_tech = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_very_low_civ_fuel_usage }
+					clr_country_flag = has_research_idea_very_low_civ_fuel_usage
+					subtract_from_variable = { research_modifier@fuel_tech = 0.05 }
+				}
+			}
+		}
+		low_civ_fuel_usage = {
+			allowed = { always = no }
+			research_bonus = { 
+				fuel_tech = 0.02 
+			}			
+			modifier = {
+				opposition_party_drift = 0.01
+				political_power_factor = -0.03
+				stability_weekly = -0.001
+				resources_factor = 0.03
+				civilian_fuel_use_factor = -0.15
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:civ_fuel_usage
+					}
+					remove_ideas = var:global.law@token:civ_fuel_usage^law_level@token:civ_fuel_usage 
+				}
+				set_variable = { law_level@token:civ_fuel_usage = 1 }
+				low_civ_fuel_usage_data=yes
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_low_civ_fuel_usage } }
+					set_country_flag = has_research_idea_low_civ_fuel_usage
+					add_to_variable = { research_modifier@fuel_tech = 0.02 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_low_civ_fuel_usage }
+					clr_country_flag = has_research_idea_low_civ_fuel_usage
+					subtract_from_variable = { research_modifier@fuel_tech = 0.02 }
+				}
+			}
+		}
+		normal_civ_fuel_usage = {
+			allowed = { always = no }
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:civ_fuel_usage
+					}
+					remove_ideas = var:global.law@token:civ_fuel_usage^law_level@token:civ_fuel_usage 
+				}
+				set_variable = { law_level@token:civ_fuel_usage = 2 }
+				normal_civ_fuel_usage_data=yes
+			}
+		}
+		medium_civ_fuel_usage = {
+			allowed = { always = no }
+			modifier = {
+				ruling_party_drift = 0.01
+				political_power_factor = 0.03
+				stability_weekly = 0.001
+				resources_factor = -0.03
+				production_speed_buildings_factor = 0.02
+				civilian_fuel_use_factor = 0.25
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:civ_fuel_usage
+					}
+					remove_ideas = var:global.law@token:civ_fuel_usage^law_level@token:civ_fuel_usage 
+				}
+				set_variable = { law_level@token:civ_fuel_usage = 3 }
+				medium_civ_fuel_usage_data=yes
+			}
+		}
+		high_civ_fuel_usage = {
+			allowed = { always = no }
+			research_bonus = { 
+				fuel_tech = -0.05 
+			}
+			modifier = {
+				ruling_party_drift = 0.02
+				political_power_factor = 0.06
+				stability_weekly = 0.002
+				resources_factor = -0.06
+				production_speed_buildings_factor = 0.05
+				civilian_fuel_use_factor = 0.5
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:civ_fuel_usage
+					}
+					remove_ideas = var:global.law@token:civ_fuel_usage^law_level@token:civ_fuel_usage 
+				}
+				set_variable = { law_level@token:civ_fuel_usage = 4 }
+				high_civ_fuel_usage_data=yes
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_high_civ_fuel_usage } }
+					set_country_flag = has_research_idea_high_civ_fuel_usage
+					add_to_variable = { research_modifier@fuel_tech = -0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_high_civ_fuel_usage }
+					clr_country_flag = has_research_idea_high_civ_fuel_usage
+					subtract_from_variable = { research_modifier@fuel_tech = -0.05 }
+				}
+			}
+		}
+	}
+}

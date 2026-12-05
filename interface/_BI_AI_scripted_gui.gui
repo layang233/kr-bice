@@ -1,0 +1,6361 @@
+
+guiTypes = {	
+	containerWindowType = {        
+		name = "BI_AI_politics_tab_container"
+		position = { x = 0 y = 0 }   
+		size = { width = 541 height = 920 } 
+		orientation = CENTER
+		origo = CENTER
+		moveable = yes 
+		
+		background = {
+			name = "Background" 
+			position = { x = 0 y = 0 } 
+			quadTextureSprite = "GFX_tiled_window_1b_thin_border"
+		}
+		iconType = { 
+			name = "header"
+			position = { x = 0 y = 0 }
+			spriteType ="GFX_header_decision_bg"
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "title"  
+			position = { x = 15 y = -2 }
+			font = "hoi_36header"
+			text = "AI Politics"  
+			maxWidth = 526 
+			maxHeight = 300
+			format = left	
+			alwaystransparent = yes 
+		}
+		buttonType = {
+			name = "close_button"
+			position = {x=499 y=2}
+			spriteType = "GFX_closebutton"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			scale = 1.1
+		}
+	
+		containerWindowType = {  
+			name = "ai_law_entry"
+			position = {x =0 y = 40 } 
+			size = { width = 542 height = 700 }        
+			orientation = upper_left
+			margin = { top = 13 left = 13 bottom = 15 right = 25}					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_law_list"
+				position = { x = 0 y = 0}
+				size = { width = 202 height = 44 }
+				slotsize = { width = 202 height = 40 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+		
+		containerWindowType = {        
+			name = "ai_manpower"
+			position = { x = 0 y = 690 }   
+			
+			iconType = { 
+				name = "ai_manpower"
+				position = { x = 3 y = 36 }
+				spriteType ="GFX_deployment_binding"
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "title"  
+				position = { x = 25 y = 41 }
+				font = "hoi_18mbs"  
+				text = "Manpower Laws"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			
+			instantTextboxType = {
+				name = "manpower_info"  
+				position = { x = 25 y = 70 } 
+				font = "hoi_18mbs" 
+				text = "[GetAIManpowerI]"  
+				maxWidth = 526
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+		}
+	}
+	
+	
+	containerWindowType = {        
+		name = "BI_AI_land_production_tab_container"
+		position = { x = 0 y = 0 }   
+		size = { width = 541 height = 920 } 
+		orientation = CENTER
+		origo = CENTER
+		moveable = yes 
+		
+		background = {
+			name = "Background" 
+			position = { x = 0 y = 0 } 
+			quadTextureSprite = "GFX_tiled_window_1b_thin_border"
+		}
+		iconType = { 
+			name = "header"
+			position = { x = 0 y = 0 }
+			spriteType ="GFX_header_decision_bg"
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "title"  
+			position = { x = 15 y = -2 }
+			font = "hoi_36header"
+			text = "AI Land Production"  
+			maxWidth = 526 
+			maxHeight = 300
+			format = left	
+			alwaystransparent = yes 
+		}
+		buttonType = {
+			name = "close_button"
+			position = {x=499 y=2}
+			spriteType = "GFX_closebutton"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			scale = 1.1
+		}
+		
+		containerWindowType = {        
+			name = "ai_air_production"
+			position = { x = 0 y = 0 }   
+			
+			iconType = { 
+				name = "ai_air_production"
+				position = { x = 3 y = 36 }
+				spriteType ="GFX_deployment_binding"
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "title"  
+				position = { x = 25 y = 41 }
+				font = "hoi_18mbs"
+				text = "Deficit Production Focus ([?ai_deficit_production^num] Entries)"  
+				maxWidth = 526
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			
+			instantTextboxType = {
+				name = "equipment"  
+				position = { x = 30 y = 67 }
+				font = "hoi_18mbs"
+				text = "Equipment"  
+				maxWidth = 250
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			
+			instantTextboxType = {
+				name = "Fielded"   
+				position = { x = 290 y = 67 }
+				font = "hoi_18mbs"
+				text = "Fielded"  
+				maxWidth = 250
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "stock"    
+				position = { x = 353 y = 67 }
+				font = "hoi_18mbs"
+				text = "Stock/Need"  
+				maxWidth = 250
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ratio"    
+				position = { x = 440 y = 67 }
+				font = "hoi_18mbs"
+				text = "Ratio"  
+				maxWidth = 250
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			
+			containerWindowType = {  
+				name = "ai_land_production_entry"
+				position = {x =0 y = 80 } 
+				size = { width = 550 height = 840 }        
+				orientation = upper_left
+				margin = { top = 13 left = 13 bottom = 15 right = 25}					
+				verticalScrollbar = "right_vertical_slider"
+				smooth_scrolling = yes 
+				scroll_wheel_factor = 50 
+				
+				background = {
+					name = "Background"
+					spriteType ="GFX_tiled_window_transparent"
+				}
+				
+				# this grid will be dynamically populated
+				gridboxtype = {
+					name = "ai_production_list"
+					position = { x = 0 y = 0}
+					size = { width = 202 height = 44 }
+					slotsize = { width = 202 height = 40 } #if width or height is 1, it will use slot element's dimension
+					
+					max_slots_horizontal = 1
+				}
+			}
+		}
+	}
+	containerWindowType = {        
+		name = "BI_AI_air_production_tab_container"
+		position = { x = 0 y = 0 }   
+		size = { width = 541 height = 920 } 
+		orientation = CENTER
+		origo = CENTER
+		moveable = yes 
+		
+		background = {
+			name = "Background" 
+			position = { x = 0 y = 0 } 
+			quadTextureSprite = "GFX_tiled_window_1b_thin_border"
+		}
+		iconType = { 
+			name = "header"
+			position = { x = 0 y = 0 }
+			spriteType ="GFX_header_decision_bg"
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "title"  
+			position = { x = 15 y = -2 }
+			font = "hoi_36header"
+			text = "AI Air Production"  
+			maxWidth = 526 
+			maxHeight = 300
+			format = left	
+			alwaystransparent = yes 
+		}
+		buttonType = {
+			name = "close_button"
+			position = {x=499 y=2}
+			spriteType = "GFX_closebutton"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			scale = 1.1
+		}
+		
+		containerWindowType = {        
+			name = "ai_air_production"
+			position = { x = 0 y = 0 }   
+			
+			iconType = { 
+				name = "ai_air_production"
+				position = { x = 3 y = 36 }
+				spriteType ="GFX_deployment_binding"
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "title"  
+				position = { x = 25 y = 41 }
+				font = "hoi_18mbs"
+				text = "Allowed Air Production ([?ai_air_production^num] Entries)"  
+				maxWidth = 526
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+
+			
+			instantTextboxType = {
+				name = "equipment"  
+				position = { x = 30 y = 67 }
+				font = "hoi_18mbs"
+				text = "Archetype"  
+				maxWidth = 250
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			
+			instantTextboxType = {
+				name = "value"   
+				position = { x = 250 y = 67 }
+				font = "hoi_18mbs"
+				text = "Value"  
+				maxWidth = 250
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			
+			instantTextboxType = {
+				name = "ai_need@fighter_equipment"    
+				position = { x = 20 y = 100 }
+				font = "hoi_18mbs"
+				text = "ai_need@fighter_equipment: [?ai_need@fighter_equipment|+0]"  
+				maxWidth = 450
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_need@interceptor_equipment"    
+				position = { x = 20 y = 130 }
+				font = "hoi_18mbs"
+				text = "ai_need@interceptor_equipment: [?ai_need@interceptor_equipment|+0]"  
+				maxWidth = 450
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_need@mr_fighter_equipment"    
+				position = { x = 20 y = 160 }
+				font = "hoi_18mbs"
+				text = "ai_need@mr_fighter_equipment: [?ai_need@mr_fighter_equipment|+0]"  
+				maxWidth = 450
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_need@heavy_fighter_equipment"    
+				position = { x = 20 y = 190 }
+				font = "hoi_18mbs"
+				text = "ai_need@heavy_fighter_equipment: [?ai_need@heavy_fighter_equipment|+0]"  
+				maxWidth = 450
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_need@jet_fighter_equipment"    
+				position = { x = 20 y = 220 }
+				font = "hoi_18mbs"
+				text = "ai_need@jet_fighter_equipment: [?ai_need@jet_fighter_equipment|+0]"  
+				maxWidth = 450
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_need@jet_mr_fighter_equipment"    
+				position = { x = 20 y = 250 }
+				font = "hoi_18mbs"
+				text = "ai_need@jet_mr_fighter_equipment: [?ai_need@jet_mr_fighter_equipment|+0]"  
+				maxWidth = 450
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_need@CAS_equipment"    
+				position = { x = 20 y = 280 }
+				font = "hoi_18mbs"
+				text = "ai_need@CAS_equipment: [?ai_need@CAS_equipment|+0]"  
+				maxWidth = 450
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_need@nav_bomber_equipment"    
+				position = { x = 20 y = 310 }
+				font = "hoi_18mbs"
+				text = "ai_need@nav_bomber_equipment: [?ai_need@nav_bomber_equipment|+0]"  
+				maxWidth = 450
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_need@tac_bomber_equipment"    
+				position = { x = 20 y = 340 }
+				font = "hoi_18mbs"
+				text = "ai_need@tac_bomber_equipment: [?ai_need@tac_bomber_equipment|+0]"  
+				maxWidth = 450
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_need@light_bomber_equipment"    
+				position = { x = 20 y = 370 }
+				font = "hoi_18mbs"
+				text = "ai_need@light_bomber_equipment: [?ai_need@light_bomber_equipment|+0]"  
+				maxWidth = 450
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_need@fast_bomber_equipment"    
+				position = { x = 20 y = 400 }
+				font = "hoi_18mbs"
+				text = "ai_need@fast_bomber_equipment: [?ai_need@fast_bomber_equipment|+0]"  
+				maxWidth = 450
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_need@quad_engine_bomber_equipment"    
+				position = { x = 20 y = 430 }
+				font = "hoi_18mbs"
+				text = "ai_need@quad_engine_bomber_equipment: [?ai_need@quad_engine_bomber_equipment|+0]"  
+				maxWidth = 450
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}	
+		}
+		containerWindowType = {        
+			name = "ai_factory_ratio_data"
+			position = { x = 330 y = 0 } 
+			
+			instantTextboxType = {
+				name = "air_mic"    
+				position = { x = 20 y = 41 }
+				font = "hoi_18mbs"
+				text = "air_mic: [?air_mic|0] / [?num_of_military_factories]"  
+				maxWidth = 450
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			
+			instantTextboxType = {
+				name = "air_caps"  
+				position = { x = 55 y = 67 }
+				font = "hoi_18mbs"
+				text = "Details:"  
+				maxWidth = 250
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			
+			instantTextboxType = {
+				name = "alu_plane_cap"    
+				position = { x = 20 y = 100 }
+				font = "hoi_18mbs"
+				text = "alu_plane_cap: [?alu_plane_cap|1]"  
+				maxWidth = 450
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ap_plane_cap"    
+				position = { x = 20 y = 130 }
+				font = "hoi_18mbs"
+				text = "ap_plane_cap: [?ap_plane_cap|1]"  
+				maxWidth = 450
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "mic_plane_cap"    
+				position = { x = 20 y = 160 }
+				font = "hoi_18mbs"
+				text = "mic_plane_cap: [?mic_plane_cap|1]"  
+				maxWidth = 450
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			
+			instantTextboxType = {
+				name = "air_mic_2"    
+				position = { x = 20 y = 190 }
+				font = "hoi_18mbs"
+				text = "air_mic: [?air_mic|0] / [?num_of_military_factories]"  
+				maxWidth = 450
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			
+			instantTextboxType = {
+				name = "fraction"  
+				position = { x = 20 y = 220 }
+				font = "hoi_18mbs"
+				text = "air_ratio_ai_strat : [?ai_air_factory_ratio]"  
+				maxWidth = 250
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}  
+			instantTextboxType = {
+				name = "delta"  
+				position = { x = 20 y = 250 }
+				font = "hoi_18mbs"
+				text = "ai_delta_air_assembly : [?ai_delta_air_assembly]"  
+				maxWidth = 250
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}  
+
+			instantTextboxType = {
+				name = "difficulty"  
+				position = { x = 20 y = 280 }
+				font = "hoi_18mbs"
+				text = "global.difficulty : [?global.difficulty]"  
+				maxWidth = 250
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}  
+			
+			
+			
+		}
+		containerWindowType = {        
+			name = "ai_air_fighter_ratio"
+			position = { x = 0 y = 460 }   
+			
+			iconType = { 
+				name = "ai_air_production"
+				position = { x = 3 y = 36 }
+				spriteType ="GFX_deployment_binding"
+				alwaystransparent = yes 
+			}		
+			instantTextboxType = { 
+				name = "title"  
+				position = { x = 25 y = 41 }
+				font = "hoi_18mbs"
+				text = "ai_fighter_target_ratio: [?ai_fighter_target_ratio]"  
+				maxWidth = 526
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			
+			containerWindowType = {        
+				name = "data_1"
+				position = { x = 0 y = 70 }   
+				
+				instantTextboxType = {
+					name = "nr_fighters"  
+					position = { x = 25 y = 0 } 
+					font = "hoi_18mbs" 
+					text = "ai_own_fighter_strength: [?debug_ai_own_fighter_strength|0]"  
+					maxWidth = 250
+					maxHeight = 300  
+					format = left	 
+					alwaystransparent = yes 
+				}
+				instantTextboxType = {
+					name = "fighter_target" 
+					position = { x = 25 y = 20 } 
+					font = "hoi_18mbs" 
+					text = "ai_fighter_target: [?debug_ai_fighter_target|0]"  
+					maxWidth = 250
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+				instantTextboxType = {
+					name = "buffer"  
+					position = { x = 25 y = 60 } 
+					font = "hoi_18mbs" 
+					text = "ai_fighter_target_buffer: [?debug_ai_fighter_target_buffer]"  
+					maxWidth = 250
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+				instantTextboxType = {
+					name = "buffer_ratio"  
+					position = { x = 25 y = 80 } 
+					font = "hoi_18mbs" 
+					text = "ai_fighter_buffer_ratio: [?debug_ai_fighter_buffer_ratio]"  
+					maxWidth = 250
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+				instantTextboxType = {
+					name = "production_mult"  
+					position = { x = 25 y = 120 } 
+					font = "hoi_18mbs" 
+					text = "Extra Fighter Production Mult: [?debug_production_mult]"  
+					maxWidth = 250
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+			}
+			containerWindowType = {        
+				name = "data_2"
+				position = { x = 250 y = 70 }   
+				
+				instantTextboxType = {
+					name = "air_enemies"  
+					position = { x = 15 y = -28 } 
+					font = "hoi_18mbs" 
+					text = "Main Air Enemies: [?debug_main_air_enemy_1.GetFlag][?debug_main_air_enemy_1.GetTag] [?debug_main_air_enemy_2.GetFlag][?debug_main_air_enemy_2.GetTag] [?debug_main_air_enemy_3.GetFlag][?debug_main_air_enemy_3.GetTag]"  
+					maxWidth = 250
+					maxHeight = 300  
+					format = left	 
+					alwaystransparent = yes 
+				}
+				instantTextboxType = {
+					name = "nr_enemy_fighters"  
+					position = { x = 25 y = 0 } 
+					font = "hoi_18mbs" 
+					text = "ai_enemy_fighter_strength: [?debug_ai_enemy_fighter_strength|0]"  
+					maxWidth = 250
+					maxHeight = 300  
+					format = left	 
+					alwaystransparent = yes 
+				}
+				instantTextboxType = { 
+					name = "max_enemy_strength"  
+					position = { x = 25 y = 20 } 
+					font = "hoi_18mbs" 
+					text = "ai_max_enemy_fighter_strength: [?debug_ai_max_enemy_fighter_strength|0]"  
+					maxWidth = 250
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+				instantTextboxType = {
+					name = "enemy_ratio_cap"  
+					position = { x = 25 y = 60 } 
+					font = "hoi_18mbs" 
+					text = "max_enemy_fighter_ratio: [?debug_max_enemy_fighter_ratio]"    
+					maxWidth = 250
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+			}
+		}
+		containerWindowType = {        
+			name = "ai_air_variants"
+			position = { x = 0 y = 640 }   
+			
+			iconType = { 
+				name = "ai_air_production"
+				position = { x = 3 y = 36 }
+				spriteType ="GFX_deployment_binding"
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "title"  
+				position = { x = 25 y = 41 }
+				font = "hoi_18mbs"
+				text = "AI Air Variants"  
+				maxWidth = 526
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			
+			containerWindowType = {        
+				name = "fighter"
+				position = { x = 0 y = 70 }   
+				
+				instantTextboxType = {
+					name = "title"  
+					position = { x = 25 y = 0 } 
+					font = "hoi_18mbs" 
+					text = "Fighter Equipment: [GetAIFighterEquipmentState]"  
+					maxWidth = 526
+					maxHeight = 300  
+					format = left	 
+					alwaystransparent = yes 
+				}
+				instantTextboxType = { 
+					name = "level"  
+					position = { x = 25 y = 20 } 
+					font = "hoi_18mbs" 
+					text = "EAI_fighter_equipment/equipment_level: [?EAI_fighter_equipment/equipment_level]"  
+					maxWidth = 526
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+				instantTextboxType = {
+					name = "upgrade_I"  
+					position = { x = 25 y = 40 } 
+					font = "hoi_18mbs" 
+					text = "EAI_fighter_equipment/plane_bubble_canopy_upgrade: [?EAI_fighter_equipment/plane_bubble_canopy_upgrade]"  
+					maxWidth = 526
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+				instantTextboxType = {
+					name = "upgrade_II"  
+					position = { x = 25 y = 60 } 
+					font = "hoi_18mbs" 
+					text = "EAI_fighter_equipment/plane_engine_upgrade: [?EAI_fighter_equipment/plane_engine_upgrade]"  
+					maxWidth = 526
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+				instantTextboxType = {
+					name = "upgrade_III"  
+					position = { x = 25 y = 80 } 
+					font = "hoi_18mbs" 
+					text = "EAI_fighter_equipment/plane_drop_tank_upgrade: [?EAI_fighter_equipment/plane_drop_tank_upgrade]"  
+					maxWidth = 526
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+				instantTextboxType = {
+					name = "upgrade_IV"  
+					position = { x = 25 y = 100 } 
+					font = "hoi_18mbs" 
+					text = "EAI_fighter_equipment/plane_gun_upgrade: [?EAI_fighter_equipment/plane_gun_upgrade]"  
+					maxWidth = 526
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+				instantTextboxType = {
+					name = "upgrade_V"  
+					position = { x = 25 y = 120 } 
+					font = "hoi_18mbs" 
+					text = "EAI_fighter_equipment/ai_upgrade: [?EAI_fighter_equipment/ai_upgrade]"  
+					maxWidth = 526
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+				instantTextboxType = { 
+					name = "xp_cost"  
+					position = { x = 25 y = 140 }   
+					font = "hoi_18mbs" 
+					text = "Next XP Cost: [GetAIFighterEquipmentCost]"  
+					maxWidth = 526
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				} 
+			}
+		}
+	}
+	containerWindowType = {        
+		name = "ai_land_production_entry"
+		position = { x = 0 y = 0 }   
+		size = { width =500 height = 32 } 
+		
+		background = {
+			name = "Background"
+			spriteType ="GFX_mini_bg"
+		}
+		instantTextboxType = {
+			name = "equipment_name" 
+			position = { x = 20 y = 6 }
+			font = "hoi_18mbs"
+			text = "[?v.GetTokenKey] | [?ai_deficit@var:v]"    
+			pdx_tooltip = "V_GET_NAME_LOCALISED"
+			maxWidth = 410
+			maxHeight = 20
+			format = left		
+			fixedsize = yes
+		}
+		
+		instantTextboxType = {
+			name = "num" 
+			position = { x = 280 y = 6 }
+			font = "hoi_18mbs"  
+			text = "[?num_equipment_in_armies@var:v]"
+			maxWidth = 50
+			maxHeight = 20
+			format = centre		
+			fixedsize = yes
+		}
+		
+		instantTextboxType = {
+			name = "stock"  
+			position = { x = 335 y = 6 }
+			font = "hoi_18mbs"  
+			text = "[ai_GetEquipmentDeficit]"
+			maxWidth = 100
+			maxHeight = 20
+			format = centre
+		}
+		
+		instantTextboxType = {
+			name = "ratio"     
+			position = { x = 410 y = 6 }
+			font = "hoi_18mbs"    
+			text = "[ai_GetEquipmentRatio]"
+			maxWidth = 80
+			maxHeight = 20
+			format = centre		
+			fixedsize = yes
+		}
+		 
+	}
+	
+	containerWindowType = {        
+		name = "ai_law_entry"
+		position = { x = 0 y = 0 }   
+		size = { width =500 height = 32 } 
+		
+		background = {
+			name = "Background"
+			spriteType ="GFX_mini_bg"
+		}
+		instantTextboxType = {
+			name = "name" 
+			position = { x = 20 y = 6 }
+			font = "hoi_18mbs"
+			text = "[?v.GetTokenKey]"    
+			maxWidth = 410
+			maxHeight = 20
+			format = left		
+			fixedsize = yes
+		}
+		
+		instantTextboxType = {
+			name = "date" 
+			position = { x = 360 y = 6 }
+			font = "hoi_18mbs"  
+			text = "[?ai_law_switch_date^i.GetDateStringNoHour]"
+			maxWidth = 100
+			maxHeight = 20
+			format = centre		
+			fixedsize = yes
+		}
+	}
+	containerWindowType = {        
+		name = "ai_air_production_entry"
+		position = { x = 0 y = 0 }   
+		size = { width =500 height = 32 } 
+		
+		background = {
+			name = "Background"
+			spriteType ="GFX_mini_bg"
+		}
+		instantTextboxType = {
+			name = "name" 
+			position = { x = 20 y = 6 }
+			font = "hoi_18mbs"
+			text = "V_GET_NAME"    
+			pdx_tooltip = "V_GET_NAME_LOCALISED"
+			maxWidth = 410
+			maxHeight = 20
+			format = left		
+			fixedsize = yes
+		}
+		
+		instantTextboxType = {
+			name = "num" 
+			position = { x = 280 y = 6 }
+			font = "hoi_18mbs"  
+			text = "[?num_deployed_planes_with_type@var:v]"
+			maxWidth = 50
+			maxHeight = 20
+			format = centre		
+			fixedsize = yes
+		}
+		
+		instantTextboxType = {
+			name = "stock"  
+			position = { x = 345 y = 6 }
+			font = "hoi_18mbs"  
+			text = "[?num_equipment@var:v]"
+			maxWidth = 50
+			maxHeight = 20
+			format = centre		
+			fixedsize = yes
+		}
+		 
+		iconType = { 
+			name = "rubber"
+			position = { x = 455 y = 2 }
+			spriteType ="GFX_resources_strip"
+			frame = 3
+		}
+	}
+		
+	containerWindowType = {        
+		name = "BI_AI_diplomacy_tab_container"
+		position = { x = 0 y = 0 }   
+		size = { width = 1241 height = 620 } 
+		orientation = CENTER
+		origo = CENTER
+		moveable = yes 
+		 
+		background = { 
+			name = "Background" 
+			position = { x = 0 y = 0 } 
+			quadTextureSprite = "GFX_tiled_window_1b_thin_border"
+		}
+		iconType = { 
+			name = "header"
+			position = { x = 0 y = 0 }
+			spriteType ="GFX_header_decision_bg"
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "title"  
+			position = { x = 15 y = -2 }
+			font = "hoi_36header"
+			text = "AI Diplomacy"  
+			maxWidth = 526 
+			maxHeight = 300
+			format = left	
+			alwaystransparent = yes 
+		}
+		buttonType = {
+			name = "close_button"
+			position = {x=499 y=2}
+			spriteType = "GFX_closebutton"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			scale = 1.1
+		}
+		
+		buttonType = {   
+			name = "conquer"
+			position = { x = 0 y = 36 }
+			spriteType ="GFX_tab_large"
+			buttonfont = "hoi_18mbs"
+			buttontext = "conquer"
+		}
+		buttonType = {   
+			name = "prepare_for_war"
+			position = { x = 200 y = 36 }
+			spriteType ="GFX_tab_large"
+			buttonfont = "hoi_18mbs"
+			buttontext = "prepare_for_war"
+		}
+		buttonType = {   
+			name = "befriend"
+			position = { x = 400 y = 36 }
+			spriteType ="GFX_tab_large"
+			buttonfont = "hoi_18mbs"
+			buttontext = "befriend"
+		}
+		buttonType = {   
+			name = "alliance"
+			position = { x = 600 y = 36 }
+			spriteType ="GFX_tab_large"
+			buttonfont = "hoi_18mbs"
+			buttontext = "alliance"
+		}
+		buttonType = {   
+			name = "antagonize"
+			position = { x = 800 y = 36 }
+			spriteType ="GFX_tab_large"
+			buttonfont = "hoi_18mbs"
+			buttontext = "antagonize"
+		}
+		buttonType = {   
+			name = "contain"
+			position = { x = 1000 y = 36 }
+			spriteType ="GFX_tab_large"
+			buttonfont = "hoi_18mbs"
+			buttontext = "contain"
+		}
+		buttonType = {   
+			name = "declare_war"
+			position = { x = 0 y = 86 }
+			spriteType ="GFX_tab_large"
+			buttonfont = "hoi_18mbs"
+			buttontext = "declare_war"
+		}
+		buttonType = {   
+			name = "consider_weak"
+			position = { x = 200 y = 86 }
+			spriteType ="GFX_tab_large"
+			buttonfont = "hoi_18mbs"
+			buttontext = "consider_weak"
+		}
+		buttonType = {   
+			name = "dont_defend_ally_borders"
+			position = { x = 400 y = 86 }
+			spriteType ="GFX_tab_large"
+			buttonfont = "hoi_18mbs"
+			buttontext = "dont_defend_ally_borders"
+		}
+		buttonType = {   
+			name = "force_defend_ally_borders"
+			position = { x = 600 y = 86 }
+			spriteType ="GFX_tab_large"
+			buttonfont = "hoi_18mbs"
+			buttontext = "force_defend_ally_borders"
+		}
+		buttonType = {   
+			name = "ignore"
+			position = { x = 800 y = 86 }
+			spriteType ="GFX_tab_large"
+			buttonfont = "hoi_18mbs"
+			buttontext = "ignore"
+		}
+		buttonType = {   
+			name = "protect"
+			position = { x = 1000 y = 86 }
+			spriteType ="GFX_tab_large"
+			buttonfont = "hoi_18mbs"
+			buttontext = "protect"
+		}
+		buttonType = {   
+			name = "invade"
+			position = { x = 0 y = 136 }
+			spriteType ="GFX_tab_large"
+			buttonfont = "hoi_18mbs"
+			buttontext = "invade"
+		}
+		buttonType = {   
+			name = "send_volunteers_desire"
+			position = { x = 200 y = 136 }
+			spriteType ="GFX_tab_large"
+			buttonfont = "hoi_18mbs"
+			buttontext = "send_volunteers_desire"
+		}
+		buttonType = {   
+			name = "support"
+			position = { x = 400 y = 136 }
+			spriteType ="GFX_tab_large"
+			buttonfont = "hoi_18mbs"
+			buttontext = "support"
+		}
+		containerWindowType = {  
+			name = "EAI_diplomacy_container"
+			position = {x =0 y = 170 }
+			size = { width = 1242 height = 450 }        
+			orientation = upper_left
+			margin = { top = 13 left = 13 bottom = 15 right = 25}					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "EAI_diplomacy_list"
+				position = { x = 0 y = 0}
+				size = { width = 202 height = 44 }
+				slotsize = { width = 202 height = 44 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+	}
+	
+	containerWindowType = {  
+		name = "EAI_diplomacy_container"  
+		position = { x = 0 y = 0 }
+		size = { width = 1202 height = 44 }
+		
+		iconType = {
+			name = "selected_state_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite ="GFX_diplo_countrylist_entry"
+			pdx_tooltip = "GET_NAME"
+			frame = 1
+		}
+		   
+		iconType = {
+			name = "flag" 
+			quadTextureSprite = "GFX_flag_small2"   
+			position = { x = 5 y = 6 }    
+			Orientation = "UPPER_LEFT"
+			pdx_tooltip = "GET_NAME"      
+		}
+		instantTextboxType = {
+			name = "name"
+			position = { x = 50 y = 6 }
+			font = "hoi_18mbs"
+			text = "GET_NAME"    
+			maxWidth = 135
+			maxHeight = 20
+			format = left
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "support_bg"
+			position = { x = 250 y = 6 }
+			quadTextureSprite ="GFX_opinion_bg"
+			pdx_tooltip = "GET_NAME"
+			frame = 1
+		}
+		instantTextboxType = {
+			name = "support"
+			position = { x = 250 y = 10 }
+			font = "hoi_18mbs"
+			text = "[?ROOT.ai_strategy_list_value^i|+0]"   
+			maxWidth = 36
+			maxHeight = 20
+			format = centre	
+			alwaystransparent = yes
+		}
+		
+	}
+	
+	containerWindowType = {        
+		name = "BI_AI_open_tabs_container"
+		position = { x = 0 y = 0 }
+		size = { width = 100%% height = 100%% }
+	
+		
+		iconType = {
+			name = "targets"  
+			position = { x = 35 y = 105 }
+			quadTextureSprite ="GFX_EAI_config_button"
+			pdx_tooltip = "DIPLOMACY"
+		}
+		iconType = {
+			name = "politics" 
+			position = { x = 110 y = 105 }
+			quadTextureSprite ="GFX_EAI_config_button"
+			pdx_tooltip = "DIPLOMACY"
+		}
+		iconType = {
+			name = "intelligence" 
+			position = { x = 165 y = 105 }
+			quadTextureSprite ="GFX_EAI_config_button"
+			pdx_tooltip = "DIPLOMACY"
+		}
+		iconType = {
+			name = "diplomacy" 
+			position = { x = 275 y = 105 }
+			quadTextureSprite ="GFX_EAI_config_button"
+			pdx_tooltip = "DIPLOMACY"
+		}
+		iconType = {
+			name = "lend_lease" 
+			position = { x = 330 y = 105 }
+			quadTextureSprite ="GFX_EAI_config_button"
+			pdx_tooltip = "PRODUCTION"
+		}
+		iconType = { 
+			name = "construction"   
+			position = { x = 375 y = 105 }
+			quadTextureSprite ="GFX_EAI_config_button"
+			pdx_tooltip = "CONSTRUCTION"
+		}
+		iconType = { 
+			name = "construction2"   
+			position = { x = 400 y = 105 }
+			quadTextureSprite ="GFX_EAI_config_button"
+			pdx_tooltip = "CONSTRUCTION"
+		}
+		iconType = {
+			name = "production" 
+			position = { x = 455 y = 105 }
+			quadTextureSprite ="GFX_EAI_config_button"
+			pdx_tooltip = "PRODUCTION"
+		}
+		iconType = {
+			name = "production_land" 
+			position = { x = 428 y = 105 }
+			quadTextureSprite ="GFX_EAI_config_button"
+			pdx_tooltip = "PRODUCTION"
+		}
+		iconType = {
+			name = "deployment" 
+			position = { x = 500 y = 105 }
+			quadTextureSprite ="GFX_EAI_config_button"
+			pdx_tooltip = "PRODUCTION"
+		}
+		iconType = {
+			name = "research" 
+			position = { x = 220 y = 105 }
+			quadTextureSprite ="GFX_EAI_config_button"
+			pdx_tooltip = "PRODUCTION"
+		}
+		
+		iconType = {
+			name = "ai_xp_debt_bg" 
+			position = { x = 880 y = 27 }
+			quadTextureSprite ="GFX_generic_box_smallest"
+			pdx_tooltip = "PRODUCTION"
+		}
+		instantTextboxType = {
+			name = "ai_xp_debt"
+			position = { x = 875 y = 30 }
+			font = "hoi_18mbs"
+			text = "[?EAI_saved_air_experience|R1]"   
+			maxWidth = 70
+			maxHeight = 20
+			format = right	
+			alwaystransparent = yes
+		}
+	}
+	containerWindowType = {        
+		name = "BI_AI_research_tab_container"
+		position = { x = 0 y = 0 }    
+		size = { width = 541 height = 80%% } 
+		orientation = CENTER  
+		origo = CENTER   
+		verticalScrollbar = "right_vertical_slider"
+		smooth_scrolling = yes
+		scroll_wheel_factor = 40
+		moveable = yes 
+		 
+		background = { 
+			name = "Background" 
+			position = { x = 0 y = 0 } 
+			spriteType = "GFX_tiled_window_1b_thin_border"
+		}
+		iconType = { 
+			name = "header"
+			position = { x = 0 y = 0 }
+			spriteType ="GFX_header_decision_bg"
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "title"  
+			position = { x = 15 y = -2 }
+			font = "hoi_36header"
+			text = "AI Research"  
+			maxWidth = 526  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		}
+		buttonType = {
+			name = "close_button"
+			position = {x=499 y=2}
+			spriteType = "GFX_closebutton"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			scale = 1.1
+		}
+		
+		
+		containerWindowType = {        
+			name = "tech_category_need"
+			position = { x = 0 y = 0 }  
+			size = { width = 541 height = 400 }  
+			
+			iconType = { 
+				name = "header"
+				position = { x = 3 y = 36 }
+				spriteType ="GFX_deployment_binding"
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "title"  
+				position = { x = 25 y = 41 }
+				font = "hoi_18mbs"  
+				text = "Tech Category Need"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			
+			instantTextboxType = {
+				name = "ai_infantry_tech_need"      
+				position = { x = 25 y = 70 } 
+				font = "hoi_18mbs" 
+				text = "ai_infantry_tech_need: [?ai_infantry_tech_need] +1"  
+				maxWidth = 526
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_support_tech_need"      
+				position = { x = 25 y = 100 } 
+				font = "hoi_18mbs" 
+				text = "ai_support_tech_need: [?ai_support_tech_need] +1"  
+				maxWidth = 526
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_artillery_tech_need"      
+				position = { x = 25 y = 130 } 
+				font = "hoi_18mbs" 
+				text = "ai_artillery_tech_need: [?ai_artillery_tech_need] +1"  
+				maxWidth = 526
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_tank_tech_need"      
+				position = { x = 25 y = 160 } 
+				font = "hoi_18mbs" 
+				text = "ai_tank_tech_need: [?ai_tank_tech_need] +1"  
+				maxWidth = 526
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_naval_tech_need"      
+				position = { x = 25 y = 190 } 
+				font = "hoi_18mbs" 
+				text = "ai_naval_tech_need: [?ai_naval_tech_need] +1"  
+				maxWidth = 526
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_electronic_tech_need"      
+				position = { x = 25 y = 220 } 
+				font = "hoi_18mbs" 
+				text = "ai_electronic_tech_need: [?ai_electronic_tech_need] +1"  
+				maxWidth = 526
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_industry_tech_need"      
+				position = { x = 25 y = 250 } 
+				font = "hoi_18mbs" 
+				text = "ai_industry_tech_need: [?ai_industry_tech_need] +1"  
+				maxWidth = 526
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_construction_tech_need"      
+				position = { x = 25 y = 280 } 
+				font = "hoi_18mbs" 
+				text = "ai_construction_tech_need: [?ai_construction_tech_need] +1"  
+				maxWidth = 526
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_ww1_doctrine_tech_need"      
+				position = { x = 25 y = 340 } 
+				font = "hoi_18mbs" 
+				text = "ai_ww1_doctrine_tech_need: [?ai_ww1_doctrine_tech_need]"  
+				maxWidth = 526
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_land_doctrine_tech_need"      
+				position = { x = 25 y = 370 } 
+				font = "hoi_18mbs" 
+				text = "ai_land_doctrine_tech_need: [?ai_land_doctrine_tech_need]"  
+				maxWidth = 526
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_air_doctrine_tech_need"      
+				position = { x = 25 y = 400 } 
+				font = "hoi_18mbs" 
+				text = "ai_air_doctrine_tech_need: [?ai_air_doctrine_tech_need]"  
+				maxWidth = 526
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "ai_naval_doctrine_tech_need"      
+				position = { x = 25 y = 430 } 
+				font = "hoi_18mbs" 
+				text = "ai_naval_doctrine_tech_need: [?ai_naval_doctrine_tech_need]"  
+				maxWidth = 526
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+		}
+		
+		containerWindowType = {  
+			name = "ai_research_entry"
+			position = {x =0 y = 500 }
+			size = { width = 1242 height = 450 }        
+			orientation = upper_left
+			margin = { top = 13 left = 13 bottom = 15 right = 25}					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_research_list"
+				position = { x = 0 y = 0}
+				size = { width = 202 height = 44 }
+				slotsize = { width = 202 height = 44 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+		instantTextboxType = {
+			name = "title2"      
+			position = { x = 320 y = 41 } 
+			font = "hoi_18mbs" 
+			text = "Template Unit Research"  
+			maxWidth = 526
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		}
+			
+		containerWindowType = {  
+			name = "ai_template_research_entry"
+			position = {x =260 y = 60 }
+			size = { width = 1242 height = 450 }        
+			orientation = upper_left
+			margin = { top = 13 left = 13 bottom = 15 right = 25}					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+			 
+			background = { 
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			} 
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_template_research_list"
+				position = { x = 0 y = 0}
+				size = { width = 202 height = 44 }
+				slotsize = { width = 202 height = 80 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+	}
+	
+	
+	containerWindowType = {  
+		name = "ai_research_entry"  
+		position = { x = 0 y = 0 }
+		size = { width = 1202 height = 44 }
+		
+		iconType = {
+			name = "selected_state_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite ="GFX_diplo_countrylist_entry"
+			pdx_tooltip = "GET_NAME"
+			frame = 1
+		}
+		   
+		iconType = {
+			name = "flag" 
+			quadTextureSprite = "GFX_flag_small2"   
+			position = { x = 5 y = 6 }    
+			Orientation = "UPPER_LEFT"
+			pdx_tooltip = "GET_NAME"      
+		}
+		instantTextboxType = {
+			name = "name"
+			position = { x = 50 y = 6 }
+			font = "hoi_18mbs"
+			text = "V_GET_NAME"    
+			maxWidth = 135
+			maxHeight = 20
+			format = left
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "support_bg"
+			position = { x = 250 y = 6 }
+			quadTextureSprite ="GFX_opinion_bg"
+			pdx_tooltip = "GET_NAME"
+			frame = 1 
+		}
+		instantTextboxType = { 
+			name = "support"
+			position = { x = 250 y = 10 }
+			font = "hoi_18mbs"
+			text = "[?debug_ai_research_date^i.GetDateStringNoHour]"   
+			maxWidth = 100
+			maxHeight = 20
+			format = centre	
+			alwaystransparent = yes
+		}
+	}
+	containerWindowType = {  
+		name = "ai_template_research_entry"  
+		position = { x = 0 y = 0 }
+		size = { width = 1202 height = 44 }
+		
+		instantTextboxType = {
+			name = "name"
+			position = { x = 50 y = 0 }
+			font = "hoi_18mbs"
+			text = "[?v.GetTokenKey]"    
+			maxWidth = 200
+			maxHeight = 20
+			format = left
+			alwaystransparent = yes
+		}
+		 
+		instantTextboxType = { 
+			name = "active"
+			position = { x = 50 y = 20 }
+			font = "hoi_18mbs"
+			text = "[aiGetTemplateResearch]"   
+			maxWidth = 200
+			maxHeight = 20
+			format = left	
+			alwaystransparent = yes
+		}
+		
+		instantTextboxType = { 
+			name = "tech_mult"
+			position = { x = 50 y = 40 }
+			font = "hoi_18mbs"
+			text = "[aiGetTemplateResearchMult]"   
+			maxWidth = 200
+			maxHeight = 20
+			format = left	
+			alwaystransparent = yes
+		}
+	}
+	
+	containerWindowType = {        
+		name = "BI_AI_intelligence_tab_container"
+		position = { x = 0 y = 0 }   
+		size = { width = 541 height = 800 } 
+		orientation = CENTER  
+		origo = CENTER   
+		verticalScrollbar = "right_vertical_slider"
+		smooth_scrolling = yes
+		scroll_wheel_factor = 40
+		moveable = yes 
+		 
+		background = { 
+			name = "Background" 
+			position = { x = 0 y = 0 } 
+			spriteType = "GFX_tiled_window_1b_thin_border"
+		}
+		iconType = { 
+			name = "header"
+			position = { x = 0 y = 0 }
+			spriteType ="GFX_header_decision_bg"
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "title"  
+			position = { x = 15 y = -2 }
+			font = "hoi_36header"
+			text = "AI Intelligence"  
+			maxWidth = 526  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		}
+		buttonType = {
+			name = "close_button"
+			position = {x=499 y=2}
+			spriteType = "GFX_closebutton"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			scale = 1.1
+		}
+		
+		
+		containerWindowType = {        
+			name = "targets"
+			position = { x = 0 y = 0 }  
+			size = { width = 541 height = 400 }  
+			
+			iconType = { 
+				name = "infantry"
+				position = { x = 3 y = 36 }
+				spriteType ="GFX_deployment_binding"
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "title"  
+				position = { x = 25 y = 41 }
+				font = "hoi_18mbs"  
+				text = "Operations"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "target"  
+				position = { x = 25 y = 70 }
+				font = "hoi_18mbs"  
+				text = "generic_operation_target: [?generic_operation_target.GetName]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "mission_type"  
+				position = { x = 25 y = 100 }
+				font = "hoi_18mbs"  
+				text = "generic_operation_type_to_run: [?generic_operation_type_to_run.GetTokenLocalizedKey]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+		}
+		containerWindowType = {        
+			name = "ai_operation_history"
+			position = { x = 0 y = 90 }  
+			size = { width = 541 height = 700 }  
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes
+			scroll_wheel_factor = 40
+			
+			iconType = { 
+				name = "infantry"
+				position = { x = 3 y = 36 }
+				spriteType ="GFX_deployment_binding"
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "title"  
+				position = { x = 25 y = 41 }
+				font = "hoi_18mbs"  
+				text = "History"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_operation_list"
+				position = { x = 10 y = 70}
+				size = { width = 202 height = 44 }
+				slotsize = { width = 202 height = 44 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+	}
+	containerWindowType = {        
+		name = "ai_scripted_construction"
+		position = { x = 0 y = 0 }   
+		size = { width = 740 height = 800 } 
+		orientation = CENTER  
+		origo = CENTER   
+		verticalScrollbar = "right_vertical_slider"
+		smooth_scrolling = yes
+		scroll_wheel_factor = 40
+		moveable = yes 
+		 
+		background = { 
+			name = "Background" 
+			position = { x = 0 y = 0 } 
+			spriteType = "GFX_tiled_window_1b_thin_border"
+		}
+		iconType = { 
+			name = "header"
+			position = { x = 0 y = 0 }
+			spriteType ="GFX_header_decision_bg"
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "title"  
+			position = { x = 15 y = -2 }
+			font = "hoi_36header" 
+			text = "AI Construction 3.0"  
+			maxWidth = 526  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		} 
+		buttonType = {
+			name = "close_button"
+			position = {x=499 y=2}
+			spriteType = "GFX_closebutton"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			scale = 1.1
+		}
+		buttonType = {
+			name = "test_button"
+			position = {x=399 y=2}
+			spriteType = "GFX_closebutton"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			scale = 1.3
+		}
+		
+		instantTextboxType = { 
+			name = "MIC_ratio"  
+			position = { x = 20 y = 40 }
+			font = "hoi_18mbs"  
+			text = "MIC to CIC Ratio: [ai_GetMICtoCICRatio]   (Target: [?target_MIC_to_CIC_ratio|%2Y])"  
+			maxWidth = 526   
+			maxHeight = 300  
+			format = left	 
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "NIC_ratio"  
+			position = { x = 20 y = 60 }
+			font = "hoi_18mbs"  
+			text = "NIC to MIC Ratio: [ai_GetNICtoMICRatio]   (Target: [?target_NIC_to_MIC_ratio|%2Y])"  
+			maxWidth = 526   
+			maxHeight = 300  
+			format = left	 
+			alwaystransparent = yes 
+		}
+		
+		instantTextboxType = { 
+			name = "alu_refinery_need"  
+			position = { x = 320 y = 40 }
+			font = "hoi_18mbs"  
+			text = "alu refinery need factor: [?debug_ai_aluminium_refinery_need_factor]"  
+			maxWidth = 526   
+			maxHeight = 300  
+			format = left	 
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "air_assembly_need"  
+			position = { x = 320 y = 60 }
+			font = "hoi_18mbs"  
+			text = "air assembly need factor: [?debug_ai_air_assembly_need_factor]"  
+			maxWidth = 526   
+			maxHeight = 300  
+			format = left	 
+			alwaystransparent = yes 
+		}
+		
+		instantTextboxType = {  
+			name = "available_IC"   
+			position = { x = 20 y = 80 }
+			font = "hoi_18mbs"  
+			text = "IC Available: [?num_of_civilian_factories_available_for_projects] ([ai_GetBuildLines] Construction lines)"   
+			maxWidth = 520  
+			maxHeight = 24  
+			format = left 
+			alwaystransparent = yes 
+		}
+		instantTextboxType = {  
+			name = "history"  
+			position = { x = 20 y = 120 }
+			font = "hoi_18mbs"  
+			text = "Building"   
+			maxWidth = 120  
+			maxHeight = 24  
+			format = left 
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "build_cost"  
+			position = { x = 220 y = 120 }
+			font = "hoi_18mbs"  
+			text = "Location"  
+			maxWidth = 100  
+			maxHeight = 24  
+			format = centre 
+			alwaystransparent = yes 
+		}
+		containerWindowType = {  
+			name = "ai_construction_queue_info_entry"
+			position = {x =545 y = 10 }
+			size = { width = 530 height = 770 }        
+			orientation = upper_left					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_building_info"
+				position = { x = 0 y = 0}
+				size = { width = 202 height = 44 }
+				slotsize = { width = 202 height = 44 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+		containerWindowType = {  
+			name = "ai_construction_queue_entry"
+			position = {x =10 y = 140 }
+			size = { width = 530 height = 640 }        
+			orientation = upper_left					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_construction_queue"
+				position = { x = 0 y = 0}
+				size = { width = 202 height = 44 }
+				slotsize = { width = 202 height = 44 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+	} 
+	containerWindowType = {  
+		name = "ai_operation_history"
+		position = {x =0 y = 0 }
+		 
+		iconType = { 
+			name = "header"
+			position = { x = 0 y = 0 }
+			spriteType ="GFX_diplo_countrylist_entry"
+			alwaystransparent = yes 
+		}
+		
+		instantTextboxType = { 
+			name = "ops"  
+			position = { x = 10 y = 3 }
+			font = "hoi_18mbs"  
+			text = "[?v.GetTokenLocalizedKey]"  
+			maxWidth = 526  
+			maxHeight = 300  
+			format = left	 
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "target"  
+			position = { x = 10 y = 20 }
+			font = "hoi_18mbs"  
+			text = "Target: [?ROOT.operation_completed_target^i.GetFlag][?ROOT.operation_completed_target^i.GetTag]"  
+			maxWidth = 526   
+			maxHeight = 300  
+			format = left	 
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "date"  
+			position = { x = 300 y = 3 }
+			font = "hoi_18mbs"  
+			text = "[?ROOT.operation_completed_date^i.GetDateStringNoHour]"  
+			maxWidth = 150  
+			maxHeight = 24  
+			format = left
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "state_target"  
+			position = { x = 300 y = 20 }
+			font = "hoi_18mbs"  
+			text = "State Target: [?ROOT.operation_completed_state^i.GetName]"  
+			maxWidth = 526   
+			maxHeight = 300  
+			format = left	 
+			alwaystransparent = yes 
+		}
+	}
+	containerWindowType = {  
+		name = "ai_construction_queue_entry"
+		position = {x =0 y = 0 }
+		 
+		iconType = { 
+			name = "header"
+			position = { x = 0 y = 0 }
+			spriteType ="GFX_diplo_countrylist_entry"
+			alwaystransparent = yes 
+		}
+		
+		instantTextboxType = { 
+			name = "building"  
+			position = { x = 10 y = 3 }
+			font = "hoi_18mbs"  
+			text = "[?v.GetTokenKey]: [aiGetNumStateConstruction]"  
+			maxWidth = 526  
+			maxHeight = 300  
+			format = left	 
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "progress"  
+			position = { x = 10 y = 20 }
+			font = "hoi_18mbs"  
+			text = "Progress: [?ai_queue_progress^i|0] / [?global.building_cost@var:v]"  
+			maxWidth = 526   
+			maxHeight = 300  
+			format = left	 
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "location"  
+			position = { x = 230 y = 10 }
+			font = "hoi_18mbs"  
+			text = "[?ai_queue_location^i.GetName] ([?ai_queue_location^i.GetID])"  
+			maxWidth = 150  
+			maxHeight = 24  
+			format = left
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "location_active"  
+			position = { x = 230 y = 10 }
+			font = "hoi_18mbs"  
+			text = "[?ai_queue_location^i.GetName] ([?ai_queue_location^i.GetID])"  
+			maxWidth = 150  
+			maxHeight = 24  
+			format = left
+			text_color_code = G
+			alwaystransparent = yes 
+		}
+	}
+		 
+	containerWindowType = {  
+		name = "ai_construction_queue_info_entry"
+		position = {x =0 y = 0 }
+		 
+		iconType = { 
+			name = "building_icon"
+			position = { x = 0 y = 0 }
+			spriteType ="GFX_buildings_strip"
+			alwaystransparent = yes 
+		}
+		
+		instantTextboxType = { 
+			name = "queue_text"  
+			position = { x = 50 y = 3 }
+			font = "hoi_16mbs"  
+			text = "Queued:"  
+			maxWidth = 526  
+			maxHeight = 300  
+			format = left	 
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "queue"  
+			position = { x = 102 y = 1 }
+			font = "hoi_18mbs"  
+			text = "[?ai_queued@var:v|+0]"  
+			maxWidth = 526  
+			maxHeight = 300  
+			format = left	 
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "progress"  
+			position = { x = 50 y = 20 }
+			font = "hoi_16mbs"  
+			text = "Built: [?ai_built@var:v]"  
+			maxWidth = 526   
+			maxHeight = 300  
+			format = left	 
+			alwaystransparent = yes 
+		}
+		
+		iconType = { 
+			name = "trigger_icon"
+			position = { x = 135 y = 0 }
+			spriteType ="GFX_checkbox_small_red_green"
+			pdx_tooltip = AI_BUILDING_TRIGGER_TOOLTIP
+			frame = 1
+		}
+		
+	}
+	containerWindowType = {        
+		name = "BI_AI_construction_tab_container"
+		position = { x = 0 y = 0 }   
+		size = { width = 1600 height = 800 } 
+		orientation = CENTER  
+		origo = CENTER   
+		verticalScrollbar = "right_vertical_slider"
+		smooth_scrolling = yes
+		scroll_wheel_factor = 40
+		moveable = yes 
+		 
+		background = { 
+			name = "Background" 
+			position = { x = 0 y = 0 } 
+			spriteType = "GFX_tiled_window_1b_thin_border"
+		}
+		iconType = { 
+			name = "header"
+			position = { x = 0 y = 0 }
+			spriteType ="GFX_header_decision_bg"
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "title"  
+			position = { x = 15 y = -2 }
+			font = "hoi_36header"
+			text = "AI Construction"  
+			maxWidth = 526  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		}
+		buttonType = {
+			name = "close_button"
+			position = {x=499 y=2}
+			spriteType = "GFX_closebutton"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			scale = 1.1
+		}
+		
+		
+		containerWindowType = {        
+			name = "state_scores"
+			position = { x = 0 y = 0 }  
+			size = { width = 541 height = 400 }  
+			
+			iconType = { 
+				name = "header"
+				position = { x = 3 y = 36 }
+				spriteType ="GFX_deployment_binding"
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "title"  
+				position = { x = 25 y = 41 }
+				font = "hoi_18mbs"  
+				text = "State Scores"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			
+			buttonType = {
+				name = "shared"
+				position = {x=10 y=67} 
+				spriteType = "GFX_trade_filter_btn_export"
+				clicksound = click_default
+				buttonFont = "hoi_18mbs" 
+				buttonText = "Shared"  
+			}
+			buttonType = {
+				name = "resource"
+				position = {x=110 y=67} 
+				spriteType = "GFX_trade_filter_btn_export"
+				clicksound = click_default
+				buttonFont = "hoi_18mbs" 
+				buttonText = "Resource"  
+			}
+			buttonType = {
+				name = "radar"
+				position = {x=210 y=67} 
+				spriteType = "GFX_trade_filter_btn_export"
+				clicksound = click_default
+				buttonFont = "hoi_18mbs" 
+				buttonText = "Radar"  
+			}
+			buttonType = {
+				name = "airbase"
+				position = {x=310 y=67} 
+				spriteType = "GFX_trade_filter_btn_export"
+				clicksound = click_default
+				buttonFont = "hoi_18mbs" 
+				buttonText = "Airbase"  
+			}
+		}
+		
+		containerWindowType = {  
+			name = "ai_radar_score_container"
+			position = {x =0 y = 85 }
+			size = { width = 400 height = 510 }        
+			orientation = upper_left
+			margin = { top = 13 left = 13 bottom = 15 right = 25}					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_radar_score_list"
+				position = { x = 0 y = 0}
+				size = { width = 202 height = 44 }
+				slotsize = { width = 202 height = 44 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+		containerWindowType = {  
+			name = "ai_resource_score_container"
+			position = {x =0 y = 85 }
+			size = { width = 400 height = 510 }        
+			orientation = upper_left
+			margin = { top = 13 left = 13 bottom = 15 right = 25}					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_resource_score_list"
+				position = { x = 0 y = 0}
+				size = { width = 202 height = 44 }
+				slotsize = { width = 202 height = 44 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+		containerWindowType = {  
+			name = "ai_shared_score_container"
+			position = {x =0 y = 85 }
+			size = { width = 400 height = 510 }        
+			orientation = upper_left
+			margin = { top = 13 left = 13 bottom = 15 right = 25}					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_shared_score_list"
+				position = { x = 0 y = 0}
+				size = { width = 202 height = 44 }
+				slotsize = { width = 202 height = 44 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+		containerWindowType = {  
+			name = "ai_airbase_score_container"
+			position = {x =0 y = 85 }
+			size = { width = 400 height = 510 }        
+			orientation = upper_left
+			margin = { top = 13 left = 13 bottom = 15 right = 25}					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_airbase_score_list"
+				position = { x = 0 y = 0}
+				size = { width = 202 height = 500 }
+				slotsize = { width = 202 height = 44 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+		
+		containerWindowType = {        
+			name = "focus"
+			position = { x = 520 y = 0 }  
+			size = { width = 541 height = 400 }  
+			
+			iconType = { 
+				name = "header"
+				position = { x = 3 y = 36 }
+				spriteType ="GFX_deployment_binding"
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "title"  
+				position = { x = 25 y = 41 }
+				font = "hoi_18mbs"  
+				text = "Construction Focus"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "civ"  
+				position = { x = 25 y = 70 }
+				font = "hoi_18mbs"  
+				text = "ai_focus/construction/civilian_industry: [GetAICivConsFocus]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "mil"  
+				position = { x = 25 y = 100 }
+				font = "hoi_18mbs"  
+				text = "ai_focus/construction/military_industry: [GetAIMilConsFocus]"  
+				maxWidth = 526   
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+		}
+		containerWindowType = {        
+			name = "building_targets"
+			position = { x = 1040 y = 0 }    
+			size = { width = 541 height = 400 }  
+			
+			iconType = { 
+				name = "header"
+				position = { x = 3 y = 36 }
+				spriteType ="GFX_deployment_binding"
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "title"  
+				position = { x = 25 y = 41 }
+				font = "hoi_18mbs"  
+				text = "Building Targets"
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_silo_target"  
+				position = { x = 25 y = 70 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_silo_target: [?ai_fuel_silo_target]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_silo"  
+				position = { x = 355 y = 70 }
+				font = "hoi_18mbs"  
+				text = "num_fuel_silo: [?num_fuel_silo]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_silo_mot"  
+				position = { x = 25 y = 110 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_silo_target_motorized: [GetAIFuelSiloMot]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_silo_armor"  
+				position = { x = 25 y = 140 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_silo_target_armor: [GetAIFuelSiloArm]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes  
+			}
+			instantTextboxType = { 
+				name = "fuel_silo_ship"  
+				position = { x = 25 y = 170 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_silo_target_ship: [GetAIFuelSiloShip]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_silo_planes"  
+				position = { x = 25 y = 200 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_silo_target_planes: [GetAIFuelSiloPlanes]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_silo_mic"  
+				position = { x = 25 y = 230 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_silo_target_MIC: [GetAIFuelSiloMic]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_silo_nic"  
+				position = { x = 25 y = 260 } 
+				font = "hoi_18mbs"  
+				text = "ai_fuel_silo_target_NIC: [GetAIFuelSiloNic]"  
+				maxWidth = 526   
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_silo_cic"  
+				position = { x = 25 y = 290 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_silo_target_CIC: [GetAIFuelSiloCic]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_silo_oil"  
+				position = { x = 25 y = 320 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_silo_target_OIL: [GetAIFuelSiloOil]"  
+				maxWidth = 526  
+				maxHeight = 300   
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_silo_ratio"  
+				position = { x = 25 y = 355 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_silo_target_mult: [?ai_fuel_silo_target_mult]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_refinery_need"  
+				position = { x = 25 y = 400 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_refinery_need: [?ai_fuel_refinery_need]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_refinery_target"  
+				position = { x = 25 y = 430 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_refinery_target: [?ai_fuel_target]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_refinery"  
+				position = { x = 355 y = 430 }
+				font = "hoi_18mbs"  
+				text = "num_fuel_refinery: [?num_synthetic_refinery]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_refinery_mot"  
+				position = { x = 25 y = 460 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_refinery_target_motorized: [GetAIFuelMot]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_refinery_armor"  
+				position = { x = 25 y = 490 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_refinery_target_armor: [GetAIFuelArm]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes  
+			}
+			instantTextboxType = { 
+				name = "fuel_refinery_ship"  
+				position = { x = 25 y = 520 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_refinery_target_ship: [GetAIFuelShip]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_refinery_planes"  
+				position = { x = 25 y = 550 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_refinery_target_planes: [GetAIFuelPlanes]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_refinery_mic"  
+				position = { x = 25 y = 580 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_refinery_target_MIC: [GetAIFuelMic]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_refinery_nic"  
+				position = { x = 25 y = 610 } 
+				font = "hoi_18mbs"  
+				text = "ai_fuel_refinery_target_NIC: [GetAIFuelNic]"  
+				maxWidth = 526   
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_refinery_cic"  
+				position = { x = 25 y = 640 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_refinery_target_CIC: [GetAIFuelCic]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_refinery_oil"  
+				position = { x = 25 y = 670 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_refinery_target_OIL: [GetAIFuelOil]"  
+				maxWidth = 526  
+				maxHeight = 300   
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_refinery_oil_import"  
+				position = { x = 25 y = 700 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_refinery_target_OIL_IMPORT: [GetAIFuelOilImport]"  
+				maxWidth = 526  
+				maxHeight = 300   
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "fuel_refinery_ratio"  
+				position = { x = 25 y = 730 }
+				font = "hoi_18mbs"  
+				text = "ai_fuel_refinery_target_ratio: [GetAIFuelRatio]"  
+				maxWidth = 526  
+				maxHeight = 300   
+				format = left	 
+				alwaystransparent = yes 
+			}
+		}
+		containerWindowType = {        
+			name = "eic"
+			position = { x = 520 y = 100 }  
+			size = { width = 541 height = 400 }  
+			
+			iconType = { 
+				name = "header"
+				position = { x = 3 y = 36 }
+				spriteType ="GFX_deployment_binding"
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "title"  
+				position = { x = 25 y = 41 }
+				font = "hoi_18mbs"  
+				text = "Equipment Factories"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left 
+				alwaystransparent = yes 
+			} 
+		
+			buttonType = {  
+				name = "shipyard" 
+				position = { x = 13 y = 555 }
+				spriteType ="GFX_transparent_132_18"
+				pdx_tooltip = ai_build_tt_shipyard
+				scale = 3.5
+			}
+			instantTextboxType = { 
+				name = "ship_trigger"  
+				position = { x = 25 y = 560 }
+				font = "hoi_18mbs"   
+				text = "ai_construction/shipyard"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "ship"  
+				position = { x = 25 y = 590 }
+				font = "hoi_18mbs"  
+				text = "ai_queue/shipyard: [?ai_queue/shipyard]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			
+			buttonType = {  
+				name = "subyard" 
+				position = { x = 13 y = 625 }
+				spriteType ="GFX_transparent_132_18"
+				pdx_tooltip = ai_build_tt_subyard
+				scale = 3.5
+			}
+			instantTextboxType = { 
+				name = "sub_trigger"  
+				position = { x = 25 y = 630 }
+				font = "hoi_18mbs"   
+				text = "ai_construction/subyard"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "sub"  
+				position = { x = 25 y = 660 }
+				font = "hoi_18mbs"  
+				text = "ai_queue/subyard: [?ai_queue/subyard]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+		}
+		
+		containerWindowType = {        
+			name = "air_base_logic"
+			position = { x = 5 y = 560 }    
+			size = { width = 541 height = 400 }  
+			
+			iconType = { 
+				name = "header"
+				position = { x = 3 y = 36 }
+				spriteType ="GFX_deployment_binding"
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "title"  
+				position = { x = 25 y = 41 }
+				font = "hoi_18mbs"  
+				text = "Air Base Construction"
+		 		maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "ai_main_air_enemy"  
+				position = { x = 0 y = 70 }
+				font = "hoi_18mbs"  
+				text = "ai_main_air_enemy: [?ai_main_air_enemy.GetFlag][?ai_main_air_enemy.GetTag]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = right	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "ai_target_airforce_capacity"  
+				position = { x = 25 y = 70 }
+				font = "hoi_18mbs"  
+				text = "ai_target_airforce_capacity: [GetAITargetAirforceCapacity]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes  
+			}
+			instantTextboxType = { 
+				name = "ai_air_base_capacity"  
+				position = { x = 25 y = 100 }
+				font = "hoi_18mbs"  
+				text = "ai_air_base_capacity: [GetAIAirbaseRest]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "ai_enemy_air_base_capacity"  
+				position = { x = 25 y = 120 }
+				font = "hoi_18mbs"  
+				text = "ai_enemy_air_base_capacity: [?ai_enemy_air_base_capacity]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "ai_air_base_capacity_ratio"  
+				position = { x = 25 y = 150 }
+				font = "hoi_18mbs"  
+				text = "ai_air_base_capacity_ratio: [?ai_air_base_capacity]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "ai_airbase_ratio_target"  
+				position = { x = 25 y = 170 }
+				font = "hoi_18mbs"  
+				text = "ai_airbase_ratio_target: [?ai_airbase_ratio_target]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "ai_air_base_need"  
+				position = { x = 25 y = 200 }
+				font = "hoi_18mbs"  
+				text = "ai_air_base_need: [?ai_air_base_need]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			
+			instantTextboxType = { 
+				name = "ai_bombing_threat"  
+				position = { x = 25 y = 240 }
+				font = "hoi_18mbs"  
+				text = "ai_bombing_threat: [?ai_bombing_threat]"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+		}
+	}
+	containerWindowType = {  
+		name = "ai_radar_score_container"  
+		position = { x = 0 y = 0 }
+		size = { width = 202 height = 44 }
+		
+		iconType = {
+			name = "selected_state_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite ="GFX_diplo_countrylist_entry"
+			pdx_tooltip = "GET_NAME"
+			frame = 1
+		}
+		  
+		instantTextboxType = {
+			name = "name"
+			position = { x = 10 y = 6 }
+			font = "hoi_18mbs"
+			text = "GET_NAME"   
+			maxWidth = 170
+			maxHeight = 20
+			format = left	
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "score_bg"
+			position = { x = 250 y = 2 }
+			quadTextureSprite ="GFX_opinion_bg"
+			pdx_tooltip = "GET_NAME"
+			scale = 1.5 
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "score" 
+			position = { x = 250 y = 10 }
+			font = "hoi_24header"
+			text = "[?ai_radar_slot_score|0]"   
+			maxWidth = 54
+			maxHeight = 20
+			format = centre		
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+	containerWindowType = {  
+		name = "ai_resource_score_container"  
+		position = { x = 0 y = 0 }
+		size = { width = 202 height = 44 }
+		
+		iconType = {
+			name = "selected_state_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite ="GFX_diplo_countrylist_entry"
+			pdx_tooltip = "GET_NAME"
+			frame = 1
+		}
+		  
+		instantTextboxType = {
+			name = "name"
+			position = { x = 10 y = 6 }
+			font = "hoi_18mbs"
+			text = "GET_NAME"   
+			maxWidth = 170
+			maxHeight = 20
+			format = left	
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "score_bg"
+			position = { x = 250 y = 2 }
+			quadTextureSprite ="GFX_opinion_bg"
+			pdx_tooltip = "GET_NAME"
+			scale = 1.5 
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "score"
+			position = { x = 250 y = 10 }
+			font = "hoi_24header"
+			text = "[?ai_resource_slot_score|0]"   
+			maxWidth = 54
+			maxHeight = 20
+			format = centre		
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+	containerWindowType = {  
+		name = "ai_shared_score_container"  
+		position = { x = 0 y = 0 }
+		size = { width = 202 height = 44 }
+		
+		iconType = {
+			name = "selected_state_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite ="GFX_diplo_countrylist_entry"
+			pdx_tooltip = "GET_NAME"
+			frame = 1
+		}
+		  
+		instantTextboxType = {
+			name = "name"
+			position = { x = 10 y = 6 }
+			font = "hoi_18mbs"
+			text = "GET_NAME"   
+			maxWidth = 170
+			maxHeight = 20
+			format = left	
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "score_bg"
+			position = { x = 250 y = 2 }
+			quadTextureSprite ="GFX_opinion_bg"
+			pdx_tooltip = "GET_NAME"
+			scale = 1.5 
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "score"
+			position = { x = 250 y = 10 }
+			font = "hoi_24header"
+			text = "[?ai_shared_slot_score|0]"   
+			maxWidth = 54
+			maxHeight = 20
+			format = centre		
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+	containerWindowType = {  
+		name = "ai_airbase_score_container"  
+		position = { x = 0 y = 0 }
+		size = { width = 202 height = 44 }
+		
+		iconType = { 
+			name = "selected_state_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite ="GFX_diplo_countrylist_entry"
+			pdx_tooltip = "GET_NAME"
+			frame = 1
+			alwaystransparent = yes
+		}
+		  
+		instantTextboxType = {
+			name = "name"
+			position = { x = 10 y = 6 }
+			font = "hoi_18mbs"
+			text = "GET_NAME"   
+			maxWidth = 170
+			maxHeight = 20
+			format = left	
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "score_bg"
+			position = { x = 250 y = 2 }
+			quadTextureSprite ="GFX_opinion_bg"
+			pdx_tooltip = "GET_NAME"
+			scale = 1.5 
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "score" 
+			position = { x = 250 y = 10 }
+			font = "hoi_24header"
+			text = "[?ai_airbase_slot_score|0]"   
+			maxWidth = 54
+			maxHeight = 20
+			format = centre		
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+	
+	
+	containerWindowType = {        
+		name = "BI_AI_countries_tab_container"
+		position = { x = 0 y = 0 }   
+		size = { width = 550 height = 800 } 
+		orientation = CENTER  
+		origo = CENTER   
+		verticalScrollbar = "right_vertical_slider"
+		smooth_scrolling = yes
+		scroll_wheel_factor = 40 
+		moveable = yes 
+		  
+		background = { 
+			name = "Background" 
+			position = { x = 0 y = 0 } 
+			spriteType = "GFX_tiled_window_1b_thin_border"
+		}
+		iconType = { 
+		 	name = "header"
+			position = { x = 0 y = 0 }
+			spriteType ="GFX_header_decision_bg"
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "title"  
+			position = { x = 15 y = -2 }
+			font = "hoi_36header"
+			text = "AI Country Targets"  
+			maxWidth = 526  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		}
+		buttonType = {
+			name = "close_button"
+			position = {x=499 y=2}
+			spriteType = "GFX_closebutton"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			scale = 1.1
+		}
+		
+		
+		containerWindowType = {        
+			name = "state_scores"
+			position = { x = 0 y = 0 }  
+			size = { width = 541 height = 400 }  
+			
+			iconType = { 
+				name = "header"
+				position = { x = 3 y = 36 }
+				spriteType ="GFX_deployment_binding"
+				alwaystransparent = yes 
+			}
+			instantTextboxType = { 
+				name = "title"  
+				position = { x = 25 y = 41 }
+				font = "hoi_18mbs"  
+				text = "Country Scores"  
+				maxWidth = 526  
+				maxHeight = 300  
+				format = left	 
+				alwaystransparent = yes 
+			}
+			
+			buttonType = {
+				name = "army"
+				position = {x=10 y=67} 
+				spriteType = "GFX_trade_filter_btn_export"
+				clicksound = click_default
+				buttonFont = "hoi_18mbs" 
+				buttonText = "Army"  
+			}
+			buttonType = {
+				name = "air"
+				position = {x=110 y=67} 
+				spriteType = "GFX_trade_filter_btn_export"
+				clicksound = click_default
+				buttonFont = "hoi_18mbs" 
+				buttonText = "Air"  
+			}
+			buttonType = {
+				name = "navy"
+				position = {x=210 y=67} 
+			 	spriteType = "GFX_trade_filter_btn_export"
+			 	clicksound = click_default
+				buttonFont = "hoi_18mbs" 
+				buttonText = "Navy"  
+			}
+		}
+		
+		containerWindowType = {  
+			name = "ai_enemy_target_container"
+			position = {x =0 y = 85 }
+			size = { width = 400 height = 510 }        
+			orientation = upper_left
+			margin = { top = 13 left = 13 bottom = 15 right = 25}					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+		 	
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_enemy_target_list"
+				position = { x = 0 y = 0}
+				size = { width = 202 height = 44 }
+				slotsize = { width = 202 height = 44 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+	}
+	containerWindowType = {        
+		name = "BI_AI_defence_countries"
+		position = { x = 0 y = 0 }   
+		size = { width = 1050 height = 700 } 
+		orientation = CENTER  
+		origo = CENTER   
+		verticalScrollbar = "right_vertical_slider"
+		smooth_scrolling = yes
+		scroll_wheel_factor = 40 
+		moveable = yes 
+		clipping = no
+		  
+		background = { 
+			name = "Background" 
+			position = { x = 0 y = 0 } 
+			spriteType = "GFX_tiled_window_1b_thin_border"
+		}
+		iconType = { 
+		 	name = "header"
+			position = { x = 0 y = 0 }
+			spriteType ="GFX_header_decision_bg"
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "title"  
+			position = { x = 15 y = -2 }
+			font = "hoi_36header" 
+			text = "AI Countries to defend [From.GetTag]"  
+			maxWidth = 526  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		}
+		buttonType = {
+			name = "close_button"
+			position = {x=499 y=2}
+			spriteType = "GFX_closebutton"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			scale = 1.1
+		}
+		
+		containerWindowType = {  
+			name = "ai_country_target_container"
+			position = {x =0 y = 30 }
+			size = { width = 400 height = 100%% }        
+			orientation = upper_left
+			margin = { top = 13 left = 13 bottom = 15 right = 25}					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+		 	
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_country_target_list"
+				position = { x = 0 y = 0}
+				size = { width = 202 height = 44 }
+				slotsize = { width = 202 height = 44 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+		containerWindowType = {  
+			name = "ai_country_defending_container"
+			position = {x =400 y = 30 }
+			size = { width = 400 height = 100%% }        
+			orientation = upper_left
+			margin = { top = 13 left = 13 bottom = 15 right = 25}					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+		 	
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_country_defending_list"
+				position = { x = 0 y = 0}
+				size = { width = 202 height = 44 }
+				slotsize = { width = 202 height = 44 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+	
+		containerWindowType = {  
+			name = "ai_advisor_list_container"
+			position = {x =900 y = 30 }
+			size = { width = 400 height = 100%% }        
+			orientation = upper_left
+			margin = { top = 13 left = 13 bottom = 15 right = 25}					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+		 	
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_advisor_list"
+				position = { x = 0 y = 0}
+				size = { width = 202 height = 44 }
+				slotsize = { width = 202 height = 44 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+	}
+	containerWindowType = {        
+		name = "BI_AI_advisor_countries"
+		position = { x = 0 y = 0 }   
+		size = { width = 1050 height = 700 } 
+		orientation = CENTER  
+		origo = CENTER   
+		verticalScrollbar = "right_vertical_slider"
+		smooth_scrolling = yes
+		scroll_wheel_factor = 40 
+		moveable = yes 
+		clipping = no
+		  
+		background = { 
+			name = "Background" 
+			position = { x = 0 y = 0 } 
+			spriteType = "GFX_tiled_window_1b_thin_border"
+		} 
+		iconType = { 
+		 	name = "header"
+			position = { x = 0 y = 0 }
+			spriteType ="GFX_header_decision_bg"
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "title"  
+			position = { x = 15 y = -2 }
+			font = "hoi_36header" 
+			text = "AI Advisors [From.GetTag]	 PP: [?From.ai_advisor_pp]"  
+			maxWidth = 526  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		}
+		buttonType = {
+			name = "close_button"
+			position = {x=499 y=2}
+			spriteType = "GFX_closebutton"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			scale = 1.1
+		}
+		
+		containerWindowType = {  
+			name = "ai_advisor_list_container"
+			position = {x =800 y = 30 }
+			size = { width = 400 height = 100%% }        
+			orientation = upper_left
+			margin = { top = 13 left = 13 bottom = 15 right = 25}					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+		 	
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_advisor_list"
+				position = { x = 0 y = 0}
+				size = { width = 202 height = 44 }
+				slotsize = { width = 202 height = 44 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+		containerWindowType = {  
+			name = "ai_advisor_pick_container"
+			position = {x =000 y = 30 }
+			size = { width = 400 height = 100%% }        
+			orientation = upper_left
+			margin = { top = 13 left = 13 bottom = 15 right = 25}					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+		 	
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_advisor_pick_list"
+				position = { x = 0 y = 0}
+				size = { width = 202 height = 44 }
+				slotsize = { width = 202 height = 44 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+		
+		containerWindowType = {  
+			name = "ai_advisor_new_container"
+			position = {x =400 y = 30 }
+			size = { width = 400 height = 100%% }        
+			orientation = upper_left
+			margin = { top = 13 left = 13 bottom = 15 right = 25}					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+		 	
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_advisor_new_list"
+				position = { x = 0 y = 0}
+				size = { width = 202 height = 44 }
+				slotsize = { width = 202 height = 44 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+	}
+	
+	containerWindowType = {        
+		name = "BI_AI_strategy_countries"
+		position = { x = 0 y = 0 }   
+		size = { width = 1050 height = 700 } 
+		orientation = CENTER  
+		origo = CENTER   
+		verticalScrollbar = "right_vertical_slider"
+		smooth_scrolling = yes
+		scroll_wheel_factor = 40 
+		moveable = yes 
+		clipping = no
+		  
+		background = { 
+			name = "Background" 
+			position = { x = 0 y = 0 } 
+			spriteType = "GFX_tiled_window_1b_thin_border"
+		} 
+		iconType = { 
+		 	name = "header"
+			position = { x = 0 y = 0 }
+			spriteType ="GFX_header_decision_bg"
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "title"  
+			position = { x = 15 y = -2 }
+			font = "hoi_36header" 
+			text = "AI Strategy"  
+			maxWidth = 526  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		}
+		buttonType = {
+			name = "close_button"
+			position = {x=499 y=2}
+			spriteType = "GFX_closebutton"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			scale = 1.1
+		}
+		
+		containerWindowType = {        
+			name = "ROOT_strategy"
+			position = { x = 10 y = 50 }     
+				
+			containerWindowType = {        
+				name = "alliance"
+				position = { x = 0 y = 0 }     
+				size = { width = 300 height = 45 } 
+				  
+				background = { 
+					name = "Background" 
+					position = { x = 0 y = 0 } 
+					spriteType = "GFX_mini_bg"
+				} 
+				instantTextboxType = {  
+					name = "type"   
+					position = { x = 15 y = 2 }  
+					font = "hoi_36header" 
+					text = "alliance: [GetAllianceValue]"  
+					maxWidth = 526  
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+			}
+			containerWindowType = {        
+				name = "befriend"
+				position = { x = 0 y = 50 }     
+				size = { width = 300 height = 45 } 
+				  
+				background = { 
+					name = "Background" 
+					position = { x = 0 y = 0 } 
+					spriteType = "GFX_mini_bg"
+				} 
+				instantTextboxType = {  
+					name = "type"   
+					position = { x = 15 y = 2 }  
+					font = "hoi_36header" 
+					text = "befriend: [GetBefriendValue]"  
+					maxWidth = 526  
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+			}
+			containerWindowType = {        
+				name = "antagonize"
+				position = { x = 0 y = 100 }     
+				size = { width = 300 height = 45 } 
+				    
+				background = { 
+					name = "Background" 
+					position = { x = 0 y = 0 } 
+					spriteType = "GFX_mini_bg"
+				} 
+				instantTextboxType = {  
+					name = "type"   
+					position = { x = 15 y = 2 }  
+					font = "hoi_36header" 
+					text = "antagonize: [GetAntagonizeValue]"  
+					maxWidth = 526  
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+			}
+			containerWindowType = {        
+				name = "conquer"
+				position = { x = 0 y = 150 }     
+				size = { width = 300 height = 45 } 
+				    
+				background = { 
+					name = "Background" 
+					position = { x = 0 y = 0 } 
+					spriteType = "GFX_mini_bg"
+				} 
+				instantTextboxType = {  
+					name = "type"   
+					position = { x = 15 y = 2 }  
+					font = "hoi_36header" 
+					text = "conquer: [GetConquerValue]"  
+					maxWidth = 526  
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+			}
+			containerWindowType = {        
+				name = "contain"
+				position = { x = 0 y = 200 }     
+				size = { width = 300 height = 45 } 
+				    
+				background = { 
+					name = "Background" 
+					position = { x = 0 y = 0 } 
+					spriteType = "GFX_mini_bg"
+				} 
+				instantTextboxType = {  
+					name = "type"   
+					position = { x = 15 y = 2 }  
+					font = "hoi_36header" 
+					text = "contain: [GetContainValue]"  
+					maxWidth = 526  
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+			}
+			containerWindowType = {        
+				name = "declare_war"
+				position = { x = 0 y = 250 }     
+				size = { width = 300 height = 45 } 
+				    
+				background = { 
+					name = "Background" 
+					position = { x = 0 y = 0 } 
+					spriteType = "GFX_mini_bg"
+				} 
+				instantTextboxType = {  
+					name = "type"   
+					position = { x = 15 y = 2 }  
+					font = "hoi_36header" 
+					text = "declare_war: [GetDeclareWarValue]"  
+					maxWidth = 526  
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+			}
+			containerWindowType = {        
+				name = "ignore"
+				position = { x = 0 y = 300 }     
+				size = { width = 300 height = 45 } 
+				    
+				background = { 
+					name = "Background" 
+					position = { x = 0 y = 0 } 
+					spriteType = "GFX_mini_bg"
+				} 
+				instantTextboxType = {  
+					name = "type"   
+					position = { x = 15 y = 2 }  
+					font = "hoi_36header" 
+					text = "ignore: [GetIgnoreValue]"  
+					maxWidth = 526  
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+			}
+			containerWindowType = {        
+				name = "protect" 
+				position = { x = 0 y = 350 }     
+				size = { width = 300 height = 45 } 
+				    
+				background = { 
+					name = "Background" 
+					position = { x = 0 y = 0 } 
+					spriteType = "GFX_mini_bg"
+				} 
+				instantTextboxType = {  
+					name = "type"   
+					position = { x = 15 y = 2 }  
+					font = "hoi_36header" 
+					text = "protect: [GetProtectValue]"  
+					maxWidth = 526  
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+			}
+		}
+		containerWindowType = {        
+			name = "FROM_strategy"
+			position = { x = 320 y = 50 }     
+				
+			containerWindowType = {        
+				name = "alliance"
+				position = { x = 0 y = 0 }     
+				size = { width = 300 height = 45 } 
+				  
+				background = { 
+					name = "Background" 
+					position = { x = 0 y = 0 } 
+					spriteType = "GFX_mini_bg"
+				} 
+				instantTextboxType = {  
+					name = "type"   
+					position = { x = 15 y = 2 }  
+					font = "hoi_36header" 
+					text = "alliance: [GetAllianceValueFROM]"  
+					maxWidth = 526  
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+			}
+			containerWindowType = {        
+				name = "befriend"
+				position = { x = 0 y = 50 }     
+				size = { width = 300 height = 45 } 
+				  
+				background = { 
+					name = "Background" 
+					position = { x = 0 y = 0 } 
+					spriteType = "GFX_mini_bg"
+				} 
+				instantTextboxType = {  
+					name = "type"   
+					position = { x = 15 y = 2 }  
+					font = "hoi_36header" 
+					text = "befriend: [GetBefriendValueFROM]"  
+					maxWidth = 526  
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+			}
+			containerWindowType = {        
+				name = "antagonize"
+				position = { x = 0 y = 100 }     
+				size = { width = 300 height = 45 } 
+				    
+				background = { 
+					name = "Background" 
+					position = { x = 0 y = 0 } 
+					spriteType = "GFX_mini_bg"
+				} 
+				instantTextboxType = {  
+					name = "type"   
+					position = { x = 15 y = 2 }  
+					font = "hoi_36header" 
+					text = "antagonize: [GetAntagonizeValueFROM]"  
+					maxWidth = 526  
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+			}
+			containerWindowType = {        
+				name = "conquer"
+				position = { x = 0 y = 150 }     
+				size = { width = 300 height = 45 } 
+				    
+				background = { 
+					name = "Background" 
+					position = { x = 0 y = 0 } 
+					spriteType = "GFX_mini_bg"
+				} 
+				instantTextboxType = {  
+					name = "type"   
+					position = { x = 15 y = 2 }  
+					font = "hoi_36header" 
+					text = "conquer: [GetConquerValueFROM]"  
+					maxWidth = 526  
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+			}
+			containerWindowType = {        
+				name = "contain"
+				position = { x = 0 y = 200 }     
+				size = { width = 300 height = 45 } 
+				    
+				background = { 
+					name = "Background" 
+					position = { x = 0 y = 0 } 
+					spriteType = "GFX_mini_bg"
+				} 
+				instantTextboxType = {  
+					name = "type"   
+					position = { x = 15 y = 2 }  
+					font = "hoi_36header" 
+					text = "contain: [GetContainValueFROM]"  
+					maxWidth = 526  
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+			}
+			containerWindowType = {        
+				name = "declare_war"
+				position = { x = 0 y = 250 }     
+				size = { width = 300 height = 45 } 
+				    
+				background = { 
+					name = "Background" 
+					position = { x = 0 y = 0 } 
+					spriteType = "GFX_mini_bg"
+				} 
+				instantTextboxType = {  
+					name = "type"   
+					position = { x = 15 y = 2 }  
+					font = "hoi_36header" 
+					text = "declare_war: [GetDeclareWarValueFROM]"  
+					maxWidth = 526  
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+			}
+			containerWindowType = {        
+				name = "ignore"
+				position = { x = 0 y = 300 }     
+				size = { width = 300 height = 45 } 
+				    
+				background = { 
+					name = "Background" 
+					position = { x = 0 y = 0 } 
+					spriteType = "GFX_mini_bg"
+				} 
+				instantTextboxType = {  
+					name = "type"   
+					position = { x = 15 y = 2 }  
+					font = "hoi_36header" 
+					text = "ignore: [GetIgnoreValueFROM]"  
+					maxWidth = 526  
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+			}
+			containerWindowType = {        
+				name = "protect" 
+				position = { x = 0 y = 350 }     
+				size = { width = 300 height = 45 } 
+				    
+				background = { 
+					name = "Background" 
+					position = { x = 0 y = 0 } 
+					spriteType = "GFX_mini_bg"
+				} 
+				instantTextboxType = {  
+					name = "type"   
+					position = { x = 15 y = 2 }  
+					font = "hoi_36header" 
+					text = "protect: [GetProtectValueFROM]"  
+					maxWidth = 526  
+					maxHeight = 300 
+					format = left	
+					alwaystransparent = yes 
+				}
+			}
+		}
+	 }
+	containerWindowType = {   
+		name = "ai_country_target_container"  
+		position = { x = 0 y = 0 }
+		size = { width = 202 height = 44 }
+		
+		iconType = { 
+			name = "selected_state_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite ="GFX_diplo_countrylist_entry"
+			pdx_tooltip = "GET_NAME"
+			frame = 1
+		}
+		  
+		instantTextboxType = {
+			name = "name"
+			position = { x = 10 y = 6 }
+			font = "hoi_18mbs"
+			text = "[This.GetTag]"      
+			maxWidth = 170 
+			maxHeight = 20   
+			format = left	
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "score_rank_bg"
+			position = { x = 230 y = 2 }
+			quadTextureSprite ="GFX_opinion_bg"
+			pdx_tooltip = "GET_NAME"
+			scale = 1.5 
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "score_rank" 
+			position = { x = 230 y = 10 }
+			font = "hoi_24header"
+			text = "[?i|0]"   
+			maxWidth = 54
+			maxHeight = 20
+			format = centre		
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "score_bg"
+			position = { x = 280 y = 2 }
+			quadTextureSprite ="GFX_opinion_bg"
+			pdx_tooltip = "GET_NAME"
+			scale = 1.5 
+			alwaystransparent = yes
+		}
+	}
+	containerWindowType = {  
+		name = "ai_country_defending_container"  
+		position = { x = 0 y = 0 }
+		size = { width = 202 height = 44 }
+		
+		iconType = { 
+			name = "selected_state_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite ="GFX_diplo_countrylist_entry"
+			pdx_tooltip = "GET_NAME"
+			frame = 1
+		}
+		  
+		instantTextboxType = {
+			name = "name"
+			position = { x = 10 y = 6 }
+			font = "hoi_18mbs"
+			text = "[This.GetTag]"      
+			maxWidth = 170 
+			maxHeight = 20   
+			format = left	
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "score_rank_bg"
+			position = { x = 230 y = 2 }
+			quadTextureSprite ="GFX_opinion_bg"
+			pdx_tooltip = "GET_NAME"
+			scale = 1.5 
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "score_rank" 
+			position = { x = 230 y = 10 }
+			font = "hoi_24header"
+			text = "[?i|0]"   
+			maxWidth = 54
+			maxHeight = 20
+			format = centre		
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "score_bg"
+			position = { x = 280 y = 2 }
+			quadTextureSprite ="GFX_opinion_bg"
+			pdx_tooltip = "GET_NAME"
+			scale = 1.5 
+			alwaystransparent = yes
+		}
+	}
+	containerWindowType = {  
+		name = "ai_advisor_list_container"  
+		position = { x = 0 y = 0 }
+		size = { width = 202 height = 44 }
+		
+		iconType = { 
+			name = "selected_state_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite ="GFX_diplo_countrylist_entry"
+			pdx_tooltip = "GET_NAME"
+			frame = 1
+		}
+		  
+		instantTextboxType = {
+			name = "name"
+			position = { x = 10 y = 6 }
+			font = "hoi_18mbs"
+			text = "V_GET_NAME"      
+			maxWidth = 170 
+			maxHeight = 20   
+			format = left	
+			alwaystransparent = yes
+		}
+		
+		instantTextboxType = {
+			name = "score_rank" 
+			position = { x = 230 y = 10 }
+			font = "hoi_24header"
+			text = "[?ai_advisor_slot_score_debug^i|2]"   
+			maxWidth = 90
+			maxHeight = 20
+			format = centre	
+			alwaystransparent = yes
+		}
+	}
+	containerWindowType = {  
+		name = "ai_advisor_pick_container"  
+		position = { x = 0 y = 0 }
+		size = { width = 202 height = 44 }
+		
+		iconType = { 
+			name = "selected_state_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite ="GFX_diplo_countrylist_entry"
+			pdx_tooltip = "GET_NAME"
+			frame = 1
+		}
+		  
+		instantTextboxType = {
+			name = "name"
+			position = { x = 10 y = 2 }
+			font = "hoi_18mbs" 
+			text = "[?v.GetName]"      
+			maxWidth = 200 
+			maxHeight = 20   
+			format = left	
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "slot" 
+			position = { x = 10 y = 20 }
+			text = "[?FROM.ai_advisor_history_slot^i.GetTokenKey]"  
+			font = "hoi_18mbs"  
+			maxWidth = 200 
+			maxHeight = 20   
+			format = left	
+			alwaystransparent = yes
+		}
+		
+		instantTextboxType = {
+			name = "score_rank" 
+			position = { x = 230 y = 10 }
+			font = "hoi_24header"
+			text = "[?FROM.ai_advisor_history_date^i.GetDateStringNoHour]"   
+			maxWidth = 150
+			maxHeight = 20
+			format = centre		
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+	containerWindowType = {  
+		name = "ai_advisor_new_container"  
+		position = { x = 0 y = 0 }
+		size = { width = 202 height = 44 }
+		
+		iconType = { 
+			name = "selected_state_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite ="GFX_diplo_countrylist_entry"
+			pdx_tooltip = "GET_NAME"
+			frame = 1
+		}
+		  
+		instantTextboxType = {
+			name = "name"
+			position = { x = 10 y = 2 }
+			font = "hoi_18mbs" 
+			text = "[?v.GetName]"      
+			maxWidth = 200 
+			maxHeight = 20   
+			format = left	
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "slot" 
+			position = { x = 10 y = 20 }
+			text = "[?ai_advisor_new_type^i.GetTokenKey]"  
+			font = "hoi_18mbs"  
+			maxWidth = 200 
+			maxHeight = 20   
+			format = left	
+			alwaystransparent = yes
+		}
+		
+		instantTextboxType = {
+			name = "score_rank" 
+			position = { x = 230 y = 10 }
+			font = "hoi_24header"
+			text = "[?FROM.ai_advisor_history_date^i.GetDateStringNoHour]"   
+			maxWidth = 150
+			maxHeight = 20
+			format = centre		
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+	containerWindowType = {  
+		name = "ai_enemy_target_container"  
+		position = { x = 0 y = 0 }
+		size = { width = 202 height = 44 }
+		
+		iconType = { 
+			name = "selected_state_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite ="GFX_diplo_countrylist_entry"
+			pdx_tooltip = "GET_NAME"
+			frame = 1
+		}
+		  
+		instantTextboxType = {
+			name = "name"
+			position = { x = 10 y = 6 }
+			font = "hoi_18mbs"
+			text = "GET_NAME"   
+			maxWidth = 170
+			maxHeight = 20
+			format = left	
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "score_rank_bg"
+			position = { x = 230 y = 2 }
+			quadTextureSprite ="GFX_opinion_bg"
+			pdx_tooltip = "GET_NAME"
+			scale = 1.5 
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "score_rank" 
+			position = { x = 230 y = 10 }
+			font = "hoi_24header"
+			text = "[?i|0]"   
+			maxWidth = 54
+			maxHeight = 20
+			format = centre		
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "score_bg"
+			position = { x = 280 y = 2 }
+			quadTextureSprite ="GFX_opinion_bg"
+			pdx_tooltip = "GET_NAME"
+			scale = 1.5 
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "score" 
+			position = { x = 280 y = 12 }
+			font = "hoi_18mbs"
+			text = "[?Root.ai_enemy_target_score_array^i|1]"   
+			maxWidth = 54 
+			maxHeight = 20
+			format = center		
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+	 
+	
+	
+	 
+	containerWindowType = {        
+		name = "ai_difficulty_country_container"
+		position = { x = 0 y = 0 } 
+		size = { width = 690 height = 920 } 
+		orientation = CENTER
+		origo = CENTER
+		clipping = no
+		moveable = yes  
+		
+		background = {
+			name = "Background" 
+			position = { x = 0 y = -34 } 
+			quadTextureSprite = "GFX_tiled_window_1b_thin_border"
+		}
+		
+		containerWindowType = {  
+			name = "setting_target_window"
+			position = {x =0 y = 3 } 
+			size = { width = 100%% height = 140 }
+			margin = { top = 7 bottom = 7 }
+			orientation = upper_left					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_1b_thin_border"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "setting_target"
+				position = { x = 6 y = 0}
+				size = { width = 223 height = 44 }
+				slotsize = { width = 218 height = 40 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 3
+			}
+		}
+		containerWindowType = {
+			name = "setting_target_countries_title"
+			position = {x = 10 y = 150 } 
+			size = {width = 160 height = 50 } 
+			background = {
+				name = "background_box"
+				quadTextureSprite = "GFX_mini_bg"
+				alwaystransparent = yes
+			}
+			instantTextBoxType = {  
+				name = "modifiers" 
+				position = { x = 2 y = 4 } 
+				font = "hoi_24header"    
+				text = "Countries"
+				maxWidth = 160 
+				maxHeight = 23
+				format = centre
+				allwaystransparent = yes
+			}	
+		}
+		containerWindowType = {  
+			name = "setting_target_countries_window"
+			position = {x =10 y = 180 } 
+			size = { width = 654 height = 100 }        
+			orientation = upper_left					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_mini_bg"
+				alwaystransparent = yes
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "setting_target_countries"
+				position = { x = 9 y = 6}
+				size = { width = 41 height = 26 }
+				slotsize = { width = 46 height = 28 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 14
+				max_slots_vertical = 3
+			}
+		}
+		buttonType = { 
+			name = "add_countries_button"
+			position = { x = 630 y = 150 }
+			spriteType ="GFX_production_line_arrow_right"
+			pdx_tooltip = AI_DIFF_ADD_COUNTRIES_TOOLTIP
+		} 
+		buttonType = { 
+			name = "debug_button"
+			position = { x = 4 y = 5 }
+			spriteType ="GFX_closebutton"
+		}
+		buttonType = { 
+			name = "open_modifier_button"
+			position = { x = 430 y = 600 }
+			spriteType ="GFX_button_221x36"
+			buttonfont = hoi_18mbs
+			buttonText = "Advanced Modifiers"
+			pdx_tooltip = AI_DIFF_OPEN_MODIFIER_TOOLTIP
+		}
+		containerWindowType = {        
+			name = "division_spawns"
+			position = { x = 1 y = 280 } 
+			
+			iconType = { 
+				name = "header"
+				position = { x = 4 y = 5 }
+				spriteType ="GFX_deployment_binding"
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "title" 
+				position = { x = 24 y = 10 }
+				font = "hoi_18mbs"
+				text = "Division Spawns"   
+				maxWidth = 300 
+				maxHeight = 20
+				format = left		 
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			
+			buttonType = { 
+				name = "division_spawn_none"
+				position = { x = 10 y = 35 }
+				spriteType ="GFX_difficulty_button_none"
+				buttonfont = "hoi_18mbs"
+				buttontext = "None"   
+				pdx_tooltip = "AI_DIFF_NONE"
+			}
+			buttonType = { 
+				name = "division_spawn_civilian"
+				position = { x = 80 y = 35 }
+				spriteType ="GFX_difficulty_button_civilian"
+				buttonfont = "hoi_18mbs"
+				buttontext = "Very Low"   
+				pdx_tooltip = "AI_DIFF_DIV_SPAWN_VERY_LOW"
+			}
+			buttonType = { 
+				name = "division_spawn_recruits"
+				position = { x = 196 y = 35 } 
+				spriteType ="GFX_difficulty_button_recruit"
+				buttonfont = "hoi_18mbs"
+				buttontext = "Low"   
+				pdx_tooltip = "AI_DIFF_DIV_SPAWN_LOW"   
+			}
+			buttonType = { 
+				name = "division_spawn_regular"
+				position = { x = 312 y = 35 }
+				spriteType ="GFX_difficulty_button_regular"
+				buttonfont = "hoi_18mbs"
+				buttontext = "Medium"   
+				pdx_tooltip = "AI_DIFF_DIV_SPAWN_MEDIUM"
+			}
+			buttonType = { 
+				name = "division_spawn_veteran"
+				position = { x = 428 y = 35 }
+				spriteType ="GFX_difficulty_button_veteran"
+				buttonfont = "hoi_18mbs"
+				buttontext = "High"   
+				pdx_tooltip = "AI_DIFF_DIV_SPAWN_HIGH"
+			}
+			buttonType = { 
+				name = "division_spawn_elite"
+				position = { x = 544 y = 35 }
+				spriteType ="GFX_difficulty_button_elite"
+				buttonfont = "hoi_18mbs"
+				buttontext = "  Very High"   
+				pdx_tooltip = "AI_DIFF_DIV_SPAWN_VERY_HIGH"
+			}
+		}
+		containerWindowType = {        
+			name = "equipment_spawns"
+			position = { x = 1 y = 360 } 
+			
+			iconType = { 
+				name = "header"
+				position = { x = 4 y = 5 }
+				spriteType ="GFX_deployment_binding"
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "title" 
+				position = { x = 24 y = 10 }
+				font = "hoi_18mbs"
+				text = "Free Equipment"   
+				maxWidth = 300 
+				maxHeight = 20
+				format = left		 
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			
+			buttonType = { 
+				name = "equipment_spawn_none"
+				position = { x = 10 y = 35 }
+				spriteType ="GFX_difficulty_button_none"
+				buttonfont = "hoi_18mbs"
+				buttontext = "None"   
+				pdx_tooltip = "AI_DIFF_NONE"
+			}
+			buttonType = { 
+				name = "equipment_spawn_civilian"
+				position = { x = 80 y = 35 }
+				spriteType ="GFX_difficulty_button_civilian"
+				buttonfont = "hoi_18mbs"
+				buttontext = "Very Low"   
+				pdx_tooltip = "AI_DIFF_EQ_SPAWN_VERY_LOW"
+			} 
+			buttonType = { 
+				name = "equipment_spawn_recruits"
+				position = { x = 196 y = 35 }
+				spriteType ="GFX_difficulty_button_recruit"
+				buttonfont = "hoi_18mbs"
+				buttontext = "Low"   
+				pdx_tooltip = "AI_DIFF_EQ_SPAWN_LOW"
+			}
+			buttonType = { 
+				name = "equipment_spawn_regular"
+				position = { x = 312 y = 35 }
+				spriteType ="GFX_difficulty_button_regular"
+				buttonfont = "hoi_18mbs"
+				buttontext = "Medium" 
+				pdx_tooltip = "AI_DIFF_EQ_SPAWN_MEDIUM"  
+			}
+			buttonType = { 
+				name = "equipment_spawn_veteran"
+				position = { x = 428 y = 35 }
+				spriteType ="GFX_difficulty_button_veteran"
+				buttonfont = "hoi_18mbs"
+				buttontext = "High"   
+				pdx_tooltip = "AI_DIFF_EQ_SPAWN_HIGH" 
+			}
+			buttonType = { 
+				name = "equipment_spawn_elite"
+				position = { x = 544 y = 35 }
+				spriteType ="GFX_difficulty_button_elite"
+				buttonfont = "hoi_18mbs"
+				buttontext = "  Very High"   
+				pdx_tooltip = "AI_DIFF_EQ_SPAWN_VERY_HIGH" 
+			}
+		}
+		containerWindowType = {        
+			name = "convoy_spawns"
+			position = { x = 0 y = 440 } 
+			
+			iconType = { 
+				name = "header"
+				position = { x = 4 y = 5 }
+				spriteType ="GFX_deployment_binding"
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "title" 
+				position = { x = 24 y = 10 }
+				font = "hoi_18mbs"
+				text = "Free Convoys"   
+				maxWidth = 300 
+				maxHeight = 20
+				format = left		 
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			
+			buttonType = { 
+				name = "convoy_spawn_none"
+				position = { x = 10 y = 35 }
+				spriteType ="GFX_difficulty_button_none"
+				buttonfont = "hoi_18mbs"
+				buttontext = "None"   
+				pdx_tooltip = "AI_DIFF_NONE"
+			}
+			buttonType = { 
+				name = "convoy_spawn_civilian"
+				position = { x = 80 y = 35 }
+				spriteType ="GFX_difficulty_button_civilian"
+				buttonfont = "hoi_18mbs"
+				buttontext = "Very Low"  
+				pdx_tooltip = "AI_DIFF_CONVOY_SPAWN_VERY_LOW"  
+			}
+			buttonType = { 
+				name = "convoy_spawn_recruits"
+				position = { x = 196 y = 35 }
+				spriteType ="GFX_difficulty_button_recruit"
+				buttonfont = "hoi_18mbs"
+				buttontext = "Low"   
+				pdx_tooltip = "AI_DIFF_CONVOY_SPAWN_LOW" 
+			}
+			buttonType = { 
+				name = "convoy_spawn_regular"
+				position = { x = 312 y = 35 }
+				spriteType ="GFX_difficulty_button_regular"
+				buttonfont = "hoi_18mbs"
+				buttontext = "Medium"  
+				pdx_tooltip = "AI_DIFF_CONVOY_SPAWN_MEDIUM"  
+			}
+			buttonType = { 
+				name = "convoy_spawn_veteran"
+				position = { x = 428 y = 35 }
+				spriteType ="GFX_difficulty_button_veteran"
+				buttonfont = "hoi_18mbs"
+				buttontext = "High"   
+				pdx_tooltip = "AI_DIFF_CONVOY_SPAWN_HIGH" 
+			}
+			buttonType = { 
+				name = "convoy_spawn_elite"
+				position = { x = 544 y = 35 }
+				spriteType ="GFX_difficulty_button_elite"
+				buttonfont = "hoi_18mbs"
+				buttontext = "  Very High"   
+				pdx_tooltip = "AI_DIFF_CONVOY_SPAWN_VERY_HIGH" 
+			}
+		}
+		containerWindowType = {        
+			name = "fuel_spawns"
+			position = { x = 0 y = 520 } 
+			
+			iconType = { 
+				name = "header"
+				position = { x = 4 y = 5 }
+				spriteType ="GFX_deployment_binding"
+				alwaystransparent = yes 
+			}
+			instantTextboxType = {
+				name = "title" 
+				position = { x = 24 y = 10 }
+				font = "hoi_18mbs"
+				text = "Free Fuel"   
+				maxWidth = 300 
+				maxHeight = 20
+				format = left		 
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			
+			buttonType = { 
+				name = "fuel_spawn_none"
+				position = { x = 10 y = 35 }
+				spriteType ="GFX_difficulty_button_none"
+				buttonfont = "hoi_18mbs"
+				buttontext = "None"   
+				pdx_tooltip = "AI_DIFF_NONE"
+			}
+			buttonType = { 
+				name = "fuel_spawn_civilian"
+				position = { x = 80 y = 35 }
+				spriteType ="GFX_difficulty_button_civilian"
+				buttonfont = "hoi_18mbs"
+				buttontext = "Very Low"   
+				pdx_tooltip = "AI_DIFF_FUEL_SPAWN_VERY_LOW"
+			}
+			buttonType = { 
+				name = "fuel_spawn_recruits"
+				position = { x = 196 y = 35 }
+				spriteType ="GFX_difficulty_button_recruit"
+				buttonfont = "hoi_18mbs"
+				buttontext = "Low"   
+				pdx_tooltip = "AI_DIFF_FUEL_SPAWN_LOW"
+			}
+			buttonType = { 
+				name = "fuel_spawn_regular"
+				position = { x = 312 y = 35 }
+				spriteType ="GFX_difficulty_button_regular"
+				buttonfont = "hoi_18mbs"
+				buttontext = "Medium"   
+				pdx_tooltip = "AI_DIFF_FUEL_SPAWN_MEDIUM"
+			}
+			buttonType = {  
+				name = "fuel_spawn_veteran"
+				position = { x = 428 y = 35 }
+				spriteType ="GFX_difficulty_button_veteran"
+				buttonfont = "hoi_18mbs"
+				buttontext = "High"   
+				pdx_tooltip = "AI_DIFF_FUEL_SPAWN_HIGH"
+			} 
+			buttonType = { 
+				name = "fuel_spawn_elite" 
+				position = { x = 544 y = 35 }
+				spriteType ="GFX_difficulty_button_elite"
+				buttonfont = "hoi_18mbs"
+				buttontext = "  Very High" 
+				pdx_tooltip = "AI_DIFF_FUEL_SPAWN_VERY_HIGH"  
+			}
+		}
+		
+		
+		
+		containerWindowType = {       
+			name ="sliders"
+			position = { x = 0 y = 40 } 
+			
+		containerWindowType = {       
+			name ="strengthen"
+			position = { x = 10 y = 600 } 
+			size = { width = 210 height = 60 }
+			clipping = no 
+			
+			background = {
+				name = "background"     
+				quadTextureSprite ="GFX_tiled_generic_bg_1"
+			}
+			
+			containerWindowType = {
+				name = "difficulty_slider"
+				position = { x = 5 y = 30 }
+				size = { width = 200 height = 30 }
+					
+				background = {
+					name = "Background"	
+					quadTextureSprite = "GFX_custom_setting_slider_bg"
+					position = { x= -1 y = -4 }
+				}
+				 
+				iconType = { 
+					name = "strengthen_bar"	  
+					quadTextureSprite = "GFX_ai_slider"
+					position = { x=22 y = 2 }
+					pdx_tooltip = AI_DIFF_STRENGTHEN_BAR_TEXT			
+				}
+		
+				buttonType = {
+					name = "strengthen_down"
+					quadTextureSprite = "yearslider_leftbutton"
+					position = { x=3 y = 1 }
+					clicksound = click_scroll
+					pdx_tooltip = AI_DIFF_STRENGTHEN_DOWN_TEXT
+				}
+				
+				buttonType = {
+					name = "strengthen_up"
+					quadTextureSprite = "yearslider_rightbutton"
+					position = { x=170 y = 1 }
+					clicksound = click_scroll
+					pdx_tooltip = AI_DIFF_STRENGTHEN_UP_TEXT
+				}
+			}
+			
+			instantTextboxType = {
+				name = "custom_difficulty_name"
+				position = { x = 0 y = 5 }
+				font = "hoi_18mbs"
+				text = "custom_diff_strong"
+				maxWidth = 210
+				maxHeight = 18
+				format = centre 
+				alwaystransparent = yes
+			}
+				 
+		}   
+		containerWindowType = {       
+			name ="weaken"
+			position = { x = 230 y = 600 } 
+			size = { width = 210 height = 60 }
+			clipping = no 
+			
+			background = {
+				name = "background"     
+				quadTextureSprite ="GFX_tiled_generic_bg_1"
+			}
+			
+			containerWindowType = {
+				name = "difficulty_slider"
+				position = { x = 5 y = 30 }
+				size = { width = 200 height = 30 }
+					
+				background = {
+					name = "Background"	
+					quadTextureSprite = "GFX_custom_setting_slider_bg"
+					position = { x= -1 y = -4 }
+				}
+				 
+				iconType = { 
+					name = "weaken_bar"	  
+					quadTextureSprite = "GFX_ai_slider"
+					position = { x=22 y = 2 }
+					pdx_tooltip = AI_DIFF_WEAKEN_BAR_TEXT			
+				}
+		
+				buttonType = {
+					name = "weaken_down"
+					quadTextureSprite = "yearslider_leftbutton"
+					position = { x=3 y = 1 }
+					clicksound = click_scroll
+					pdx_tooltip = AI_DIFF_WEAKEN_DOWN_TEXT
+				}
+				
+				buttonType = {
+					name = "weaken_up"
+					quadTextureSprite = "yearslider_rightbutton"
+					position = { x=170 y = 1 }
+					clicksound = click_scroll
+					pdx_tooltip = AI_DIFF_WEAKEN_UP_TEXT
+				}
+			}
+			
+			instantTextboxType = {
+				name = "custom_difficulty_name"
+				position = { x = 0 y = 5 }
+				font = "hoi_18mbs"
+				text = "custom_diff_weak"
+				maxWidth = 210
+				maxHeight = 18 
+				format = centre 
+				alwaystransparent = yes
+			}
+				 
+		}   
+		containerWindowType = {       
+			name ="politics" 
+			position = { x = 450 y = 600 } 
+			size = { width = 210 height = 60 }
+			clipping = no 
+			
+			background = {
+				name = "background"     
+				quadTextureSprite ="GFX_tiled_generic_bg_1"
+			}
+			
+			containerWindowType = {
+				name = "difficulty_slider"
+				position = { x = 5 y = 30 }
+				size = { width = 200 height = 30 }
+					
+				background = {
+					name = "Background"	
+					quadTextureSprite = "GFX_custom_setting_slider_bg"
+					position = { x= -1 y = -4 }
+				}
+				 
+				iconType = { 
+					name = "politics_bar"	  
+					quadTextureSprite = "GFX_ai_slider"
+					position = { x=22 y = 2 }	
+					pdx_tooltip = AI_DIFF_POLITICS_BAR_TEXT			
+				}
+		
+				buttonType = {
+					name = "politics_down"
+					quadTextureSprite = "yearslider_leftbutton"
+					position = { x=3 y = 1 }
+					clicksound = click_scroll
+					pdx_tooltip = AI_DIFF_POLITICS_DOWN_TEXT
+				}
+				
+				buttonType = {
+					name = "politics_up"
+					quadTextureSprite = "yearslider_rightbutton"
+					position = { x=170 y = 1 }
+					clicksound = click_scroll
+					pdx_tooltip = AI_DIFF_POLITICS_UP_TEXT
+				}
+			}
+			
+			instantTextboxType = {
+				name = "custom_difficulty_name"
+				position = { x = 0 y = 5 }
+				font = "hoi_18mbs"
+				text = "custom_diff_politics"
+				maxWidth = 210
+				maxHeight = 18
+				format = centre 
+				alwaystransparent = yes
+			}
+				 
+		}   
+		containerWindowType = {       
+			name ="army"
+			position = { x = 10 y = 670 } 
+			size = { width = 210 height = 60 }
+			clipping = no 
+			
+			background = {
+				name = "background"     
+				quadTextureSprite ="GFX_tiled_generic_bg_1"
+			}
+			
+			containerWindowType = {
+				name = "difficulty_slider"
+				position = { x = 5 y = 30 }
+				size = { width = 200 height = 30 }
+					
+				background = {
+					name = "Background"	
+					quadTextureSprite = "GFX_custom_setting_slider_bg"
+					position = { x= -1 y = -4 }
+				}
+				 
+				iconType = { 
+					name = "army_bar"	  
+					quadTextureSprite = "GFX_ai_slider"
+					position = { x=22 y = 2 }
+					pdx_tooltip = AI_DIFF_ARMY_BAR_TEXT			
+				}
+		
+				buttonType = {
+					name = "army_down"
+					quadTextureSprite = "yearslider_leftbutton"
+					position = { x=3 y = 1 }
+					clicksound = click_scroll
+					pdx_tooltip = AI_DIFF_ARMY_DOWN_TEXT
+				}
+				
+				buttonType = {
+					name = "army_up"
+					quadTextureSprite = "yearslider_rightbutton"
+					position = { x=170 y = 1 }
+					clicksound = click_scroll
+					pdx_tooltip = AI_DIFF_ARMY_UP_TEXT
+				}
+			}
+			
+			instantTextboxType = {
+				name = "custom_difficulty_name"
+				position = { x = 0 y = 5 }
+				font = "hoi_18mbs"
+				text = "custom_diff_army"
+				maxWidth = 210
+				maxHeight = 18
+				format = centre 
+				alwaystransparent = yes
+			}
+				 
+		}
+		containerWindowType = {       
+			name ="air"
+			position = { x = 230 y = 670 } 
+			size = { width = 210 height = 60 }
+			clipping = no 
+			
+			background = {
+				name = "background"     
+				quadTextureSprite ="GFX_tiled_generic_bg_1"
+			}
+			
+			containerWindowType = {
+				name = "difficulty_slider"
+				position = { x = 5 y = 30 }
+				size = { width = 200 height = 30 }
+					
+				background = {
+					name = "Background"	
+					quadTextureSprite = "GFX_custom_setting_slider_bg"
+					position = { x= -1 y = -4 }
+				}
+				 
+				iconType = { 
+					name = "air_bar"	  
+					quadTextureSprite = "GFX_ai_slider"
+					position = { x=22 y = 2 }
+					pdx_tooltip = AI_DIFF_AIR_BAR_TEXT				
+				}
+		
+				buttonType = {
+					name = "air_down"
+					quadTextureSprite = "yearslider_leftbutton"
+					position = { x=3 y = 1 }
+					clicksound = click_scroll
+					pdx_tooltip = AI_DIFF_AIR_DOWN_TEXT
+				}
+				
+				buttonType = {
+					name = "air_up"
+					quadTextureSprite = "yearslider_rightbutton"
+					position = { x=170 y = 1 }
+					clicksound = click_scroll
+					pdx_tooltip = AI_DIFF_AIR_UP_TEXT
+				}
+			}
+			
+			instantTextboxType = {
+				name = "custom_difficulty_name"
+				position = { x = 0 y = 5 }
+				font = "hoi_18mbs"
+				text = "custom_diff_air"
+				maxWidth = 210
+				maxHeight = 18
+				format = centre 
+				alwaystransparent = yes
+			}
+				 
+		}   
+		containerWindowType = {       
+			name ="navy"
+			position = { x = 450 y = 670 } 
+			size = { width = 210 height = 60 }
+			clipping = no 
+			
+			background = {
+				name = "background"     
+				quadTextureSprite ="GFX_tiled_generic_bg_1"
+			}
+			
+			containerWindowType = {
+				name = "difficulty_slider"
+				position = { x = 5 y = 30 }
+				size = { width = 200 height = 30 }
+					
+				background = {
+					name = "Background"	
+					quadTextureSprite = "GFX_custom_setting_slider_bg"
+					position = { x= -1 y = -4 }
+				}
+				 
+				iconType = { 
+					name = "navy_bar"	  
+					quadTextureSprite = "GFX_ai_slider"
+					position = { x=22 y = 2 }
+					pdx_tooltip = AI_DIFF_NAVY_BAR_TEXT				
+				}
+		
+				buttonType = {
+					name = "navy_down"
+					quadTextureSprite = "yearslider_leftbutton"
+					position = { x=3 y = 1 }
+					clicksound = click_scroll
+					pdx_tooltip = AI_DIFF_NAVY_DOWN_TEXT
+				}
+				
+				buttonType = {
+					name = "navy_up"
+					quadTextureSprite = "yearslider_rightbutton"
+					position = { x=170 y = 1 }
+					clicksound = click_scroll
+					pdx_tooltip = AI_DIFF_NAVY_UP_TEXT
+				}
+			}
+			
+			instantTextboxType = {
+				name = "custom_difficulty_name"
+				position = { x = 0 y = 5 }
+				font = "hoi_18mbs"
+				text = "custom_diff_navy"
+				maxWidth = 210
+				maxHeight = 18
+				format = centre 
+				alwaystransparent = yes
+			}
+				 
+		}  
+		
+		containerWindowType = {       
+			name ="fuel"
+			position = { x = 10 y = 740 } 
+			size = { width = 210 height = 60 }
+			clipping = no 
+			
+			background = {
+				name = "background"     
+				quadTextureSprite ="GFX_tiled_generic_bg_1"
+			}
+			
+			containerWindowType = {
+				name = "difficulty_slider"
+				position = { x = 5 y = 30 }
+				size = { width = 200 height = 30 }
+					
+				background = {
+					name = "Background"	
+					quadTextureSprite = "GFX_custom_setting_slider_bg"
+					position = { x= -1 y = -4 }
+				}
+				 
+				iconType = { 
+					name = "fuel_bar"	  
+					quadTextureSprite = "GFX_ai_slider"
+					position = { x=22 y = 2 }	
+					pdx_tooltip = AI_DIFF_FUEL_BAR_TEXT			
+				}
+		
+				buttonType = {
+					name = "fuel_down"
+					quadTextureSprite = "yearslider_leftbutton"
+					position = { x=3 y = 1 }
+					clicksound = click_scroll
+					pdx_tooltip = AI_DIFF_FUEL_DOWN_TEXT
+				}
+				
+				buttonType = {
+					name = "fuel_up"
+					quadTextureSprite = "yearslider_rightbutton"
+					position = { x=170 y = 1 }
+					clicksound = click_scroll
+					pdx_tooltip = AI_DIFF_FUEL_UP_TEXT
+				}
+			}
+			
+			instantTextboxType = {
+				name = "custom_difficulty_name"
+				position = { x = 0 y = 5 }
+				font = "hoi_18mbs"
+				text = "custom_diff_fuel"
+				maxWidth = 210
+				maxHeight = 18
+				format = centre 
+				alwaystransparent = yes
+			}
+				 
+		}   
+		containerWindowType = {       
+			name ="construction"
+			position = { x = 230 y = 740 } 
+			size = { width = 210 height = 60 }
+			clipping = no 
+			
+			background = {
+				name = "background"     
+				quadTextureSprite ="GFX_tiled_generic_bg_1"
+			}
+			
+			containerWindowType = {
+				name = "difficulty_slider"
+				position = { x = 5 y = 30 }
+				size = { width = 200 height = 30 }
+					
+				background = {
+					name = "Background"	
+					quadTextureSprite = "GFX_custom_setting_slider_bg"
+					position = { x= -1 y = -4 }
+				}
+				 
+				iconType = { 
+					name = "construction_bar"	  
+					quadTextureSprite = "GFX_ai_slider"
+					position = { x=22 y = 2 }
+					pdx_tooltip = AI_DIFF_CONSTRUCTION_BAR_TEXT			
+				}
+		
+				buttonType = {
+					name = "construction_down"
+					quadTextureSprite = "yearslider_leftbutton"
+					position = { x=3 y = 1 } 
+					clicksound = click_scroll
+					pdx_tooltip = AI_DIFF_CONSTRUCTION_DOWN_TEXT
+				}
+				
+				buttonType = {
+					name = "construction_up"
+					quadTextureSprite = "yearslider_rightbutton"
+					position = { x=170 y = 1 }
+					clicksound = click_scroll
+					pdx_tooltip = AI_DIFF_CONSTRUCTION_UP_TEXT
+				}
+			}
+			
+			instantTextboxType = {
+				name = "custom_difficulty_name"
+				position = { x = 0 y = 5 }
+				font = "hoi_18mbs"
+				text = "custom_diff_industrial"
+				maxWidth = 210
+				maxHeight = 18
+				format = centre 
+				alwaystransparent = yes
+			}
+				 
+		}     
+		containerWindowType = {       
+			name ="production"
+			position = { x = 450 y = 740 } 
+			size = { width = 210 height = 60 }
+			clipping = no 
+			
+			background = {
+				name = "background"     
+				quadTextureSprite ="GFX_tiled_generic_bg_1"
+			}
+			
+			containerWindowType = {
+				name = "difficulty_slider"
+				position = { x = 5 y = 30 }
+				size = { width = 200 height = 30 }
+					
+				iconType = {
+					name = "Background"	
+					quadTextureSprite = "GFX_custom_setting_slider_bg"
+					position = { x= -1 y = -4 }
+				}
+				 
+				iconType = { 
+					name = "production_bar"	  
+					quadTextureSprite = "GFX_ai_slider"
+					position = { x=22 y = 2 } 
+					pdx_tooltip = AI_DIFF_PRODUCTION_BAR_TEXT
+				}
+		
+				buttonType = {
+					name = "production_down"
+					quadTextureSprite = "yearslider_leftbutton"
+					position = { x=3 y = 1 }
+					clicksound = click_scroll
+					pdx_tooltip = AI_DIFF_PRODUCTION_DOWN_TEXT
+				}
+				
+				buttonType = { 
+					name = "production_up"
+					quadTextureSprite = "yearslider_rightbutton"
+					position = { x=170 y = 1 }
+					clicksound = click_scroll
+					pdx_tooltip = AI_DIFF_PRODUCTION_UP_TEXT
+				}
+			} 
+			 
+			instantTextboxType = {
+				name = "custom_difficulty_name"
+				position = { x = 0 y = 5 }
+				font = "hoi_18mbs"
+				text = "custom_diff_production"
+				maxWidth = 210
+				maxHeight = 18
+				format = centre 
+				alwaystransparent = yes
+			}
+				 
+		}   
+		}
+		
+		iconType = { 
+			name = "header"
+			position = { x = 5 y = -32 }
+			spriteType ="GFX_construction_header_bg"
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "header_title"
+			position = { x = 25 y = -32 }
+			font = "hoi_36header"
+			text = "Country Bonuses"
+			maxWidth = 310
+			maxHeight = 18
+			format = left 
+			alwaystransparent = yes
+		}
+		buttonType = { 
+			name = "close_button"
+			position = { x = 642 y = -30 }
+			spriteType ="GFX_closebutton"
+			shortcut = ESCAPE
+		}
+	}
+	containerWindowType = {        
+		name = "setting_target_window"
+		position = { x = 0 y = 0 } 
+		size = { width = 223 height = 44 }
+		 
+		buttonType = {  
+			name = "setting_target_button"
+			position = { x = 0 y = 0 }
+			spriteType ="GFX_tab_large_thin"
+			buttonfont = "hoi_18mbs"
+			buttontext = "[ai_GetDiffSettingName]"   
+			pdx_tooltip = "AI_DIFF_GROUP_TOOLTIP"   
+			alwaystransparent = no
+		}
+		
+	} 
+	containerWindowType = {         
+		name = "setting_target_countries_window"
+		position = { x = 0 y = 0 } 
+		  
+		buttonType = {
+			name = "flag"
+			quadTextureSprite = "GFX_flag_small2"   
+			position = { x = 0 y = 0 }    
+			Orientation = "UPPER_LEFT" 
+			pdx_tooltip = "AI_DIFF_FLAG_TOOLTIP"    
+			pdx_tooltip_delayed = "AI_DIFF_FLAG_TOOLTIP_DELAYED"
+		}	
+	}
+	
+	containerWindowType = {        
+		name = "BI_textbox_type"
+		position = { x = 0 y = 0 } 
+		 
+		buttonType = { 
+			name = "a"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "a"
+		}
+		buttonType = { 
+			name = "b"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "b"
+		}
+		buttonType = { 
+			name = "c"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "c"
+		}
+		buttonType = { 
+			name = "d"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "d"
+		}
+		buttonType = { 
+			name = "e"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "e"
+		}
+		buttonType = { 
+			name = "f"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "f"
+		}
+		buttonType = { 
+			name = "g"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "g"
+		}
+		buttonType = { 
+			name = "h"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "h"
+		}
+		buttonType = { 
+			name = "i"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "i"
+		}
+		buttonType = { 
+			name = "j"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "j"
+		}
+		buttonType = { 
+			name = "k"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "k"
+		}
+		buttonType = { 
+			name = "l"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "l"
+		}
+		buttonType = { 
+			name = "n"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "n"
+		}
+		buttonType = { 
+			name = "m"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "m"
+		}
+		buttonType = { 
+			name = "o"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "o"
+		}
+		buttonType = { 
+			name = "p"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "p"
+		}
+		buttonType = { 
+			name = "q"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "q"
+		}
+		buttonType = { 
+			name = "r"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "r"
+		}
+		buttonType = { 
+			name = "s"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "s"
+		}
+		buttonType = { 
+			name = "t"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "t"
+		}
+		buttonType = { 
+			name = "u"
+			position = { x = 0 y = -10000 } 
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "u"
+		}
+		buttonType = { 
+			name = "v"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "v"
+		}
+		buttonType = { 
+			name = "w"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "w"
+		}
+		buttonType = { 
+			name = "x"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "x"
+		}
+		buttonType = { 
+			name = "y"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "y"
+		}
+		buttonType = { 
+			name = "z"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "z"
+		}
+		buttonType = { 
+			name = "1"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "1"
+		}
+		buttonType = { 
+			name = "2"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "2"
+		}
+		buttonType = { 
+			name = "3"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "3"
+		}
+		buttonType = { 
+			name = "4"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "4"
+		}
+		buttonType = { 
+			name = "5"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "5"
+		}
+		buttonType = { 
+			name = "6"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "6"
+		}
+		buttonType = { 
+			name = "7"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "7"
+		}
+		buttonType = { 
+			name = "8"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "8"
+		}
+		buttonType = { 
+			name = "9"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "9"
+		} 
+		buttonType = { 
+			name = "0"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "0"
+		}
+		
+		
+		buttonType = { 
+			name = "delete"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "BACKSPACE"
+		}
+		buttonType = { 
+			name = "space"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "SPACE"
+		}
+		buttonType = { 
+			name = "enter"
+			position = { x = 0 y = -10000 }
+			spriteType ="GFX_transparent_132_18"
+			shortcut = "RETURN"
+		}
+	}
+	
+	containerWindowType = {        
+		name = "ai_setting_country_defence"
+		position = { x = 0 y = 0 }   
+		size = { width = 545 height = 700 } 
+		orientation = CENTER  
+		origo = CENTER    
+		moveable = yes 
+		clipping = no
+		  
+		background = { 
+			name = "Background" 
+			position = { x = 0 y = 0 } 
+			spriteType = "GFX_tiled_window_1b_border"
+		}
+		
+		iconType = { 
+		 	name = "header"
+			position = { x = 3 y = 0 }
+			spriteType ="GFX_header_decision_bg"
+			alwaystransparent = yes
+		}  
+		instantTextboxType = { 
+			name = "title"  
+			position = { x = 15 y = -1 }
+			font = "hoi_36header" 
+			text = "Country Defense Settings"  
+			maxWidth = 526  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		}
+		buttonType = {
+			name = "close_button"
+			position = {x=503 y=2}
+			spriteType = "GFX_closebutton"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			shortcut = "ESCAPE"
+			pdx_tooltip = "CLOSE"
+		} 
+			
+		buttonType = { 
+			name = "countries_this"
+			position = {x=15 y=40}
+			spriteType = "GFX_tab_large"
+	 	 	clicksound = click_default
+			buttonText = "Defenders"
+			buttonFont = "hoi_18mbs" 
+			pdx_tooltip = AI_DEF_DEFENDERS_TT
+			frame = 2
+		}
+		buttonType = {
+			name = "countries"
+			position = {x=265 y=40}
+			spriteType = "GFX_tab_large"
+			clicksound = click_default 
+			buttonText = "Defending"
+			buttonFont = "hoi_18mbs" 
+			pdx_tooltip = AI_DEF_DEFENDING_TT
+			frame = 1
+		}
+		
+		iconType = { 
+		 	name = "binder"
+			position = { x = 3 y = 77 }
+			spriteType ="GFX_deployment_binding"
+			alwaystransparent = yes
+		}
+		instantTextboxType = { 
+			name = "target"  
+			position = { x = 20 y = 84 }
+			font = "hoi_18mbs" 
+			text = "[?ROOT.targeted_country.GetNameWithFlag]"  
+			maxWidth = 526  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "lock_settings_t"
+			position = { x = 360 y = 84 }
+			font = "hoi_18mbs"  
+			text = "Lock Settings"  
+			maxWidth = 450  
+			maxHeight = 300  
+			format = left	
+			alwaystransparent = yes 
+		}
+		buttonType = {
+			name = "lock_settings"
+			position = {x=460 y=82}
+			spriteType = "GFX_generic_checkbox3_orange"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs"  
+			frame = 2  
+			pdx_tooltip = AI_DEF_LOCK_SETTINGS_TT
+		}  
+		
+		 
+		containerWindowType = {  
+			name = "country_defence_entry"
+			position = {x =0 y = 100 } 
+			size = { width = 542 height = 605 } 
+			margin = { top = 10 left = 13 bottom = 16 right = 5}					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50   
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+				alwaystransparent = no
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "country_defence_list"
+				position = { x = 0 y = 0}
+				size = { width = 352 height = 44 }
+				slotsize = { width = 352 height = 34 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+	}
+	
+	# HEADERS
+	containerWindowType = {         
+		name = "country_defence_header_entry"
+		position = { x = 0 y = 0 } 
+		size = { width = 500 height = 34 }
+		
+		iconType = {
+			name = "country_defence_header"
+			spriteType ="GFX_unit_stats_list_entry_bg_long"
+			pdx_tooltip = AI_DEF_COUNTRY_TOOLTIP_HEADER
+		}	
+		instantTextboxType = { 
+			name = "title"
+			position = { x = 12 y = 3 }
+			font = "hoi_24header"  
+			text = "[GetCountryDefenceScriptStatus]"  
+			maxWidth = 450  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		}
+	}
+	containerWindowType = {         
+		name = "area_defence_header_entry"
+		position = { x = 0 y = 0 } 
+		size = { width = 500 height = 34 }
+		
+		buttonType = {
+			name = "Background"
+			spriteType ="GFX_unit_stats_list_entry_bg_long"
+			alwaystransparent = yes
+		}	
+		instantTextboxType = { 
+			name = "title"
+			position = { x = 12 y = 3 }
+			font = "hoi_24header"  
+			text = "Area Specific"  
+			maxWidth = 450  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		}
+	}
+	
+	# ENTRIES
+	containerWindowType = {         
+		name = "country_defence_entry"
+		position = { x = 0 y = 0 } 
+		size = { width = 500 height = 34 }
+		
+		background = {
+			name = "Background"
+			spriteType ="GFX_mini_bg"
+			alwaystransparent = yes
+		}	
+		instantTextboxType = { 
+			name = "title"
+			position = { x = 12 y = 6 }
+			font = "hoi_18mbs"  
+			text = "[This.GetNameWithFlag]"  
+			maxWidth = 450  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		}
+		buttonType = {
+			name = "country_defence_toggle"
+			position = {x=460 y=5}
+			spriteType = "GFX_generic_checkbox3"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			frame = 2  
+		}  
+	}
+	containerWindowType = {         
+		name = "area_defence_entry"
+		position = { x = 0 y = 0 } 
+		size = { width = 500 height = 34 }
+		
+		background = {
+			name = "Background"
+			spriteType ="GFX_mini_bg"
+			alwaystransparent = yes
+		}
+		
+		instantTextboxType = { 
+			name = "title"
+			position = { x = 12 y = 6 }
+			font = "hoi_18mbs"  
+			text = "[?v.GetTokenLocalizedKey]"  
+			maxWidth = 450  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		}
+		iconType = { 
+		 	name = "force_defend_icon"
+			position = { x = 340 y = 3 }
+			spriteType ="GFX_trait_defense"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "area_force_defend_ally_borders"
+			position = {x=360 y=5}
+			spriteType = "GFX_generic_checkbox3"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			frame = 2  
+			pdx_tooltip = AI_DEF_AREA_FORCE_TT
+		}
+		
+		buttonType = {
+			name = "area_no_front_unit_request"
+			position = {x=460 y=5}
+			spriteType = "GFX_generic_checkbox3"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			frame = 2  
+			pdx_tooltip = AI_DEF_AREA_NO_FRONT_TT
+		}  
+	}
+	
+	containerWindowType = {        
+		name = "ai_templates_overview"
+		position = { x = 0 y = 0 }   
+		size = { width = 864 height = 800 } 
+		verticalScrollbar = "right_vertical_slider"
+		smooth_scrolling = yes
+		scroll_wheel_factor = 40
+		moveable = yes 
+		 
+		background = { 
+			name = "Background" 
+			position = { x = 0 y = 0 } 
+			spriteType = "GFX_tiled_window_1b_thin_border"
+		}
+		iconType = { 
+			name = "header"
+			position = { x = 0 y = 0 }
+			spriteType ="GFX_header_decision_bg"
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "title"  
+			position = { x = 15 y = -2 }
+			font = "hoi_36header" 
+			text = "AI Templates"  
+			maxWidth = 526  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		} 
+		instantTextboxType = { 
+			name = "num_divisions"  
+			position = { x = 15 y = 40 }
+			font = "hoi_18mbs" 
+			text = "num_divisions: [?num_divisions]"  
+			maxWidth = 526  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		} 
+		instantTextboxType = { 
+			name = "ai_division_target"  
+			position = { x = 185 y = 40 }
+			font = "hoi_18mbs" 
+			text = "ai_division_target: [?ai_division_target]"  
+			maxWidth = 526  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		} 
+		instantTextboxType = { 
+			name = "ai_division_limit_ratio"  
+			position = { x = 385 y = 40 }
+			font = "hoi_18mbs" 
+			text = "ai_division_limit_ratio: [?ai_division_limit_ratio]"  
+			maxWidth = 526  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		} 
+		buttonType = {
+			name = "close_button"
+			position = {x=499 y=2}
+			spriteType = "GFX_closebutton"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			scale = 1.1
+		}
+		
+		buttonType = { 
+			name = "print_ai_template"
+			position = { x = 10 y = 172 }
+			spriteType ="GFX_diplo_filter_entry"
+			buttonFont = hoi_18mbs
+			buttonText = "Print"
+			frame = 2
+		}
+		
+		containerWindowType = {  
+			name = "ai_role_entry"
+			position = {x =2 y = 70 }
+			size = { width = 630 height = 510 }        
+			orientation = upper_left					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_role_list"
+				position = { x = 0 y = 0}
+				size = { width = 124 height = 44 }
+				slotsize = { width = 118 height = 40 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 7
+			}
+		}
+		containerWindowType = {  
+			name = "ai_template_entry"
+			position = {x =10 y = 205 }
+			size = { width = 852 height = 99%% }        
+			orientation = upper_left					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50 
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			 
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_templates_list"
+				position = { x = 0 y = 0}
+				size = { width = 852 height = 220 } 
+				slotsize = { width = 852 height = 220 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+	}  
+	containerWindowType = {  
+		name = "ai_template_entry"
+		position = {x =0 y = 0 }
+		size = { width = 852 height = 220 }
+		 
+		background = { 
+			name = "bg"
+			spriteType ="GFX_mini_bg"
+		}
+		 
+		instantTextboxType = { 
+			name = "building"  
+			position = { x = 10 y = 3 }
+			font = "hoi_18mbs"   
+			text = "Template Entry: [?idid]"  
+			maxWidth = 526  
+			maxHeight = 300  
+			format = left	 
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "progress"  
+			position = { x = 1000 y = 20 }
+			font = "hoi_18mbs"  
+			text = "Saved in State [?This.GetID]"  
+			maxWidth = 526   
+			maxHeight = 300  
+			format = left	 
+			alwaystransparent = yes 
+		}
+		
+		buttonType = { 
+			name = "set_active"
+			position = { x = 230 y = 7 }
+			spriteType ="GFX_diplo_filter_entry"
+			buttonFont = hoi_18mbs
+			buttonText = "Set as active"
+			frame = 2
+		}
+		instantTextboxType = { 
+			name = "active"  
+			position = { x = 355 y = 3 }
+			font = "hoi_18mbs"   
+			text = "------------ACTIVE------------ "
+			text_color_code = G
+			maxWidth = 526   
+			maxHeight = 300   
+			format = left	 
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "date"  
+			position = { x = 355 y = 23 }
+			font = "hoi_18mbs"  
+			text = "Unlocked: [?ROOT.ai_template_unlocked@var:ROOT.current_role^template_i.GetDateStringNoHour] " 
+			text_color_code = C
+			maxWidth = 526   
+			maxHeight = 300   
+			format = left	 
+			alwaystransparent = yes 
+		}
+		instantTextboxType = { 
+			name = "either"  
+			position = { x = 610 y = 7 }
+			font = "hoi_18mbs"  
+			text = "below are added when available:" 
+			maxWidth = 526   
+			maxHeight = 300   
+			format = left	 
+			alwaystransparent = yes 
+		}
+		
+		containerWindowType = {  
+			name = "ai_template_content"
+			position = {x =0 y = 20 }
+			size = { width = 234 height = 200 }        
+			orientation = upper_left					
+			verticalScrollbar = "left_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_template_list"
+				position = { x = 24 y = 0}
+				size = { width = 195 height = 48 }
+				slotsize = { width = 195 height = 28 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+		containerWindowType = {  
+			name = "ai_template_support_content"
+			position = {x =220 y = 40 }
+			size = { width = 630 height = 510 }        
+			orientation = upper_left	
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_template_support_list"
+				position = { x = 0 y = 0}
+				size = { width = 195 height = 28 }
+				slotsize = { width = 195 height = 28 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 2
+			}
+		}
+		
+		containerWindowType = {  
+			name = "ai_template_either_content"
+			position = {x =590 y = 30 }
+			size = { width = 234 height = 200 }        
+			orientation = upper_left
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_template_either_list"
+				position = { x = 24 y = 0}
+				size = { width = 210 height = 28 }
+				slotsize = { width = 210 height = 28 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+	}
+	containerWindowType = {  
+		name = "ai_template_either_content"
+		position = {x =0 y = 0 }
+		size = { width = 210 height = 28 }
+	 
+		background = {
+			name = "Background"
+			spriteType ="GFX_tiled_decisions_bg_small"
+		}
+		
+		instantTextboxType = { 
+			name = "text"  
+			position = { x = 10 y = 3 }
+			font = "hoi_18mbs"   
+			text = "[?v.GetTokenKey|Y0]"  
+			maxWidth = 185  
+			maxHeight = 20  
+			format = left
+			pdx_tooltip = V_GET_NAME_LOCALISED
+			pdx_tooltip_delayed = V_GET_NAME
+			fixedsize = yes
+		} 
+	}
+	containerWindowType = {  
+		name = "ai_template_content"
+		position = {x =0 y = 0 }
+		size = { width = 195 height = 28 }
+	 
+		background = {
+			name = "Background"
+			spriteType ="GFX_tiled_decisions_bg_small"
+		}
+		
+		instantTextboxType = { 
+			name = "regiment_change"  
+			position = { x = 10 y = 3 }
+			font = "hoi_18mbs"   
+			text = "[?ai_templates_diff^i|Y0] ([?diff_to_last|=+0]) [?v.GetTokenKey]"  
+			maxWidth = 185  
+			maxHeight = 20  
+			format = left
+			text_color_code = Y
+			pdx_tooltip = V_GET_NAME_LOCALISED
+			pdx_tooltip_delayed = V_GET_NAME
+			fixedsize = yes
+		}
+		instantTextboxType = { 
+			name = "regiment"  
+			position = { x = 10 y = 3 }
+			font = "hoi_18mbs"   
+			text = "[?ai_templates_diff^i|Y0] [?v.GetTokenKey]"  
+			maxWidth = 185  
+			maxHeight = 20  
+			format = left
+			pdx_tooltip = V_GET_NAME_LOCALISED
+			pdx_tooltip_delayed = V_GET_NAME
+			fixedsize = yes
+		} 
+		instantTextboxType = { 
+			name = "regiment_new"  
+			position = { x = 10 y = 3 }
+			font = "hoi_18mbs"   
+			text = "[?ai_templates_diff^i|Y0] [?v.GetTokenKey]"  
+			maxWidth = 185  
+			maxHeight = 20  
+			format = left
+			text_color_code = G
+			pdx_tooltip = V_GET_NAME_LOCALISED
+			pdx_tooltip_delayed = V_GET_NAME
+			fixedsize = yes
+		}
+	}
+	containerWindowType = {  
+		name = "ai_template_support_content"
+		position = {x =0 y = 0 }
+		size = { width = 195 height = 28 }
+	 
+		background = {
+			name = "Background"
+			spriteType ="GFX_tiled_decisions_bg_small"
+		}
+		
+		instantTextboxType = { 
+			name = "support"  
+			position = { x = 10 y = 3 }
+			font = "hoi_18mbs"   
+			text = "[?v.GetTokenKey]"  
+			maxWidth = 185  
+			maxHeight = 20  
+			format = left
+			pdx_tooltip = V_GET_NAME_LOCALISED
+			pdx_tooltip_delayed = V_GET_NAME
+			fixedsize = yes
+		}
+		instantTextboxType = { 
+			name = "support_new"  
+			position = { x = 10 y = 3 }
+			font = "hoi_18mbs"   
+			text = "[?v.GetTokenKey]"  
+			maxWidth = 185  
+			maxHeight = 20  
+			format = left
+			text_color_code = G
+			pdx_tooltip = V_GET_NAME_LOCALISED
+			pdx_tooltip_delayed = V_GET_NAME
+			fixedsize = yes
+		}
+	}
+	containerWindowType = {  
+		name = "ai_role_entry"
+		position = {x =0 y = 0 }
+		size = { width = 195 height = 28 }
+	 
+		buttonType = {
+			name = "role_button"
+			position = { x = 0 y = 0 }
+			spriteType ="GFX_tab_small"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "[?v.GetTokenLocalizedKey] [?ai_unit_need@var:v]"  
+		}
+	}
+		
+	containerWindowType = {        
+		name = "ai_map_mode_container"
+		position = { x = -30 y = -700 }   
+		size = { width = 400 height = 200 } 
+		orientation = LOWER_RIGHT  
+		origo = UPPER_RIGHT
+		moveable = yes 
+		clipping = no
+		  
+		background = { 
+			name = "Background" 
+			position = { x = 0 y = 0 } 
+			spriteType = "GFX_tiled_window_small"
+		}
+		
+		buttonType = {
+			name = "ai_default_slot_score"
+			position = { x = 5 y = 5 }
+			spriteType ="GFX_mapmode_configure_bg"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "ai_default_slot_score"  
+		}
+		buttonType = {
+			name = "ai_default_slot_built"
+			position = { x = 205 y = 5 }
+			spriteType ="GFX_mapmode_configure_bg"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "ai_built@all"  
+		}
+		
+		buttonType = {
+			name = "ai_resource_slot_score"
+			position = { x = 5 y = 35 }
+			spriteType ="GFX_mapmode_configure_bg"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "ai_resource_slot_score"  
+		}
+		buttonType = {
+			name = "ai_resource_slot_built"
+			position = { x = 205 y = 35 }
+			spriteType ="GFX_mapmode_configure_bg"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "ai_built@infrastructure"  
+		}
+		buttonType = {
+			name = "ai_airbase_slot_score"
+			position = { x = 5 y = 65 }
+			spriteType ="GFX_mapmode_configure_bg"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "ai_airbase_slot_score"  
+		}
+		buttonType = {
+			name = "ai_airbase_slot_built"
+			position = { x = 205 y = 65 }
+			spriteType ="GFX_mapmode_configure_bg"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "ai_built@air_base"  
+		}
+		buttonType = {
+			name = "ai_radar_slot_score"
+			position = { x = 5 y = 110 }
+			spriteType ="GFX_mapmode_configure_bg"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "ai_radar_slot_score"  
+		}
+		buttonType = {
+			name = "ai_radar_slot_built"
+			position = { x = 205 y = 110 }
+			spriteType ="GFX_mapmode_configure_bg"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "ai_built@radar_station"  
+		}
+		buttonType = {
+			name = "ai_new_radar_slot_score"
+			position = { x = 5 y = 140 }
+			spriteType ="GFX_mapmode_configure_bg"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "ai_new_radar_slot_score"  
+		}
+		buttonType = {
+			name = "ai_radar_states"
+			position = { x = 5 y = 170 }
+			spriteType ="GFX_mapmode_configure_bg"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "ai_radar_states"  
+		}
+	}
+	
+	containerWindowType = {        
+		name = "ai_defense_map_mode_container"
+		position = { x = -30 y = -700 }   
+		size = { width = 190 height = 200 } 
+		orientation = LOWER_RIGHT  
+		origo = UPPER_RIGHT
+		moveable = yes 
+		clipping = no
+		  
+		background = { 
+			name = "Background" 
+			position = { x = 0 y = 0 } 
+			spriteType = "GFX_tiled_window_small"
+		}
+		
+		buttonType = {
+			name = "ai_country"
+			position = { x = 5 y = 5 }
+			spriteType ="GFX_mapmode_configure_bg"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "country filter"  
+		}
+		buttonType = {
+			name = "ai_area"
+			position = { x = 5 y = 55 }
+			spriteType ="GFX_mapmode_configure_bg"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "area filter"  
+			hide = yes
+		}
+		buttonType = {
+			name = "ai_area_areas"
+			position = { x = 5 y = 85 }
+			spriteType ="GFX_mapmode_configure_bg"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "ai areas"  
+		}
+		buttonType = {
+			name = "ai_area_regions"
+			position = { x = 5 y = 115 }
+			spriteType ="GFX_mapmode_configure_bg"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "regions" 
+			hide = yes 
+		}
+		buttonType = {
+			name = "ai_area_states"
+			position = { x = 5 y = 145 }
+			spriteType ="GFX_mapmode_configure_bg"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "states"  
+			hide = yes
+		}
+	}
+	
+	containerWindowType = {        
+		name = "ai_defense_map_mode_icons_state_container"
+		position = { x = 0 y = 0 }   
+		size = { width = 120 height = 100 } 
+		clipping = no
+		  
+		#background = { 
+		#	name = "Background" 
+		#	position = { x = 0 y = 0 } 
+		#	spriteType = "GFX_tiled_window_small"
+		#} 
+		
+		buttonType = {
+			name = "defend_state"
+			position = { x = 5 y = 5 }
+			spriteType ="GFX_state_button"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "AI_DEF_MAPICON_DEFEND_AI_AREA"  
+		}
+		buttonType = {
+			name = "dont_defend_state"
+			position = { x = 5 y = 5 }
+			spriteType ="GFX_148x34_button_red"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "AI_DEF_MAPICON_DONT_DEFEND_AI_AREA"  
+		}
+		
+		#buttonType = {
+		#	name = "force_defend_state"
+		#	position = { x = 5 y = 45 }
+		#	spriteType ="GFX_state_button"
+		#	buttonfont = "hoi_16mbs"   
+		#	buttontext = "AI_DEF_MAPICON_FORCE_DEFEND_AI_AREA"  
+		#	hide=yes
+		#}
+		#buttonType = {
+		#	name = "force_dont_defend_state"
+		#	position = { x = 5 y = 45 }
+		#	spriteType ="GFX_148x34_button_red"
+		#	buttonfont = "hoi_16mbs"   
+		#	buttontext = "AI_DEF_MAPICON_DONT_FORCE_DEFEND_AI_AREA"  
+		#	hide=yes
+		#}
+		
+		buttonType = {
+			name = "defend_country"
+			position = { x = 5 y = 5 }
+			spriteType ="GFX_state_button"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "AI_DEF_MAPICON_DEFEND_COUNTRY"
+			pdx_tooltip = AI_DEF_MAPICON_DEFEND_COUNTRY_TOOLTIP
+		}
+		buttonType = {
+			name = "dont_defend_country"
+			position = { x = 5 y = 5 }
+			spriteType ="GFX_148x34_button_red"
+			buttonfont = "hoi_16mbs"   
+			buttontext = "AI_DEF_MAPICON_DONT_DEFEND_COUNTRY"
+		}
+		iconType = {
+			name = "flag"
+			position = { x = 15 y = 9 }
+			spriteType ="GFX_flag_small2"
+		}
+		
+		instantTextboxType = { 
+			name = "debug"  
+			position = { x = 10 y = 45 }
+			font = "hoi_18mbs"   
+			text = "[GetAIMapIconText]"  
+			maxWidth = 485  
+			maxHeight = 200  
+			format = left
+			hide = yes
+		}
+	}
+	
+	
+	
+	containerWindowType = {        
+		name = "ai_production_settings_container"
+		position = { x = 0 y = 0 }   
+		size = { width = 545 height = 700 } 
+		orientation = CENTER  
+		origo = CENTER    
+		moveable = yes 
+		clipping = no
+		  
+		background = { 
+			name = "Background" 
+			position = { x = 0 y = 0 } 
+			spriteType = "GFX_tiled_window_1b_thin_border"
+		}
+		
+		iconType = { 
+		 	name = "header"
+			position = { x = 4 y = 0 }
+			spriteType ="GFX_header_decision_bg"
+			alwaystransparent = yes
+		}  
+		instantTextboxType = { 
+			name = "title"  
+			position = { x = 15 y = -2 }
+			font = "hoi_36header" 
+			text = "Production Settings"  
+			maxWidth = 526  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		}
+		buttonType = {
+			name = "close_button"
+			position = {x=504 y=2}
+			spriteType = "GFX_closebutton"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs" 
+			shortcut = "ESCAPE"
+			pdx_tooltip = "CLOSE"
+		} 
+			
+		buttonType = { 
+			name = "army"
+			position = {x=6 y=40}
+			spriteType = "GFX_tab_large_175"
+	 	 	clicksound = click_default
+			buttonText = "Divisions"
+			buttonFont = "hoi_18mbs" 
+			frame = 2
+		}
+		buttonType = {
+			name = "air"
+			position = {x=177 y=40}
+			spriteType = "GFX_tab_large_175"
+			clicksound = click_default 
+			buttonText = "Aircraft"
+			buttonFont = "hoi_18mbs" 
+			frame = 1
+		}
+		buttonType = {
+			name = "navy"
+			position = {x=348 y=40}
+			spriteType = "GFX_tab_large_175"
+			clicksound = click_default 
+			buttonText = "Navy"
+			buttonFont = "hoi_18mbs" 
+			frame = 1
+		}
+		
+		iconType = { 
+		 	name = "binder"
+			position = { x = 3 y = 77 }
+			spriteType ="GFX_deployment_binding"
+			alwaystransparent = yes
+		}
+		instantTextboxType = { 
+			name = "lock_settings_t"
+			position = { x = 360 y = 84 }
+			font = "hoi_18mbs"  
+			text = ""  #Lock Settings
+			maxWidth = 450  
+			maxHeight = 300  
+			format = left	
+			alwaystransparent = yes 
+		}
+		buttonType = {
+			name = "lock_settings"
+			position = {x=460 y=82}
+			spriteType = "GFX_generic_checkbox3_orange"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs"  
+			frame = 2  
+			pdx_tooltip = AI_DEF_LOCK_SETTINGS_TT
+		}  
+		instantTextboxType = { 
+			name = "target"  
+			position = { x = 20 y = 84 }
+			font = "hoi_18mbs" 
+			text = "[?ROOT.targeted_country.GetNameWithFlag]"  
+			maxWidth = 526  
+			maxHeight = 300 
+			format = left	
+			alwaystransparent = yes 
+		}
+		 
+		containerWindowType = {  
+			name = "ai_production_entry"
+			position = {x =0 y = 100 } 
+			size = { width = 542 height = 605 } 
+			margin = { top = 13 left = 7 bottom = 15 right = 5}					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 50   
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+				alwaystransparent = yes
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_production_list"
+				position = { x = 0 y = 0}
+				size = { width = 352 height = 44 }
+				slotsize = { width = 352 height = 34 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+	}
+	containerWindowType = {         
+		name = "ai_production_entry"
+		position = { x = 0 y = 0 } 
+		size = { width = 500 height = 37 }
+		
+		containerWindowType = {         
+			name = "name"
+			position = { x = 0 y = 0 } 
+			size = { width = 200 height = 34 }
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_decisions_bg_small"
+				alwaystransparent = yes
+			}
+			buttonType = {
+				name = "enable"
+				position = {x=4 y=5}
+				spriteType = "GFX_checkbox_small_red_green"
+				clicksound = click_default
+				buttonFont = "hoi_18mbs"
+				scale = 0.8
+			}  	
+			instantTextboxType = { 
+				name = "title"
+				position = { x = 32 y = 7 }
+				font = "hoi_18mbs"  
+				text = "[?v.GetTokenLocalizedKey]"  
+				maxWidth = 450  
+				maxHeight = 300 
+				format = left	
+				alwaystransparent = yes 
+			}
+		}
+				
+		containerWindowType = {         
+			name = "player_value_flat"
+			position = { x = 200 y = 0 } 
+			size = { width = 100 height = 34 }
+				
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_decisions_bg_small"
+				alwaystransparent = yes
+			}	
+				
+			instantTextboxType = { 
+				name = "value"
+				position = { x = 0 y = 7 }
+				font = "hoi_18mbs"  
+				text = "[GetAIRoleProductionFlat]"  
+				maxWidth = 100  
+				maxHeight = 20 
+				format = centre
+				alwaystransparent = no 
+			}
+			buttonType = {
+				name = "flat_add"
+				position = {x=3 y=4}
+				spriteType = "GFX_NV_btn_add"
+				clicksound = click_default
+				buttonFont = "hoi_18mbs"
+				scale = 0.9
+			}  
+			buttonType = {
+				name = "flat_subtract"
+				position = {x=69 y=4}
+				spriteType = "GFX_NV_btn_subtract"
+				clicksound = click_default
+				buttonFont = "hoi_18mbs"
+				scale = 0.9
+			}  
+		}
+		containerWindowType = {         
+			name = "player_value_mult"
+			position = { x = 300 y = 0 } 
+			size = { width = 120 height = 34 }
+				
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_decisions_bg_small"
+				alwaystransparent = yes
+			}	
+				  
+			instantTextboxType = { 
+				name = "value"
+				position = { x = 0 y = 7 }
+				font = "hoi_18mbs"  
+				text = "[GetAIRoleProductionMult]"  
+				maxWidth = 120  
+				maxHeight = 20 
+				format = centre
+				alwaystransparent = no 
+			}
+			buttonType = {
+				name = "mult_add"
+				position = {x=3 y=4}
+				spriteType = "GFX_NV_btn_add"
+				clicksound = click_default
+				buttonFont = "hoi_18mbs"
+				scale = 0.9
+			}  
+			buttonType = {
+				name = "mult_subtract"
+				position = {x=89 y=4}
+				spriteType = "GFX_NV_btn_subtract"
+				clicksound = click_default
+				buttonFont = "hoi_18mbs"
+				scale = 0.9
+			}
+		}	
+		containerWindowType = {         
+			name = "ai_value"
+			position = { x = 420 y = 0 } 
+			size = { width = 90 height = 34 }
+				
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_decisions_bg_small"
+				alwaystransparent = yes
+			}	
+				
+			instantTextboxType = { 
+				name = "value"
+				position = { x = 0 y = 7 }
+				font = "hoi_18mbs"  
+				text = "[GetAIRoleProduction]"  
+				maxWidth = 90  
+				maxHeight = 20 
+				format = centre
+				alwaystransparent = no 
+			}
+		}
+	}
+	
+	
+	containerWindowType = {        
+		name = "ai_research_fix_container"
+		position = { x = 100 y = 100 }   
+		size = { width = 1000 height = 700 } 
+		moveable = yes 
+		clipping = no
+		  
+		background = { 
+			name = "Background" 
+			position = { x = 0 y = 0 } 
+			spriteType = "GFX_tiled_window_1b_thin_border"
+		}
+		
+		buttonType = {
+			name = "fill_array"
+			position = {x=89 y=4}
+			spriteType = "GFX_NV_btn_subtract"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs"
+		}
+		
+		buttonType = {
+			name = "fill_design"
+			position = {x=150 y=14}
+			spriteType = "GFX_topbar_production"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs"
+		}
+		buttonType = {
+			name = "fill_tech"
+			position = {x=220 y=14}
+			spriteType = "GFX_topbar_technology"
+			clicksound = click_default
+			buttonFont = "hoi_18mbs"
+		}
+		
+		containerWindowType = {  
+			name = "ai_research_fix_entry"
+			position = {x =0 y = 60 } 
+			size = { width = 1000 height = 645 } 
+			margin = { top = 13 left = 7 bottom = 15 right = 5}					
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes 
+			scroll_wheel_factor = 127   
+			
+			background = {
+				name = "Background"
+				spriteType ="GFX_tiled_window_transparent"
+			}
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_research_fix_list"
+				position = { x = 0 y = 0}
+				size = { width = 352 height = 85 }
+				slotsize = { width = 352 height = 127 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+	}
+	containerWindowType = {  
+		name = "ai_research_fix_entry"
+		position = {x =0 y = 0 } 
+		
+		iconType = {
+			name = "entry"
+			spriteType ="GFX_garrison_log_entry"
+			pdx_tooltip = AI_RESEARCH_FIX_TT
+			scale = 1.5
+		}
+		
+		instantTextboxType = { 
+			name = "value"
+			position = { x = 0 y = 7 }
+			font = "hoi_18mbs"  
+			text = "[?i] Research / [?v.GetTag]"  
+			maxWidth = 90  
+			maxHeight = 20 
+			format = centre
+			alwaystransparent = no 
+		}
+		instantTextboxType = { 
+			name = "date"
+			position = { x = 20 y = 70 }
+			font = "hoi_36header"  
+			text = "[?ai_research_date_list^i]"  
+			maxWidth = 150  
+			maxHeight = 20 
+			format = left
+			alwaystransparent = no 
+		}
+		
+		containerWindowType = {  
+			name = "ai_research_fix_list_entry"
+			position = {x =0 y = 0 } 
+			
+			# this grid will be dynamically populated
+			gridboxtype = {
+				name = "ai_research_fix_entry_list"
+				position = { x = 0 y = 0}
+				size = { width = 352 height = 85 }
+				slotsize = { width = 50 height = 20 } #if width or height is 1, it will use slot element's dimension
+				
+				max_slots_horizontal = 1
+			}
+		}
+	}
+	containerWindowType = {  
+		name = "ai_research_fix_list_entry"
+		position = {x =0 y = 0 } 
+		
+		instantTextboxType = { 
+			name = "value"
+			position = { x = 50 y = 7 }
+			font = "hoi_18mbs"  
+			text = "[?v.GetTokenKey] - [?v.GetTokenLocalizedKey]"  
+			maxWidth = 500
+			maxHeight = 20 
+			format = left
+			alwaystransparent = no 
+		}
+	}
+}

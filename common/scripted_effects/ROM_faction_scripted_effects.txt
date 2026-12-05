@@ -1,0 +1,130 @@
+
+
+########   #######  ##     ##    ###    ##    ## ####    ###    
+##     ## ##     ## ###   ###   ## ##   ###   ##  ##    ## ##   
+##     ## ##     ## #### ####  ##   ##  ####  ##  ##   ##   ##  
+########  ##     ## ## ### ## ##     ## ## ## ##  ##  ##     ## 
+##   ##   ##     ## ##     ## ######### ##  ####  ##  ######### 
+##    ##  ##     ## ##     ## ##     ## ##   ###  ##  ##     ## 
+##     ##  #######  ##     ## ##     ## ##    ## #### ##     ## 
+
+ROM_increase_iron_guard_excesses = {
+	if = {
+		limit = { has_idea = ROM_iron_guard_excesses_1 }
+		swap_ideas = {
+			remove_idea = ROM_iron_guard_excesses_1
+			add_idea = ROM_iron_guard_excesses_2
+		}
+	}
+	else_if = {
+		limit = { has_idea = ROM_iron_guard_excesses_2 }
+		swap_ideas = {
+			remove_idea = ROM_iron_guard_excesses_2
+			add_idea = ROM_iron_guard_excesses_3
+		}
+	}
+	else_if = {
+		limit = { has_idea = ROM_iron_guard_excesses_3 }
+		swap_ideas = {
+			remove_idea = ROM_iron_guard_excesses_3
+			add_idea = ROM_iron_guard_excesses_4
+		}
+	}
+	else = {
+		add_ideas = ROM_iron_guard_excesses_1
+	}
+}
+ROM_decrease_iron_guard_excesses = {
+	if = {
+		limit = { has_idea = ROM_iron_guard_excesses_4 }
+		swap_ideas = {
+			remove_idea = ROM_iron_guard_excesses_4
+			add_idea = ROM_iron_guard_excesses_3
+		}
+	}
+	else_if = {
+		limit = { has_idea = ROM_iron_guard_excesses_3 }
+		swap_ideas = {
+			remove_idea = ROM_iron_guard_excesses_3
+			add_idea = ROM_iron_guard_excesses_2
+		}
+	}
+	else_if = {
+		limit = { has_idea = ROM_iron_guard_excesses_2 }
+		swap_ideas = {
+			remove_idea = ROM_iron_guard_excesses_2
+			add_idea = ROM_iron_guard_excesses_1
+		}
+	}
+}
+
+ROM_iron_guard_activity_chance = {
+
+	clear_variable = ROM_iron_guard_activity_fascism
+	clear_variable = ROM_iron_guard_activity_stability
+	#clear_variable = ROM_iron_guard_activity_anger
+	
+	set_variable = { ROM_iron_guard_activity_anger = ROM_iron_guard_anger }
+	if = {
+		limit = {
+			has_idea = ROM_horia_sima_influence_minister
+		}
+		subtract_from_variable = { ROM_iron_guard_activity_anger = 50 }
+	}
+	multiply_variable = { ROM_iron_guard_activity_anger = -0.01 }
+	
+	if = {
+		limit = {
+			NOT = { has_government = national_populist }
+		}
+		
+		set_temp_variable = { t = party_popularity@fascism }
+		clamp_temp_variable = { var = t max = 0.2 }
+		multiply_temp_variable = { t = -1 }
+		set_variable = { ROM_iron_guard_activity_fascism = t }
+	}
+	if = {
+		limit = {
+			has_stability < 0.5
+		}
+		set_temp_variable = { t = 0.5 }
+		subtract_from_temp_variable = { t = has_stability }
+		multiply_temp_variable = { t = 2 }
+		clamp_temp_variable = { var = t max = 0.2 }
+		multiply_temp_variable = { t = -1 }
+		set_variable = { ROM_iron_guard_activity_stability = t }
+	}
+	
+	#set_variable = { ROM_iron_guard_activity_chance = chance_to_happen }
+	ROM_iron_guard_event = yes
+}
+ROM_iron_guard_event = {
+	
+	set_temp_variable = { factor = 1 }
+	add_to_temp_variable = { factor = ROM_iron_guard_activity_fascism }
+	add_to_temp_variable = { factor = ROM_iron_guard_activity_stability }
+	add_to_temp_variable = { factor = ROM_iron_guard_activity_anger }
+	
+	if = { #Fascist Path
+		limit = {
+			always = no
+			has_government = national_populist
+			has_idea = ROM_iron_guard
+		}
+		
+		set_variable = { ROM_iron_guard_activity_duration = 120 }
+		multiply_variable = { ROM_iron_guard_activity_duration = factor }
+	}
+	else_if = { #Chaos Period
+		limit = {
+			ROM_in_iron_guard_chaos_period = yes
+		}
+		set_variable = { ROM_iron_guard_activity_duration = 60 }
+		multiply_variable = { ROM_iron_guard_activity_duration = factor }
+	}
+	else = { #Democratic Path
+		set_variable = { ROM_iron_guard_activity_duration = 120 }
+		multiply_variable = { ROM_iron_guard_activity_duration = factor }
+	}
+	clamp_variable = { var = ROM_iron_guard_activity_duration min = 10 }
+}

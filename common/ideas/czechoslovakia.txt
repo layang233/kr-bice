@@ -1,0 +1,927 @@
+ideas = {
+	
+	country = {
+		CZE_democratic_bastion = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				democratic_govt = yes
+			}
+			
+			picture = generic_democratic_drift_bonus
+
+			removal_cost = -1
+			
+			modifier = {
+				conservatism_drift = 0.05
+				socialism_drift = 0.05
+				liberalism_drift = 0.05
+				drift_defence_factor = 0.3
+			}
+		}
+		CZE_czech_fascism = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+			
+			picture = generic_fascism_drift_bonus
+
+			removal_cost = -1
+			
+			modifier = {
+				fascism_drift = 0.05
+			}
+		}
+		CZE_beacon_of_liberty = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				democratic_govt = yes
+			}
+			
+			picture = generic_democratic_drift_bonus
+
+			removal_cost = -1
+			
+			modifier = {
+				neutrality_drift = -0.01
+				monarchism_drift = -0.01
+				communism_drift = -0.02
+				fascism_drift = -0.02
+				drift_defence_factor = 0.25
+				army_core_defence_factor = 0.075
+				research_speed_factor = 0.03
+			}
+		}
+		CZE_czech_socialism = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = generic_intel_bonus
+			
+			modifier = {
+				foreign_subversive_activites = -0.75
+			}			
+		}
+		CZE_communism_with_a_human_face = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				OR = {
+					has_government = totalist
+					has_government = national_populist
+				}
+			}
+			
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+	
+			modifier = {
+				conscription = 0.002
+			}
+		}
+		CZE_german_millitary_cooperation_focus = {
+			allowed = {
+				always = no
+			}
+			
+			picture = german_advisors
+			
+			allowed_civil_war = {
+				OR = {
+					AND = {
+						has_government = national_populist
+						GER = {
+							has_government = national_populist
+						}
+					}
+					AND = {
+						has_government = totalist
+						GER = {
+							has_government = totalist
+						}
+					}
+					AND = {
+						democratic_govt = yes
+						GER = {
+							democratic_govt = yes
+						}
+					}
+				}
+			}
+
+			removal_cost = -1
+
+			research_bonus = {
+				land_doctrine = 0.05
+				air_doctrine = 0.05
+			}			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_CZE_german_millitary_cooperation_focus } }
+					set_country_flag = has_research_idea_CZE_german_millitary_cooperation_focus
+					add_to_variable = { research_modifier@land_doctrine = 0.05 }
+					add_to_variable = { research_modifier@air_doctrine = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_CZE_german_millitary_cooperation_focus }
+					clr_country_flag = has_research_idea_CZE_german_millitary_cooperation_focus
+					subtract_from_variable = { research_modifier@land_doctrine = 0.05 }
+					subtract_from_variable = { research_modifier@air_doctrine = 0.05 }
+				}
+			}
+		}
+		CZE_war_college_idea = {
+			allowed = {
+				always = no
+			}
+			
+			picture = generic_infantry_bonus
+
+			removal_cost = -1
+
+			modifier = {
+				planning_speed = 0.075
+				military_leader_cost_factor = -0.25
+				army_leader_start_level = 1
+			}
+		}
+		CZE_air_focus = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = air_support_focus
+			
+			removal_cost = -1
+
+			equipment_bonus = {
+				fighter_equipment = {
+					build_cost_ic = -0.075 instant = yes
+				}
+			}
+		}
+		CZE_naval_focus = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_navy_bonus
+			
+			removal_cost = -1
+
+			equipment_bonus = {
+				nrm_ship_hull_destroyer = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				nrm_ship_hull_cruiser = {
+					build_cost_ic = -0.05 instant = yes
+				}
+			}
+		}
+		CZE_export_focus1 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = free_trade
+			
+			removal_cost = -1
+
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+		CZE_export_focus2 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = free_trade
+			
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.025
+				production_factory_efficiency_gain_factor = 0.05
+			}
+			
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+			}
+		}
+		CZE_export_focus3 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = free_trade
+			
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_expected_value = -0.05
+				production_factory_efficiency_gain_factor = 0.1
+			}
+
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				armor = {
+					build_cost_ic = -0.05 instant = yes
+				}
+			}
+		}
+		CZE_fortification_focus = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = FRA_fortification_focus
+			
+			removal_cost = -1
+
+			modifier = {
+				production_speed_bunker_factor = 0.15
+				conscription = 0.001
+			}
+		}
+		CZE_fortification_focus2 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = FRA_fortification_focus
+			
+			removal_cost = -1
+
+			modifier = {
+				production_speed_bunker_factor = 0.15
+				conscription = 0.002
+			}
+		}
+		CZE_fortification_focus3 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = FRA_fortification_focus
+			
+			removal_cost = -1
+
+			modifier = {
+				production_speed_bunker_factor = 0.15
+				conscription = 0.009
+			}
+		}
+		CZE_fortification_focus4 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = FRA_fortification_focus
+			
+			removal_cost = -1
+
+			modifier = {
+				production_speed_bunker_factor = 0.15
+				conscription = 0.003
+			}
+		}
+		CZE_skoda_works = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.05
+			}
+		}
+		CZE_divided_nation = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.2
+				conscription_factor = -0.15
+				consumer_goods_expected_value = 0.02
+			}
+		}		
+		CZE_divided_nation_2 = {
+			name = CZE_divided_nation
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = CZE_divided_nation
+			
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.15
+				conscription = -0.05
+				consumer_goods_expected_value = 0.01
+			}
+		}
+		CZE_army_aggression = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = generic_fascism_drift_bonus
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 0.02
+				political_power_factor = 0.05
+				justify_war_goal_time = -0.15
+			}
+		}
+		CZE_czech_fascism_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = generic_fascism_drift_bonus
+			removal_cost = -1
+
+			modifier = {
+				army_org_Factor = 0.05
+				conscription_factor = -0.15
+			}
+		}
+		CZE_national_fascism_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = generic_fascism_drift_bonus
+		
+			removal_cost = -1
+
+			modifier = {
+				land_reinforce_rate = 0.02
+				army_morale_factor = 0.10
+			}
+		}
+		CZE_industrial_legacy_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = generic_production_bonus
+			
+			removal_cost = -1
+
+			modifier = {
+				conversion_cost_civ_to_mil_factor= -0.1	
+				production_speed_industrial_complex_factor = 0.05
+			}
+		}
+		CZE_planning_bonus = {
+			allowed = {
+				always = no
+			}
+
+			available = {
+				is_faction_leader = yes 
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				max_planning = 0.1
+			}
+		}
+	}
+	# TECHNOLOGY
+	#Armor
+	tank_manufacturer = { 
+		designer = yes
+		
+        ckd = {
+            allowed = {
+                original_tag = CZE
+            }
+            
+            research_bonus = {
+				armor_tech = 0.10
+			}
+			equipment_bonus = {
+				armor = {
+					reliability = 0.01 soft_attack = 0.01 hard_attack = 0.01
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_light tank_manufacturer_discount_cavalry tank_manufacturer_discount_medium }
+			
+            # made light/medium tanks panzerkampfwagen 38
+        	on_add = {
+        		if = {
+        			limit = { NOT = { has_country_flag = has_research_idea_ckd } }
+        			set_country_flag = has_research_idea_ckd
+        			add_to_variable = { research_modifier@armor_tech = 0.10 }
+        		}
+        	}
+        	on_remove = {
+        		if = {
+        			limit = { has_country_flag = has_research_idea_ckd }
+        			clr_country_flag = has_research_idea_ckd
+        			subtract_from_variable = { research_modifier@armor_tech = 0.10 }
+        		}
+        	}
+        }
+		CZE_tatra = {
+			allowed = {
+				original_tag = CZE
+			}
+			
+			picture = generic_tank_manufacturer_2
+			
+			research_bonus = {
+				armor_tech = 0.07
+			}
+			equipment_bonus = {
+				motorized_AC_equipment = {
+					build_cost_ic = -0.02
+				}
+				armor = {
+					build_cost_ic = -0.02
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_tankette tank_manufacturer_discount_light }
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_CZE_tatra } }
+					set_country_flag = has_research_idea_CZE_tatra
+					add_to_variable = { research_modifier@armor_tech = 0.07 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_CZE_tatra }
+					clr_country_flag = has_research_idea_CZE_tatra
+					subtract_from_variable = { research_modifier@armor_tech = 0.07 }
+				}
+			}
+		}
+		CZE_skoda_armor = {
+			allowed = {
+				original_tag = CZE
+			}
+			
+			picture = generic_tank_manufacturer_3
+			
+			research_bonus = {
+				armor_tech = 0.10
+			}
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.02 armor_value 0.02
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_cavalry tank_manufacturer_discount_medium }
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_CZE_skoda_armor } }
+					set_country_flag = has_research_idea_CZE_skoda_armor
+					add_to_variable = { research_modifier@armor_tech = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_CZE_skoda_armor }
+					clr_country_flag = has_research_idea_CZE_skoda_armor
+					subtract_from_variable = { research_modifier@armor_tech = 0.10 }
+				}
+			}
+		}
+    }
+	#Naval
+	naval_manufacturer = { 
+		designer = yes
+		
+		CZE_skoda_shipyards = {
+			allowed = {
+				original_tag = CZE
+			}
+			
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+			
+			equipment_bonus = {
+				
+			}
+			traits = { coastal_defence_naval_manufacturer  naval_manufacturers_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_CZE_skoda_shipyards } }
+					set_country_flag = has_research_idea_CZE_skoda_shipyards
+					add_to_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_CZE_skoda_shipyards }
+					clr_country_flag = has_research_idea_CZE_skoda_shipyards
+					subtract_from_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+		}
+	}
+	#Aircraft
+	aircraft_manufacturer = {
+		designer = yes
+		
+		CZE_ckd_praga = {
+			allowed = {
+				original_tag = CZE
+			}
+			
+			picture = generic_air_manufacturer_1
+			
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			
+			traits = { naval_aircraft_manufacturer  aircraft_manufacturer_trait }
+			# fighter aircraft B-534, versitile and high performing in manuverability and speed
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_CZE_ckd_praga } }
+					set_country_flag = has_research_idea_CZE_ckd_praga
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_CZE_ckd_praga }
+					clr_country_flag = has_research_idea_CZE_ckd_praga
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+		avia = {
+			allowed = {
+				original_tag = CZE
+			}
+			
+			picture = generic_air_manufacturer_1
+			
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			
+			traits = { light_aircraft_manufacturer  aircraft_manufacturer_trait }
+			# fighter aircraft B-534, versitile and high performing in manuverability and speed
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_avia } }
+					set_country_flag = has_research_idea_avia
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_avia }
+					clr_country_flag = has_research_idea_avia
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+		aero = {
+			allowed = {
+				original_tag = CZE
+			}
+			
+			picture = generic_air_manufacturer_2
+			
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			
+			traits = { medium_aircraft_manufacturer  aircraft_manufacturer_trait }
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_aero } }
+					set_country_flag = has_research_idea_aero
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_aero }
+					clr_country_flag = has_research_idea_aero
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+	}
+	aircraft_manufacturer = {
+		letov = {
+			allowed = {
+				original_tag = CZE
+			}
+			
+			picture = generic_air_manufacturer_3
+			
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			
+			traits = { heavy_aircraft_manufacturer  aircraft_manufacturer_trait }
+			
+			equipment_bonus = {
+				# produced almost 300 junker 290 heavy hombers during ww2, as well as own fighters prior to the war
+			}
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_letov } }
+					set_country_flag = has_research_idea_letov
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_letov }
+					clr_country_flag = has_research_idea_letov
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+	}
+	#Materials
+	materiel_manufacturer = {
+		designer = yes
+		
+		zbrojovka_brno = {
+			allowed = {
+				original_tag = CZE
+			}
+			
+			picture = generic_infantry_equipment_manufacturer_2
+			
+			research_bonus = {
+				infantry_weapons = 0.10
+			}
+			
+			traits = { infantry_equipment_manufacturer  materiel_manufacturer_trait }
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_zbrojovka_brno } }
+					set_country_flag = has_research_idea_zbrojovka_brno
+					add_to_variable = { research_modifier@infantry_weapons = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_zbrojovka_brno }
+					clr_country_flag = has_research_idea_zbrojovka_brno
+					subtract_from_variable = { research_modifier@infantry_weapons = 0.10 }
+				}
+			}
+		}
+		skoda = {
+			allowed = {
+				original_tag = CZE
+			}
+			
+			picture = generic_artillery_manufacturer_2
+			
+			research_bonus = {
+				artillery = 0.10
+			}
+			
+			traits = { artillery_manufacturer  materiel_manufacturer_trait }
+			
+			equipment_bonus = {
+
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_skoda } }
+					set_country_flag = has_research_idea_skoda
+					add_to_variable = { research_modifier@artillery = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_skoda }
+					clr_country_flag = has_research_idea_skoda
+					subtract_from_variable = { research_modifier@artillery = 0.10 }
+				}
+			}
+		}
+		praga = {
+			allowed = {
+				original_tag = CZE
+			}
+			
+			picture = generic_motorized_equipment_manufacturer_2
+			
+			research_bonus = {
+				motorized_equipment = 0.10
+			}
+			traits = { motorized_equipment_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_praga } }
+					set_country_flag = has_research_idea_praga
+					add_to_variable = { research_modifier@motorized_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_praga }
+					clr_country_flag = has_research_idea_praga
+					subtract_from_variable = { research_modifier@motorized_equipment = 0.10 }
+				}
+			}
+		}
+		tatra = {
+			allowed = {
+				original_tag = CZE
+			}
+			
+			research_bonus = {
+				motorized_equipment = 0.10
+			}
+			traits = { motorized_equipment_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_tatra } }
+					set_country_flag = has_research_idea_tatra
+					add_to_variable = { research_modifier@motorized_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_tatra }
+					clr_country_flag = has_research_idea_tatra
+					subtract_from_variable = { research_modifier@motorized_equipment = 0.10 }
+				}
+			}
+		}
+	}
+	#Industrial
+	industrial_concern = {
+		CZE_skoda_works_2 = {
+			allowed = {
+				original_tag = CZE
+			}
+			
+			research_bonus = {
+				industry = 0.10
+			}
+			
+			traits = { industrial_concern  industrial_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_CZE_skoda_works_2 } }
+					set_country_flag = has_research_idea_CZE_skoda_works_2
+					add_to_variable = { research_modifier@industry = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_CZE_skoda_works_2 }
+					clr_country_flag = has_research_idea_CZE_skoda_works_2
+					subtract_from_variable = { research_modifier@industry = 0.10 }
+				}
+			}
+		}	
+	}
+	electrical_concern = {
+		CZE_elektra = {
+			allowed = {
+				original_tag = CZE
+			}
+			
+			research_bonus = {
+				electronics = 0.10
+			}
+			
+			traits = { electronics_concern  electrical_concern_trait }
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_CZE_elektra } }
+					set_country_flag = has_research_idea_CZE_elektra
+					add_to_variable = { research_modifier@electronics = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_CZE_elektra }
+					clr_country_flag = has_research_idea_CZE_elektra
+					subtract_from_variable = { research_modifier@electronics = 0.10 }
+				}
+			}
+		}
+	}
+}
+### EOF ###

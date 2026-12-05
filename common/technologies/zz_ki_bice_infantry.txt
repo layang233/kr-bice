@@ -1,0 +1,4423 @@
+technologies = {
+	#Vertical positions
+	@1918 = 0 	#Example{ x = @1918 y = 0 }  X = vertical position(Year defined countrytechtreeview.gui) Y = horizontal position
+	@1934 = 2
+	@1936 = 4
+	@1937 = 6
+	@1938 = 8
+	@1939 = 10
+	@1940 = 12
+	@1940_1 = 13
+	@1941 = 14
+	@1941_1 = 15
+	@1942 = 16
+	@1942_1 = 17
+	@1943 = 18
+	@1943_1 = 19
+	@1944 = 20
+	@1944_1 = 21
+	@1945 = 22
+	@1945_1 = 23
+	@1946 = 24
+	@1947 = 30
+	@1948 = 32
+	@1949 = 34
+	@1950 = 36
+	@1951 = 38
+	#Horizontal positions
+	@HQ = 0
+	@ARC_EQP = 24
+	@NV_EQP = 2
+	@TRP_EQP = 5
+	@MOT_MECH = 4
+	@MOT_CYCLE = 2
+	@SUBMECH = 7
+	@SMG = 12
+	@SMG_PARA = 13
+	@URBAN_WF = 14
+	@EXPL = 15
+	@INF = 17
+	@INF_AT = 20
+	@GAR = 8
+	@GAR_1 = 9
+	@SNPR = 22
+	@INF_GUNS = 25
+	@JNG_EQP = 26
+	@UNIFORMS = 28
+	@UNIFORMS_CAMO = 29
+	@HMG = 31
+	@MORTARS = 34
+	@MRN = 40
+	@SMG_MRN = 39
+	@LWS = 42
+	@MNT = 46
+	@PARATR_SUPPLY = 49
+	@PARATR = 52
+	@PARATR_EQP = 54
+	@COMM = 54
+
+	@PRIORITY_1 = 500
+	@PRIORITY_2 = 1000
+	@PRIORITY_3 = 6000
+	@PRIORITY_4 = 10000
+	@PRIORITY_5 = 16000
+	@PRIORITY_6 = 20000
+	
+	@SPECIAL_PRIORITY = 10000
+	
+	### Technologies ###
+	infantry_weapons = {
+		custom_modifier_tooltip = infantry_weapons_tooltip
+
+		enable_equipments = {
+			infantry_equipment_0
+		}
+
+		enable_subunits = {
+			infantry
+			light_infantry
+			militia
+		}
+
+		path = {
+			leads_to_tech = infantry_weapons1
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = SMG_team
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = semi_motorised_infantry
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = tech_Garrison
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = tech_infantry_uniforms
+			research_cost_coeff = 0.75
+		}
+		path = {
+			leads_to_tech = tech_Headquarters
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = infantry_guns
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1918
+		folder = {
+			name = infantry_folder
+			position = { x = @INF y = @1918 }
+		}
+
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:infantry_weapons }
+			on_infantry_tech_research_complete = yes
+
+			if = {
+				limit = {
+					is_ai = no
+					NOT = {
+						has_template_containing_unit = infantry
+						has_template_containing_unit = garrison
+					}
+				}
+				hidden_effect = {
+					load_oob = "unlock_infantry"
+					load_oob = "unlock_garrison"
+				}
+				custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
+			}
+
+		}
+
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+####################### WW1 war HQ
+	tech_Headquarters = {
+		custom_modifier_tooltip = tech_Headquarters_tooltip
+
+		enable_equipments = {
+			horse_equipment_0
+		}
+
+		enable_subunits = {
+			#HQ
+			DIV_HQ
+		}	
+		enable_subunits = {
+			limit = {
+				has_dlc = "Thunder at Our Gates"
+			}
+			hq_support_company
+		}
+
+		path = {
+			leads_to_tech = tech_Headquarters2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1934
+		folder = {
+			name = infantry_folder
+			position = { x = @HQ y = @1934 }
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_Headquarters }
+			on_infantry_tech_research_complete = yes
+		}
+
+		categories = {
+			infantry_weapons
+			support_tech
+			DIV_HQ_tech
+			horse_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_3 }
+				ai_headquarter_tech = yes 
+			}
+			modifier = {
+				factor = ai_tech_need/tech_Headquarters?1
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	####################### Pre war HQ
+	#tech_Headquarters_cars = {
+	#	dependencies = {
+	#		tech_liaison_cars = 1
+	#	}
+	#	enable_subunits = {
+	#		DIV_HQ_car
+	#	}
+	#
+	#	path = {
+	#		leads_to_tech = tech_Headquarters2
+	#		research_cost_coeff = 1
+	#	}
+	#
+	#	research_cost = 1.5
+	#	start_year = 1936
+	#	folder = {
+	#		name = infantry_folder
+	#		position = { x = @HQ y = @1936 }
+	#	}
+	#
+	#	on_research_complete = {
+	#		set_temp_variable = { tech = token:tech_Headquarters_cars }
+	#		on_infantry_tech_research_complete = yes
+	#		custom_effect_tooltip = tech_category_tt
+	#		custom_effect_tooltip = DIV_HQ_tech_tt
+	#		custom_effect_tooltip = motorized_equipment_tt
+	#		custom_effect_tooltip = support_tech_tt
+	#	}
+	#
+	#	categories = {
+	#		DIV_HQ_tech
+	#		support_tech
+	#		motorized_equipment
+	#	}
+	#	special_project_specialization = { specialization_land }
+	#	ai_will_do = {
+	#		base = 0
+	#		modifier = {
+	#			add = ai_base 
+	#			
+	#			set_temp_variable = { ai_base = @PRIORITY_2 }
+	#			ai_headquarter_tech = yes 
+	#		}
+	#		modifier = {
+	#			factor = ai_tech_need/tech_Headquarters_cars?1
+	#		}
+	#		modifier = {
+	#			factor = ai_factor
+	#			
+	#			set_temp_variable = { ai_factor = ai_infantry_tech_need }
+	#			add_to_temp_variable = { ai_factor = 1 }
+	#		}
+	#	}
+	#	
+	#}
+############################ Early War HQ
+	tech_Headquarters2 = {
+		custom_modifier_tooltip = tech_Headquarters2_tooltip
+
+		#enable_equipments = {
+		#	HQ_equipment_1
+		#}
+		enable_subunits = {
+			DIV_HQ_mech
+		}
+		path = {
+			leads_to_tech = tech_Headquarters3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = { x = @HQ y = @1940 }
+		}
+		folder = {
+			name = support_folder
+			position = { x = 0 y = 12 }
+		}
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_Headquarters2 }
+			on_infantry_tech_research_complete = yes
+
+			custom_effect_tooltip = {
+				localization_key = UNLOCK_RESEARCH_OF
+				TECH = tech_engineers3
+			}
+			custom_effect_tooltip = {
+				localization_key = UNLOCK_RESEARCH_OF
+				TECH = tech_recon4
+			}
+			custom_effect_tooltip = {
+				localization_key = UNLOCK_RESEARCH_OF
+				TECH = tech_mot_recon4
+			}
+			custom_effect_tooltip = {
+				localization_key = UNLOCK_RESEARCH_OF
+				TECH = tech_military_police3
+			}
+			custom_effect_tooltip = {
+				localization_key = UNLOCK_RESEARCH_OF
+				TECH = tech_maintenance_company3
+			}
+			custom_effect_tooltip = {
+				localization_key = UNLOCK_RESEARCH_OF
+				TECH = tech_field_hospital3
+			}
+			custom_effect_tooltip = {
+				localization_key = UNLOCK_RESEARCH_OF
+				TECH = tech_signal_company3
+			}
+		}
+		categories = {
+			support_tech
+			DIV_HQ_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_3 }
+				ai_headquarter_tech = yes 
+			}
+			modifier = {
+				factor = ai_tech_need/tech_Headquarters2?1
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+####################### Late war HQ
+	tech_Headquarters3 = {
+		custom_modifier_tooltip = tech_Headquarters3_tooltip
+
+		#enable_equipments = {
+		#	HQ_equipment_2
+		#}
+
+		research_cost = 1.5
+		start_year = 1944
+		folder = {
+			name = infantry_folder
+			position = { x = @HQ y = @1944 }
+		}
+		folder = {
+			name = support_folder
+			position = { x = 0 y = 20 }
+		}
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_Headquarters3 }
+			on_infantry_tech_research_complete = yes
+			custom_effect_tooltip = {
+				localization_key = UNLOCK_RESEARCH_OF
+				TECH = tech_engineers4
+			}
+			custom_effect_tooltip = {
+				localization_key = UNLOCK_RESEARCH_OF
+				TECH = tech_recon5
+			}
+			custom_effect_tooltip = {
+				localization_key = UNLOCK_RESEARCH_OF
+				TECH = tech_mot_recon5
+			}
+			custom_effect_tooltip = {
+				localization_key = UNLOCK_RESEARCH_OF
+				TECH = tech_military_police4
+			}
+			custom_effect_tooltip = {
+				localization_key = UNLOCK_RESEARCH_OF
+				TECH = tech_maintenance_company4
+			}
+			custom_effect_tooltip = {
+				localization_key = UNLOCK_RESEARCH_OF
+				TECH = tech_field_hospital4
+			}
+			custom_effect_tooltip = {
+				localization_key = UNLOCK_RESEARCH_OF
+				TECH = tech_signal_company4
+			}
+
+		}
+		categories = {
+			support_tech
+			DIV_HQ_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_3 }
+				ai_headquarter_tech = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+########################## Garrison ########################
+	tech_Garrison = {
+		custom_modifier_tooltip = tech_Garrison_tooltip
+
+		enable_equipments = {
+			garrison_equipment_0
+		}
+
+		enable_subunits = {
+			garrison
+		}
+		path = {
+			leads_to_tech = tech_Garrison_2
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1934
+		folder = {
+			name = infantry_folder
+			position = { x = @GAR y = @1934 }
+		}
+
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_Garrison }
+			on_infantry_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = no
+					NOT = {
+						has_template_containing_unit = garrison
+					}
+				}
+				hidden_effect = {
+					load_oob = "unlock_garrison"
+				}
+				custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
+			}
+
+		}
+
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_garrison_tech = yes 
+			}
+			modifier = {
+				factor = ai_tech_need/tech_Garrison?1
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	tech_Garrison_2 = {
+		custom_modifier_tooltip = tech_Garrison_2_tooltip
+
+		research_cost = 1.2
+		start_year = 1938
+
+		garrison = {
+	    defense = 0.1
+			max_organisation = 5
+			suppression = 0.15
+		}
+		ss_garrison = {
+			defense = 0.1
+			max_organisation = 5
+			suppression = 0.15
+		}
+
+		path = {
+			leads_to_tech = tech_Garrison_3
+			research_cost_coeff = 1
+		}
+		folder = {
+			name = infantry_folder
+			position = { x = @GAR y = @1938 }
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_Garrison_2 }
+			on_infantry_tech_research_complete = yes
+		}
+
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_garrison_tech = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	tech_Garrison_3 = {
+		custom_modifier_tooltip = tech_Garrison_3_tooltip
+
+		research_cost = 1.2
+		start_year = 1941
+
+		enable_equipments = {
+			garrison_equipment_1
+		}
+
+		folder = {
+			name = infantry_folder
+			position = { x = @GAR y = @1941 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_Garrison_3 }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_garrison_tech = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	arctic_equipment = {
+		custom_modifier_tooltip = arctic_equipment_tooltip
+
+		enable_equipments = {
+			arctic_equipment_0
+		}
+
+		enable_subunits = {
+			arctic_support
+		}
+
+		research_cost = 0.6
+		start_year = 1941
+		folder = {
+			name = infantry_folder
+			position = { x = @ARC_EQP y = @1941 }
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:arctic_equipment }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			infantry_weapons
+			support_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @PRIORITY_3 
+				
+				ai_arctic_equipment_tech = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+
+	desert_equipment = {
+		custom_modifier_tooltip = desert_equipment_tooltip
+
+		enable_equipments = {
+			desert_equip_0
+		}
+
+		enable_subunits = {
+			desert_support
+		}
+
+		research_cost = 0.9
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = { x = @ARC_EQP y = @1940 }
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:desert_equipment }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			infantry_weapons
+			support_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @PRIORITY_3 
+				
+				ai_desert_equipment_tech = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	sniper_team = {
+		custom_modifier_tooltip = sniper_team_tooltip
+
+		category_all_infantry = {
+			defense = 0.03
+			soft_attack = 0.03
+		}
+
+		commando = {
+			defense = 0.1
+			soft_attack = 0.1
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:sniper_team }
+			on_infantry_tech_research_complete = yes
+		}
+
+		research_cost = 0.8
+		start_year = 1939
+		folder = {
+			name = infantry_folder
+			position = { x = @SNPR y = @1939  }
+		}
+
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_4
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	### ww1 era SMG ( 1920 era)
+	SMG_team = {
+		custom_modifier_tooltip = SMG_team_tooltip
+
+		enable_subunits = {
+			infantry_assault
+		}
+
+		enable_equipments = {
+			SMG_equipment_0
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:SMG_team }
+			on_infantry_tech_research_complete = yes
+			
+			effect_tooltip = { add_tech_bonus = { name = infantry_weapon_synergy_bonus uses = 1 bonus = 0.3 category = infantry_weapons_rifle } }
+			add_new_tech_bonus = yes
+			set_variable = { research_bonus_name@var:b = token:infantry_weapon_synergy_bonus }
+			set_variable = { research_bonus_amount@var:b = 0.3 }
+			set_variable = { research_bonus_uses@var:b = 1 }
+			add_to_array = { research_bonus_categories@var:b = token:infantry_weapons_rifle }
+			register_research_bonus = yes
+		}
+
+		path = {
+			leads_to_tech = SMG_team1
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1
+		start_year = 1934
+
+		folder = {
+			name = infantry_folder
+			position = { x = @SMG y = @1934 }
+		}
+
+		categories = {
+			infantry_weapons
+			smg_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @PRIORITY_6
+				
+				ai_submachine_gun_tech = yes 
+			}
+			modifier = {
+				factor = ai_tech_need/SMG_team?1
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	### pre war SMG (1930 era)
+	SMG_team1 = {
+		custom_modifier_tooltip = SMG_team1_tooltip
+
+		enable_equipments = {
+			SMG_equipment_1
+		}
+
+		path = {
+			leads_to_tech = SMG_team2
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = infantry_weapons2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1
+		start_year = 1938
+		folder = {
+			name = infantry_folder
+			position = { x = @SMG y = @1938 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:SMG_team1 }
+			on_infantry_tech_research_complete = yes
+			
+			effect_tooltip = { add_tech_bonus = { name = infantry_weapon_synergy_bonus uses = 1 bonus = 0.3 category = infantry_weapons_rifle } }
+			add_new_tech_bonus = yes
+			set_variable = { research_bonus_name@var:b = token:infantry_weapon_synergy_bonus }
+			set_variable = { research_bonus_amount@var:b = 0.3 }
+			set_variable = { research_bonus_uses@var:b = 1 }
+			add_to_array = { research_bonus_categories@var:b = token:infantry_weapons_rifle }
+			register_research_bonus = yes
+		}
+		categories = {
+			infantry_weapons
+			smg_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @PRIORITY_6
+				
+				ai_submachine_gun_tech = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	### war SMG (1940 era)
+	SMG_team2 = {
+		custom_modifier_tooltip = SMG_team2_tooltip
+
+		enable_equipments = {
+			SMG_equipment_2
+		}
+
+		path = {
+			leads_to_tech = SMG_team3
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = paratrooper_smg
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = improved_infantry_weapons_2
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			infantry_weapons2 = 1
+		}
+
+		research_cost = 1.2
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = { x = @SMG y = @1940 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:SMG_team2 }
+			on_infantry_tech_research_complete = yes
+			
+			effect_tooltip = { add_tech_bonus = { name = infantry_weapon_synergy_bonus uses = 1 bonus = 0.3 category = infantry_weapons_rifle } }
+			add_new_tech_bonus = yes
+			set_variable = { research_bonus_name@var:b = token:infantry_weapon_synergy_bonus }
+			set_variable = { research_bonus_amount@var:b = 0.3 }
+			set_variable = { research_bonus_uses@var:b = 1 }
+			add_to_array = { research_bonus_categories@var:b = token:infantry_weapons_rifle }
+			register_research_bonus = yes
+		}
+		categories = {
+			infantry_weapons
+			smg_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @PRIORITY_6
+				
+				ai_submachine_gun_tech = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	### war SMG (1943 era)
+	SMG_team3 = {
+		custom_modifier_tooltip = SMG_team3_tooltip
+
+		enable_equipments = {
+			SMG_equipment_3
+		}
+		
+		path = {
+			leads_to_tech = advanced_infantry_weapons2
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			improved_infantry_weapons_2 = 1
+			assembly_line_production = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1943
+		folder = {
+			name = infantry_folder
+			position = { x = @SMG y = @1943 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:SMG_team3 }
+			on_infantry_tech_research_complete = yes
+			
+			effect_tooltip = { add_tech_bonus = { name = infantry_weapon_synergy_bonus uses = 1 bonus = 0.3 category = infantry_weapons_rifle } }
+			add_new_tech_bonus = yes
+			set_variable = { research_bonus_name@var:b = token:infantry_weapon_synergy_bonus }
+			set_variable = { research_bonus_amount@var:b = 0.3 }
+			set_variable = { research_bonus_uses@var:b = 1 }
+			add_to_array = { research_bonus_categories@var:b = token:infantry_weapons_rifle }
+			register_research_bonus = yes
+		}
+		categories = {
+			infantry_weapons
+			smg_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @PRIORITY_6
+				
+				ai_submachine_gun_tech = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	
+	### paratrooper swap to SMG
+	paratrooper_smg = {
+		custom_modifier_tooltip = paratrooper_smg_tooltip
+
+		dependencies = {
+			paratroopers = 1
+		}
+
+		research_cost = 0.5
+		start_year = 1941
+		folder = {
+			name = infantry_folder
+			position = { x = @SMG_PARA y = @1941 }
+		}
+		show_effect_as_desc = yes
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = { popup = no paratrooper_smg_stats = 1 }
+			}
+		
+			set_temp_variable = { tech = token:paratrooper_smg }
+			on_infantry_tech_research_complete = yes
+			
+			custom_effect_tooltip = inf_eqp_remove_equipment_tt
+		
+			set_temp_variable = { temp = 30 }
+			set_temp_variable = { total_paratrooper = num_battalions_with_type@paratrooper }
+			add_to_temp_variable = { total_paratrooper = num_battalions_with_type@ss_paratrooper }
+			add_to_temp_variable = { total_paratrooper = num_battalions_with_type@guards_paratrooper }
+			multiply_temp_variable = { total_paratrooper = temp }
+			
+			custom_effect_tooltip = paratrooper_reduce_tt
+			
+			custom_effect_tooltip = inf_smg_new_equipment_tt
+			custom_effect_tooltip = paratrooper_tt
+
+			hidden_effect = { country_event = { id = BI_techs.1 hours = 1 } }
+			
+		}
+		categories = {
+			infantry_weapons
+			smg_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		
+	}
+	
+	paratrooper_smg_stats = {
+		allow = {
+			always = no
+		}
+
+		paratrooper = {
+			need = {
+				infantry_equipment = -30
+               	SMG_equipment = 30
+         	}
+			breakthrough = -0.15
+			soft_attack = -0.15
+			hard_attack = -0.1
+			defense = -0.2
+		}
+		ss_paratrooper = {
+			need = {
+				infantry_equipment = -30
+               	SMG_equipment = 30
+         	}
+			breakthrough = -0.15
+			soft_attack = -0.15
+			hard_attack = -0.1
+			defense = -0.2
+		}
+		guards_paratrooper = {
+			need = {
+				infantry_equipment = -30
+               	SMG_equipment = 30
+         	}
+			breakthrough = -0.15
+			soft_attack = -0.15
+			hard_attack = -0.1
+			defense = -0.2
+		}
+		
+		research_cost = 1 
+		start_year = 1936
+
+	}
+	
+	### Assault marines
+	marine_smg = {
+		custom_modifier_tooltip = marine_smg_tooltip
+
+		dependencies = {
+			SMG_team1 = 1
+		}
+
+		enable_subunits = {
+			marine_assault
+		}
+
+		research_cost = 0.5
+		start_year = 1941
+		folder = {
+			name = infantry_folder
+			position = { x = @SMG_MRN y = @1941 }
+		}
+		on_research_complete = {
+			if = {
+				limit = { has_tech = amphibious_mechanized_infantry }
+				unlock_subunit = amphibious_mechanized_assault
+			}
+			if = {
+				limit = { has_tech = tech_amph_american_lv_equipment_1 }
+				unlock_subunit = american_amph_lv_assault
+			}
+		
+			set_temp_variable = { tech = token:marine_smg }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			infantry_weapons
+			smg_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @PRIORITY_5
+				
+				ai_marine_SMG_tech = yes 
+			}
+			modifier = {
+				factor = ai_tech_need/marine_smg?1
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	
+####################### Infantry Equipment #################################
+	infantry_weapons1 = {
+		custom_modifier_tooltip = infantry_weapons1_tooltip
+
+		enable_equipments = {
+			infantry_equipment_1
+		}
+
+		path = {
+			leads_to_tech = infantry_weapons2
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = improved_infantry_weapons
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = sniper_team
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = infantry_at
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1
+		start_year = 1936
+		folder = {
+			name = infantry_folder
+			position = { x = @INF y = @1936 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:infantry_weapons1 }
+			on_infantry_tech_research_complete = yes
+			
+			effect_tooltip = { add_tech_bonus = { name = infantry_weapon_synergy_bonus uses = 1 bonus = 0.3 category = smg_weapons } }
+			add_new_tech_bonus = yes
+			set_variable = { research_bonus_name@var:b = token:infantry_weapon_synergy_bonus }
+			set_variable = { research_bonus_amount@var:b = 0.3 }
+			set_variable = { research_bonus_uses@var:b = 1 }
+			add_to_array = { research_bonus_categories@var:b = token:smg_weapons }
+			register_research_bonus = yes
+		}
+		categories = {
+			infantry_weapons
+			infantry_weapons_rifle
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	improved_infantry_weapons = {
+		custom_modifier_tooltip = improved_infantry_weapons_tooltip
+
+		enable_equipments = {
+			infantry_equipment_2
+		}
+
+		path = {
+			leads_to_tech = improved_infantry_weapons_2
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = advanced_infantry_weapons
+			research_cost_coeff = 1
+		}
+
+		dependencies = {
+			infantry_weapons2 = 1
+		}
+
+		research_cost = 1.2
+		start_year = 1939
+		folder = {
+			name = infantry_folder
+			position = { x = @INF y = @1939 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:improved_infantry_weapons }
+			on_infantry_tech_research_complete = yes
+			
+			effect_tooltip = { add_tech_bonus = { name = infantry_weapon_synergy_bonus uses = 1 bonus = 0.3 category = smg_weapons } }
+			add_new_tech_bonus = yes
+			set_variable = { research_bonus_name@var:b = token:infantry_weapon_synergy_bonus }
+			set_variable = { research_bonus_amount@var:b = 0.3 }
+			set_variable = { research_bonus_uses@var:b = 1 }
+			add_to_array = { research_bonus_categories@var:b = token:smg_weapons }
+			register_research_bonus = yes
+		}
+		categories = {
+			infantry_weapons
+			infantry_weapons_rifle
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	advanced_infantry_weapons = {
+		custom_modifier_tooltip = advanced_infantry_weapons_tooltip
+
+		enable_equipments = {
+			infantry_equipment_3
+		}
+		
+		path = {
+			leads_to_tech = advanced_infantry_weapons2
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			improved_infantry_weapons_2 = 1
+		}
+
+		research_cost = 1.8
+		start_year = 1942
+		folder = {
+			name = infantry_folder
+			position = { x = @INF y = @1942 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:advanced_infantry_weapons }
+			on_infantry_tech_research_complete = yes
+
+			clear_variable = infantry_equipment_lvl_1
+			clear_variable = infantry_equipment_lvl_2
+			clear_variable = infantry_equipment_lvl_3
+			
+			effect_tooltip = { add_tech_bonus = { name = infantry_weapon_synergy_bonus uses = 1 bonus = 0.3 category = smg_weapons } }
+			add_new_tech_bonus = yes
+			set_variable = { research_bonus_name@var:b = token:infantry_weapon_synergy_bonus }
+			set_variable = { research_bonus_amount@var:b = 0.3 }
+			set_variable = { research_bonus_uses@var:b = 1 }
+			add_to_array = { research_bonus_categories@var:b = token:smg_weapons }
+			register_research_bonus = yes
+		}
+		categories = {
+			infantry_weapons
+			infantry_weapons_rifle
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	infantry_weapons2 = {
+		custom_modifier_tooltip = infantry_weapons2_tooltip
+
+		category_mobile = {
+			soft_attack = 0.05
+		}
+		category_amphibious_mechanized = {
+			soft_attack = 0.05
+		}
+		category_light_infantry = {
+			soft_attack = 0.05
+		}
+
+		research_cost = 0.6
+		start_year = 1938
+		folder = {
+			name = infantry_folder
+			position = { x = @EXPL y = @1938 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:infantry_weapons2 }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	improved_infantry_weapons_2 = {
+		custom_modifier_tooltip = improved_infantry_weapons_2_tooltip
+
+		category_mobile = {
+			soft_attack = 0.05
+		}
+		category_amphibious_mechanized = {
+			soft_attack = 0.05
+		}
+		category_light_infantry = {
+			soft_attack = 0.05
+		}
+		
+		dependencies = {
+			infantry_weapons2 = 1
+		}
+
+		research_cost = 0.7
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = { x = @EXPL y = @1940 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:improved_infantry_weapons_2 }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	advanced_infantry_weapons2 = {
+		custom_modifier_tooltip = advanced_infantry_weapons2_tooltip
+
+		category_light_infantry = {
+			soft_attack = 0.05
+		}
+		category_mobile = {
+			soft_attack = 0.1
+		}
+		category_amphibious_mechanized = {
+			soft_attack = 0.1
+		}
+		
+		dependencies = {
+			improved_infantry_weapons_2 = 1
+		}
+		
+		research_cost = 1.2
+		start_year = 1944
+		folder = {
+			name = infantry_folder
+			position = { x = @EXPL y = @1944 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:advanced_infantry_weapons2 }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	############################## assault_rifle
+	assault_rifle = {
+		allow = { 
+			is_special_project_completed = sp:sp_land_assault_rifle
+		}
+		
+		is_special_project_tech = yes
+
+		enable_equipments = {
+			assault_rifle_equipment_0
+		}
+
+		research_cost = 2.5
+		start_year = 1946
+		folder = {
+			name = infantry_folder
+			position = { x = @SMG  y = @1946 }
+		}
+
+	}
+	############################## Infantry AT
+	infantry_at = {
+		custom_modifier_tooltip = infantry_at_tooltip
+
+		enable_equipments = {
+			handheld_at_equipment_0
+		}
+
+		path = {
+			leads_to_tech = infantry_at_1
+			research_cost_coeff = 1
+		}
+
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:infantry_at }
+			on_infantry_tech_research_complete = yes
+			custom_effect_tooltip = inf_at_new_equipment_tt
+		
+			set_temp_variable = { temp = 12 }
+			set_temp_variable = { total_infantry = num_battalions_with_type@infantry }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@infantry_assault }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@ss_infantry }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@ss_infantry_assault }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@guards_infantry }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@guards_infantry_assault }
+			multiply_temp_variable = { total_infantry = temp }
+			
+			set_temp_variable = { total_semi_mot = num_battalions_with_type@motorcycle_infantry }
+			add_to_temp_variable = { total_semi_mot = num_battalions_with_type@ss_motorcycle_infantry }
+			add_to_temp_variable = { total_semi_mot = num_battalions_with_type@semi_motorized }
+			add_to_temp_variable = { total_semi_mot = num_battalions_with_type@semi_motorized_assault }
+			add_to_temp_variable = { total_semi_mot = num_battalions_with_type@ss_semi_motorized }
+			add_to_temp_variable = { total_semi_mot = num_battalions_with_type@ss_semi_motorized_assault }
+			multiply_temp_variable = { total_semi_mot = temp }
+			
+			set_temp_variable = { total_mot = num_battalions_with_type@motorized }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@motorized_assault }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@ss_motorized }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@ss_motorized_assault }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@guards_motorized }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@guards_motorized_assault }
+			multiply_temp_variable = { total_mot = temp }
+			
+			set_temp_variable = { total_mech = num_battalions_with_type@mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@mechanized_assault }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@ss_mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@ss_mechanized_assault }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@guards_mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@guards_mechanized_assault }
+			multiply_temp_variable = { total_mech = temp }
+			
+			set_temp_variable = { total_amph_mech = num_battalions_with_type@amphibious_mechanized }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@amphibious_mechanized_assault }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@american_amph_lv }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@american_amph_lv_assault }
+			multiply_temp_variable = { total_amph_mech = temp }
+			
+			custom_effect_tooltip = infantry_tt
+			custom_effect_tooltip = semi_motorized_tt
+			custom_effect_tooltip = motorized_tt
+			custom_effect_tooltip = mechanized_tt
+			custom_effect_tooltip = amph_mechanized_tt
+
+			set_temp_variable = { temp = 6 }
+			set_temp_variable = { total_light_infantry = num_battalions_with_type@light_infantry }
+			add_to_temp_variable = { total_light_infantry = num_battalions_with_type@ss_light_infantry }
+			multiply_temp_variable = { total_light_infantry = temp }
+			
+			custom_effect_tooltip = light_infantry_tt
+			
+			set_temp_variable = { temp = 9 }
+			set_temp_variable = { total_paratrooper = num_battalions_with_type@paratrooper }
+			add_to_temp_variable = { total_paratrooper = num_battalions_with_type@ss_paratrooper }
+			add_to_temp_variable = { total_paratrooper = num_battalions_with_type@guards_paratrooper }
+			multiply_temp_variable = { total_paratrooper = temp }
+			
+			set_temp_variable = { total_mountaineer = num_battalions_with_type@mountaineers }
+			add_to_temp_variable = { total_mountaineer = num_battalions_with_type@ss_mountaineers }
+			add_to_temp_variable = { total_mountaineer = num_battalions_with_type@gurkha }
+			multiply_temp_variable = { total_mountaineer = temp }
+			
+			custom_effect_tooltip = paratrooper_tt
+			custom_effect_tooltip = mountaineers_tt
+			
+			set_temp_variable = { temp = 6 }
+			set_temp_variable = { total_commando = num_battalions_with_type@commando }
+			multiply_temp_variable = { total_commando = temp }
+			
+			custom_effect_tooltip = commando_tt
+
+			custom_effect_tooltip = add_equipment_inf_at
+			hidden_effect = { country_event = { id = BI_techs.1 hours = 1 } }
+
+			
+			if = {
+				limit = { is_ai = yes }
+				set_temp_variable = { total_need_ai = 0 }
+				add_to_temp_variable = { total_need_ai = total_infantry }
+				add_to_temp_variable = { total_need_ai = total_semi_mot }
+				add_to_temp_variable = { total_need_ai = total_mot }
+				add_to_temp_variable = { total_need_ai = total_mech }
+				add_to_temp_variable = { total_need_ai = total_amph_mech }
+				add_to_temp_variable = { total_need_ai = total_light_infantry }
+				add_to_temp_variable = { total_need_ai = total_paratrooper }
+				add_to_temp_variable = { total_need_ai = total_mountaineer }
+				add_to_temp_variable = { total_need_ai = total_commando }
+				ai_tech_unlock_inf_at = yes
+			}
+			else = {
+				add_to_variable = { ui_eq_intro_alert = 1 }
+			}
+		}
+		research_cost = 1
+		start_year = 1938
+		folder = {
+			name = infantry_folder
+			position = { x = @INF_AT y = @1938 }
+		}
+
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @PRIORITY_4
+				
+				ai_handheld_anti_tank_tech = yes 
+			}
+			modifier = {
+				factor = ai_mult
+				
+				ai_anti_tank_tech_need = yes
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	infantry_at_1 = {
+		custom_modifier_tooltip = infantry_at_1_tooltip
+
+		path = {
+			leads_to_tech = infantry_at_2
+			research_cost_coeff = 1
+		}
+
+		category_all_infantry = {
+			hard_attack = 0.05
+			#ap_attack = 1.5
+		}
+
+		research_cost = 0.7
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = { x = @INF_AT y = @1940 }
+		}
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:infantry_at_1 }
+			on_infantry_tech_research_complete = yes
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_PROJECT
+				PROJECT = sp_land_improved_handheld_at	
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_4
+			modifier = {
+				factor = ai_mult
+				
+				ai_anti_tank_tech_need = yes
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	infantry_at_2 = {
+		allow = { 
+			is_special_project_completed = sp:sp_land_improved_handheld_at
+		}
+		
+		is_special_project_tech = yes
+
+		enable_equipments = {
+			handheld_at_equipment_1
+		}
+		
+		#category_all_infantry = {
+		#	hard_attack = 0.05
+			#ap_attack = 1.5
+		#}
+
+		path = {
+			leads_to_tech = RPG_weapons
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.2
+		start_year = 1942
+		folder = {
+			name = infantry_folder
+			position = { x = @INF_AT y = @1942 }
+		}
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { temp = 9 }
+			set_temp_variable = { total_marine = num_battalions_with_type@marine }
+			add_to_temp_variable = { total_marine = num_battalions_with_type@marine_assault }
+			multiply_temp_variable = { total_marine = temp }
+			
+			custom_effect_tooltip = inf_at_new_equipment_tt2
+			custom_effect_tooltip = marine_tt
+		}
+	}
+	RPG_weapons = {
+		custom_modifier_tooltip = RPG_weapons_tooltip
+
+		enable_equipments = {
+			handheld_at_equipment_2
+		}
+
+		#category_all_infantry = {
+		#	hard_attack = 0.05
+		#	ap_attack = 1
+		#}
+
+		research_cost = 1.5
+		start_year = 1944
+		folder = {
+			name = infantry_folder
+			position = { x = @INF_AT y = @1944 }
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:RPG_weapons }
+			on_infantry_tech_research_complete = yes
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_mult
+				
+				ai_anti_tank_tech_need = yes
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+		categories = {
+			infantry_weapons
+		}
+
+	}
+	### Uniforms and Helmuts
+	######################## Pre war
+	tech_infantry_uniforms = {
+		custom_modifier_tooltip = tech_infantry_uniforms_tooltip
+
+		enable_equipments = {
+			infantry_uniforms_1
+		}
+
+		#category_all_infantry = {
+		#	default_morale = 0.05
+		#}
+
+		path = {
+			leads_to_tech = tech_infantry_uniforms1
+			research_cost_coeff = 1
+		}
+
+		research_cost = 0.5
+
+		start_year = 1936
+		folder = {
+			name = infantry_folder
+			position = { x= @UNIFORMS y= @1918 }
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_infantry_uniforms }
+			on_infantry_tech_research_complete = yes
+			if = {
+				limit = {
+					tag = GER
+				}
+				custom_override_tooltip = {
+					tooltip = tech_effect|ss_infantry_uniforms_tech
+					set_technology = { ss_infantry_uniforms_tech = 1 popup = no }
+				}
+			}
+
+		}
+		categories = {
+			infantry_weapons
+			uniform_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+############################## Early war
+	tech_infantry_uniforms1 = {
+		custom_modifier_tooltip = tech_infantry_uniforms1_tooltip
+
+		enable_equipments = {
+			infantry_uniforms_2
+		}
+		#category_all_infantry = {
+		#	default_morale = 0.1
+		#}
+
+		path = {
+			leads_to_tech = tech_infantry_uniforms2
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = jungle_equipment
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = arctic_equipment
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = desert_equipment
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = tech_infantry_uniforms_camo
+			research_cost_coeff = 1
+		}
+
+		research_cost = 0.5
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = { x= @UNIFORMS y= @1940 }
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_infantry_uniforms1 }
+			on_infantry_tech_research_complete = yes
+			if = {
+				limit = {
+					tag = GER
+				}
+				custom_override_tooltip = {
+					tooltip = tech_effect|ss_infantry_uniforms_tech1
+					set_technology = { ss_infantry_uniforms_tech1 = 1 popup = no }
+				}
+			}
+
+		}
+
+		categories = {
+			infantry_weapons
+			uniform_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_4
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	tech_infantry_uniforms_camo = {
+		custom_modifier_tooltip = tech_infantry_uniforms_camo_tooltip
+
+		category_all_DIV_HQ = {
+			initiative = 0.01
+		}
+		special_forces_cap = 0.005
+
+		research_cost = 0.5
+		start_year = 1943
+		folder = {
+			name = infantry_folder
+			position = { x= @UNIFORMS_CAMO y= @1943 }
+		}
+
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_infantry_uniforms_camo }
+			on_infantry_tech_research_complete = yes
+
+			custom_effect_tooltip = uniform_camo_tt
+		}
+
+		categories = {
+			infantry_weapons
+			uniform_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_2
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+###################### Late war
+	tech_infantry_uniforms2 = {
+		custom_modifier_tooltip = tech_infantry_uniforms2_tooltip
+
+		enable_equipments = {
+			infantry_uniforms_3
+		}
+		#category_all_infantry = {
+		#	default_morale = 0.2
+		#}
+
+		#path = {
+		#	leads_to_tech = tech_infantry_uniforms3
+		#	research_cost_coeff = 1
+		#}
+
+		research_cost = 0.5
+		start_year = 1944
+		folder = {
+			name = infantry_folder
+			position = { x = @UNIFORMS y = @1944 }
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_infantry_uniforms2 }
+			on_infantry_tech_research_complete = yes
+			if = {
+				limit = {
+					tag = GER
+				}
+				custom_override_tooltip = {
+					tooltip = tech_effect|ss_infantry_uniforms_tech2
+					set_technology = { ss_infantry_uniforms_tech2 = 1 popup = no }
+				}
+			}
+
+		}
+
+		categories = {
+			infantry_weapons
+			uniform_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_4
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+######################################################
+	jungle_equipment = {
+		custom_modifier_tooltip = jungle_equipment_tooltip
+
+		enable_equipments = {
+			jungle_equipment_0
+		}
+
+		enable_subunits = {
+			jungle_support
+		}
+
+		research_cost = 1.2
+		start_year = 1943
+		folder = {
+			name = infantry_folder
+			position = { x = @JNG_EQP y = @1943 }
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:jungle_equipment }
+			on_infantry_tech_research_complete = yes
+		}
+
+		categories = {
+			infantry_weapons
+			support_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @PRIORITY_4 
+				
+				ai_jungle_equipment_tech = yes 
+			}
+			modifier = {
+				factor = ai_tech_need/jungle_equipment?1
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+###################### Disabled ######################
+#	tech_infantry_uniforms3 = {
+#
+#		enable_equipments = {
+#			infantry_uniforms_3
+#		}
+#		category_all_infantry = {
+#			default_morale = 0.5
+#		}
+#		research_cost = 0.5
+#		start_year = 1944
+#		folder = {
+#			name = infantry_folder
+#			position = { x = @UNIFORMS y = @1944 }
+#		}
+#
+#		categories = {
+#			infantry_weapons
+#		}
+#
+#		ai_will_do = {
+			#factor = 2
+			#modifier = {
+			#	add = 300
+			#	EAI_uniform_tech_focus = yes
+			#}
+#		}
+#	}
+######################################################
+	marines = {
+		custom_modifier_tooltip = marines_tooltip
+
+		enable_subunits = {
+			marine
+		}
+		enable_equipments = {
+			amph_equipment_0
+		}
+		enable_subunits = {
+			limit = {
+				has_dlc = "Thunder at Our Gates"
+			}
+			hq_marines
+		}
+
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:marines }
+			on_infantry_tech_research_complete = yes
+			if = {
+				limit = {
+					#is_ai = no
+					NOT = {
+						has_template_containing_unit = marine
+					}
+				}
+				hidden_effect = {
+					load_oob = "unlock_marines"
+				}
+				custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
+			}
+
+
+
+		}
+
+		path = {
+			leads_to_tech = amphibious_equipment
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.2
+		start_year = 1936
+		folder = {
+			name = infantry_folder
+			position = { x = @MRN y = @1936 }
+		}
+
+		categories = {
+			marine_tech
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @SPECIAL_PRIORITY
+				
+				ai_marine_tech = yes 
+			}
+			modifier = {
+				factor = ai_tech_need/marines?1
+			}
+			modifier = {
+				factor = ai_mult
+				
+				ai_marine_tech_need = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	amphibious_equipment = {
+		custom_modifier_tooltip = amphibious_equipment_tooltip
+
+		enable_equipments = {
+			amph_equipment_1
+		}
+		enable_subunits = {
+			amph_support
+		}
+		path = {
+			leads_to_tech = marines2
+			research_cost_coeff = 1
+		}
+		research_cost = 1.2
+		start_year = 1938
+		folder = {
+			name = infantry_folder
+			position = { x = @MRN y = @1938 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:amphibious_equipment }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			infantry_weapons
+			marine_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @SPECIAL_PRIORITY
+				
+				ai_marine_tech = yes 
+			}
+			modifier = {
+				factor = ai_mult
+				
+				ai_marine_tech_need = yes 
+			}
+			modifier = {
+				factor = ai_tech_need/amphibious_equipment?1
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	marines2 = {
+		custom_modifier_tooltip = marines2_tooltip
+
+		marine = {
+			max_organisation = 3
+			soft_attack = 0.05
+		}
+		marine_assault = {
+			max_organisation = 3
+			soft_attack = 0.05
+		}
+		category_amphibious_mechanized = {
+			max_organisation = 3
+			soft_attack = 0.05
+		}
+
+		path = {
+			leads_to_tech = marine_smg
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = amphibious_equipment2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.2
+		start_year = 1939
+		folder = {
+			name = infantry_folder
+			position = { x = @MRN y = @1939 }
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:marines2 }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			infantry_weapons
+			marine_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @SPECIAL_PRIORITY
+				
+				ai_marine_tech = yes 
+			}
+			modifier = {
+				factor = ai_mult
+				
+				ai_marine_tech_need = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	amphibious_equipment2 = {
+		custom_modifier_tooltip = amphibious_equipment2_tooltip
+
+		enable_equipments = {
+			amph_equipment_2
+		}
+
+		research_cost = 1.2
+		start_year = 1942
+		folder = {
+			name = infantry_folder
+			position = { x = @MRN y = @1942 }
+		}
+
+		path = {
+			leads_to_tech = marines3
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:amphibious_equipment2 }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			infantry_weapons
+			marine_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @SPECIAL_PRIORITY
+				
+				ai_marine_tech = yes 
+			}
+			modifier = {
+				factor = ai_mult
+				
+				ai_marine_tech_need = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	marines3 = {
+		custom_modifier_tooltip = marines3_tooltip
+
+		marine = {
+			max_organisation = 3
+		}
+		marine_assault = {
+			max_organisation = 3
+		}
+		category_amphibious_mechanized = {
+			max_organisation = 3
+		}
+
+		research_cost = 1.5
+		start_year = 1943
+		folder = {
+			name = infantry_folder
+			position = { x = @MRN y = @1943 }
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:marines3 }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			infantry_weapons
+			marine_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @SPECIAL_PRIORITY
+				
+				ai_marine_tech = yes 
+			}
+			modifier = {
+				factor = ai_mult
+				
+				ai_marine_tech_need = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	### Mountaineers
+	tech_mountaineers = {
+		custom_modifier_tooltip = tech_mountaineers_tooltip
+
+		enable_subunits = {
+			mountaineers
+		}
+		enable_equipments = {
+			mount_equipment_0
+		}
+		enable_subunits = {
+			limit = {
+				has_dlc = "Thunder at Our Gates"
+			}
+			hq_mountaineers
+		}
+		path = {
+			leads_to_tech = mountain_equipment
+			research_cost_coeff = 1
+		}
+
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_mountaineers }
+			on_infantry_tech_research_complete = yes
+			if = {
+				limit = {
+					NOT = {
+						has_template_containing_unit = mountaineers
+					}
+				}
+				hidden_effect = {
+					load_oob = "unlock_mountineers"
+				}
+				custom_effect_tooltip = UNLOCK_DIVISION_MOUNT
+			}
+		}
+
+		research_cost = 1
+		start_year = 1936
+		folder = {
+			name = infantry_folder
+			position = { x = @MNT y = @1936 }
+		}
+
+		categories = {
+			infantry_weapons
+			mountaineers_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @SPECIAL_PRIORITY
+				
+				ai_mountaineer_tech = yes 
+			}
+			modifier = {
+				factor = ai_mult
+				
+				ai_mountaineer_tech_need = yes 
+			}
+			modifier = {
+				factor = ai_tech_need/tech_mountaineers?1
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	mountain_equipment = {
+		custom_modifier_tooltip = mountain_equipment_tooltip
+
+		enable_equipments = {
+			mount_equipment_1
+		}
+		enable_subunits = {
+			mount_support
+
+		}
+
+		path = {
+			leads_to_tech = tech_mountaineers2
+			research_cost_coeff = 1
+		}
+		research_cost = 1.2
+		start_year = 1938
+		folder = {
+			name = infantry_folder
+			position = { x = @MNT y = @1938 }
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:mountain_equipment }
+			on_infantry_tech_research_complete = yes
+		}
+
+		categories = {
+			infantry_weapons
+			mountaineers_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @SPECIAL_PRIORITY
+				
+				ai_mountaineer_tech = yes 
+			}
+			modifier = {
+				factor = ai_mult
+				
+				ai_mountaineer_tech_need = yes 
+			}
+			modifier = {
+				factor = ai_tech_need/mountain_equipment?1
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	tech_mountaineers2 = {
+		custom_modifier_tooltip = tech_mountaineers2_tooltip
+
+		mountaineers = {
+			max_organisation = 3
+			soft_attack = 0.05
+		}
+		ss_mountaineers = {
+			max_organisation = 3
+			soft_attack = 0.05
+		}
+		gurkha = {
+			max_organisation = 3
+			soft_attack = 0.05
+		}
+
+		path = {
+			leads_to_tech = tech_mountaineers3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.2
+		start_year = 1939
+		folder = {
+			name = infantry_folder
+			position = { x = @MNT y = @1939 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_mountaineers2 }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			infantry_weapons
+			mountaineers_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @SPECIAL_PRIORITY
+				
+				ai_mountaineer_tech = yes 
+			}
+			modifier = {
+				factor = ai_mult
+				
+				ai_mountaineer_tech_need = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	tech_mountaineers3 = {
+		custom_modifier_tooltip = tech_mountaineers3_tooltip
+
+		mountaineers = {
+			max_organisation = 3
+		}
+		ss_mountaineers = {
+			max_organisation = 3
+		}
+		gurkha = {
+			max_organisation = 3
+		}
+
+		research_cost = 1.5
+		start_year = 1943
+		folder = {
+			name = infantry_folder
+			position = { x = @MNT y = @1943 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_mountaineers3 }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			infantry_weapons
+			mountaineers_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @SPECIAL_PRIORITY
+				
+				ai_mountaineer_tech = yes 
+			}
+			modifier = {
+				factor = ai_mult
+				
+				ai_mountaineer_tech_need = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	### Paratroopers
+	paratroopers = {
+		custom_modifier_tooltip = paratroopers_tooltip
+
+		enable_subunits = {
+			paratrooper
+			DIV_HQ_airborne
+		}
+		enable_equipments = {
+			para_equipment_0
+		}
+		enable_subunits = {
+			limit = {
+				has_dlc = "Thunder at Our Gates"
+			}
+			hq_paratrooper
+		}
+		path = {
+			leads_to_tech = paratroop_equipment
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = commando_team
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1936
+		folder = {
+			name = infantry_folder
+			position = { x = @PARATR y = @1936 }
+		}
+		
+		show_effect_as_desc = yes
+		on_research_complete = {
+			if = {
+				limit = {
+					tag = GER
+					has_game_rule = { rule = allow_SS_rule option = ALLOW_SS }
+				}
+				unlock_subunit = ss_paratrooper
+			}
+			set_temp_variable = { tech = token:paratroopers }
+			on_infantry_tech_research_complete = yes
+			if= {
+				limit = {
+					tag = GER
+					is_ai = no
+					NOT = {
+						has_template = "Fallschirmjäger"
+					}
+				}
+				hidden_effect = {
+					load_oob = "unlock_fallschirmjaeger"
+				}
+				custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
+			}
+			if= {
+				limit = {
+					is_ai = no
+					NOT = {
+						tag = GER
+						has_template_containing_unit = paratrooper
+					}
+				}
+				hidden_effect = {
+					load_oob = "unlock_paratroopers"
+				}
+				custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
+			}
+			
+			if = {
+				limit = { has_dlc = "Gotterdammerung" }
+				custom_effect_tooltip = {
+					localization_key = SP_UNLOCK_RAID
+					RAID_TYPE = raid_type_pathfinder_raid
+				}
+			}
+			
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_PROJECT
+				PROJECT = sp_land_commando_team
+			}
+
+		}
+
+		categories = {
+			para_tech
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @PRIORITY_4 
+				
+				date > 1939.1.1
+				ai_commando_tech = yes 
+			}
+			modifier = {
+				factor = ai_tech_need/commando_team?1
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	paratroop_equipment = {
+		custom_modifier_tooltip = paratroop_equipment_tooltip
+
+		enable_equipments = {
+			para_equipment_1
+		}
+		#enable_subunits = {
+		#	para_support
+		#}
+
+		research_cost = 1.2
+		start_year = 1939
+		folder = {
+			name = infantry_folder
+			position = { x = @PARATR y = @1939 }
+		}
+
+		path = {
+			leads_to_tech = paratroopers2
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:paratroop_equipment }
+			on_infantry_tech_research_complete = yes
+		
+		}
+
+		categories = {
+			infantry_weapons
+			para_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		
+	}
+	paratroopers2 = {
+		custom_modifier_tooltip = paratroopers2_tooltip
+
+		paratrooper = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+			breakthrough = 0.10
+			need = {
+				HMG_equipment = 8
+				mortar_equipment = 8
+				handheld_at_equipment = 6
+			}
+		}
+		ss_paratrooper = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+			breakthrough = 0.10
+			need = {
+				HMG_equipment = 8
+				mortar_equipment = 8
+				handheld_at_equipment = 6
+			}
+		}
+		guards_paratrooper = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+			breakthrough = 0.10
+			need = {
+				HMG_equipment = 8
+				mortar_equipment = 8
+				handheld_at_equipment = 6
+			}
+		}
+		
+		
+		path = {
+			leads_to_tech = paratroopers3
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = para_supply_tech
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.2
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = { x = @PARATR y = @1940 }
+		}
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:paratroopers2 }
+			on_infantry_tech_research_complete = yes
+			
+			set_temp_variable = { temp = 8 }
+			set_temp_variable = { total_paratrooper = num_battalions_with_type@paratrooper }
+			add_to_temp_variable = { total_paratrooper = num_battalions_with_type@ss_paratrooper }
+			add_to_temp_variable = { total_paratrooper = num_battalions_with_type@guards_paratrooper }
+			multiply_temp_variable = { total_paratrooper = temp }
+			custom_effect_tooltip = paratrooper_hmg_tt
+			custom_effect_tooltip = paratrooper_tt
+			
+			custom_effect_tooltip = paratrooper_mortar_tt
+			custom_effect_tooltip = paratrooper_tt
+			
+			set_temp_variable = { temp = 6 }
+			set_temp_variable = { total_paratrooper = num_battalions_with_type@paratrooper }
+			add_to_temp_variable = { total_paratrooper = num_battalions_with_type@ss_paratrooper }
+			add_to_temp_variable = { total_paratrooper = num_battalions_with_type@guards_paratrooper }
+			multiply_temp_variable = { total_paratrooper = temp }
+			custom_effect_tooltip = paratrooper_at_tt
+			custom_effect_tooltip = paratrooper_tt
+			
+		}
+		categories = {
+			infantry_weapons
+			para_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		
+	}
+	para_supply_tech = {
+		custom_modifier_tooltip = para_supply_tech_tooltip
+
+		dependencies = {
+			radio_technology = 1
+			paratrooper_smg = 1
+		}
+
+		extra_paratrooper_supply_grace = 72
+		paratrooper = {
+			max_organisation = 2
+		}
+		ss_paratrooper = {
+			max_organisation = 2
+		}
+		guards_paratrooper = {
+			max_organisation = 2
+		}
+		
+		research_cost = 1.0
+		start_year = 1941
+		folder = {
+			name = infantry_folder
+			position = { x = @PARATR_SUPPLY y = @1941 }
+		}
+
+		enable_subunits = {
+			airborne_anti_tank_brigade
+			airborne_artillery_brigade
+		}
+
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:para_supply_tech }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			infantry_weapons
+			para_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		
+	}
+	paratroopers3 = {
+		custom_modifier_tooltip = paratroopers3_tooltip
+
+		paratrooper = {
+			max_organisation = 3
+		}
+		ss_paratrooper = {
+			max_organisation = 3
+		}
+		guards_paratrooper = {
+			max_organisation = 3
+		}
+		enable_subunits = {
+			trm_para_airborne_armor
+		}
+
+		research_cost = 1.5
+		start_year = 1943
+		folder = {
+			name = infantry_folder
+			position = { x = @PARATR y = @1943 }
+		}
+
+		show_effect_as_desc = yes
+		on_research_complete = {	
+			if = {
+				limit = {
+					tag = GER
+					has_game_rule = { rule = allow_SS_rule option = ALLOW_SS }
+				}
+				unlock_subunit = ss_airborne_artillery_brigade
+			}
+			set_temp_variable = { tech = token:paratroopers3 }
+			on_infantry_tech_research_complete = yes
+			if = {
+				limit = { has_tech = tech_trm_tank_recon }
+				unlock_subunit = trm_para_airborne_armor_recon
+			}
+			else = {
+				custom_effect_tooltip = trm_para_airborne_armor_recon_paratroopers3
+			}
+		}
+		categories = {
+			infantry_weapons
+			para_tech
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		
+	}
+	commando_team = {
+		allow = { 
+			is_special_project_completed = sp:sp_land_commando_team
+		}
+		
+		is_special_project_tech = yes
+		hidden_modifier = {
+			rangers_special_forces_contribution_factor = 4
+		}
+
+		enable_subunits = {
+			commando
+		}
+		
+		enable_subunits = {
+			limit = {
+				has_dlc = "Thunder at Our Gates"
+			}
+			hq_specops
+		}
+		
+		research_cost = 1.5
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = { x = @COMM y = @1940 }
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:commando_team }
+			ai_update_on_tech_complete = yes
+		}
+	}
+
+	############ NIGHT VISION ###########
+	night_vision = {
+		allow = { 
+			is_special_project_completed = sp:sp_land_night_vision
+		}
+		
+		is_special_project_tech = yes
+		
+		force_use_small_tech_layout = yes
+
+		land_night_attack = 0.08
+
+		path = {
+			leads_to_tech = night_vision2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.8
+		start_year = 1943
+		folder = {
+			name = infantry_folder
+			position = { x = @NV_EQP y = @1943 }
+		}
+	}
+	night_vision2 = {
+		allow = { 
+			is_special_project_completed = sp:sp_land_night_vision_improved
+		}
+		
+		is_special_project_tech = yes
+		
+		force_use_small_tech_layout = yes
+
+		land_night_attack = 0.08
+
+		research_cost = 1.5
+		start_year = 1946
+		folder = {
+			name = infantry_folder
+			position = { x = @NV_EQP y = @1946 }
+		}
+	}
+	### Heavy Machinegun
+	hmg = {
+		custom_modifier_tooltip = hmg_tooltip
+
+		enable_equipments = {
+			HMG_equipment_0
+		}
+
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:hmg }
+			on_infantry_tech_research_complete = yes
+			custom_effect_tooltip = HMG_new_equipment_tt
+		
+			set_temp_variable = { temp = 18 }
+			set_temp_variable = { total_infantry = num_battalions_with_type@infantry }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@infantry_assault }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@ss_infantry }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@ss_infantry_assault }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@guards_infantry }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@guards_infantry_assault }
+			multiply_temp_variable = { total_infantry = temp }
+			
+			set_temp_variable = { total_semi_mot = num_battalions_with_type@motorcycle_infantry }
+			add_to_temp_variable = { total_semi_mot = num_battalions_with_type@ss_motorcycle_infantry }
+			add_to_temp_variable = { total_semi_mot = num_battalions_with_type@semi_motorized }
+			add_to_temp_variable = { total_semi_mot = num_battalions_with_type@semi_motorized_assault }
+			add_to_temp_variable = { total_semi_mot = num_battalions_with_type@ss_semi_motorized }
+			add_to_temp_variable = { total_semi_mot = num_battalions_with_type@ss_semi_motorized_assault }
+			multiply_temp_variable = { total_semi_mot = temp }
+			
+			set_temp_variable = { total_mot = num_battalions_with_type@motorized }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@motorized_assault }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@ss_motorized }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@ss_motorized_assault }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@guards_motorized }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@guards_motorized_assault }
+			multiply_temp_variable = { total_mot = temp }
+			
+			set_temp_variable = { total_mech = num_battalions_with_type@mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@mechanized_assault }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@ss_mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@ss_mechanized_assault }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@guards_mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@guards_mechanized_assault }
+			multiply_temp_variable = { total_mech = temp }
+			
+			set_temp_variable = { total_amph_mech = num_battalions_with_type@amphibious_mechanized }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@amphibious_mechanized_assault }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@american_amph_lv }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@american_amph_lv_assault }
+			multiply_temp_variable = { total_amph_mech = temp }
+			
+			custom_effect_tooltip = infantry_tt
+			custom_effect_tooltip = semi_motorized_tt
+			custom_effect_tooltip = motorized_tt
+			custom_effect_tooltip = mechanized_tt
+			custom_effect_tooltip = amph_mechanized_tt
+
+			set_temp_variable = { temp = 9 }
+			set_temp_variable = { total_light_infantry = num_battalions_with_type@light_infantry }
+			add_to_temp_variable = { total_light_infantry = num_battalions_with_type@ss_light_infantry }
+			multiply_temp_variable = { total_light_infantry = temp }
+			
+			set_temp_variable = { total_cavalry = num_battalions_with_type@cavalry }
+			add_to_temp_variable = { total_cavalry = num_battalions_with_type@ss_cavalry }
+			add_to_temp_variable = { total_cavalry = num_battalions_with_type@guards_cavalry }
+			add_to_temp_variable = { total_cavalry = num_battalions_with_type@camelry }
+			multiply_temp_variable = { total_cavalry = temp }
+			
+			custom_effect_tooltip = light_infantry_tt
+			custom_effect_tooltip = cavalry_tt
+			
+			set_temp_variable = { temp = 7 }
+			set_temp_variable = { total_irregulars_unit = num_battalions_with_type@irregulars_unit }
+			multiply_temp_variable = { total_irregulars_unit = temp }
+			
+			custom_effect_tooltip = irregulars_unit_tt
+			
+			set_temp_variable = { temp = 12 }
+			set_temp_variable = { total_paratrooper = num_battalions_with_type@paratrooper }
+			add_to_temp_variable = { total_paratrooper = num_battalions_with_type@ss_paratrooper }
+			add_to_temp_variable = { total_paratrooper = num_battalions_with_type@guards_paratrooper }
+			multiply_temp_variable = { total_paratrooper = temp }
+			
+			set_temp_variable = { total_mountaineer = num_battalions_with_type@mountaineers }
+			add_to_temp_variable = { total_mountaineer = num_battalions_with_type@ss_mountaineers }
+			add_to_temp_variable = { total_mountaineer = num_battalions_with_type@gurkha }
+			multiply_temp_variable = { total_mountaineer = temp }
+			
+			set_temp_variable = { total_marine = num_battalions_with_type@marine }
+			add_to_temp_variable = { total_marine = num_battalions_with_type@marine_assault }
+			multiply_temp_variable = { total_marine = temp }
+			
+			custom_effect_tooltip = paratrooper_tt
+			custom_effect_tooltip = mountaineers_tt
+			custom_effect_tooltip = marine_tt
+
+			custom_effect_tooltip = add_equipment_HMG
+			hidden_effect = { country_event = { id = BI_techs.2 hours = 1 } }
+			
+			
+			if = {
+				limit = { is_ai = yes }
+				set_temp_variable = { total_need_ai = 0 }
+				add_to_temp_variable = { total_need_ai = total_infantry }
+				add_to_temp_variable = { total_need_ai = total_semi_mot }
+				add_to_temp_variable = { total_need_ai = total_mot }
+				add_to_temp_variable = { total_need_ai = total_mech }
+				add_to_temp_variable = { total_need_ai = total_amph_mech }
+				add_to_temp_variable = { total_need_ai = total_light_infantry }
+				add_to_temp_variable = { total_need_ai = total_cavalry }
+				add_to_temp_variable = { total_need_ai = total_irregulars_unit }
+				add_to_temp_variable = { total_need_ai = total_paratrooper }
+				add_to_temp_variable = { total_need_ai = total_mountaineer }
+				add_to_temp_variable = { total_need_ai = total_marine }
+				ai_tech_unlock_hmg = yes
+			}
+			else = {
+				add_to_variable = { ui_eq_intro_alert = 1 }
+			}
+		}
+
+		path = {
+			leads_to_tech = hmg_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.2
+		start_year = 1918
+		folder = {
+			name = infantry_folder
+			position = { x = @HMG y = @1918 }
+		}
+
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @PRIORITY_5
+				
+				ai_machine_gun_tech = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	hmg_2 = {
+		custom_modifier_tooltip = hmg_2_tooltip
+
+		enable_equipments = {
+			HMG_equipment_1
+		}
+
+		path = {
+			leads_to_tech = hmg_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.2
+		start_year = 1938
+		folder = {
+			name = infantry_folder
+			position = { x = @HMG y = @1938 }
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:hmg_2 }
+			on_infantry_tech_research_complete = yes
+
+		}
+
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	hmg_3 = {
+		custom_modifier_tooltip = hmg_3_tooltip
+
+		enable_equipments = {
+			HMG_equipment_2
+		}
+
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:hmg_3 }
+			on_infantry_tech_research_complete = yes
+			if = {
+				limit = {
+					tag = GER
+				}
+				add_equipment_bonus = {
+					name = GER_mg_42
+					
+					bonus = {
+						HMG_equipment = {
+							soft_attack = 0.1
+							defense  = 0.1
+							reliability = 0.02
+							
+							instant = yes
+						}
+					}
+				}
+			}
+
+
+		}
+
+		path = {
+			leads_to_tech = hmg_4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.2
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = { x = @HMG y = @1940 }
+		}
+
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	hmg_4 = {
+		custom_modifier_tooltip = hmg_4_tooltip
+
+		enable_equipments = {
+			HMG_equipment_3
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:hmg_4 }
+			on_infantry_tech_research_complete = yes
+			
+
+		}
+
+		research_cost = 1.2
+		start_year = 1942
+		folder = {
+			name = infantry_folder
+			position = { x = @HMG y = @1942 }
+		}
+
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_6
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	### Mortars
+	mortars = {
+		custom_modifier_tooltip = mortars_tooltip
+
+		enable_equipments = {
+			mortar_equipment_0
+		}
+
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:mortars }
+			on_infantry_tech_research_complete = yes
+			custom_effect_tooltip = mortar_new_equipment_tt
+		
+			set_temp_variable = { temp = 16 }
+			set_temp_variable = { total_infantry = num_battalions_with_type@infantry }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@infantry_assault }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@ss_infantry }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@ss_infantry_assault }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@guards_infantry }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@guards_infantry_assault }
+			multiply_temp_variable = { total_infantry = temp }
+			
+			set_temp_variable = { total_semi_mot = num_battalions_with_type@motorcycle_infantry }
+			add_to_temp_variable = { total_semi_mot = num_battalions_with_type@ss_motorcycle_infantry }
+			add_to_temp_variable = { total_semi_mot = num_battalions_with_type@semi_motorized }
+			add_to_temp_variable = { total_semi_mot = num_battalions_with_type@semi_motorized_assault }
+			add_to_temp_variable = { total_semi_mot = num_battalions_with_type@ss_semi_motorized }
+			add_to_temp_variable = { total_semi_mot = num_battalions_with_type@ss_semi_motorized_assault }
+			multiply_temp_variable = { total_semi_mot = temp }
+			
+			set_temp_variable = { total_mot = num_battalions_with_type@motorized }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@motorized_assault }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@ss_motorized }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@ss_motorized_assault }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@guards_motorized }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@guards_motorized_assault }
+			multiply_temp_variable = { total_mot = temp }
+			
+			set_temp_variable = { total_mech = num_battalions_with_type@mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@mechanized_assault }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@ss_mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@ss_mechanized_assault }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@guards_mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@guards_mechanized_assault }
+			multiply_temp_variable = { total_mech = temp }
+			
+			set_temp_variable = { total_amph_mech = num_battalions_with_type@amphibious_mechanized }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@amphibious_mechanized_assault }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@american_amph_lv }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@american_amph_lv_assault }
+			multiply_temp_variable = { total_amph_mech = temp }
+			
+			custom_effect_tooltip = infantry_tt
+			custom_effect_tooltip = semi_motorized_tt
+			custom_effect_tooltip = motorized_tt
+			custom_effect_tooltip = mechanized_tt
+			custom_effect_tooltip = amph_mechanized_tt
+
+			set_temp_variable = { temp = 8 }
+			set_temp_variable = { total_light_infantry = num_battalions_with_type@light_infantry }
+			add_to_temp_variable = { total_light_infantry = num_battalions_with_type@ss_light_infantry }
+			multiply_temp_variable = { total_light_infantry = temp }
+			
+			set_temp_variable = { total_cavalry = num_battalions_with_type@cavalry }
+			add_to_temp_variable = { total_cavalry = num_battalions_with_type@ss_cavalry }
+			add_to_temp_variable = { total_cavalry = num_battalions_with_type@guards_cavalry }
+			add_to_temp_variable = { total_cavalry = num_battalions_with_type@camelry }
+			multiply_temp_variable = { total_cavalry = temp }
+			
+			custom_effect_tooltip = light_infantry_tt
+			custom_effect_tooltip = cavalry_tt
+			
+			set_temp_variable = { temp = 12 }
+			set_temp_variable = { total_mountaineer = num_battalions_with_type@mountaineers }
+			add_to_temp_variable = { total_mountaineer = num_battalions_with_type@ss_mountaineers }
+			add_to_temp_variable = { total_mountaineer = num_battalions_with_type@gurkha }
+			multiply_temp_variable = { total_mountaineer = temp }
+			
+			set_temp_variable = { total_marine = num_battalions_with_type@marine }
+			add_to_temp_variable = { total_marine = num_battalions_with_type@marine_assault }
+			multiply_temp_variable = { total_marine = temp }
+			
+			custom_effect_tooltip = mountaineers_tt
+			custom_effect_tooltip = marine_tt
+
+			custom_effect_tooltip = add_equipment_mortar
+			hidden_effect = { country_event = { id = BI_techs.3 hours = 1 } }
+
+			
+			if = {
+				limit = { is_ai = yes }
+				set_temp_variable = { total_need_ai = 0 }
+				add_to_temp_variable = { total_need_ai = total_infantry }
+				add_to_temp_variable = { total_need_ai = total_semi_mot }
+				add_to_temp_variable = { total_need_ai = total_mot }
+				add_to_temp_variable = { total_need_ai = total_mech }
+				add_to_temp_variable = { total_need_ai = total_amph_mech }
+				add_to_temp_variable = { total_need_ai = total_light_infantry }
+				add_to_temp_variable = { total_need_ai = total_cavalry }
+				add_to_temp_variable = { total_need_ai = total_mountaineer }
+				add_to_temp_variable = { total_need_ai = total_marine }
+				ai_tech_unlock_mortar = yes
+			}
+			else = {
+				add_to_variable = { ui_eq_intro_alert = 1 }
+			}
+		}
+
+		path = {
+			leads_to_tech = mortars_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.2
+		start_year = 1918
+		folder = {
+			name = infantry_folder
+			position = { x = @MORTARS y = @1918 }
+		}
+
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @PRIORITY_5
+				
+				ai_mortar_tech = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	mortars_2 = {
+		custom_modifier_tooltip = mortars_2_tooltip
+
+		enable_equipments = {
+			mortar_equipment_1
+		}
+
+		#paratrooper = {
+		#	need = {
+        #       mortar_equipment = 15
+        #	}
+		#}
+		#ss_paratrooper = {
+		#	need = {
+        #       mortar_equipment = 15
+        #	}
+		#}
+		#guards_paratrooper = {
+		#	need = {
+        #       mortar_equipment = 15
+        # 	}
+		#}
+
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:mortars_2 }
+			on_infantry_tech_research_complete = yes
+			set_temp_variable = { temp = 15 }
+			set_temp_variable = { total_paratrooper = num_battalions_with_type@paratrooper }
+			add_to_temp_variable = { total_paratrooper = num_battalions_with_type@ss_paratrooper }
+			add_to_temp_variable = { total_paratrooper = num_battalions_with_type@guards_paratrooper }
+			multiply_temp_variable = { total_paratrooper = temp }
+			
+			custom_effect_tooltip = mortar_new_equipment_tt
+			custom_effect_tooltip = paratrooper_tt
+
+
+			
+			if = {
+				limit = {
+					has_country_flag = mortar_equipment_intro/complete
+				}
+				clr_country_flag = mortar_equipment_intro/complete #clear flag so you can introduce it to para
+				set_country_flag = mortar_equipment_intro/infantry_group
+				set_country_flag = mortar_equipment_intro/mobile_group
+			}
+			clr_country_flag = mortar_equipment_intro/special_forces_group
+		}
+
+		path = {
+			leads_to_tech = mortars_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.2
+		start_year = 1938
+		folder = {
+			name = infantry_folder
+			position = { x = @MORTARS y = @1938 }
+		}
+
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	mortars_3 = {
+		custom_modifier_tooltip = mortars_3_tooltip
+
+		enable_equipments = {
+			mortar_equipment_2
+		}
+
+		path = {
+			leads_to_tech = mortars_4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.2
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = { x = @MORTARS y = @1940 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:mortars_3 }
+			on_infantry_tech_research_complete = yes
+
+		}
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	mortars_4 = {
+		custom_modifier_tooltip = mortars_4_tooltip
+
+		enable_equipments = {
+			mortar_equipment_3
+		}
+
+		research_cost = 1.2
+		start_year = 1942
+		folder = {
+			name = infantry_folder
+			position = { x = @MORTARS y = @1942 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:mortars_4 }
+			on_infantry_tech_research_complete = yes
+
+		}
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	### S-Mot Infantry
+	semi_motorised_infantry = {
+		custom_modifier_tooltip = semi_motorised_infantry_tooltip
+
+		enable_subunits = {
+			semi_motorized
+			semi_motorized_assault
+		}
+		enable_equipments = {
+			motorized_equipment_1
+		}
+
+		path = {
+			leads_to_tech = motorised_infantry
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = motorcycle_infantry_unit
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.2
+		start_year = 1936
+		folder = {
+			name = infantry_folder
+			position = { x = @MOT_MECH y = @1934 }
+		}
+		folder = {
+			name = support_folder
+			position = { x = 19 y = 0 }
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:semi_motorised_infantry }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			motorized_equipment
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_motorized_tech = yes 
+			}
+			modifier = {
+				factor = ai_tech_need/semi_motorised_infantry?1
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	motorcycle_infantry_unit = {
+		custom_modifier_tooltip = motorcycle_infantry_unit_tooltip
+
+		enable_equipments = {
+			recon_mot_equipment_0
+		}	
+
+		enable_subunits = {
+			motorcycle_infantry
+		}
+
+		research_cost = 1
+		start_year = 1936
+		folder = {
+			name = infantry_folder
+			position = { x = @MOT_CYCLE y = @1936 }
+		}
+		folder = {
+			name = support_folder
+			position = { x = 11 y = 0 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				OR = {
+					ai_motorcycle_tech = yes 
+					ai_recon_mot_tech = yes 
+				}
+			}
+			modifier = {
+				factor = ai_tech_need/motorcycle_infantry_unit?1
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+
+		
+		on_research_complete = {
+			set_temp_variable = { tech = token:motorcycle_infantry_unit }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			motorized_equipment
+			infantry_weapons
+		}
+	}
+	### Mot Infantry
+	motorised_infantry = {
+		custom_modifier_tooltip = motorised_infantry_tooltip
+
+		enable_subunits = {
+			motorized
+			motorized_assault
+		}
+		enable_equipments = {
+			motorized_equipment_2
+		}
+
+		path = {
+			leads_to_tech = standardized_truck_design
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = mechanised_infantry
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = transportation_improvements
+			research_cost_coeff = 1
+		}
+
+
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:motorised_infantry }
+			on_infantry_tech_research_complete = yes
+			if = {
+				limit = {
+					is_ai = no
+					NOT = {
+						has_template_containing_unit = motorized
+					}
+				}
+				hidden_effect = {
+					load_oob = "unlock_motorized"
+
+				}
+				custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
+			}
+
+		}
+
+		research_cost = 1.5
+		start_year = 1938
+		folder = {
+			name = infantry_folder
+			position = { x = @MOT_MECH y = @1938 }
+		}
+
+		categories = {
+			motorized_equipment
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_motorized_tech = yes 
+			}
+			modifier = {
+				factor = ai_tech_need/motorised_infantry?1
+			}
+			modifier = {
+				factor = ai_tech_need/mechanised_infantry?1
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	standardized_truck_design = {
+		allow = { 
+			is_special_project_completed = sp:sp_land_standardized_mass_production_truck
+		}
+		
+		is_special_project_tech = yes
+		
+		show_effect_as_desc = yes
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = truck_tech_idea
+				
+				bonus = {
+					motorized_equipment = {
+						build_cost_ic = -0.15
+						reliability = 0.10
+						instant = yes
+					}
+					artytruck_equipment = {
+						build_cost_ic = -0.15
+						reliability = 0.10
+						instant = yes
+					}
+				}
+			}
+		}
+
+		research_cost = 2
+		start_year = 1941
+		folder = {
+			name = infantry_folder
+			position = { x = 2 y = @1941 }
+		}
+	}
+	transportation_improvements = {
+		custom_modifier_tooltip = transportation_improvements_tooltip
+
+		supply_node_range = 0.05
+
+		research_cost = 1.25
+		start_year = 1939
+		folder = {
+			name = infantry_folder
+			position = { x = @TRP_EQP y = @1939 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_motorized_tech = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+		show_effect_as_desc = yes
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = truck_tech_idea
+				
+				bonus = {
+					motorized_equipment = {
+						fuel_capacity = 0.10
+						instant = yes
+					}
+					mechanized_equipment = {
+						fuel_capacity = 0.10
+						instant = yes
+					}
+				}
+			}
+
+			set_temp_variable = { tech = token:transportation_improvements }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			industry
+			motorized_equipment
+		}
+	}
+	### mechanized Infantry
+	mechanised_infantry = {
+		custom_modifier_tooltip = mechanised_infantry_tooltip
+
+		enable_equipments = {
+			mechanized_equipment_1
+		}
+		enable_subunits = {
+			mechanized
+			mechanized_assault
+		}
+
+		path = {
+			leads_to_tech = mechanised_infantry2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = { x = @MOT_MECH y = @1940 }
+		}
+		on_research_complete = {
+			if = {
+				limit = {
+					tag = GER
+					has_game_rule = { rule = allow_SS_rule option = ALLOW_SS }
+				}
+				unlock_subunit = ss_mechanized
+				unlock_subunit = ss_mechanized_assault
+			}
+			set_temp_variable = { tech = token:mechanised_infantry }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			motorized_equipment
+			infantry_weapons
+			cat_mechanized_equipment
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_mechanized_tech = yes 
+			}
+			modifier = {
+				factor = ai_tech_need/mechanised_infantry?1
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	mechanised_infantry2 = {
+		custom_modifier_tooltip = mechanised_infantry2_tooltip
+
+		enable_equipments = {
+			mechanized_equipment_2
+		}
+
+		path = {
+			leads_to_tech = mechanised_infantry3
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = mechanized_hmg_tech
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = mechanized_mortar_tech
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = mechanized_at_tech
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = mechanized_aa_tech
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.8
+		start_year = 1942
+		folder = {
+			name = infantry_folder
+			position = { x = @MOT_MECH y = @1942 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:mechanised_infantry2 }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			motorized_equipment
+			infantry_weapons
+			cat_mechanized_equipment
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_mechanized_tech = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	mechanised_infantry3 = {
+		custom_modifier_tooltip = mechanised_infantry3_tooltip
+
+		enable_equipments = {
+			mechanized_equipment_3
+		}
+
+		#mechanized = {
+		#	soft_attack = 0.1
+		#	hard_attack = 0.1
+		#}
+		#ss_mechanized = {
+		#	soft_attack = 0.1
+		#	hard_attack = 0.1
+		#}
+
+		research_cost = 2.4
+		start_year = 1944
+		folder = {
+			name = infantry_folder
+			position = { x = @MOT_MECH y = @1944 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:mechanised_infantry3 }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			motorized_equipment
+			infantry_weapons
+			cat_mechanized_equipment
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_mechanized_tech = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	amphibious_mechanized_infantry = {
+		allow = { 
+			is_special_project_completed = sp:sp_land_amphibious_mechanized
+		}
+		
+		is_special_project_tech = yes
+
+		##USA has its own amph mechanized tree. Make this invisible for the US.
+		allow_branch = {
+			NOT = { tag = USA }
+		}
+
+		enable_equipments = {
+			amphibious_mechanized_equipment_1
+		}
+		enable_subunits = {
+			amphibious_mechanized
+		}
+
+		path = {
+			leads_to_tech = amphibious_mechanized_infantry_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1941
+		folder = {
+			name = infantry_folder
+			position = { x = @LWS y = @1941 }
+		}
+
+	}
+
+	amphibious_mechanized_infantry_2 = {
+		custom_modifier_tooltip = amphibious_mechanized_infantry_2_tooltip
+
+		enable_equipments = {
+			amphibious_mechanized_equipment_2
+		}
+
+		research_cost = 2
+		start_year = 1944
+		folder = {
+			name = infantry_folder
+			position = { x = @LWS y = @1944 }
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:amphibious_mechanized_infantry_2 }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			motorized_equipment
+			infantry_weapons
+			cat_mechanized_equipment
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_amphibious_mechanized_tech = yes 
+			}
+		}
+		
+	}
+	##### Mechanized HMG, Mortar, AT and AA equipment
+	mechanized_hmg_tech = {
+		custom_modifier_tooltip = mechanized_hmg_tech_tooltip
+
+		enable_equipments = {
+			mechanized_hmg_0
+		}
+
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:mechanized_hmg_tech }
+			on_infantry_tech_research_complete = yes
+			custom_effect_tooltip = mech_HMG_new_equipment_tt
+			set_temp_variable = { temp = 10 }
+			set_temp_variable = { total_mech = num_battalions_with_type@mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@mechanized_assault }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@ss_mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@ss_mechanized_assault }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@guards_mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@guards_mechanized_assault }
+			multiply_temp_variable = { total_mech = temp }
+			set_temp_variable = { total_amph_mech = num_battalions_with_type@amphibious_mechanized }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@amphibious_mechanized_assault }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@american_amph_lv }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@american_amph_lv_assault }
+			multiply_temp_variable = { total_amph_mech = temp }
+			custom_effect_tooltip = mechanized_tt
+			custom_effect_tooltip = amph_mechanized_tt
+
+			
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_country_flag = ai_last_intro/mechanized_hmg 
+			}
+			else = {
+				add_to_variable = { ui_eq_intro_alert = 1 }
+			}
+		}
+
+		research_cost = 1.2
+		start_year = 1942
+		folder = {
+			name = infantry_folder
+			position = { x = @SUBMECH y = @1942_1  }
+		}
+
+		categories = {
+			motorized_equipment
+			infantry_weapons
+			cat_mechanized_equipment
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_mechanized_tech = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	mechanized_mortar_tech = {
+		custom_modifier_tooltip = mechanized_mortar_tech_tooltip
+
+		enable_equipments = {
+			mechanized_mortar_0
+		}
+
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:mechanized_mortar_tech }
+			on_infantry_tech_research_complete = yes
+			custom_effect_tooltip = mech_mortar_new_equipment_tt
+			set_temp_variable = { temp = 10 }
+			set_temp_variable = { total_mech = num_battalions_with_type@mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@mechanized_assault }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@ss_mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@ss_mechanized_assault }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@guards_mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@guards_mechanized_assault }
+			multiply_temp_variable = { total_mech = temp }
+			set_temp_variable = { total_amph_mech = num_battalions_with_type@amphibious_mechanized }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@amphibious_mechanized_assault }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@american_amph_lv }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@american_amph_lv_assault }
+			multiply_temp_variable = { total_amph_mech = temp }
+			custom_effect_tooltip = mechanized_tt
+			custom_effect_tooltip = amph_mechanized_tt
+
+			
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_country_flag = ai_last_intro/mechanized_mortar
+			}
+			else = {
+				add_to_variable = { ui_eq_intro_alert = 1 }
+			}
+		}
+
+		research_cost = 1.2
+		start_year = 1942
+		folder = {
+			name = infantry_folder
+			position = { x = @SUBMECH y = @1943_1 }
+		}
+
+		categories = {
+			motorized_equipment
+			infantry_weapons
+			cat_mechanized_equipment
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_mechanized_tech = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	mechanized_at_tech = {
+		custom_modifier_tooltip = mechanized_at_tech_tooltip
+
+		enable_equipments = {
+			mechanized_at_0
+		}
+
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:mechanized_at_tech }
+			on_infantry_tech_research_complete = yes
+			custom_effect_tooltip = mech_AT_new_equipment_tt
+			set_temp_variable = { temp = 10 }
+			set_temp_variable = { total_mech = num_battalions_with_type@mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@mechanized_assault }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@ss_mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@ss_mechanized_assault }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@guards_mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@guards_mechanized_assault }
+			multiply_temp_variable = { total_mech = temp }
+			set_temp_variable = { total_amph_mech = num_battalions_with_type@amphibious_mechanized }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@amphibious_mechanized_assault }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@american_amph_lv }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@american_amph_lv_assault }
+			multiply_temp_variable = { total_amph_mech = temp }
+			custom_effect_tooltip = mechanized_tt
+			custom_effect_tooltip = amph_mechanized_tt
+
+			
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_country_flag = ai_last_intro/mechanized_at
+			}
+			else = {
+				add_to_variable = { ui_eq_intro_alert = 1 }
+			}
+		}
+
+		research_cost = 1.2
+		start_year = 1942
+		folder = {
+			name = infantry_folder
+			position = { x = @SUBMECH y = @1944_1 }
+		}
+
+		categories = {
+			motorized_equipment
+			infantry_weapons
+			cat_mechanized_equipment
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_mechanized_tech = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	mechanized_aa_tech = {
+		custom_modifier_tooltip = mechanized_aa_tech_tooltip
+
+		enable_equipments = {
+			mechanized_aa_0
+		}
+
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:mechanized_aa_tech }
+			on_infantry_tech_research_complete = yes
+			custom_effect_tooltip = mech_AA_new_equipment_tt
+			set_temp_variable = { temp = 10 }
+			set_temp_variable = { total_mech = num_battalions_with_type@mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@mechanized_assault }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@ss_mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@ss_mechanized_assault }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@guards_mechanized }
+			add_to_temp_variable = { total_mech = num_battalions_with_type@guards_mechanized_assault }
+			multiply_temp_variable = { total_mech = temp }
+			set_temp_variable = { total_amph_mech = num_battalions_with_type@amphibious_mechanized }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@amphibious_mechanized_assault }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@american_amph_lv }
+			add_to_temp_variable = { total_amph_mech = num_battalions_with_type@american_amph_lv_assault }
+			multiply_temp_variable = { total_amph_mech = temp }
+			custom_effect_tooltip = mechanized_tt
+			custom_effect_tooltip = amph_mechanized_tt
+
+			
+			if = {
+				limit = {
+					is_ai = yes 
+				}
+				set_country_flag = ai_last_intro/mechanized_aa
+			}
+			else = {
+				add_to_variable = { ui_eq_intro_alert = 1 }
+			}
+		}
+
+		research_cost = 1.2
+		start_year = 1942
+		folder = {
+			name = infantry_folder
+			position = { x = @SUBMECH y = @1945_1 }
+		}
+
+		categories = {
+			motorized_equipment
+			infantry_weapons
+			cat_mechanized_equipment
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = ai_base 
+				
+				set_temp_variable = { ai_base = @PRIORITY_4 }
+				ai_mechanized_tech = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+############################## Infantry guns ##############################
+	infantry_guns = {
+		custom_modifier_tooltip = infantry_guns_tooltip
+
+		enable_equipments = {
+			infantrygun_equipment_0
+		}
+
+		path = {
+			leads_to_tech = infantry_guns1
+			research_cost_coeff = 1
+		}
+
+		show_effect_as_desc = yes
+		on_research_complete = {
+			set_temp_variable = { tech = token:infantry_guns }
+			on_infantry_tech_research_complete = yes
+			custom_effect_tooltip = inf_gun_new_equipment_tt
+		
+			set_temp_variable = { temp = 2 }
+			set_temp_variable = { total_infantry = num_battalions_with_type@infantry }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@infantry_assault }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@ss_infantry }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@ss_infantry_assault }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@guards_infantry }
+			add_to_temp_variable = { total_infantry = num_battalions_with_type@guards_infantry_assault }
+			multiply_temp_variable = { total_infantry = temp }
+			
+			set_temp_variable = { total_semi_mot = num_battalions_with_type@semi_motorized }
+			add_to_temp_variable = { total_semi_mot = num_battalions_with_type@semi_motorized_assault }
+			add_to_temp_variable = { total_semi_mot = num_battalions_with_type@ss_semi_motorized }
+			add_to_temp_variable = { total_semi_mot = num_battalions_with_type@ss_semi_motorized_assault }
+			multiply_temp_variable = { total_semi_mot = temp }
+			
+			set_temp_variable = { total_mot = num_battalions_with_type@motorized }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@motorized_assault }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@ss_motorized }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@ss_motorized_assault }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@guards_motorized }
+			add_to_temp_variable = { total_mot = num_battalions_with_type@guards_motorized_assault }
+			multiply_temp_variable = { total_mot = temp }
+			
+			custom_effect_tooltip = infantry_tt
+			custom_effect_tooltip = semi_motorized_tt
+			custom_effect_tooltip = motorized_tt
+
+			custom_effect_tooltip = add_equipment_inf_gun
+			hidden_effect = { country_event = { id = BI_techs.4 hours = 1 } }
+			
+			
+			if = {
+				limit = { is_ai = yes }
+				set_temp_variable = { total_need_ai = 0 }
+				add_to_temp_variable = { total_need_ai = total_infantry }
+				add_to_temp_variable = { total_need_ai = total_semi_mot }
+				add_to_temp_variable = { total_need_ai = total_mot }
+				ai_tech_unlock_inf_gun = yes
+			}
+			else = {
+				add_to_variable = { ui_eq_intro_alert = 1 }
+			}
+		}
+
+		research_cost = 1
+		start_year = 1918
+		folder = {
+			name = infantry_folder
+			position = { x = @INF_GUNS y = @1918 }
+		}
+
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = @PRIORITY_6
+				
+				ai_infantry_gun_tech = yes 
+			}
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+	infantry_guns1 = {
+		custom_modifier_tooltip = infantry_guns1_tooltip
+
+		enable_equipments = {
+			infantrygun_equipment_1
+		}
+
+		research_cost = 1.2
+		start_year = 1939
+		folder = {
+			name = infantry_folder
+			position = { x = @INF_GUNS y = @1939 }
+		}
+
+		on_research_complete = {
+			set_temp_variable = { tech = token:infantry_guns1 }
+			on_infantry_tech_research_complete = yes
+		}
+		categories = {
+			infantry_weapons
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			base = @PRIORITY_5
+			modifier = {
+				factor = ai_factor
+				
+				set_temp_variable = { ai_factor = ai_infantry_tech_need }
+				add_to_temp_variable = { ai_factor = 1 }
+			}
+		}
+		
+	}
+}
+### EOF ###

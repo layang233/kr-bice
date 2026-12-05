@@ -1,0 +1,210 @@
+ideas = {
+
+	country = {
+		SPA_recovering_from_civil_war = {
+			picture = FRA_matignon_agreements
+
+			allowed = {
+				original_tag = SPR
+				has_government = national_populist
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			rule = {
+				can_join_factions = no
+				can_create_factions = no
+			}
+			
+			modifier = {
+				join_faction_tension = 0.5
+				opposition_party_drift = 0.02
+			}
+		} 
+		SPA_desperate_defences = {
+			picture = generic_manpower_bonus
+		
+			allowed = {
+				always = no # Triggered via event
+			}
+			
+			modifier = {
+				#army_core_attack_factor = 0.85
+				army_core_defence_factor = 0.85
+				
+				#army_speed_factor = 0.5
+				#ai_focus_defense_factor = 0.9
+				
+			}
+			
+			#holy shit the tooltip is ugly
+			
+			#targeted_modifier = { tag = GER defense_bonus_against = 0.75 }
+			
+			#targeted_modifier = { tag = ITA defense_bonus_against = 0.75 }
+			
+			#targeted_modifier = { tag = SOV defense_bonus_against = 0.75 }
+			
+		}
+		neutrality_idea_spa = {
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+	
+			modifier = {
+				enemy_justify_war_goal_time = 0.5
+				generate_wargoal_tension = 1.00
+				join_faction_tension = 1.00
+				send_volunteers_tension = 0.05
+				guarantee_tension = 1.0
+				ai_badass_factor = 0.01    # Will receive 1% of the threat from others
+				ai_get_ally_desire_factor = -100
+				#enemy_##partisan_effect = 0.1
+				foreign_subversive_activites = 0.1
+				
+				custom_modifier_tooltip = AI_ACCEPTANCE_MINUS_100
+				hidden_modifier = {
+					fascism_acceptance = -100
+					communism_acceptance = -100
+					conservatism_acceptance = -100
+					socialism_acceptance = -100
+					liberalism_acceptance = -100
+					monarchism_acceptance = -100
+					neutrality_acceptance = -100
+				}
+			}
+		}
+		spa_black_markets = {
+			picture = idea_spa_black_markets
+			allowed = {
+				always = no #Triggered via event 
+			}
+			
+			removal_cost = -1
+			
+			modifier = {
+				resources_factor = -0.05
+				stability_factor = -0.02
+				war_support_factor = -0.1
+				opposition_party_drift = 0.01
+			}
+		}
+	}
+	#Designers
+	#Naval
+	naval_manufacturer = { 			
+		designer = yes
+		
+		SPA_secn = {
+			picture = generic_naval_manufacturer_3
+			
+			allowed = {
+				original_tag = SPR
+				has_government = national_populist 
+			}
+			
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+			
+			equipment_bonus = {
+				# fast and well armed
+			}
+			
+			traits = { ships_manufacturer  naval_manufacturers_trait }
+			
+			modifier = {
+				# Weak defence vs air
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_SPA_secn } }
+					set_country_flag = has_research_idea_SPA_secn
+					add_to_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_SPA_secn }
+					clr_country_flag = has_research_idea_SPA_secn
+					subtract_from_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+		}
+	}
+	#Air
+	aircraft_manufacturer = { 		
+		designer = yes
+		
+		SPA_casa = {
+			picture = generic_air_manufacturer_2
+			
+			allowed = {
+				original_tag = SPR
+				has_government = national_populist 
+			}
+			
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			
+			traits = { light_aircraft_manufacturer  aircraft_manufacturer_trait }
+			
+			equipment_bonus = {
+				# capable of aerobatics, forward shooting machine guns, low number of crashes
+			}
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_SPA_casa } }
+					set_country_flag = has_research_idea_SPA_casa
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_SPA_casa }
+					clr_country_flag = has_research_idea_SPA_casa
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+	}
+	#Materials
+	materiel_manufacturer = {
+		designer = yes
+		
+		SPA_Instalaza_SA = {
+			allowed = {
+				original_tag = SPR
+				has_government = national_populist 
+			}
+			
+			picture = FRA_scw_intervention_nationalists_focus
+			
+			research_bonus = {
+				infantry_weapons = 0.10
+			}
+			traits = { infantry_equipment_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_SPA_Instalaza_SA } }
+					set_country_flag = has_research_idea_SPA_Instalaza_SA
+					add_to_variable = { research_modifier@infantry_weapons = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_SPA_Instalaza_SA }
+					clr_country_flag = has_research_idea_SPA_Instalaza_SA
+					subtract_from_variable = { research_modifier@infantry_weapons = 0.10 }
+				}
+			}
+		}
+	}
+}
+### EOF ###

@@ -1,0 +1,5859 @@
+
+
+scripted_gui = {
+	
+	BI_decision_view = {
+		context_type = player_context
+		
+		window_name = "BI_decision_view_container"
+		parent_window_token = decision_tab 
+		
+		dynamic_lists = {
+			notification_setting = {
+				array = notification_setting
+				change_scope = no
+				entry_container = "BI_event_settings_container"
+			}
+		}
+          
+		properties = {
+			ace_checkbox = {
+				frame = ace_frame?2
+			}
+			ace_created_checkbox = {
+				frame = ace_created_frame?2
+			}
+			ace_died_checkbox = {
+				frame = ace_died_frame?2
+			}
+			enemy_ace_died_checkbox = {
+				frame = enemy_ace_died_frame?2
+			}
+			
+			unit_leader_checkbox = {
+				frame = unit_leader_frame?2
+			}
+			leader_sick_checkbox = {
+				frame = unit_leader_sick_frame?2
+			}
+			leader_wounded_checkbox = {
+				frame = unit_leader_wounded_frame?2
+			}
+			leader_upgrade_checkbox = {
+				frame = unit_leader_upgrade_frame?2
+			}
+			exile_leader_checkbox = {
+				frame = unit_leader_exile_frame?2
+			}
+			
+			mob_warning_checkbox = {
+				frame = mob_warning_frame?2
+			}
+			inv_warning_checkbox = {
+				frame = inv_warning_frame?2
+			}
+			operation_checkbox = {
+				frame = operation_frame?2
+			}
+		}
+		 
+		effects = {
+			show_event_settings_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_decision_view|show_event_settings_click"
+				if = {
+					limit = {
+						is_in_array = { notification_setting = ROOT }
+					}
+					clear_array = notification_setting
+				}
+				else = {
+					add_to_array = { notification_setting = ROOT }
+				}
+			}
+			close_button_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_decision_view|close_button_click"
+				clear_array = notification_setting
+			}
+			
+			ace_checkbox_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_decision_view|ace_checkbox_click"
+				if = {
+					limit = {
+						has_country_flag = notif_disable_ace
+					}
+					clr_country_flag = notif_disable_ace
+				}
+				else = {
+					set_country_flag = notif_disable_ace
+				}
+			} 
+			ace_created_checkbox_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_decision_view|ace_created_checkbox_click"
+				if = {
+					limit = {
+						has_country_flag = notif_disable_ace_created
+					}
+					clr_country_flag = notif_disable_ace_created
+				}
+				else = {
+					set_country_flag = notif_disable_ace_created
+				}
+			}
+			ace_died_checkbox_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_decision_view|ace_died_checkbox_click"
+				if = {
+					limit = {
+						has_country_flag = notif_disable_ace_died
+					}
+					clr_country_flag = notif_disable_ace_died
+				}
+				else = {
+					set_country_flag = notif_disable_ace_died
+				}
+			}
+			enemy_ace_died_checkbox_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_decision_view|enemy_ace_died_checkbox_click"
+				if = {
+					limit = {
+						has_country_flag = notif_disable_ace_enemy_died
+					}
+					clr_country_flag = notif_disable_ace_enemy_died
+				}
+				else = {
+					set_country_flag = notif_disable_ace_enemy_died
+				}
+			}
+			
+			unit_leader_checkbox_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_decision_view|unit_leader_checkbox_click"
+				if = {
+					limit = {
+						has_country_flag = notif_disable_unit_leader
+					}
+					clr_country_flag = notif_disable_unit_leader
+				}
+				else = {
+					set_country_flag = notif_disable_unit_leader
+				}
+			}
+			leader_sick_checkbox_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_decision_view|leader_sick_checkbox_click"
+				if = {
+					limit = {
+						has_country_flag = notif_disable_unit_leader_sick
+					}
+					clr_country_flag = notif_disable_unit_leader_sick
+				}
+				else = {
+					set_country_flag = notif_disable_unit_leader_sick
+				}
+			}
+			leader_wounded_checkbox_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_decision_view|leader_wounded_checkbox_click"
+				if = {
+					limit = {
+						has_country_flag = notif_disable_unit_leader_wounded
+					}
+					clr_country_flag = notif_disable_unit_leader_wounded
+				}
+				else = {
+					set_country_flag = notif_disable_unit_leader_wounded
+				}
+			}
+			leader_upgrade_checkbox_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_decision_view|leader_upgrade_checkbox_click"
+				if = {
+					limit = {
+						has_country_flag = notif_disable_unit_leader_upgrade
+					}
+					clr_country_flag = notif_disable_unit_leader_upgrade
+				}
+				else = {
+					set_country_flag = notif_disable_unit_leader_upgrade
+				}
+			}
+			exile_leader_checkbox_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_decision_view|exile_leader_checkbox_click"
+				if = {
+					limit = {
+						has_country_flag = notif_disable_unit_leader_exile
+					}
+					clr_country_flag = notif_disable_unit_leader_exile
+				}
+				else = {
+					set_country_flag = notif_disable_unit_leader_exile
+				}
+			}
+			mob_warning_checkbox_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_decision_view|mob_warning_checkbox_click"
+				if = {
+					limit = {
+						has_country_flag = notif_disable_mob_warning
+					}
+					clr_country_flag = notif_disable_mob_warning
+				}
+				else = {
+					set_country_flag = notif_disable_mob_warning
+				}
+			}
+			inv_warning_checkbox_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_decision_view|inv_warning_checkbox_click"
+				if = {
+					limit = {
+						has_country_flag = notif_disable_inv_warning
+					}
+					clr_country_flag = notif_disable_inv_warning
+				}
+				else = {
+					set_country_flag = notif_disable_inv_warning
+				}
+			}
+			operation_checkbox_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_decision_view|operation_checkbox_click"
+				if = {
+					limit = {
+						has_country_flag = notif_disable_operation
+					}
+					clr_country_flag = notif_disable_operation
+				}
+				else = {
+					set_country_flag = notif_disable_operation
+				}
+			}
+		}
+		
+		triggers = {
+			ace_checkbox_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = notif_disable_ace
+					}
+					set_temp_variable = { ace_frame = 1 }
+				}
+			}
+			ace_created_checkbox_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = notif_disable_ace_created
+					}
+					set_temp_variable = { ace_created_frame = 1 }
+				}
+			}
+			ace_died_checkbox_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = notif_disable_ace_died
+					}
+					set_temp_variable = { ace_died_frame = 1 }
+				}
+			}
+			enemy_ace_died_checkbox_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = notif_disable_ace_enemy_died
+					}
+					set_temp_variable = { enemy_ace_died_frame = 1 }
+				}
+			}
+			unit_leader_checkbox_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = notif_disable_unit_leader
+					}
+					set_temp_variable = { unit_leader_frame = 1 }
+				}
+			}
+			leader_sick_checkbox_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = notif_disable_unit_leader_sick
+					}
+					set_temp_variable = { unit_leader_sick_frame = 1 }
+				}
+			}
+			leader_wounded_checkbox_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = notif_disable_unit_leader_wounded
+					}
+					set_temp_variable = { unit_leader_wounded_frame = 1 }
+				}
+			}
+			leader_upgrade_checkbox_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = notif_disable_unit_leader_upgrade
+					}
+					set_temp_variable = { unit_leader_upgrade_frame = 1 }
+				}
+			}
+			exile_leader_checkbox_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = notif_disable_unit_leader_exile
+					}
+					set_temp_variable = { unit_leader_exile_frame = 1 }
+				}
+			}
+			mob_warning_checkbox_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = notif_disable_mob_warning
+					}
+					set_temp_variable = { mob_warning_frame = 1 }
+				}
+			}
+			inv_warning_checkbox_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = notif_disable_inv_warning
+					}
+					set_temp_variable = { inv_warning_frame = 1 }
+				}
+			}
+			operation_checkbox_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = notif_disable_operation
+					}
+					set_temp_variable = { operation_frame = 1 }
+				}
+			}
+		}
+	}
+        
+	#Recuitment_deployment-tab
+	BI_deployment_view_menu = {
+		context_type = player_context
+		
+		window_name = "deployment_view_menu_container"
+		parent_window_token = deployment_tab
+		
+		effects = {
+			SS_open_container_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_deployment_view_menu|SS_open_container_click"
+				if = {
+					limit = {
+						has_country_flag = show_SS_container
+					}
+					clr_country_flag = show_SS_container
+				}
+				else = {
+					set_SS_division_bg_frames = yes
+					set_country_flag = show_SS_container
+				}
+			}
+			open_fake_unit_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_deployment_view_menu|open_fake_unit_click"
+						
+				set_temp_variable = { num_to_create = 24 }
+				
+				set_temp_variable = { max = num_armies }
+				subtract_from_temp_variable = { max = num_fake_intel_divisions }
+				multiply_temp_variable = { max = 0.25 } 
+				clamp_temp_variable = {
+					var = num_to_create
+					max = max
+				}
+				custom_effect_tooltip = FAKE_INTEL_UNIT_AMOUNT
+				create_fake_intel_units = yes
+				
+				set_temp_variable = { support_cost = num_to_create }
+				multiply_temp_variable = { support_cost = -15 }
+				add_equipment_to_stockpile = {
+					type = support_equipment
+					amount = var:support_cost
+				}
+			}	
+		}
+		
+		triggers = {
+			SS_open_container_visible = {
+				always = no
+			}
+			open_fake_unit_click_enabled = {
+				
+				set_temp_variable = { num_to_create = num_armies }
+				subtract_from_temp_variable = { num_to_create = num_fake_intel_divisions }
+				multiply_temp_variable = { num_to_create = 0.25 }
+				round_temp_variable = num_to_create
+				clamp_temp_variable = {
+					var = num_to_create
+					min = 24
+				}
+				
+				custom_trigger_tooltip = {
+					tooltip = FAKE_INTEL_UNIT_MAX
+					check_variable = { num_to_create > num_fake_intel_divisions }
+				}
+				
+				set_temp_variable = { support_cost = num_to_create }
+				multiply_temp_variable = { support_cost = 15 }
+				subtract_from_temp_variable = { support_cost = 1 }
+				has_equipment = {
+					support_equipment > support_cost
+				}
+			}
+		}
+	}
+	#Trade-tab
+	BI_trade_view_menu = {
+		context_type = player_context
+		
+		window_name = "trade_view_menu_container"
+		parent_window_token = trade_tab
+		
+		dynamic_lists = {
+			resource_list = {   
+				array = global.resources
+		  		change_scope = yes
+				entry_container = "global_resource_entry"
+			}
+			trade_bonus_list = {   
+				array = trade_bonus
+		  		change_scope = yes
+				entry_container = "trade_bonus_entry"
+			}
+		}   
+		
+		properties = {
+			open_overview = { frame = open_overview }
+			open_energy = { frame = open_energy }
+			flag = { image = [This.GetFlag] }
+			trade_bonus_toggle_subject = { frame = subject_frame }
+		}
+
+		effects = {
+			open_overview_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_trade_view_menu|open_overview_click"
+				clr_country_flag = ui_show_energy
+				
+				set_variable = { ui_refinery_overlay = global.num_days }
+			}
+			open_energy_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_trade_view_menu|open_energy_click"
+				set_country_flag = ui_show_energy
+			}
+			
+			law_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_trade_view_menu|law_click"
+				meta_effect = {
+					text = {
+						show_ideas_tooltip = [X]
+					}
+					X = "[?sublaw@token:trade_laws.GetTokenKey]"
+				}
+			}
+			
+			local_resources_icon_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_trade_view_menu|local_resources_icon_click"
+				MTT_get_resource_efficiency_modifiers = yes
+			}
+			trade_bonus_toggle_subject_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_trade_view_menu|trade_bonus_toggle_subject_click"
+				
+				if = {
+					limit = {
+						has_country_flag = ui_hide_subject_trade
+					}
+					clr_country_flag = ui_hide_subject_trade
+				}
+				else = {
+					set_country_flag = ui_hide_subject_trade
+				}
+			}
+			target_flag_frame_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_trade_view_menu|target_flag_frame_click"
+				ROOT = {
+					meta_effect = {
+						text = {
+							goto_state = [X]
+						}
+						X = "[?Prev.capital.GetID]"
+					}
+				}
+			}
+		}
+		
+		triggers = {
+			trade_bonus_toggle_subject_click_enabled = {
+				
+				if = {
+					limit = {
+						has_country_flag = ui_hide_subject_trade
+					}
+					set_temp_variable = { subject_frame = 2 }
+				}
+				else = { set_temp_variable = { subject_frame = 1 } }
+			}
+			
+			trade_bonus_subject_icon_visible = {
+				num_subjects > 0
+			}
+			trade_bonus_toggle_subject_visible = {
+				display_targeted_trade_cost = yes
+				num_subjects > 0
+			}
+			autonomy_icon_visible = {
+				is_subject_of = ROOT
+				NOT = { check_variable = { trade_bonus_token^i = token:diplo_trade_bonus } }
+			}
+			idea_icon_visible = {
+				NOT = { is_subject_of = ROOT }
+				NOT = { check_variable = { trade_bonus_token^i = token:diplo_trade_bonus } }
+			}
+			favour_icon_visible = {
+				check_variable = { trade_bonus_token^i = token:diplo_trade_bonus }
+			}
+			open_overview_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = ui_show_energy
+					}
+					set_temp_variable = { open_overview = 2 }
+				}
+			}
+			open_energy_click_enabled = {
+				if = {
+					limit = {
+						NOT = { has_country_flag = ui_show_energy }
+					}
+					set_temp_variable = { open_energy = 2 }
+				}
+			}
+			
+			glow_visible = {
+				has_country_flag = ui_show_energy
+				check_variable = { ui_refinery_alert > 0 }
+			}
+			glowidea_visible = {
+				has_country_flag = ui_show_energy
+				check_variable = { ui_refinery_alert > 0 }
+			}
+		}
+	}
+	#Army-view
+	BI_army_view_menu = {
+		context_type = player_context
+		
+		window_name = "army_view_menu_container"
+		parent_window_name = army_tab_hook
+		
+		properties = {
+			army_strength = { 
+				image = "[GetArmyStrengthGFX]"
+			}
+			field_strength = { 
+				image = "[GetFieldStrengthGFX]"
+			}
+		}
+		
+		effects = {
+			army_strength_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_army_view_menu|army_strength_click" 
+				army_strength_tooltip = yes
+			}  
+		}
+		
+		triggers = {
+		}
+	}
+	BI_navy_view_menu = {
+		context_type = player_context
+		
+		window_name = "navy_view_menu_container"
+		parent_window_name = navy_tab_hook
+		
+		properties = {
+			navy_strength = { 
+				image = "[GetNavyStrengthGFX]"
+			} 
+		}
+		
+		effects = {
+			navy_strength_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_navy_view_menu|navy_strength_click" 
+				navy_strength_tooltip = yes
+			}
+		}
+		
+		triggers = {
+		}
+	}
+	BI_air_view_menu = {
+		context_type = player_context
+		
+		window_name = "air_view_menu_container"
+		parent_window_name = air_tab_hook
+		
+		properties = {
+			air_strength = { 
+				image = "[GetAirStrengthGFX]"
+			}
+		}
+		
+		effects = { 
+			air_strength_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_air_view_menu|air_strength_click"
+				air_strength_tooltip = yes
+			} 
+			
+		}
+		
+		triggers = {
+		}  
+	}
+	BI_officer_window_land = {
+		context_type = player_context
+		
+		window_name = "BI_officer_tab_container"
+		parent_window_name = officer_core_view
+		
+		properties = {
+			academy_spirit_icon = {
+				image = GFX_idea_[?academy_spirit_icon.GetTokenKey]
+			}
+			army_spirit_icon = {
+				image = GFX_idea_[?army_spirit_icon.GetTokenKey]
+			}
+			division_command_spirit_icon = {
+				image = GFX_idea_[?division_command_spirit_icon.GetTokenKey]
+			}
+			air_force_spirit_icon = {
+				image = GFX_idea_[?air_force_spirit_icon.GetTokenKey]
+			}
+			air_force_command_spirit_icon = {
+				image = GFX_idea_[?air_force_command_spirit_icon.GetTokenKey]
+			}
+			naval_academy_spirit_icon = {
+				image = GFX_idea_[?naval_academy_spirit_icon.GetTokenKey]
+			}
+			navy_spirit_icon = {
+				image = GFX_idea_[?navy_spirit_icon.GetTokenKey]
+			}
+			naval_command_spirit_icon = {
+				image = GFX_idea_[?naval_command_spirit_icon.GetTokenKey]
+			}
+			 
+		} 
+		
+		triggers = {
+			academy_spirit_icon_visible = {
+				has_variable = spirit@token:academy_spirit
+			}
+			army_spirit_icon_visible = {
+				has_variable = spirit@token:army_spirit
+			}
+			division_command_spirit_icon_visible = {
+				has_variable = spirit@token:division_command_spirit
+			}
+			 
+			air_force_spirit_icon_visible = {
+				has_variable = spirit@token:air_force_spirit
+			}
+			air_force_command_spirit_icon_visible = {
+				has_variable = spirit@token:air_force_command_spirit
+			}
+			 
+			naval_academy_spirit_icon_visible = {
+				has_variable = spirit@token:naval_academy_spirit
+			}
+			navy_spirit_icon_visible = {
+				has_variable = spirit@token:navy_spirit
+			}
+			naval_command_spirit_icon_visible = {
+				has_variable = spirit@token:naval_command_spirit
+			}
+			
+			academy_spirit_click_enabled = {
+				set_temp_variable = { academy_spirit_icon = spirit@token:academy_spirit }
+			}
+			army_spirit_click_enabled = {
+				set_temp_variable = { army_spirit_icon = spirit@token:army_spirit }
+			}
+			division_command_spirit_click_enabled = {
+				set_temp_variable = { division_command_spirit_icon = spirit@token:division_command_spirit }
+			}
+			
+			naval_academy_spirit_click_enabled = {
+				set_temp_variable = { naval_academy_spirit_icon = spirit@token:naval_academy_spirit }
+			}
+			navy_spirit_click_enabled = {
+				set_temp_variable = { navy_spirit_icon = spirit@token:navy_spirit }
+			}
+			naval_command_spirit_click_enabled = {
+				set_temp_variable = { naval_command_spirit_icon = spirit@token:naval_command_spirit }
+			}
+			
+			air_force_spirit_click_enabled = {
+				set_temp_variable = { air_force_spirit_icon = spirit@token:air_force_spirit }
+			}
+			air_force_command_spirit_click_enabled = {
+				set_temp_variable = { air_force_command_spirit_icon = spirit@token:air_force_command_spirit }
+			}
+		}
+		effects = {
+			academy_spirit_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_officer_window_land|academy_spirit_click"
+				clear_array = selected_spirits
+				for_each_loop = {
+					array = global.academy_spirit
+					
+					set_temp_variable = { allowed = 1 }
+					if = {
+						limit = {
+							meta_trigger = {
+								text = {
+									can_[X] = yes
+								}
+								X = "[?v.GetTokenKey]"
+							}
+						}
+					}
+					 
+					if = {
+						limit = {
+							check_variable = { allowed = 1 } 
+						} 
+								 
+						add_to_array = { selected_spirits = v }
+					}
+				}
+				  
+				set_variable = { selected_spirit_type = token:academy_spirit }
+				set_variable = { selected_spirit_type_frame = 1 }
+				
+				set_temp_variable = { tt = token:academy_spirit } 
+				if = {
+					limit = {
+						has_variable = spirit@var:tt
+					}
+					custom_effect_tooltip = "SPIRIT_TITLE_TT"
+					meta_effect = {
+						text = {
+							custom_effect_tooltip = idea_desc|[X]
+							[X]_data = yes
+						}  
+						X = "[?spirit@var:tt.GetTokenKey]"
+					}
+				}
+			}
+			army_spirit_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_officer_window_land|army_spirit_click"
+				clear_array = selected_spirits
+				for_each_loop = {
+					array = global.army_spirit
+					
+					set_temp_variable = { allowed = 1 }
+					if = {
+						limit = {
+							meta_trigger = {
+								text = {
+									can_[X] = yes
+								}
+								X = "[?v.GetTokenKey]"
+							}
+						}
+					}
+					 
+					if = {
+						limit = {
+							check_variable = { allowed = 1 } 
+						} 
+								 
+						add_to_array = { selected_spirits = v }
+					}
+				}
+				
+				set_variable = { selected_spirit_type = token:army_spirit }
+				set_variable = { selected_spirit_type_frame = 10 }
+				
+				set_temp_variable = { tt = token:army_spirit } 
+				if = {
+					limit = {
+						has_variable = spirit@var:tt
+					}
+					custom_effect_tooltip = "SPIRIT_TITLE_TT"
+					meta_effect = {
+						text = {
+							custom_effect_tooltip = idea_desc|[X]
+							[X]_data = yes
+						}  
+						X = "[?spirit@var:tt.GetTokenKey]"
+					}
+				}
+			}
+			division_command_spirit_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_officer_window_land|division_command_spirit_click"
+				clear_array = selected_spirits
+				for_each_loop = {
+					array = global.division_command_spirit
+					
+					set_temp_variable = { allowed = 1 }
+					if = {
+						limit = {
+							meta_trigger = {
+								text = {
+									can_[X] = yes
+								}
+								X = "[?v.GetTokenKey]"
+							}
+						}
+					}
+					 
+					if = {
+						limit = {
+							check_variable = { allowed = 1 } 
+						} 
+								 
+						add_to_array = { selected_spirits = v }
+					}
+				}
+				
+				set_variable = { selected_spirit_type = token:division_command_spirit }
+				set_variable = { selected_spirit_type_frame = 4 }
+				
+				set_temp_variable = { tt = token:division_command_spirit } 
+				if = {
+					limit = {
+						has_variable = spirit@var:tt
+					}
+					custom_effect_tooltip = "SPIRIT_TITLE_TT"
+					meta_effect = { 
+						text = {
+							custom_effect_tooltip = idea_desc|[X]
+							[X]_data = yes
+						}  
+						X = "[?spirit@var:tt.GetTokenKey]"
+					}
+				}
+			}
+			
+			naval_academy_spirit_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_officer_window_land|naval_academy_spirit_click"
+				clear_array = selected_spirits
+				for_each_loop = {
+					array = global.naval_academy_spirit
+					
+					set_temp_variable = { allowed = 1 }
+					if = {
+						limit = {
+							meta_trigger = {
+								text = {
+									can_[X] = yes
+								}
+								X = "[?v.GetTokenKey]"
+							}
+						}
+					}
+					 
+					if = {
+						limit = {
+							check_variable = { allowed = 1 } 
+						} 
+								 
+						add_to_array = { selected_spirits = v }
+					}
+				}
+				
+				set_variable = { selected_spirit_type = token:naval_academy_spirit }
+				set_variable = { selected_spirit_type_frame = 1 }
+				
+				set_temp_variable = { tt = token:naval_academy_spirit } 
+				if = {
+					limit = {
+						has_variable = spirit@var:tt
+					}
+					custom_effect_tooltip = "SPIRIT_TITLE_TT"
+					meta_effect = {
+						text = {
+							custom_effect_tooltip = idea_desc|[X]
+							[X]_data = yes
+						}  
+						X = "[?spirit@var:tt.GetTokenKey]"
+					}
+				}
+			}
+			navy_spirit_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_officer_window_land|navy_spirit_click"
+				clear_array = selected_spirits
+				for_each_loop = {
+					array = global.navy_spirit
+					
+					set_temp_variable = { allowed = 1 }
+					if = {
+						limit = {
+							meta_trigger = {
+								text = {
+									can_[X] = yes
+								}
+								X = "[?v.GetTokenKey]"
+							}
+						}
+					}
+					 
+					if = {
+						limit = {
+							check_variable = { allowed = 1 } 
+						} 
+								 
+						add_to_array = { selected_spirits = v }
+					}
+				}
+				
+				set_variable = { selected_spirit_type = token:navy_spirit }
+				set_variable = { selected_spirit_type_frame = 13 }
+				
+				set_temp_variable = { tt = token:navy_spirit } 
+				if = {
+					limit = {
+						has_variable = spirit@var:tt
+					}
+					custom_effect_tooltip = "SPIRIT_TITLE_TT"
+					meta_effect = {
+						text = {
+							custom_effect_tooltip = idea_desc|[X]
+							[X]_data = yes
+						}  
+						X = "[?spirit@var:tt.GetTokenKey]"
+					}
+				}
+			}
+			naval_command_spirit_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_officer_window_land|naval_command_spirit_click"
+				clear_array = selected_spirits
+				for_each_loop = {
+					array = global.naval_command_spirit
+					
+					set_temp_variable = { allowed = 1 }
+					if = {
+						limit = {
+							meta_trigger = {
+								text = {
+									can_[X] = yes
+								}
+								X = "[?v.GetTokenKey]"
+							}
+						}
+					}
+					 
+					if = {
+						limit = {
+							check_variable = { allowed = 1 } 
+						} 
+								 
+						add_to_array = { selected_spirits = v }
+					}
+				}
+				
+				set_variable = { selected_spirit_type = token:naval_command_spirit }
+				set_variable = { selected_spirit_type_frame = 4 }
+				
+				set_temp_variable = { tt = token:naval_command_spirit } 
+				if = {
+					limit = {
+						has_variable = spirit@var:tt
+					}
+					custom_effect_tooltip = "SPIRIT_TITLE_TT"
+					meta_effect = {
+						text = {
+							custom_effect_tooltip = idea_desc|[X]
+							[X]_data = yes
+						}  
+						X = "[?spirit@var:tt.GetTokenKey]"
+					}
+				}
+			}
+			
+			air_force_spirit_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_officer_window_land|air_force_spirit_click"
+				clear_array = selected_spirits
+				for_each_loop = {
+					array = global.air_force_spirit
+					
+					set_temp_variable = { allowed = 1 }
+					if = {
+						limit = {
+							meta_trigger = {
+								text = {
+									can_[X] = yes
+								}
+								X = "[?v.GetTokenKey]"
+							}
+						}
+					}
+					 
+					if = {
+						limit = {
+							check_variable = { allowed = 1 } 
+						} 
+								 
+						add_to_array = { selected_spirits = v }
+					}
+				}
+				
+				set_variable = { selected_spirit_type = token:air_force_spirit }
+				set_variable = { selected_spirit_type_frame = 7 }
+				
+				set_temp_variable = { tt = token:air_force_spirit } 
+				if = {
+					limit = {
+						has_variable = spirit@var:tt
+					}
+					custom_effect_tooltip = "SPIRIT_TITLE_TT"
+					meta_effect = {
+						text = {
+							custom_effect_tooltip = idea_desc|[X]
+							[X]_data = yes
+						}  
+						X = "[?spirit@var:tt.GetTokenKey]"
+					}
+				}
+			 }
+			air_force_command_spirit_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_officer_window_land|air_force_command_spirit_click"
+				clear_array = selected_spirits
+				for_each_loop = {
+					array = global.air_force_command_spirit
+					
+					set_temp_variable = { allowed = 1 }
+					if = {
+						limit = {
+							meta_trigger = {
+								text = {
+									can_[X] = yes
+								}
+								X = "[?v.GetTokenKey]"
+							}
+						}
+					}
+					 
+					if = {
+						limit = {
+							check_variable = { allowed = 1 } 
+						} 
+								 
+						add_to_array = { selected_spirits = v }
+					}
+				}
+				
+				set_variable = { selected_spirit_type = token:air_force_command_spirit }
+				set_variable = { selected_spirit_type_frame = 4 }
+				
+				set_temp_variable = { tt = token:air_force_command_spirit } 
+				if = { 
+					limit = {
+						has_variable = spirit@var:tt
+					}
+					custom_effect_tooltip = "SPIRIT_TITLE_TT"
+					meta_effect = {
+						text = {
+							custom_effect_tooltip = idea_desc|[X]
+							[X]_data = yes
+						}  
+						X = "[?spirit@var:tt.GetTokenKey]"
+					}
+				}
+			}
+			
+			
+		
+			high_command_army_limit_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_officer_window_land|high_command_army_limit_click" 
+				
+				if = {        
+					limit = {       
+						has_country_flag = { flag = has_high_command_army value = 2 }
+					}   
+					custom_effect_tooltip = "HIGH_COMMAND_LIMIT_REACHED" 
+				}     
+				else_if = {     
+					limit = {   
+				 		has_country_flag = { flag = has_high_command_army value = 1 }
+					}     
+					custom_effect_tooltip = "HIGH_COMMAND_LEFT_SLOT_1"
+				}
+				else = {
+					custom_effect_tooltip = "HIGH_COMMAND_LEFT_SLOT_2"
+				}
+						
+			}
+			high_command_air_limit_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_officer_window_land|high_command_air_limit_click" 
+				
+				if = {  
+					limit = {    
+						has_country_flag = { flag = has_high_command_air value = 2 }
+					}   
+					custom_effect_tooltip = "HIGH_COMMAND_LIMIT_REACHED"
+				} 
+				else_if = {   
+					limit = {
+				 		has_country_flag = { flag = has_high_command_air value = 1 }
+					}   
+					custom_effect_tooltip = "HIGH_COMMAND_LEFT_SLOT_1"
+				}
+				else = {
+					custom_effect_tooltip = "HIGH_COMMAND_LEFT_SLOT_2"
+				}
+					
+			}
+			high_command_navy_limit_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_officer_window_land|high_command_navy_limit_click" 
+				
+				if = {  
+					limit = { 
+						has_country_flag = { flag = has_high_command_navy value = 2 }
+					}   
+					custom_effect_tooltip = "HIGH_COMMAND_LIMIT_REACHED"
+				} 
+				else_if = {  
+					limit = {
+				 		has_country_flag = { flag = has_high_command_navy value = 1 }
+					}   
+					custom_effect_tooltip = "HIGH_COMMAND_LEFT_SLOT_1"
+				}
+				else = {
+					custom_effect_tooltip = "HIGH_COMMAND_LEFT_SLOT_2"
+				}
+						
+			}
+			
+			theorist_army_limit_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_officer_window_land|theorist_army_limit_click" 
+				
+				if = {  
+					limit = {   
+						has_country_flag = { flag = has_theorist_army value = 2 }
+					}   
+					custom_effect_tooltip = "THEORIST_LIMIT_REACHED"
+				}  
+				else_if = {   
+					limit = {
+				 		has_country_flag = { flag = has_theorist_army value = 1 }
+					}    
+					custom_effect_tooltip = "THEORIST_LEFT_SLOT_1"
+				}
+				else = {
+					custom_effect_tooltip = "THEORIST_LEFT_SLOT_2"
+				}
+						
+			}
+			theorist_air_limit_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_officer_window_land|theorist_air_limit_click" 
+				
+				if = {  
+					limit = {    
+						has_country_flag = { flag = has_theorist_air value = 2 }
+					}   
+					custom_effect_tooltip = "THEORIST_LIMIT_REACHED" 
+				}     
+				else_if = {   
+					limit = { 
+				 		has_country_flag = { flag = has_theorist_air value = 1 }
+					}    
+					custom_effect_tooltip = "THEORIST_LEFT_SLOT_1"
+				} 
+				else = {
+					custom_effect_tooltip = "THEORIST_LEFT_SLOT_2"
+				}
+						
+			}
+			theorist_navy_limit_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_officer_window_land|theorist_navy_limit_click" 
+				  
+				if = {  
+					limit = { 
+						has_country_flag = { flag = has_theorist_navy value = 2 }
+					}   
+					custom_effect_tooltip = "THEORIST_LIMIT_REACHED"
+				} 
+				else_if = {  
+					limit = {
+				 		has_country_flag = { flag = has_theorist_navy value = 1 }
+					}   
+					custom_effect_tooltip = "THEORIST_LEFT_SLOT_1"
+				}
+				else = {
+					custom_effect_tooltip = "THEORIST_LEFT_SLOT_2"
+				}
+						
+			}
+		}
+	}
+	BI_officer_window_limits = {
+		context_type = player_context
+		
+		window_name = "BI_officer_tab_limit_container"
+		parent_window_name = countryofficercorpview
+	}
+	BI_selected_spirit = {
+		context_type = player_context
+		
+		window_name = "BI_selected_spirit_container"
+		parent_window_name = countryofficercorpview
+		
+		visible = {
+			has_variable = selected_spirit_type
+		}
+		 
+		properties = {
+			icon = {
+				image = GFX_idea_[?v.GetTokenKey]
+			}
+			select_spirit = { 
+				frame = frame_tile
+			}  
+			icon_inherited_spirit_bg = {
+				frame = selected_spirit_type_frame
+			}
+		} 
+		
+		dynamic_lists = {
+			spirit_list = {  
+				#array = global.countries
+				array = selected_spirits
+		  		change_scope = yes
+				entry_container = "military_spirit_entry"
+			}
+		}    
+
+		effects = {
+			close_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_selected_spirit|close_click"
+				clear_variable = selected_spirit_type
+				clear_variable = selected_spirit_type_frame
+				clear_array = selected_spirits
+			}
+			spirit_overlay1_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_selected_spirit|spirit_overlay1_click"
+				clear_variable = selected_spirit_type
+				clear_variable = selected_spirit_type_frame
+				clear_array = selected_spirits
+			}
+			spirit_overlay2_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_selected_spirit|spirit_overlay2_click"
+				clear_variable = selected_spirit_type
+				clear_variable = selected_spirit_type_frame
+				clear_array = selected_spirits
+			}
+			spirit_overlay3_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_selected_spirit|spirit_overlay3_click"
+				clear_variable = selected_spirit_type
+				clear_variable = selected_spirit_type_frame
+				clear_array = selected_spirits
+			}
+			spirit_overlay4_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_selected_spirit|spirit_overlay4_click"
+				clear_variable = selected_spirit_type
+				clear_variable = selected_spirit_type_frame
+				clear_array = selected_spirits
+			}
+			select_spirit_right_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_selected_spirit|select_spirit_right_click"
+				effect_tooltip = {
+					meta_effect = {
+						text = {
+							custom_effect_tooltip = [X]_desc
+						}
+						X = "[?v.GetTokenKey]"
+					}
+				}
+			}
+			select_spirit_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_selected_spirit|select_spirit_click"
+				effect_tooltip = {
+					meta_effect = {
+						text = {
+							custom_effect_tooltip = idea_desc|[X]
+							[X]_data = yes
+						}
+						X = "[?v.GetTokenKey]"
+					}
+				}
+				if = {
+					limit = {	
+						NOT = { has_idea = var:v }
+						meta_trigger = {
+							text = {
+								can_[X] = yes
+							}
+							X = "[?v.GetTokenKey]"
+						}
+						#has_army_experience > army_xp_cost
+						#has_air_experience > air_xp_cost
+						#has_navy_experience > navy_xp_cost
+					}
+					if = {
+						limit = {
+							check_variable = { selected_spirit_type = token:academy_spirit }
+						}
+						set_temp_variable = { factor = 1 }
+						add_to_temp_variable = { factor = modifier@academy_spirit_cost_factor }
+						multiply_temp_variable = { army_xp_cost = factor }
+					}
+					multiply_temp_variable = { army_xp_cost = -1 }
+					multiply_temp_variable = { air_xp_cost = -1 }
+					multiply_temp_variable = { navy_xp_cost = -1 }
+	
+					
+					hidden_effect = {
+						army_experience = army_xp_cost
+						air_experience = air_xp_cost
+						navy_experience = navy_xp_cost
+						
+						if = {
+							limit = {
+								has_variable = spirit@var:selected_spirit_type
+							}
+							swap_ideas = {
+								remove_idea = var:spirit@var:selected_spirit_type
+								add_idea = var:v
+							}
+						}
+						else = {
+							add_ideas = var:v
+						}
+					}
+					set_variable = { spirit@var:selected_spirit_type = v }
+				}
+			}
+		}
+		
+		triggers = {
+			cost_visible = {
+				NOT = {
+					check_variable = { spirit@var:selected_spirit_type = v }
+				}
+			}
+			icon_background_army_visible = {
+				OR = {
+					check_variable = { selected_spirit_type = token:academy_spirit }
+					check_variable = { selected_spirit_type = token:army_spirit }
+					check_variable = { selected_spirit_type = token:division_command_spirit }
+				}
+			}
+			icon_background_air_visible = {
+				OR = {
+					check_variable = { selected_spirit_type = token:air_force_spirit }
+					check_variable = { selected_spirit_type = token:air_force_command_spirit }
+				}
+			}
+			icon_background_navy_visible = {
+				OR = {
+					check_variable = { selected_spirit_type = token:naval_academy_spirit }
+					check_variable = { selected_spirit_type = token:navy_spirit }
+					check_variable = { selected_spirit_type = token:naval_command_spirit }
+				}
+			}
+			select_spirit_click_enabled = {
+				set_temp_variable = { frame_tile = 1 }
+				set_temp_variable = { requires_fascism = 0 }
+				set_temp_variable = { requires_communism = 0 }
+				set_temp_variable = { requires_democratic = 0 }
+				set_temp_variable = { requires_conservatism = 0 }
+				set_temp_variable = { requires_liberalism = 0 }
+				set_temp_variable = { requires_socialism = 0 }
+				set_temp_variable = { requires_monarchism = 0 }
+				set_temp_variable = { requires_neutrality = 0 }
+				if = {
+		 			limit = {
+						check_variable = { spirit@var:selected_spirit_type = v }
+				 	}
+					set_temp_variable = { frame_tile = 2 }
+			 	}
+				else = {
+					meta_trigger = {
+						text = {
+							can_[X] = yes
+						}
+						X = "[?v.GetTokenKey]"
+					}
+					if = {
+						limit = { NOT = { check_variable = { army_xp_cost = 0 } } }
+						if = {
+							limit = {
+								check_variable = { selected_spirit_type = token:academy_spirit }
+							}
+							set_temp_variable = { factor = 1 }
+							add_to_temp_variable = { factor = modifier@academy_spirit_cost_factor }
+							multiply_temp_variable = { army_xp_cost = factor }
+						}
+						has_army_experience > army_xp_cost
+					}
+					if = {
+						limit = { NOT = { check_variable = { air_xp_cost = 0 } } }
+						has_air_experience > air_xp_cost
+					}
+					if = {
+						limit = { NOT = { check_variable = { navy_xp_cost = 0 } } }
+						has_navy_experience > navy_xp_cost
+					}
+				}
+			}
+		}
+		      
+	}
+	BI_min_cons_goods_view = {
+		context_type = player_context
+		  
+		parent_window_name = "construction_lines_container"         
+		window_name = "BI_min_cons_goods_container"  
+		
+		#dirty = BI_construction_update #pdx... you disappointed me again
+		
+		effects = { 
+			cons_threshold_bg_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_min_cons_goods_view|cons_threshold_bg_click"
+				MTT_get_min_cons_goods_modifiers = yes 
+			}
+		}
+	}
+	BI_construction_view_menu = {
+		context_type = player_context
+		 
+		window_name = "BI_construction_tab_container"
+		parent_window_token = construction_tab
+
+		 
+		dynamic_lists = {
+			damage_list = {  
+				array = damage_list
+		  		change_scope = yes
+				entry_container = "damage_building_list_entry"
+			}
+		}    
+		
+		properties = {
+			damage_icon = {
+				frame = global.building_frame@var:v
+			}
+		}
+		
+		effects = {
+			show_buildings_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_view_menu|show_buildings_click"
+				if = {
+					limit = {
+						has_country_flag = ui_show_building_list
+					}
+					clr_country_flag = ui_show_building_list
+					clear_variable = ui_building_list
+				}
+				else = {
+					set_country_flag = ui_show_building_list
+					
+					clear_array = buildings_list
+					clear_array = buildings_list_parent
+					clear_variable = ui_building_list
+					for_each_loop = {
+						array = global.buildings
+						
+						clear_variable = ui_num_building@var:v
+					}
+					
+					every_controlled_state = {
+						for_each_loop = {
+							array = global.buildings
+							
+							if = {
+								limit = {
+									check_variable = { modifier@local_factories = 0 }
+								}
+								
+								add_to_variable = { ROOT.ui_num_building@var:v = building_level@var:v }
+							}
+							else = {
+										
+								set_temp_variable = { local = modifier@local_factories }
+								add_to_temp_variable = { local = 1 }
+									
+								set_temp_variable = { t = building_level@var:v }
+								multiply_temp_variable = { t = local }
+								add_to_variable = { ROOT.ui_num_building@var:v = t }
+							}
+						}
+					}
+					
+					for_each_loop = {
+						array = global.buildings
+						
+						if = {
+							limit = {
+								check_variable = { ui_num_building@var:v > 0 }
+							}
+							round_variable = ui_num_building@var:v
+							add_to_array = { buildings_list = v }
+							add_to_array = { buildings_list_parent = v }
+						}
+					}
+				}
+					
+			}
+			
+			civilian_energy_icon_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_view_menu|civilian_energy_icon_click"
+				if = {
+					limit = {
+						check_variable = { lack_of_energy@energy_civilian = 0 }
+					}
+					custom_effect_tooltip = CIVILIAN_ENERGY_SUFFICIENT
+				}
+				else = {
+					custom_effect_tooltip = CIVILIAN_ENERGY_LACKING
+					custom_effect_tooltip = alert_energy_lack_capacity_penalties
+					custom_effect_tooltip = alert_energy_lack_civilian
+				}
+			}
+			
+			buildings_close_button_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_view_menu|buildings_close_button_click"
+				clr_country_flag = ui_show_building_list
+				clear_variable = ui_building_list
+			}
+			
+		}
+		
+		triggers = {
+			buildings_close_button_visible = {
+				if = {
+					limit = {
+						has_country_flag = has_damaged_buildings
+					}
+					if = {
+						limit = {
+							check_variable = { num_power_plant_damaged > 0 }
+						}
+						set_temp_variable = { damage@token:power_plant = num_power_plant_damaged }
+						set_temp_variable = { t = token:power_plant }
+						
+						ui_sort_damaged_buildings = yes
+					}
+					if = {
+						limit = {
+							check_variable = { num_hydro_power_damaged > 0 }
+						}
+						set_temp_variable = { damage@token:hydro_power = num_hydro_power_damaged }
+						set_temp_variable = { t = token:hydro_power }
+						
+						ui_sort_damaged_buildings = yes
+					}
+					if = {
+						limit = {
+							check_variable = { num_anti_air_building_damaged > 0 }
+						}
+						set_temp_variable = { damage@token:anti_air_building = num_anti_air_building_damaged }
+						set_temp_variable = { t = token:anti_air_building }
+						
+						ui_sort_damaged_buildings = yes
+					}
+					if = {
+						limit = {
+							check_variable = { num_civilian_factories_damaged > 0 }
+						}
+						set_temp_variable = { damage@token:industrial_complex = num_civilian_factories_damaged }
+						set_temp_variable = { t = token:industrial_complex }
+						
+						ui_sort_damaged_buildings = yes
+					}
+					if = {
+						limit = {
+							check_variable = { num_military_factories_damaged > 0 }
+						}
+						set_temp_variable = { damage@token:arms_factory = num_military_factories_damaged }
+						set_temp_variable = { t = token:arms_factory }
+						
+						ui_sort_damaged_buildings = yes
+					}
+					if = {
+						limit = {
+							check_variable = { num_naval_factories_damaged > 0 }
+						}
+						set_temp_variable = { damage@token:dockyard = num_naval_factories_damaged }
+						set_temp_variable = { t = token:dockyard }
+						
+						ui_sort_damaged_buildings = yes
+					}
+					if = {
+						limit = {
+							check_variable = { num_shipyard_damaged > 0 }
+						}
+						set_temp_variable = { damage@token:shipyard = num_shipyard_damaged }
+						set_temp_variable = { t = token:shipyard }
+						
+						ui_sort_damaged_buildings = yes
+					}
+					if = {
+						limit = {
+							check_variable = { num_subyard_damaged > 0 }
+						}
+						set_temp_variable = { damage@token:subyard = num_subyard_damaged }
+						set_temp_variable = { t = token:subyard }
+						
+						ui_sort_damaged_buildings = yes
+					}
+					if = {
+						limit = {
+							check_variable = { num_air_assembly_damaged > 0 }
+						}
+						set_temp_variable = { damage@token:air_assembly = num_air_assembly_damaged }
+						set_temp_variable = { t = token:air_assembly }
+						
+						ui_sort_damaged_buildings = yes
+					}
+					if = {
+						limit = {
+							check_variable = { num_tank_assembly_damaged > 0 }
+						}
+						set_temp_variable = { damage@token:tank_assembly = num_tank_assembly_damaged }
+						set_temp_variable = { t = token:tank_assembly }
+						
+						ui_sort_damaged_buildings = yes
+					}
+					if = {
+						limit = {
+							check_variable = { num_artillery_assembly_damaged > 0 }
+						}
+						set_temp_variable = { damage@token:artillery_assembly = num_artillery_assembly_damaged }
+						set_temp_variable = { t = token:artillery_assembly }
+						
+						ui_sort_damaged_buildings = yes
+					}
+					if = {
+						limit = {
+							check_variable = { num_engine_assembly_damaged > 0 }
+						}
+						set_temp_variable = { damage@token:engine_assembly = num_engine_assembly_damaged }
+						set_temp_variable = { t = token:engine_assembly }
+						
+						ui_sort_damaged_buildings = yes
+					}
+					if = {
+						limit = {
+							check_variable = { num_refinery_damaged@steel > 0 }
+						}
+						set_temp_variable = { damage@token:steel_refinery = num_refinery_damaged@steel }
+						set_temp_variable = { t = token:steel_refinery }
+						
+						ui_sort_damaged_buildings = yes
+					}
+					if = {
+						limit = {
+							check_variable = { num_refinery_damaged@aluminium > 0 }
+						}
+						set_temp_variable = { damage@token:aluminium_refinery = num_refinery_damaged@aluminium }
+						set_temp_variable = { t = token:aluminium_refinery }
+						
+						ui_sort_damaged_buildings = yes
+					}
+					if = {
+						limit = {
+							check_variable = { num_refinery_damaged@rubber > 0 }
+						}
+						set_temp_variable = { damage@token:synthetic_rubber_refinery = num_refinery_damaged@rubber }
+						set_temp_variable = { t = token:synthetic_rubber_refinery }
+						
+						ui_sort_damaged_buildings = yes
+					}
+					if = {
+						limit = {
+							check_variable = { num_refinery_damaged@fuel > 0 }
+						}
+						set_temp_variable = { damage@token:synthetic_refinery = num_refinery_damaged@fuel }
+						set_temp_variable = { t = token:synthetic_refinery }
+						
+						ui_sort_damaged_buildings = yes
+					}
+				}
+			
+				set_temp_variable = { used_ic = num_of_civilian_factories }
+				subtract_from_temp_variable = { used_ic = num_of_available_civilian_factories }
+				has_country_flag = ui_show_building_list
+			}
+			desc_visible = {
+				check_variable = { damage_list^num = 0 }
+			}
+			more_visible = {
+				check_variable = { damage_list^num > 11 }
+			}
+			more_text_visible = {
+				check_variable = { damage_list^num > 11 }
+				set_temp_variable = { more = damage_list^num }
+				subtract_from_temp_variable = { more = 11 }
+				set_temp_variable = { entry = 11 }
+				meta_trigger = {
+					text = {
+						set_temp_variable = { d = damage@token:[X] }
+					}
+					X = "[?damage_list^11.GetTokenKey]"
+				}
+			}
+			civilian_factory_overview_visible = {
+				NOT = { check_variable = { used_ic = num_of_civilian_factories } }
+			}
+			civilian_factory_overview_good_visible = {
+				check_variable = { used_ic = num_of_civilian_factories }
+			}
+		}
+	}
+	BI_building_list = {
+		context_type = player_context
+		 
+		window_name = "BI_building_list_container"
+		parent_window_token = construction_tab
+
+		 
+		visible = {
+			has_country_flag = ui_show_building_list
+		}
+
+		dynamic_lists = {
+			building_list = {  
+				array = buildings_list
+		  		change_scope = yes
+				entry_container = "[GetBuildingEntryContainer]"
+			}
+		}    
+		
+		properties = {
+			building_icon = {
+				frame = global.building_frame@var:v
+			}
+		}
+
+		effects = {
+			building_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_building_list|building_click"
+				if = {
+					limit = {
+						set_temp_variable = { next_i = i }
+						add_to_temp_variable = { next_i = 1 }
+						check_variable = { ROOT.buildings_list_parent^next_i = v }
+					}
+					#log = "CLEAR"
+					remove_from_array = { array = buildings_list index = next_i }
+					remove_from_array = { array = buildings_list index = next_i }
+					remove_from_array = { array = buildings_list_parent index = next_i }
+					remove_from_array = { array = buildings_list_parent index = next_i }
+					clear_variable = ui_building_list
+				}
+				else_if = {
+					limit = {
+						NOT = { check_variable = { ui_building_list = v } }
+					}
+					#log = "INITIATE"
+					
+					
+					set_temp_variable = { next_i = i }
+					add_to_temp_variable = { next_i = 1 }
+					#add_to_array = { array = buildings_list value = 3 index = next_i }
+					add_to_array = { array = buildings_list value = 2 index = next_i }
+					add_to_array = { array = buildings_list value = 1 index = next_i }
+					
+					add_to_array = { array = buildings_list_parent value = v index = next_i }
+					add_to_array = { array = buildings_list_parent value = v index = next_i }
+					
+					clear_variable = ui_num_building_owned@var:v
+					clear_variable = ui_num_building_occupied@var:v
+					
+					set_variable = { ui_building_list = v }
+					every_controlled_state = {
+					
+						if = {
+							limit = {
+								check_variable = { modifier@local_factories = 0 }
+							}
+							
+							add_to_variable = { ROOT.ui_num_building_owned@var:v = building_level@var:v }
+						}
+						else = {
+									
+							set_temp_variable = { local = modifier@local_factories }
+							add_to_temp_variable = { local = 1 }
+								
+							set_temp_variable = { t = building_level@var:v }
+							multiply_temp_variable = { t = local }
+							add_to_variable = { ROOT.ui_num_building_occupied@var:v = t }
+						}
+						
+					}
+						
+				}
+				
+			}
+		}
+		
+		triggers = {
+			building_click_enabled = {
+				set_temp_variable = { parent = buildings_list_parent^i }
+			}
+		}
+	}
+	
+	BI_construction_speed_view_menu = {
+		context_type = player_context
+		
+		window_name = "BI_construction_speed_view_menu_container"
+		parent_window_name = possible_constructions
+		
+		triggers = { #DLC exclusive building, hide speed and icon if not active
+			mega_gun_emplacement_speed_icon_visible = {
+				has_dlc = Gotterdammerung
+			}
+			mega_gun_emplacement_speed_visible = {
+				has_dlc = Gotterdammerung
+			}
+			naval_headquarters_speed_icon_visible = {
+				has_dlc = "No Compromise, No Surrender"
+			}
+			naval_headquarters_speed_visible = {
+				has_dlc = "No Compromise, No Surrender"
+			}
+		}
+
+		effects = {
+			industrial_complex_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_speed_view_menu|industrial_complex_click"
+				set_temp_variable = { building = token:industrial_complex }
+				custom_effect_tooltip = industrial_complex_desc
+				
+				set_temp_variable = {
+					need = {
+						value = constant:energy.cost.civilian
+						multiply = {
+							value = modifier@energy_need_civilian_factor
+							add = modifier@energy_consumption_factor
+							add = energy_scalar
+							add = 1
+						}
+					}
+				}
+				
+				set_temp_variable = { conversion = constant:building.conversion.industrial_complex }
+				
+				custom_effect_tooltip = building_energy_tooltip
+				custom_effect_tooltip = building_tools_tooltip
+				if = {
+					limit = {
+						check_variable = { modifier@production_cost_industrial_complex_factor = 0 }
+					}
+					custom_effect_tooltip = building_cost_tooltip
+				}
+				else = {
+					set_temp_variable = {
+						actual_cost = {
+							value = global.building_cost@var:building
+							multiply = {
+								value = modifier@production_cost_industrial_complex_factor
+								add = 1
+							}
+						}
+					}
+							
+					custom_effect_tooltip = building_cost_modified_tooltip
+				}				
+				custom_effect_tooltip = building_conversion_tooltip
+			}
+			arms_factory_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_speed_view_menu|arms_factory_click"
+				set_temp_variable = { building = token:arms_factory }
+				custom_effect_tooltip = arms_factory_desc
+				
+				set_temp_variable = {
+					need = {
+						value = constant:energy.cost.military
+						multiply = {
+							value = modifier@energy_consumption_factor
+							add = energy_scalar
+							add = 1
+						}
+					}
+				}
+				
+				set_temp_variable = { conversion = constant:building.conversion.arms_factory }
+				
+				custom_effect_tooltip = building_energy_tooltip
+				custom_effect_tooltip = building_tools_tooltip		
+				if = {
+					limit = {
+						check_variable = { modifier@production_cost_arms_factory_factor = 0 }
+					}
+					custom_effect_tooltip = building_cost_tooltip
+				}
+				else = {
+					set_temp_variable = {
+						actual_cost = {
+							value = global.building_cost@var:building
+							multiply = {
+								value = modifier@production_cost_arms_factory_factor
+								add = 1
+							}
+						}
+					}
+					
+					custom_effect_tooltip = building_cost_modified_tooltip
+				}			
+				custom_effect_tooltip = building_conversion_tooltip
+			}
+			dockyard_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_speed_view_menu|dockyard_click"
+				set_temp_variable = { building = token:dockyard }
+				custom_effect_tooltip = dockyard_desc
+				
+				set_temp_variable = {
+					need = {
+						value = constant:energy.cost.naval
+						multiply = {
+							value = modifier@energy_consumption_factor
+							add = energy_scalar
+							add = 1
+						}
+					}
+				}
+				
+				custom_effect_tooltip = building_energy_tooltip
+				custom_effect_tooltip = building_tools_tooltip
+				custom_effect_tooltip = building_cost_tooltip
+			}
+			shipyard_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_speed_view_menu|shipyard_click"
+				set_temp_variable = { building = token:shipyard }
+				if = {
+					limit = {
+						NOT = { always = no }
+					}
+					set_temp_variable = { tech = token:ship_industry }
+					custom_effect_tooltip = building_requirement_tooltip
+				}
+				custom_effect_tooltip = shipyard_desc
+				
+				set_temp_variable = {
+					need = {
+						value = constant:energy.cost.assembly
+						multiply = {
+							value = modifier@energy_consumption_factor
+							add = energy_scalar
+							add = 1
+						}
+					}
+				}
+				
+				custom_effect_tooltip = building_energy_tooltip
+				custom_effect_tooltip = building_tools_tooltip
+				custom_effect_tooltip = building_cost_tooltip
+			}
+			subyard_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_speed_view_menu|subyard_click"
+				set_temp_variable = { building = token:subyard }
+				if = {
+					limit = {
+						NOT = { always = no }
+					}
+					set_temp_variable = { tech = token:sub_industry }
+					custom_effect_tooltip = building_requirement_tooltip
+				}
+				custom_effect_tooltip = subyard_desc
+				
+				set_temp_variable = {
+					need = {
+						value = constant:energy.cost.assembly
+						multiply = {
+							value = modifier@energy_consumption_factor
+							add = energy_scalar
+							add = 1
+						}
+					}
+				}
+				
+				custom_effect_tooltip = building_energy_tooltip
+				custom_effect_tooltip = building_tools_tooltip
+				custom_effect_tooltip = building_cost_tooltip
+			}
+			artillery_assembly_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_speed_view_menu|artillery_assembly_click"
+				set_temp_variable = { building = token:artillery_assembly }
+				custom_effect_tooltip = artillery_assembly_desc
+				
+				set_temp_variable = {
+					need = {
+						value = constant:energy.cost.assembly
+						multiply = {
+							value = modifier@energy_consumption_factor
+							add = energy_scalar
+							add = 1
+						}
+					}
+				}
+				
+				custom_effect_tooltip = artillery_assembly_resource
+				custom_effect_tooltip = building_energy_tooltip
+				custom_effect_tooltip = building_tools_tooltip
+				custom_effect_tooltip = building_cost_tooltip
+			}
+			engine_assembly_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_speed_view_menu|engine_assembly_click"
+				set_temp_variable = { building = token:engine_assembly }
+				custom_effect_tooltip = engine_assembly_desc
+				
+				set_temp_variable = {
+					need = {
+						value = constant:energy.cost.assembly
+						multiply = {
+							value = modifier@energy_consumption_factor
+							add = energy_scalar
+							add = 1
+						}
+					}
+				}
+				
+				custom_effect_tooltip = engine_assembly_resource
+				custom_effect_tooltip = building_energy_tooltip
+				custom_effect_tooltip = building_tools_tooltip
+				custom_effect_tooltip = building_cost_tooltip
+			}
+			air_assembly_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_speed_view_menu|air_assembly_click"
+				set_temp_variable = { building = token:air_assembly }
+				custom_effect_tooltip = air_assembly_desc
+				
+				set_temp_variable = {
+					need = {
+						value = constant:energy.cost.assembly
+						multiply = {
+							value = modifier@energy_consumption_factor
+							add = energy_scalar
+							add = 1
+						}
+					}
+				}
+				
+				custom_effect_tooltip = air_assembly_resource
+				custom_effect_tooltip = building_energy_tooltip
+				custom_effect_tooltip = building_tools_tooltip
+				custom_effect_tooltip = building_cost_tooltip
+			}
+			tank_assembly_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_speed_view_menu|tank_assembly_click"
+				set_temp_variable = { building = token:tank_assembly }
+				custom_effect_tooltip = tank_assembly_desc
+				
+				set_temp_variable = {
+					need = {
+						value = constant:energy.cost.assembly
+						multiply = {
+							value = modifier@energy_consumption_factor
+							add = energy_scalar
+							add = 1
+						}
+					}
+				}
+				
+				custom_effect_tooltip = tank_assembly_resource
+				custom_effect_tooltip = building_energy_tooltip
+				custom_effect_tooltip = building_tools_tooltip
+				custom_effect_tooltip = building_cost_tooltip
+			}
+			shipyard_capital_building_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_speed_view_menu|shipyard_capital_building_click"
+				set_temp_variable = { building = token:shipyard_capital_building }
+				custom_effect_tooltip = shipyard_capital_building_desc
+				
+				set_temp_variable = {
+					need = {
+						value = constant:energy.cost.assembly
+						multiply = {
+							value = modifier@energy_consumption_factor
+							add = energy_scalar
+							add = 1
+						}
+					}
+				}
+				
+				custom_effect_tooltip = capital_assembly_resource
+				custom_effect_tooltip = building_energy_tooltip
+				custom_effect_tooltip = building_unbuildable_tooltip
+			}
+			
+			steel_refinery_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_speed_view_menu|steel_refinery_click"
+				set_temp_variable = { building = token:steel_refinery }
+				custom_effect_tooltip = steel_refinery_desc
+				
+				set_temp_variable = { need = constant:recipe.steel.energy }
+				add_to_temp_variable = { need = modifier@steel_energy_cost }
+							
+				set_temp_variable = { output = constant:recipe.steel.output }
+				add_to_temp_variable = { output = modifier@steel_conversion_output }
+				
+				custom_effect_tooltip = steel_refinery_resource
+				custom_effect_tooltip = building_energy_tooltip
+				custom_effect_tooltip = building_cost_tooltip
+			}
+			aluminium_refinery_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_speed_view_menu|aluminium_refinery_click"
+				set_temp_variable = { building = token:aluminium_refinery }
+				custom_effect_tooltip = aluminium_refinery_desc
+				
+				set_temp_variable = { need = constant:recipe.aluminium.energy }
+				add_to_temp_variable = { need = modifier@aluminium_energy_cost }
+							
+				set_temp_variable = { output = constant:recipe.aluminium.output }
+				add_to_temp_variable = { output = modifier@aluminium_conversion_output }
+				
+				custom_effect_tooltip = aluminium_refinery_resource
+				custom_effect_tooltip = building_energy_tooltip
+				custom_effect_tooltip = building_cost_tooltip
+			}
+			rubber_refinery_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_speed_view_menu|rubber_refinery_click"
+				set_temp_variable = { building = token:synthetic_rubber_refinery }
+				if = {
+					limit = {
+						NOT = { has_tech = rubber_processing }
+					}
+					set_temp_variable = { tech = token:rubber_processing }
+					custom_effect_tooltip = building_requirement_tooltip
+				}
+				custom_effect_tooltip = synthetic_rubber_refinery_desc
+				
+				set_temp_variable = { need = constant:recipe.rubber.energy }
+				add_to_temp_variable = { need = modifier@rubber_energy_cost }
+							
+				set_temp_variable = { output = constant:recipe.rubber.output }
+				add_to_temp_variable = { output = modifier@rubber_conversion_output }
+				
+				custom_effect_tooltip = rubber_refinery_resource
+				custom_effect_tooltip = building_energy_tooltip
+				custom_effect_tooltip = building_cost_tooltip
+			}
+			fuel_refinery_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_speed_view_menu|fuel_refinery_click"
+				set_temp_variable = { building = token:synthetic_refinery }
+				if = {
+					limit = {
+						NOT = { has_tech = synth_oil_experiments }
+					}
+					set_temp_variable = { tech = token:synth_oil_experiments }
+					custom_effect_tooltip = building_requirement_tooltip
+				}
+				custom_effect_tooltip = synthetic_refinery_desc
+				
+				set_temp_variable = { need = constant:recipe.fuel.energy }
+				add_to_temp_variable = { need = modifier@fuel_energy_cost }
+							
+				set_temp_variable = {
+					output = {
+						value = constant:recipe.fuel.output
+						multiply = {
+							value = modifier@fuel_gain_factor_from_states
+							add = 1
+						}
+					}
+				}
+				
+				custom_effect_tooltip = fuel_refinery_resource
+				custom_effect_tooltip = building_energy_tooltip
+				custom_effect_tooltip = building_cost_tooltip
+			}
+			power_plant_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_speed_view_menu|power_plant_click"
+				set_temp_variable = { building = token:power_plant }
+				custom_effect_tooltip = power_plant_desc
+						
+				set_temp_variable = {
+					output = {
+						value = constant:energy.gain.plant
+						multiply = {
+							value = modifier@energy_production_factor
+							add = 1
+						}
+					}
+				}
+				
+				custom_effect_tooltip = power_plant_resource
+				custom_effect_tooltip = building_cost_tooltip
+			}
+			hydro_power_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_speed_view_menu|hydro_power_click"
+				set_temp_variable = { building = token:hydro_power }
+				custom_effect_tooltip = hydro_power_desc
+					
+				set_temp_variable = {
+					output = {
+						value = constant:energy.gain.hydro
+						multiply = {
+							value = modifier@energy_hydro_factor
+							add = 1
+						}
+					}
+				}
+				
+				custom_effect_tooltip = hydro_power_resource
+				custom_effect_tooltip = building_cost_tooltip
+			}
+			storage_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_construction_speed_view_menu|storage_click"
+				set_temp_variable = { building = token:storage }
+				custom_effect_tooltip = storage_desc
+				
+				custom_effect_tooltip = storage_capacity
+				custom_effect_tooltip = storage_capacity_value_rubber
+				custom_effect_tooltip = storage_capacity_value_steel
+				custom_effect_tooltip = storage_capacity_value_aluminium
+				custom_effect_tooltip = storage_capacity_value_tungsten
+				custom_effect_tooltip = storage_capacity_value_chromium
+				custom_effect_tooltip = storage_capacity_value_bauxite
+				custom_effect_tooltip = storage_capacity_value_iron
+				custom_effect_tooltip = storage_capacity_value_coal
+				
+				custom_effect_tooltip = building_cost_tooltip
+			}
+		}
+	}
+	#Production-tab
+	BI_production_view_menu = {
+		context_type = player_context
+		  
+		window_name = "BI_production_view_container" 
+		parent_window_token = production_tab
+		
+		visible = {  
+			NOT = { has_country_flag = show_HTD }
+		}    
+	 	 
+		properties = {
+			shipyard = {
+				frame = shipyard
+			}
+			subyard = {
+				frame = subyard
+			}
+		}   
+   
+		effects = { 
+			air_assembly_capacity_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_production_view_menu|air_assembly_capacity_click"    
+				MTT_get_air_assembly_output = yes
+			}
+			tank_assembly_capacity_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_production_view_menu|tank_assembly_capacity_click"    
+				MTT_get_tank_assembly_output = yes
+			}
+			engine_assembly_capacity_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_production_view_menu|engine_assembly_capacity_click"    
+				MTT_get_engine_assembly_output = yes
+			}
+			artillery_assembly_capacity_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_production_view_menu|artillery_assembly_capacity_click"    
+				MTT_get_artillery_assembly_output = yes
+			}
+			shipyard_assembly_capacity_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_production_view_menu|shipyard_assembly_capacity_click"    
+				MTT_get_capital_shipyard_output = yes
+			}
+			local_resources_icon_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_production_view_menu|local_resources_icon_click"
+				MTT_get_resource_efficiency_modifiers = yes
+			}
+			production_start_efficiency_icon_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_production_view_menu|production_start_efficiency_icon_click"
+				MTT_get_starting_efficiency_modifiers = yes
+			}
+			factory_output_factor_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_production_view_menu|factory_output_factor_click"
+				MTT_get_industrial_capacity_factory_factor = yes
+			}
+			dockyard_output_factor_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_production_view_menu|dockyard_output_factor_click"
+				MTT_get_industrial_capacity_dockyard_factor = yes
+			}
+			open_equipment_intro_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_production_view_menu|open_equipment_intro_click"
+				if = {
+					limit = {
+						has_country_flag = show_introduce_new_equipments_menu
+					}
+					clr_country_flag = show_introduce_new_equipments_menu
+					clear_variable = selected_equipment
+					clear_array = equipment_intro_list
+					clear_array = equipment_unit_group_list
+					clear_array = equipment_unit_group_deployed_list
+				}
+				else = {
+					update_equipment_intro_UI = yes
+					set_country_flag = show_introduce_new_equipments_menu
+				}
+			}
+			alert_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_production_view_menu|alert_click"
+				update_equipment_intro_alert = yes
+			}
+		
+			open_HSD_menu_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_production_view_menu|open_HSD_menu_click"
+				if = {
+					limit = {
+						has_country_flag = show_HTD
+					}
+					clr_country_flag = show_HTD
+				}
+				else = {
+					set_country_flag = show_HTD
+					clr_country_flag = HED_armor
+					HTD_open_window = yes
+					
+					add_to_variable = { ui_HTD = 1 }
+				}
+			}
+			open_HTD_menu_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_production_view_menu|open_HTD_menu_click"
+				if = {
+					limit = {
+						has_country_flag = show_HTD
+					}
+					clr_country_flag = show_HTD
+				}
+				else = {
+					set_country_flag = show_HTD
+					set_country_flag = HED_armor
+					HTD_open_window = yes
+					
+					add_to_variable = { ui_HTD = 1 }
+				}
+			}
+			military_energy_icon_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_production_view_menu|military_energy_icon_click" 
+				if = {
+					limit = {
+						check_variable = { lack_of_energy@energy_military = 0 }
+					}
+					custom_effect_tooltip = MILITARY_ENERGY_SUFFICIENT
+				}
+				else = {
+					custom_effect_tooltip = MILITARY_ENERGY_LACKING
+					custom_effect_tooltip = alert_energy_lack_capacity_penalties
+					custom_effect_tooltip = alert_energy_lack_military
+				}
+			}
+			naval_energy_icon_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_production_view_menu|naval_energy_icon_click" 
+				if = {
+					limit = {
+						check_variable = { lack_of_energy@energy_naval = 0 }
+					}
+					custom_effect_tooltip = NAVAL_ENERGY_SUFFICIENT
+				}
+				else = {
+					custom_effect_tooltip = NAVAL_ENERGY_LACKING
+					custom_effect_tooltip = alert_energy_lack_capacity_penalties
+					custom_effect_tooltip = alert_energy_lack_naval
+				}
+			}
+			
+		}
+		
+			
+		
+		triggers = {
+			open_HSD_menu_visible = {
+				major_country = yes 
+			}
+			open_HTD_menu_visible = {
+				OR = {
+					major_country = yes 
+					tag = CAN
+					tag = AST
+					#tag = HUN
+					tag = CZE
+					#tag = SWE
+					#tag = POL
+				}
+				
+			}
+			shipyard_click_enabled = {
+				set_temp_variable = { shipyard = num_shipyard }
+				add_to_temp_variable = { shipyard = 1 }
+				
+				set_temp_variable = { subyard = num_subyard }
+				add_to_temp_variable = { subyard = 1 }
+			}
+			
+			alert_visible = {
+				check_variable = { num_alerts > 0 }
+			}
+			alerts_visible = {
+				check_variable = { num_alerts > 0 }
+			} 
+			alert_click_enabled = {
+				equipment_intro_alert = yes
+			}
+		}
+	}
+	BI_introduce_new_equipments_menu = {
+		context_type = player_context
+		 
+		window_name = "BI_equipment_introduction_container"	
+		parent_scripted_gui = BI_production_view_menu
+		
+		visible = {  
+			has_country_flag = show_introduce_new_equipments_menu
+		}
+		
+		#dirty = x
+		properties = {  
+			subunit_icon = {  
+				image = "[GetEquipmentIntroGroupGFX]"
+				frame = 1  
+			}
+			equipment_icon = {
+				image = "[GetEquipmentIntroGFX]"
+			}
+			notification = {
+				frame = frame
+			}
+		}
+		effects = { 
+			close_button_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_introduce_new_equipments_menu|close_button_click"
+				clr_country_flag = show_introduce_new_equipments_menu
+				clear_variable = selected_equipment
+				clear_array = equipment_intro_list
+				clear_array = equipment_unit_group_list
+				clear_array = equipment_unit_group_deployed_list
+			}
+			notification_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_introduce_new_equipments_menu|notification_click"
+				meta_effect = {
+					text = {
+						if = {
+							limit = {
+								has_variable = notification_block_[X]@var:v
+							}
+							clear_variable = notification_block_[X]@var:v
+						}
+						else = {
+							set_variable = { notification_block_[X]@var:v = 1 }
+						}
+					}
+					X = "[?selected_equipment.GetTokenKey]"
+				}
+				add_to_variable = { ui_eq_intro_alert = 1 }
+			}
+			
+			introduce_button_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_introduce_new_equipments_menu|introduce_button_click"
+				if = {
+					limit = {
+						check_variable = { selected_equipment = var:v }
+						check_variable = { equipment_unit_group_list^num > 0 }
+					}
+					clear_array = equipment_unit_group_list
+				}
+				else = {
+					ROOT = { BI_add_unit_categories = yes }
+				}
+			}  
+			 
+			introduce_equipment_button_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_introduce_new_equipments_menu|introduce_equipment_button_click"
+				if = {
+					limit = {
+						check_variable = { selected_equipment = token:mortar_equipment } #has that selected
+						check_variable = { v = token:special_forces_group } #clicks on this group
+						always = no #has this tech
+					} #then add it to paratroopers as well
+					hidden_effect = {
+						# [ki] removed set_technology (unported tech: mortar_equipment_paratrooper_group_tech)
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { selected_equipment = token:radio_equipment } #has that selected
+						check_variable = { v = token:support_group } #clicks on this group
+						always = no #has this tech
+					} #then add it to recon as well
+					hidden_effect = {
+						# [ki] removed set_technology (unported tech: radio_equipment_recon_group_tech)
+					}
+				}
+				hidden_effect = {
+					set_variable = { introduce_unit_type = v }
+					country_event = BI_on_action.447
+				}
+		 		remove_from_array = { Root.equipment_unit_group_list = var:v }
+				#add_to_array = { Root.equipment_unit_group_deployed_list = var:v }
+				
+				introduce_equipments_big_ass_tooltip = yes
+				#update_equipment_intro_UI = yes
+				if = {
+					limit = {
+						check_variable = { Root.equipment_unit_group_list^num = 0 }
+					}
+					remove_from_array = { Root.equipment_intro_list = Root.selected_equipment }
+					set_temp_variable = { v = Root.selected_equipment }
+					BI_add_unit_categories = yes
+					
+					clear_variable = Root.selected_equipment
+				}
+				add_to_variable = { ui_eq_intro_alert = 1 }
+			}
+		} 
+		
+		triggers = { 
+			notification_click_enabled = {
+				meta_trigger = {
+					text = {
+						if = {
+							limit = {
+								has_variable = notification_block_[X]@var:v
+							}
+							set_temp_variable = { frame = 1 }
+						}
+						else = {
+							set_temp_variable = { frame = 2 }
+						}
+					}
+					X = "[?selected_equipment.GetTokenKey]"
+				}
+			}
+			introduce_equipment_button_click_enabled = {
+				if = {
+					limit = {
+						check_variable = { selected_equipment = token:radio_equipment }
+					}
+					
+					if = { limit = { check_variable = { v = token:infantry_group } }
+					
+						# [ki] BICE 科技 infantry_radio 未移植
+						always = no
+					 	
+					}
+					else_if = { limit = { check_variable = { v = token:special_forces_group } }
+					
+						# [ki] BICE 科技 infantry_radio 未移植
+						always = no
+						
+					}
+					else_if = { limit = { check_variable = { v = token:mobile_group } }
+					
+						# [ki] BICE 科技 vehicle_radio 未移植
+						always = no
+					 	
+					}
+					#else_if = { limit = { check_variable = { v = token:support_group } }
+					#
+					#	always = no # deprecated tech
+					#	
+					#}
+				}
+			} 
+			introduce_button_highlight_visible = {
+				check_variable = { selected_equipment = v }
+			}
+		}
+		
+		dynamic_lists = {
+			BI_equipment_introduction_list = {
+				array = Root.equipment_intro_list 
+				change_scope = yes
+				entry_container = "BI_equipment_introduction_entry"
+			}
+			BI_unit_group_list = {
+				array = Root.equipment_unit_group_list
+				change_scope = yes
+				entry_container = "BI_unit_group_entry"
+			}
+			BI_unit_group_deployed_list = {
+				array = Root.equipment_unit_group_deployed_list
+				change_scope = yes
+				entry_container = "BI_unit_group_deployed_entry"
+			}
+		}
+	}
+	
+	BI_continuous_focus_view = {
+		context_type = player_context
+		  
+		window_name = "BI_continuous_focus_container"
+		parent_window_name = "continuous_focus_window"
+		
+		triggers = {
+			progress_10_on_visible = {
+				check_variable = { focus_progress > 69.9 }
+			}
+			progress_20_on_visible = {
+				check_variable = { focus_progress > 139.9 }
+			}
+			progress_30_on_visible = {
+				check_variable = { focus_progress > 209.9 }
+			}
+			progress_40_on_visible = {
+				check_variable = { focus_progress > 279.9 }
+			}
+			progress_50_on_visible = {
+				check_variable = { focus_progress > 349.9 }
+			}
+			progress_60_on_visible = {
+				check_variable = { focus_progress > 419.9 }
+			}
+			progress_70_on_visible = {
+				check_variable = { focus_progress > 489.9 }
+			}
+			progress_80_on_visible = {
+				check_variable = { focus_progress > 559.9 }
+			}
+			progress_90_on_visible = {
+				check_variable = { focus_progress > 629.9 }
+			}
+			progress_100_on_visible = {
+				check_variable = { focus_progress > 699.9 }
+			}
+		}
+	}
+	BI_subjects_view_menu = {
+		context_type = player_context
+		  
+		window_name = "BI_subjects_view_container"
+		parent_window_name = "subject_items_window"
+		
+		dynamic_lists = {
+			BI_subject_list = {
+				array = Root.subjects
+				change_scope = yes
+				entry_container = "BI_subject_list_entry"
+			}
+		}
+		
+		properties = {
+			priority_1 = {
+				frame = priority_1_frame
+			}
+			priority_2 = {
+				frame = priority_2_frame
+			}
+			priority_3 = {
+				frame = priority_3_frame
+			}
+			checkbox = {
+				frame = checkbox_frame
+			}
+		}
+
+		effects = {
+			priority_1_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_subjects_view_menu|priority_1_click"
+				set_variable = { garrison_share_priority = 1 }
+			}
+			priority_2_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_subjects_view_menu|priority_2_click"
+				set_variable = { garrison_share_priority = 2 }
+			}
+			priority_3_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_subjects_view_menu|priority_3_click"
+				set_variable = { garrison_share_priority = 3 }
+			}
+			checkbox_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_subjects_view_menu|checkbox_click"
+				if = {
+					limit = {
+						has_country_flag = disable_garrison_share
+					}
+					clr_country_flag = disable_garrison_share
+				}
+				else = {
+					set_country_flag = disable_garrison_share
+				}
+			}
+			add_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_subjects_view_menu|add_click"
+				if = {
+					limit = {
+						NOT = { has_variable = garrison_share_buffer }
+					}
+					set_variable = { garrison_share_buffer = 0.25 }
+				}
+				add_to_variable = { garrison_share_buffer = 0.01 }
+				calculate_garrison_share_buffer = yes
+			}
+			add_shift_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_subjects_view_menu|add_shift_click"
+				if = {
+					limit = {
+						NOT = { has_variable = garrison_share_buffer }
+					}
+					set_variable = { garrison_share_buffer = 0.25 }
+				}
+				add_to_variable = { garrison_share_buffer = 0.05 }
+				calculate_garrison_share_buffer = yes
+			}
+			add_control_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_subjects_view_menu|add_control_click"
+				if = {
+					limit = {
+						NOT = { has_variable = garrison_share_buffer }
+					}
+					set_variable = { garrison_share_buffer = 0.25 }
+				}
+				add_to_variable = { garrison_share_buffer = 0.1 }
+				calculate_garrison_share_buffer = yes
+			}
+			subtract_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_subjects_view_menu|subtract_click"
+				if = {
+					limit = {
+						NOT = { has_variable = garrison_share_buffer }
+					}
+					set_variable = { garrison_share_buffer = 0.25 }
+				}
+				add_to_variable = { garrison_share_buffer = -0.01 }
+				clamp_variable = { var = garrison_share_buffer min = 0.01 }
+				calculate_garrison_share_buffer = yes
+			}
+			subtract_shift_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_subjects_view_menu|subtract_shift_click"
+				if = {
+					limit = {
+						NOT = { has_variable = garrison_share_buffer }
+					}
+					set_variable = { garrison_share_buffer = 0.25 }
+				}
+				add_to_variable = { garrison_share_buffer = -0.05 }
+				clamp_variable = { var = garrison_share_buffer min = 0.01 }
+				calculate_garrison_share_buffer = yes
+			}
+			subtract_control_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_subjects_view_menu|subtract_control_click"
+				if = {
+					limit = {
+						NOT = { has_variable = garrison_share_buffer }
+					}
+					set_variable = { garrison_share_buffer = 0.25 }
+				}
+				add_to_variable = { garrison_share_buffer = -0.1 }
+				clamp_variable = { var = garrison_share_buffer min = 0.01 }
+				calculate_garrison_share_buffer = yes
+			}
+		}
+		
+		triggers = {
+			priority_1_click_enabled = {
+				if = {
+					limit = {
+						check_variable = { garrison_share_priority = 1 }
+					}
+					set_temp_variable = { priority_1_frame = 2 }
+				}
+				else = {
+					set_temp_variable = { priority_1_frame = 0 }
+				}
+			}
+			priority_2_click_enabled = {
+				if = {
+					limit = {
+						check_variable = { garrison_share_priority?2 = 2 }
+					}
+					set_temp_variable = { priority_2_frame = 3 }
+				}
+				else = {
+					set_temp_variable = { priority_2_frame = 0 }
+				}
+			}
+			priority_3_click_enabled = {
+				if = {
+					limit = {
+						check_variable = { garrison_share_priority = 3 }
+					}
+					set_temp_variable = { priority_3_frame = 4 }
+				}
+				else = {
+					set_temp_variable = { priority_3_frame = 0 }
+				}
+			}
+			checkbox_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = disable_garrison_share
+					}
+					set_temp_variable = { checkbox_frame = 1 }
+				}
+				else = {
+					set_temp_variable = { checkbox_frame = 2 }
+				}
+			}
+		}
+	}
+	BI_subjects_window = {
+		context_type = player_context
+		  
+		window_name = "BI_subjects_window_container"
+		parent_window_name = "manage_subjects_window"
+		
+		effects = {
+			open_overview_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_subjects_window|open_overview_click"
+				if = {
+					limit = {
+						has_country_flag = ui_show_garrison_history
+					}
+					clear_array = garrison_share_countries
+					clear_array = garrison_selected_country
+					clr_country_flag = ui_show_garrison_history
+				}
+				else = {
+					for_each_loop = {
+						array = garrison_share_history
+						
+						if = {
+							limit = {
+								NOT = { is_in_array = { garrison_share_countries = v } }
+							}
+							add_to_array = { garrison_share_countries = v }
+						}
+					}
+					set_country_flag = ui_show_garrison_history
+				}
+				
+				# just put the history in here, do dropdown for balance / need to set wanted ratio
+			}
+		}
+		
+	}
+	BI_subjects_history = {
+		context_type = player_context
+		  
+		window_name = "BI_subjects_window_history"
+		parent_scripted_gui = BI_subjects_window
+		
+		visible = {
+			has_country_flag = ui_show_garrison_history
+		}
+		
+		dynamic_lists = {
+			garrison_history = {
+				array = garrison_share_history_temp
+				change_scope = yes
+				entry_container = "garrison_history_container"
+			}
+			garrison_history_country = {
+				#array = global.countries
+				array = garrison_share_countries
+				change_scope = yes
+				entry_container = "garrison_history_country_container"
+			}
+		}
+		
+		properties = {
+			flag = {
+				image = "[This.GetFlag]"
+			}
+			flag_list = {
+				image = "[This.GetFlag]"
+			}
+			flag_list_frame = {
+				frame = flag_list_frame
+			}
+		}
+		
+		triggers = {
+			close_click_enabled = {
+				if = {
+					limit = {
+						check_variable = { garrison_selected_country^num > 0 }
+					}
+					
+					all_of = {
+						array = garrison_share_history
+						
+						if = {
+							limit = {
+								is_in_array = { garrison_selected_country = v }
+							}
+							add_to_temp_array = { garrison_share_history_temp = v }
+							add_to_temp_array = { garrison_share_history_value_temp = garrison_share_history_value^i }
+							add_to_temp_array = { garrison_share_history_date_temp = garrison_share_history_date^i }
+							add_to_temp_array = { garrison_share_history_resistance_temp = garrison_share_history_resistance^i }
+						}
+					}
+				}
+				else = {
+					all_of = {
+						array = garrison_share_history
+						
+						add_to_temp_array = { garrison_share_history_temp = v }
+						add_to_temp_array = { garrison_share_history_value_temp = garrison_share_history_value^i }
+						add_to_temp_array = { garrison_share_history_date_temp = garrison_share_history_date^i }
+						add_to_temp_array = { garrison_share_history_resistance_temp = garrison_share_history_resistance^i }
+					}
+				}
+			}
+			flag_list_click_enabled = {
+				if = {
+					limit = {
+						is_in_array = { ROOT.garrison_selected_country = v }
+					}
+					set_temp_variable = { flag_list_frame = 2 }
+				}
+				else = {
+					set_temp_variable = { flag_list_frame = 1 }
+				}
+			}
+		}
+			
+		
+		effects = {
+			close_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_subjects_history|close_click"
+				clear_array = garrison_share_countries
+				clear_array = garrison_selected_country
+				clr_country_flag = ui_show_garrison_history
+			}
+			flag_list_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_subjects_history|flag_list_click"
+				if = {
+					limit = {
+						is_in_array = { ROOT.garrison_selected_country = v }
+					}
+					remove_from_array = { ROOT.garrison_selected_country = v }
+				}
+				else = {
+					add_to_array = { ROOT.garrison_selected_country = v }
+				}
+			}
+		}
+		
+	}
+	BI_diplomacy_overlay = {
+		context_type = selected_country_context
+
+		window_name = "BI_diplomacy_overlay_container"
+        parent_window_token = selected_country_view_diplomacy
+		#parent_window_name = "diplomatic_actions_hook"
+		   
+		dynamic_lists = {
+			diplomacy_list = {
+				array = diplo
+				change_scope = yes
+				entry_container = "diplo_overlay_entry"
+			}
+			modifier_list = {
+				array = diplo_modifiers
+				change_scope = yes
+				entry_container = "diplo_modifier_entry"
+			}
+			relation_list = {
+				array = relation_modifiers
+				change_scope = yes
+				entry_container = "[GetRelationModifierBackground]"
+				value = relation_v
+				index = relation_i
+			}
+			setting_list = {
+				array = ROOT.diplo_setting@THIS
+				change_scope = yes
+				entry_container = "[GetDiploViewContainer]"
+			}
+			favour_list = {
+				array = global.diplomatic_favours
+				change_scope = yes
+				entry_container = "diplo_favour_entry"
+				value = favour_v
+			}
+			their_favour_list = {
+				array = global.diplomatic_favours
+				change_scope = yes
+				entry_container = "diplo_favour_their_entry"
+				value = favour_v
+			}
+		}
+		
+		properties = {
+			foreign_policy = {
+				image = GFX_idea_[?foreign_policy.GetTokenKey]
+			}
+			volunteer_allowance = {
+				frame = volunteer_frame
+			}
+			cancel_at_max_opinion = {
+				frame = cancel_at_max_opinion
+			}
+			restart_to_max_opinion = {
+				frame = restart_to_max_opinion
+			}
+			apply_setting_globally = {
+				frame = apply_setting_globally
+			}
+			select_favour = {
+				frame = select_favour
+			}
+			relation_icon = {
+				image = "GFX_relation_[?relation_v.GetTokenKey]"
+			}
+			favour_flag = {
+				image = "[?flag_tag.GetFlag]"
+			}
+			their_favour_flag = {
+				image = "[?flag_tag.GetFlag]"
+			}
+			their_flag = {
+				image = "[This.GetFlag]"
+			}
+			accept_icon = {
+				frame = accept_frame
+			}
+		}
+		
+		triggers = {
+			foreign_policy_click_enabled = {
+				set_temp_variable = { foreign_policy = global.law@token:foreign_policy^law_level@token:foreign_policy }
+				if = {
+					limit = {
+						NOT = { tag = ROOT }
+					}
+					generate_diplomacy_overlay = yes
+					
+					display_relation_modifiers = yes
+					if = {
+						limit = {
+							check_variable = { relation_modifiers^num = 1 }
+						}
+						add_to_temp_array = { relation_modifiers = 0 }
+					}
+				}
+				#else = {
+				#	if = {
+				#		limit = {
+				#			check_variable = { global.setting_status@diplomacy_justify_war = token:diplomacy_justify_war_free }
+				#		}
+				#		add_to_temp_array = { diplo_modifiers = token:generate_wargoal_tension  }
+				#		add_to_temp_array = { diplo_modifiers = token:justify_war_goal_time  }
+				#		add_to_temp_array = { diplo_modifiers = token:justify_war_goal_when_in_major_war_time  }
+				#		add_to_temp_array = { diplo_modifiers = token:enemy_declare_war_tension  }
+				#		add_to_temp_array = { diplo_modifiers = token:enemy_justify_war_goal_time  }
+				#	}
+				#	add_to_temp_array = { diplo_modifiers = token:trade_opinion_factor  }
+				#	add_to_temp_array = { diplo_modifiers = token:faction_trade_opinion_factor  }
+				#	add_to_temp_array = { diplo_modifiers = token:guarantee_tension  }
+				#	add_to_temp_array = { diplo_modifiers = token:guarantee_cost  }
+				#	add_to_temp_array = { diplo_modifiers = token:embargo_threshold_factor  }
+				#	add_to_temp_array = { diplo_modifiers = token:embargo_cost_factor  }
+				#	add_to_temp_array = { diplo_modifiers = token:join_faction_tension  }
+				#	add_to_temp_array = { diplo_modifiers = token:lend_lease_tension  }
+				#	#add_to_temp_array = { diplo_modifiers = token:lend_lease_tension_with_overlord  }
+				#	add_to_temp_array = { diplo_modifiers = token:foreign_opinion_gain_monthly  }
+				#	add_to_temp_array = { diplo_modifiers = token:foreign_opinion_gain_monthly_factor  }
+				#	add_to_temp_array = { diplo_modifiers = token:opinion_gain_monthly  }
+				#	add_to_temp_array = { diplo_modifiers = token:opinion_gain_monthly_factor  }
+				#	add_to_temp_array = { diplo_modifiers = token:opinion_gain_monthly_same_ideology_factor  }
+				#	add_to_temp_array = { diplo_modifiers = token:opinion_gain_monthly_different_ideology_factor  }
+				#	add_to_temp_array = { diplo_modifiers = token:opinion_gain_monthly_ally_factor  }
+				#	add_to_temp_array = { diplo_modifiers = token:max_opinion_gain  }
+				#	#add_to_temp_array = { diplo_modifiers = token:request_lease_tension  }
+				#	add_to_temp_array = { diplo_modifiers = token:send_volunteer_divisions_required  }
+				#	add_to_temp_array = { diplo_modifiers = token:send_volunteer_factor  }
+				#	add_to_temp_array = { diplo_modifiers = token:send_volunteer_size  }
+				#	add_to_temp_array = { diplo_modifiers = token:send_volunteers_tension  }
+				#	add_to_temp_array = { diplo_modifiers = token:air_volunteer_cap  }
+				#	
+				#	add_to_temp_array = { diplo_modifiers = token:drift_defence_factor  }
+				#	#add_to_temp_array = { diplo_modifiers = token:foreign_subversive_activites  }
+				#}
+				
+			}
+			
+			diplo_bg_click_enabled = {
+				diplomacy_overlay_entry_enabled = yes
+			}
+			diplo_bg_clickable_visible = {
+				diplomacy_overlay_entry_trigger = yes
+			}
+			diplo_bg_clickable_click_enabled = {
+				if = {
+					limit = {
+						check_variable = { v = token:improve_relations }
+					}
+					ROOT = { has_country_flag = improved_relation@PREV }
+				}
+			}
+			diplo_bg_visible = {
+				diplomacy_overlay_entry_visible = yes
+			}
+			diplo_name_visible = {
+				diplomacy_overlay_entry_visible = yes
+			}
+			
+			############# volunteers 
+			
+			volunteer_allowance_click_enabled = {
+				ROOT = {
+					if = {
+						limit = {
+							NOT = { 
+								has_relation_modifier = {
+									target = PREV
+									modifier = diplomacy_disable_land_volunteers
+								}
+							}
+							NOT = { 
+								has_relation_modifier = {
+									target = PREV
+									modifier = diplomacy_disable_air_volunteers
+								}
+							}
+						}
+						set_temp_variable = { volunteer_frame = 1 }
+					}
+					else_if = {
+						limit = {
+							has_relation_modifier = {
+								target = PREV
+								modifier = diplomacy_disable_land_volunteers
+							}
+						}
+						set_temp_variable = { volunteer_frame = 3 }
+					}
+					else_if = {
+						limit = {
+							has_relation_modifier = {
+								target = PREV
+								modifier = diplomacy_disable_air_volunteers
+							}
+						}
+						set_temp_variable = { volunteer_frame = 2 }
+					}
+				}
+			}
+			
+			cancel_at_max_opinion_click_enabled = {
+				ROOT = {
+					if = {
+						limit = {
+							has_country_flag = cancel_at_max_opinion@PREV
+						}
+						set_temp_variable = { cancel_at_max_opinion = 2 }
+					}
+					else = { set_temp_variable = { cancel_at_max_opinion = 1 } }
+				}
+			}
+			restart_to_max_opinion_click_enabled = {
+				ROOT = {
+					if = {
+						limit = {
+							has_country_flag = restart_to_max_opinion@PREV
+						}
+						set_temp_variable = { restart_to_max_opinion = 2 }
+					}
+					else = { set_temp_variable = { restart_to_max_opinion = 1 } }
+				}
+			}
+			apply_setting_globally_click_enabled = {
+				ROOT = {
+					if = {
+						limit = {
+							has_country_flag = apply_setting_globally
+						}
+						set_temp_variable = { apply_setting_globally = 2 }
+					}
+					else = { set_temp_variable = { apply_setting_globally = 1 } }
+				}
+			}
+			
+			volunteer_allowance_visible = {
+				check_variable = { v = token:send_volunteers }
+			}
+			settings_visible = {
+				check_variable = { v = token:improve_relations }
+			}
+			relation_icon_visible = {
+				NOT = { check_variable = { relation_v = 0 } }
+			}
+			
+			select_favour_click_enabled = {
+			
+				if = {
+					limit = {
+						OR = {
+							check_variable = { ROOT.favour@var:favour_v = THIS }
+							check_variable = { THIS.favour@var:favour_v = ROOT }
+						}
+					}
+					set_temp_variable = { select_favour = 2 }
+				}
+				else = { 
+					set_temp_variable = { select_favour = 1 }
+					can_send_favour_request = yes
+						
+					if = {
+						limit = {
+							diplomacy_favour_ai_acceptance = yes
+						}
+						if = {
+							limit = {
+								check_variable = { positive > negative }
+							}
+							set_temp_variable = { accept_frame = 2 }
+						}
+						else = {
+							set_temp_variable = { accept_frame = 1 }
+						}
+					}
+					
+				}
+				
+				NOT = {
+					has_variable = ROOT.sent_favour_request@THIS
+					any_of_scopes = {
+						array = ROOT.alerts_sender
+						
+						tag = PREV
+					}
+					any_of_scopes = {
+						array = ROOT.notification_sender
+						
+						tag = PREV
+					}
+				}
+				
+				can_propose_favour = yes
+			}
+			abort_click_enabled = {
+				if = {
+					limit = {
+						check_variable = { favour@var:favour_v = ROOT }
+					}
+					cancel_favour = yes
+				}
+			}
+			favour_flag_visible = {
+				NOT = {
+					check_variable = { ROOT.favour@var:favour_v = THIS }
+				}
+				has_variable = ROOT.favour@var:favour_v
+				set_temp_variable = { flag_tag = ROOT.favour@var:favour_v }
+			}
+			their_favour_flag_visible = {
+				has_variable = favour@var:favour_v
+				set_temp_variable = { flag_tag = favour@var:favour_v }
+			}
+			accept_icon_visible = {
+				is_ai = yes
+				NOT = {
+					check_variable = { ROOT.favour@var:favour_v = THIS }
+				}
+			}
+			player_icon_visible = {
+				is_ai = no
+			}
+			favour_visible = {
+				NOT = { tag = ROOT }
+				
+				NOT = { has_war_with = ROOT }
+			}
+		}
+			
+		effects = {	
+			their_flag_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_diplomacy_overlay|their_flag_click"
+				ROOT = {
+					if = {
+						limit = {
+							has_country_flag = show_their_favour@PREV
+						}
+						clr_country_flag = show_their_favour@PREV
+					}
+					else = { set_country_flag = show_their_favour@PREV }
+				}
+			}
+			diplo_modifier_entry_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_diplomacy_overlay|diplo_modifier_entry_click"
+				custom_effect_tooltip = "[GetDiploModifierEntryDesc]"
+			}
+			foreign_policy_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_diplomacy_overlay|foreign_policy_click"
+				meta_effect = {
+					text = {
+						show_ideas_tooltip = [X]
+					}
+					X = "[?foreign_policy.GetTokenKey]"
+				}
+			}
+			diplo_bg_clickable_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_diplomacy_overlay|diplo_bg_clickable_click"
+				improve_relation_tooltip = yes
+			}
+			accept_icon_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_diplomacy_overlay|accept_icon_click"
+				ai_favour_acceptance = yes
+			}
+			select_favour_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_diplomacy_overlay|select_favour_click"
+				set_temp_variable = { sender = ROOT }
+				set_temp_variable = { receiver = THIS }
+				if = {
+					limit = {
+						OR = {
+							check_variable = { ROOT.favour@var:favour_v = THIS }
+							check_variable = { THIS.favour@var:favour_v = ROOT }
+						}
+					}
+					custom_effect_tooltip = CANCEL_FAVOUR_EFFECT
+					effect_tooltip = {
+						set_temp_variable = { on_add = 1 }
+						set_temp_variable = { on_remove = 0 }
+						meta_effect = {
+							text = {
+								[X] = yes
+							}
+							X = "[?favour_v.GetTokenKey]"
+						}
+					}
+					hidden_effect = {
+						set_temp_variable = { on_add = 0 }
+						set_temp_variable = { on_remove = 1 }
+						meta_effect = {
+							text = {
+								[X] = yes
+							}
+							X = "[?favour_v.GetTokenKey]"
+						}
+					}
+					var:sender = {
+						var:receiver = {
+							add_opinion_modifier = {
+								target = PREV
+								modifier = cancelled_favour
+							}
+						}
+					}
+					effect_tooltip = {
+						set_temp_variable = { on_add = 0 }
+						set_temp_variable = { on_remove = 0 }
+						set_temp_variable = { on_active = 1 }
+						meta_effect = {
+							text = {
+								[X] = yes
+							}
+							X = "[?favour_v.GetTokenKey]"
+						}
+						set_temp_variable = { on_active = 0 }
+					}
+					if = {
+						limit = {
+							var:sender = {
+								check_variable = { favour@var:favour_v = receiver }
+							}
+						}
+						var:sender = { 
+							clear_variable = favour@var:favour_v 
+							subtract_from_variable = { num_favour@var:receiver = 1 }
+						}
+					}
+					if = {
+						limit = {
+							var:receiver = {
+								check_variable = { favour@var:favour_v = sender }
+							}
+						}
+						var:receiver = { 
+							clear_variable = favour@var:favour_v 
+							subtract_from_variable = { num_favour@var:sender = 1 }
+						}
+					}
+					if = {
+						limit = {
+							var:receiver = {
+								OR = {
+									is_ai = no
+									has_global_flag = favour_test_player
+								}
+							}
+						}
+						var:receiver = {
+							add_to_array = { notification = token:notif_favour_cancelled }
+							add_to_array = { notification_sender = sender }
+							add_to_array = { notification_target = favour_v }
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_variable = ROOT.favour@var:favour_v
+					}
+						
+					custom_effect_tooltip = CANCEL_FAVOUR_AND_REQUEST_EFFECT
+					
+				### CANCEL EXISTING FAVOUR
+					
+					set_temp_variable = { receiver = ROOT.favour@var:favour_v }
+					
+					hidden_effect = {
+						set_temp_variable = { on_add = 0 }
+						set_temp_variable = { on_remove = 1 }
+						meta_effect = {
+							text = {
+								[X] = yes
+							}
+							X = "[?favour_v.GetTokenKey]"
+						}
+					}
+					var:sender = {
+						var:receiver = {
+							add_opinion_modifier = {
+								target = PREV
+								modifier = cancelled_favour
+							}
+						}
+					}
+					
+					if = {
+						limit = {
+							var:sender = {
+								check_variable = { favour@var:favour_v = receiver }
+							}
+						}
+						var:sender = { 
+							clear_variable = favour@var:favour_v 
+							subtract_from_variable = { num_favour@var:receiver = 1 }
+						}
+					}
+					if = {
+						limit = {
+							var:receiver = {
+								check_variable = { favour@var:favour_v = sender }
+							}
+						}
+						var:receiver = { 
+							clear_variable = favour@var:favour_v 
+							subtract_from_variable = { num_favour@var:sender = 1 }
+						}
+					}
+					
+					if = {
+						limit = {
+							var:receiver = {
+								OR = {
+									is_ai = no
+									has_global_flag = favour_test_player
+								}
+							}
+						}
+						var:receiver = {
+							add_to_array = { notification = token:notif_favour_cancelled }
+							add_to_array = { notification_sender = sender }
+							add_to_array = { notification_target = receiver }
+						}
+					}
+					
+				### REQUEST NEW FAVOUR
+					custom_effect_tooltip = REQUEST_FAVOUR_EFFECT
+					set_temp_variable = { receiver = THIS }
+					
+					request_favour = yes
+					
+					effect_tooltip = {
+						set_temp_variable = { on_add = 1 }
+						set_temp_variable = { on_remove = 0 }
+						meta_effect = {
+							text = {
+								[X] = yes
+							}
+							X = "[?favour_v.GetTokenKey]"
+						}
+					}
+				}
+				else = {
+					custom_effect_tooltip = REQUEST_FAVOUR_EFFECT
+					
+					request_favour = yes
+					
+					effect_tooltip = {
+						set_temp_variable = { on_add = 1 }
+						set_temp_variable = { on_remove = 0 }
+						meta_effect = {
+							text = {
+								[X] = yes
+							}
+							X = "[?favour_v.GetTokenKey]"
+						}
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { favour@var:favour_v = ROOT }
+					}
+					custom_effect_tooltip = CANCEL_FAVOUR_TRIGGER
+				}
+				if = {
+					limit = {
+						NOT = { check_variable = { favour@var:favour_v = ROOT } }
+						can_send_favour_request = no
+					}
+					custom_effect_tooltip = PROPOSE_FAVOUR_OPINION
+				}
+				if = {
+					limit = {
+						has_war_with = ROOT
+					}
+					custom_effect_tooltip = PROPOSE_FAVOUR_WAR
+				}
+				if = {
+					limit = {
+						OR = {
+							has_variable = ROOT.sent_favour_request@THIS
+							any_of_scopes = {
+								array = ROOT.alerts_sender
+								
+								tag = PREV
+							}
+							any_of_scopes = {
+								array = ROOT.notification_sender
+								
+								tag = PREV
+							}
+						}
+					}
+					custom_effect_tooltip = PROPOSE_FAVOUR_EXISTING_OFFER
+				}
+				
+				if = {
+					limit = {
+						is_debug = yes
+					}
+					custom_effect_tooltip = "space_TT"
+					custom_effect_tooltip = "debug key: [?favour_v.GetTokenKey]"
+				}
+			}
+			select_their_favour_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_diplomacy_overlay|select_their_favour_click"
+				if = {
+					limit = {
+						has_variable = THIS.favour@var:favour_v
+					}
+					custom_effect_tooltip = FAVOUR_THEIR_ACTIVE_TOOLTIP
+				}
+				else = { custom_effect_tooltip = FAVOUR_THEIR_INACTIVE_TOOLTIP }
+			}
+			relation_icon_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_diplomacy_overlay|relation_icon_click"
+				if = {
+					limit = {
+						NOT = { check_variable = { relation_v = 0 } }
+					}
+					effect_tooltip = {
+						ROOT = {
+							meta_effect = {
+								text = {
+									add_relation_modifier = {
+										target = PREV
+										modifier = [X]
+									}
+								}
+								X = "[?relation_v.GetTokenKey]"
+							}
+						}
+					}
+				}
+			}
+			settings_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_diplomacy_overlay|settings_click"
+				if = {
+					limit = {
+						is_in_array = { ROOT.diplo_setting@THIS = token:improve_relations }
+					}
+					clear_array = ROOT.diplo_setting@THIS
+				}
+				else = {
+					clear_array = ROOT.diplo_setting@THIS
+					add_to_array = { ROOT.diplo_setting@THIS = token:improve_relations }
+				}
+			}
+			favour_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_diplomacy_overlay|favour_click"
+				if = {
+					limit = {
+						is_in_array = { ROOT.diplo_setting@THIS = token:favours }
+					}
+					clear_array = ROOT.diplo_setting@THIS
+				}
+				else = {
+					clear_array = ROOT.diplo_setting@THIS
+					add_to_array = { ROOT.diplo_setting@THIS = token:favours }
+				}
+			}
+			close_button_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_diplomacy_overlay|close_button_click"
+				clear_array = ROOT.diplo_setting@THIS
+			}
+			
+			cancel_at_max_opinion_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_diplomacy_overlay|cancel_at_max_opinion_click"
+				ROOT = {
+					if = {
+						limit = {
+							has_country_flag = cancel_at_max_opinion@PREV
+						}
+						clr_country_flag = cancel_at_max_opinion@PREV
+					}
+					else = { set_country_flag = cancel_at_max_opinion@PREV }
+				}
+			}
+			restart_to_max_opinion_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_diplomacy_overlay|restart_to_max_opinion_click"
+				ROOT = {
+					if = {
+						limit = {
+							has_country_flag = restart_to_max_opinion@PREV
+						}
+						clr_country_flag = restart_to_max_opinion@PREV
+								
+						if = {
+							limit = {
+								is_in_array = { ROOT.resume_befriend = PREV }
+							}
+							remove_from_array = { ROOT.resume_befriend = PREV }
+						}
+					}
+					else = { 
+						set_country_flag = restart_to_max_opinion@PREV 
+								
+						if = {
+							limit = {
+								NOT = { is_in_array = { ROOT.resume_befriend = PREV } }
+							}
+							add_to_array = { ROOT.resume_befriend = PREV }
+						}
+					}
+				}
+			}
+			apply_setting_globally_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_diplomacy_overlay|apply_setting_globally_click"
+				ROOT = {
+					if = {
+						limit = {
+							has_country_flag = apply_setting_globally
+						}
+						clr_country_flag = apply_setting_globally
+					}
+					else = { set_country_flag = apply_setting_globally }
+				}
+			}
+			volunteer_allowance_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_diplomacy_overlay|volunteer_allowance_click"
+				ROOT = {
+					if = {
+						limit = {
+							NOT = { 
+								has_relation_modifier = {
+									target = PREV
+									modifier = diplomacy_disable_land_volunteers
+								}
+							}
+							NOT = { 
+								has_relation_modifier = {
+									target = PREV
+									modifier = diplomacy_disable_air_volunteers
+								}
+							}
+						}
+						custom_effect_tooltip = diplomacy_allow_both_volunteers
+					}
+					else_if = {
+						limit = {
+							has_relation_modifier = {
+								target = PREV
+								modifier = diplomacy_disable_land_volunteers
+							}
+						}
+						custom_effect_tooltip = diplomacy_allow_air_volunteers
+					}
+					else_if = {
+						limit = {
+							has_relation_modifier = {
+								target = PREV
+								modifier = diplomacy_disable_air_volunteers
+							}
+						}
+						custom_effect_tooltip = diplomacy_allow_land_volunteers
+					}
+				}
+			}
+			diplo_bg_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_diplomacy_overlay|diplo_bg_click"
+				#custom_effect_tooltip = "[From.GetTag] [Root.GetTag]"
+				
+				if = {
+					limit = {
+						check_variable = { v = token:justify_war_goal }
+					}
+					custom_effect_tooltip = DIPLOMACY_GENERATE_WARGOAL_ACTION_DESC
+				}
+				else_if = {
+					limit = {
+						check_variable = { v = token:send_volunteers }
+					}
+					custom_effect_tooltip = DIPLOMACY_SEND_VOLUNTEERS_ACTION_DESC
+				}
+				else_if = {
+					limit = {
+						check_variable = { v = token:improve_relations }
+					}
+					cancel_improve_relations = yes
+				}
+				else_if = {
+					limit = {
+						check_variable = { v = token:adjust_ai_defense }
+					}
+					custom_effect_tooltip = adjust_ai_defense_desc
+					set_variable = { ROOT.targeted_country = FROM }
+			
+					clear_array = ROOT.defence_array_list
+					add_to_array = { ROOT.defence_array_list = 1 }
+					add_to_array = { ROOT.defence_array_list = token:europe }
+					add_to_array = { ROOT.defence_array_list = token:africa }
+					add_to_array = { ROOT.defence_array_list = token:middle_east }
+					add_to_array = { ROOT.defence_array_list = token:asia }
+					add_to_array = { ROOT.defence_array_list = token:north_america }
+					add_to_array = { ROOT.defence_array_list = token:south_america }
+					add_to_array = { ROOT.defence_array_list = 2 }
+			
+					var:ROOT.targeted_country = {
+						if = {
+							limit = {
+								NOT = { has_country_flag = ai_use_area_defense }
+							}
+							for_each_loop = {
+								array = allies
+								
+								add_to_array = { ROOT.defence_array_list = v }
+							}
+							for_each_loop = {
+								array = subjects
+								
+								if = {
+									limit = {
+										NOT = { is_in_array = { ROOT.defence_array_list = v } }
+									}
+									add_to_array = { ROOT.defence_array_list = v }
+								}
+							}
+						
+							if = {
+								limit = {
+									is_subject = yes
+								}
+								OVERLORD = {
+									if = {
+										limit = {
+											NOT = { is_in_array = { ROOT.defence_array_list = THIS } }
+										}
+										add_to_array = { ROOT.defence_array_list = THIS }
+									}
+								}
+							}
+						}
+					}
+					
+					ROOT = { 
+						clr_country_flag = ui_ai_country_defence_THIS
+						set_country_flag = ui_ai_country_defence 
+						clr_country_flag = ui_show_ai_production
+					}
+					
+				}
+				else_if = {
+					limit = {
+						check_variable = { v = token:adjust_ai_production }
+					}
+					custom_effect_tooltip = adjust_ai_production_desc
+					
+					set_variable = { ROOT.targeted_country = FROM }
+					ROOT = {
+						clr_country_flag = ui_ai_country_defence
+						set_country_flag = ui_show_ai_production
+						clr_country_flag = ui_show_ai_air_production
+						clr_country_flag = ui_show_ai_navy_production
+					}
+					ui_show_ai_army_production = yes
+				}
+				
+			}
+		}
+		
+	}
+	BI_capitulation_window = {
+		context_type = player_context
+		
+		window_name = "BI_capitulation_container"	
+		
+		visible = {  
+			check_variable = { capitulated^num > 0 }
+		}
+		
+		dynamic_lists = {
+			capitulated_list = {
+				array = capitulated
+				change_scope = yes
+				entry_container = "capitulated_entry_container"
+			}
+			equipment_list = {
+				array = captured_equiment
+				change_scope = yes
+				entry_container = "equipment_entry_container"
+			}
+		}
+		
+		properties = {
+			icon = {
+				image = [GetCapitulationEquipmentIcon]
+			}
+			sender_flag = {
+				image = [This.GetFlag]
+			}
+			receiver_flag = {
+				image = [Root.GetFlag]
+			}
+		}
+		
+		effects = {
+			send_button_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_capitulation_window|send_button_click"
+				for_each_loop = {
+					array = global.archetypes
+					
+					clear_variable = capitulate_stock@var:v
+				}
+				clear_variable = capitulate_stock@garrison_equipment
+					
+				clear_variable = transfer_stockpile
+				clear_variable = transfer_fuel
+				clear_variable = capitulate_fuel
+				
+				if = {
+					limit = {
+						check_variable = { ROOT.capitulated^num > 1 }
+					}
+					ROOT = { remove_from_array = { capitulated = PREV } }
+				}
+				else = { clear_array = ROOT.capitulated }
+			}
+		}
+		triggers = {
+			send_button_click_enabled = {
+				clear_temp_array = captured_equiment
+				add_to_temp_array = { captured_equiment = token:fuel }
+				all_of = {
+					array = global.archetypes
+						
+					if = {
+						limit = {
+							check_variable = { capitulate_stock@var:v > 0 }
+						}
+						add_to_temp_array = { captured_equiment = v }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { capitulate_stock@garrison_equipment > 0 }
+					}
+					add_to_temp_array = { captured_equiment = token:garrison_equipment }
+				}
+			}
+			icon_click_enabled = {
+				set_temp_variable = { amount = capitulate_stock@var:v }
+				if = {
+					limit = {
+						check_variable = { v = token:fuel }
+					}
+					set_temp_variable = { amount = capitulate_fuel }
+				}
+			}
+		}
+		
+	}
+	
+	BI_notification = {
+		context_type = player_context
+		 
+		window_name = "BI_notification_container"	
+		parent_window_token = topbar
+		
+		visible = {  
+			check_variable = { notification^num > 0 }
+		}
+		 
+		dynamic_lists = {
+			notification_list = {
+				array = notification
+				change_scope = yes
+				entry_container = "[GetNotificationContainer]"
+			}
+		}
+		
+		properties = {
+			sender_flag = {
+				image = "[?notification_sender^i.GetFlag]"
+			}
+			receiver_flag = {
+				image = "[This.GetFlag]"
+			}
+		}
+		
+		effects = {
+			close_button_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_notification|close_button_click"
+				if = {
+					limit = {
+						check_variable = { v = token:notif_mobilization }
+					}
+					set_country_flag = { flag = mobilization_warning value = 1 days = 60 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { v = token:notif_difficulty }
+					}
+				}
+				else_if = {
+					limit = {
+						NOT = {
+							check_variable = { v = token:notif_invasion }
+						}
+					}
+					set_temp_variable = { sender = notification_sender^i }
+					set_temp_variable = { receiver = notification_target^i }
+					var:receiver = {
+						var:sender = { clear_variable = sent_favour_request@PREV }
+					}
+				}
+				
+				remove_from_array = { notification = v }
+				remove_from_array = { array = notification_sender index = i }
+				remove_from_array = { array = notification_target index = i }
+			}
+			mobilize_button_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_notification|mobilize_button_click"
+				#add_ideas = mob_general 
+				
+				if = {
+					limit = {
+						has_variable = law_cost_discount@token:mobilization_laws
+					}
+					clear_variable = law_cost_discount@token:mobilization_laws
+				}
+						
+				if = {
+					limit = {
+						can_take_mob_general = yes
+					}
+					effect_tooltip = {
+						swap_ideas = {
+							add_idea = mob_general
+							remove_idea = var:global.law@token:mobilization_laws^law_level@token:mobilization_laws
+						}
+					}
+					set_temp_variable = { cost = mob_cost@token:mob_general }
+					multiply_temp_variable = { cost = -1 }
+					add_political_power = cost
+				}
+				else_if = {
+					limit = {
+						can_take_mob_limited = yes
+					}
+					effect_tooltip = {
+						swap_ideas = {
+							add_idea = mob_limited
+							remove_idea = var:global.law@token:mobilization_laws^law_level@token:mobilization_laws
+						}
+					}
+					set_temp_variable = { cost = mob_cost@token:mob_limited }
+					multiply_temp_variable = { cost = -1 }
+					add_political_power = cost
+				}
+				else_if = {
+					limit = {
+						can_take_mob_standing = yes
+					}
+					effect_tooltip = {
+						swap_ideas = {
+							add_idea = mob_standing
+							remove_idea = var:global.law@token:mobilization_laws^law_level@token:mobilization_laws
+						}
+					}
+					set_temp_variable = { cost = mob_cost@token:mob_standing }
+					multiply_temp_variable = { cost = -1 }
+					add_political_power = cost
+				}
+				hidden_effect = {
+					if = {
+						limit = {
+							can_take_mob_general = yes
+						}
+						add_ideas = mob_general
+					}
+					else_if = {
+						limit = {
+							can_take_mob_limited = yes
+						}
+						add_ideas = mob_limited
+					}
+					else_if = {
+						limit = {
+							can_take_mob_standing = yes
+						}
+						add_ideas = mob_standing
+					}
+				}
+				add_to_variable = { ui_selected_law = 1 }
+				clear_variable = mob_cost@token:mob_general
+				clear_variable = mob_cost@token:mob_limited
+				clear_variable = mob_cost@token:mob_standing
+				clear_variable = mob_cost@token:mob_reserve
+				
+				set_country_flag = { flag = mobilization_warning value = 1 days = 60 }
+				remove_from_array = { notification = v }
+				remove_from_array = { array = notification_sender index = i }
+				remove_from_array = { array = notification_target index = i }
+			}
+			
+			ok_button_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_notification|ok_button_click"
+				if = {
+					limit = {
+						NOT = {
+							check_variable = { v = token:notif_invasion }
+						}
+					}
+					set_temp_variable = { sender = notification_sender^i }
+					set_temp_variable = { receiver = notification_target^i }
+					set_temp_variable = { favour_v = v }
+					accept_favour = yes
+						
+					var:receiver = {
+						var:sender = { clear_variable = sent_favour_request@PREV }
+					}
+				}
+				
+				remove_from_array = { notification = v }
+				remove_from_array = { array = notification_sender index = i }
+				remove_from_array = { array = notification_target index = i }
+			
+			}
+			goto_state_button_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_notification|goto_state_button_click"
+				meta_effect = {
+					text = {
+						goto_state = [ID]
+					}
+					ID = "[?notification_target^i.GetID]"
+				}
+				remove_from_array = { notification = v }
+				remove_from_array = { array = notification_sender index = i }
+				remove_from_array = { array = notification_target index = i }
+			}
+			disable_button_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_notification|disable_button_click"
+				if = {
+					limit = {
+						check_variable = { v = token:notif_invasion }
+					}
+					set_country_flag = notif_disable_inv_warning
+					remove_from_array = { notification = v }
+					remove_from_array = { array = notification_sender index = i }
+					remove_from_array = { array = notification_target index = i }
+				}
+				else = {
+					set_country_flag = notif_disable_mob_warning
+					remove_from_array = { notification = v }
+					remove_from_array = { array = notification_sender index = i }
+					remove_from_array = { array = notification_target index = i }
+				}
+			}
+		}
+		
+	}
+	
+	BI_unit_leader_selection = {
+		context_type = player_context
+		 
+		window_name = "BI_unit_leader_selection_window"	
+		#parent_window_name = "naval_doctrine_folder"
+		
+		dynamic_lists = {
+			unit_leader_list = {  
+				array = unit_leader_list
+		  		change_scope = yes
+				entry_container = "[GetUnitLeaderWindowEntry]"
+			}
+		}  
+		
+		visible = { has_variable = unit_leader_selection_type }
+
+		properties = {
+			show_assigned = {
+				frame = show_assigned
+			}
+			sort_skills = {
+				frame = sort_skills
+			}
+			sort_attack_skill = {
+				frame = sort_attack_skill
+			}
+			sort_defense_skill = {
+				frame = sort_defense_skill
+			}
+			sort_planning_skill = {
+				frame = sort_planning_skill
+			}
+			sort_supply_skill = {
+				frame = sort_supply_skill
+			}
+			sort_maneuvering_skill = {
+				frame = sort_maneuvering_skill
+			}
+			sort_coordination_skill = {
+				frame = sort_coordination_skill
+			}
+		}
+	
+		effects = { 
+			show_assigned_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_unit_leader_selection|show_assigned_click"
+				if = {
+					limit = {
+						has_country_flag = ui_show_assigned_leader
+					}
+					clr_country_flag = ui_show_assigned_leader
+				}
+				else = { set_country_flag = ui_show_assigned_leader }
+			}
+			sort_skills_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_unit_leader_selection|sort_skills_click"
+				clr_country_flag = ui_sort_army_leader
+			}
+			sort_attack_skill_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_unit_leader_selection|sort_attack_skill_click"
+				set_country_flag = {
+					flag = ui_sort_army_leader
+					value = 1
+				}
+			}
+			sort_defense_skill_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_unit_leader_selection|sort_defense_skill_click"
+				set_country_flag = {
+					flag = ui_sort_army_leader
+					value = 2
+				}
+			}
+			sort_planning_skill_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_unit_leader_selection|sort_planning_skill_click"
+				set_country_flag = {
+					flag = ui_sort_army_leader
+					value = 3
+				}
+			}
+			sort_maneuvering_skill_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_unit_leader_selection|sort_maneuvering_skill_click"
+				set_country_flag = {
+					flag = ui_sort_army_leader
+					value = 3
+				}
+			}
+			sort_supply_skill_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_unit_leader_selection|sort_supply_skill_click"
+				set_country_flag = {
+					flag = ui_sort_army_leader
+					value = 4
+				}
+			}
+			sort_coordination_skill_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_unit_leader_selection|sort_coordination_skill_click"
+				set_country_flag = {
+					flag = ui_sort_army_leader
+					value = 4
+				}
+			}
+			
+			select_leader_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_unit_leader_selection|select_leader_click"
+				ui_select_unit_leader = yes
+			}
+			close_button_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_unit_leader_selection|close_button_click"
+			
+				clear_variable = ROOT.unit_leader_selection_type
+				clear_variable = ROOT.unit_leader_selection_target
+				clear_variable = ROOT.unit_leader_selection_value
+				
+				ROOT = {
+					if = {
+						limit = {
+							check_variable = { unit_leader_selection_type_list^num > 0 }
+						}		
+						set_variable = { unit_leader_selection_type = unit_leader_selection_type_list^0 }
+						set_variable = { unit_leader_selection_target = unit_leader_selection_target_list^0 }
+						set_variable = { unit_leader_selection_value = unit_leader_selection_value_list^0 }
+						
+						remove_from_array = { array = unit_leader_selection_type_list index = 0 }
+						remove_from_array = { array = unit_leader_selection_target_list index = 0 }
+						remove_from_array = { array = unit_leader_selection_value_list index = 0 }
+					}
+				}
+			}
+		}
+		
+		triggers = {    
+			sort_maneuvering_skill_visible = {
+				check_variable = { unit_leader_selection_target = token:navy }
+			} 
+			sort_coordination_skill_visible = {
+				check_variable = { unit_leader_selection_target = token:navy }
+			}
+			show_assigned_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = ui_show_assigned_leader
+					}
+					set_temp_variable = { show_assigned = 2 }
+				}
+			}
+			sort_attack_skill_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = {
+							flag = ui_sort_army_leader
+							value = 1
+						}
+					}
+					set_temp_variable = { sort_attack_skill = 2 }
+				}
+			}
+			sort_defense_skill_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = {
+							flag = ui_sort_army_leader
+							value = 2
+						}
+					}
+					set_temp_variable = { sort_defense_skill = 2 }
+				}
+			}
+			sort_planning_skill_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = {
+							flag = ui_sort_army_leader
+							value = 3
+						}
+					}
+					set_temp_variable = { sort_planning_skill = 2 }
+				}
+			}
+			sort_maneuvering_skill_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = {
+							flag = ui_sort_army_leader
+							value = 3
+						}
+					}
+					set_temp_variable = { sort_maneuvering_skill = 2 }
+				}
+			}
+			sort_supply_skill_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = {
+							flag = ui_sort_army_leader
+							value = 4
+						}
+					}
+					set_temp_variable = { sort_supply_skill = 2 }
+				}
+			}
+			sort_coordination_skill_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = {
+							flag = ui_sort_army_leader
+							value = 4
+						}
+					}
+					set_temp_variable = { sort_coordination_skill = 2 }
+				}
+			}
+			sort_skills_click_enabled = {
+				if = {
+					limit = {
+						NOT = { has_country_flag = ui_sort_army_leader }
+					}
+					set_temp_variable = { sort_skills = 2 }
+				}
+				
+				ui_fill_unit_leader_list = yes
+				ui_sort_unit_leaders = yes
+			}
+			
+			select_leader_click_enabled = {
+				ui_fill_unit_leader_list_trigger = yes
+			}
+		}
+	}
+	BI_open_focus_queue = {
+		context_type = player_context
+		
+		window_name = "BI_open_focus_queue_container"
+		parent_window_name = "focus_tree_scripted_search_window_container"
+	
+		effects = {
+			open_queue_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_open_focus_queue|open_queue_click"
+				if = {
+					limit = {
+						has_country_flag = show_focus_queue
+					}
+					clr_country_flag = show_focus_queue
+				}
+				else = {
+					set_country_flag = show_focus_queue
+					clear_focus_tree = yes
+					for_each_loop = {
+						array = global.focus_trees
+						if = {
+							limit = {
+								meta_trigger = {
+									text = {
+										has_focus_tree = [Y]
+									}
+									Y = "[?v.GetTokenKey]"
+								}
+							}
+							meta_effect = {
+								text = {
+									[Y]_position = yes
+								}
+								Y = "[?v.GetTokenKey]"
+							}
+						}
+					}
+					for_each_loop = {
+						array = focus_tree
+						
+						if = {
+							limit = {
+								is_in_array = { focus_queued = v }
+							}
+							add_to_temp_array = { remove_focus = v }
+						}
+					}
+					for_each_loop = {
+						array = remove_focus
+						
+						if = { limit = { is_in_array = { focus_tree = v } } remove_from_array = { focus_tree = v } }
+					}
+					clear_temp_array = remove_focus
+						
+					update_focus_removal = yes
+				}
+			}
+		}
+	}
+		
+	BI_focus_queue_selection_parent = {
+		context_type = national_focus_context
+		
+		window_name = "BI_focus_queue_parent_container"
+		parent_window_token = national_focus 
+		
+		visible = {
+			tag = ROOT
+		}
+		
+		dirty = ui_focus_queue
+		
+		dynamic_lists = {
+			focus_queue_selected_list = {
+				array = focus_queued
+				change_scope = no
+				entry_container = "BI_focus_queue_selected"
+			}
+		}
+		
+		properties = {
+			in_queue = {
+				x = focus_x@var:v
+				y = focus_y@var:v
+			}
+		}
+		
+		effects = {
+			in_queue_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue_selection_parent|in_queue_click"
+				if = {
+					limit = {
+						check_variable = { var = i value = 0 compare = greater_than }
+						check_variable = { var = i value = focus_queued^num compare = less_than }
+						check_variable = { var = focus_queued^i value = v compare = equals }
+					}
+
+					set_temp_variable = { index_up = i }
+					add_to_temp_variable = { index_up = -1 }
+					set_temp_variable = { swap_value = focus_queued^index_up }
+
+					set_variable = { var = focus_queued^index_up value = v }
+					set_variable = { var = focus_queued^i value = swap_value }
+				}
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+			in_queue_shift_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue_selection_parent|in_queue_shift_click"
+				set_temp_variable = { old_index = i }
+				add_to_temp_variable = { old_index = 1 }
+
+				add_to_array = { array = focus_queued value = v index = 0 }
+				remove_from_array = { array = focus_queued index = old_index }
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+			in_queue_right_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue_selection_parent|in_queue_right_click" 
+				set_temp_variable = { index_down = i }
+				add_to_temp_variable = { index_down = 1 }
+
+				if = {
+					limit = {
+						check_variable = { var = i value = 0 compare = greater_than_or_equals }
+						check_variable = { var = index_down value = focus_queued^num compare = less_than }
+						check_variable = { focus_queued^i = v }
+					}
+
+					set_temp_variable = { swap_value = focus_queued^index_down }
+
+					set_variable = { var = focus_queued^index_down value = v }
+					set_variable = { var = focus_queued^i value = swap_value }
+				}
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+			in_queue_shift_right_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue_selection_parent|in_queue_shift_right_click"
+				add_to_array = { array = focus_queued value = v }
+				remove_from_array = { array = focus_queued index = i }
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+			in_queue_control_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue_selection_parent|in_queue_control_click"
+				ui_remove_focus_from_queue = yes
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+		}
+	}
+	BI_focus_queue_selection = {
+		context_type = national_focus_context
+		
+		window_name = "BI_focus_queue_selection_container"
+		parent_scripted_gui = BI_focus_queue_selection_parent
+		
+		visible = {
+			NOT = { has_country_flag = focus_overlay }
+			if = {
+				limit = {
+					NOT = { has_country_flag = focus_display_when_closed }
+				}
+				has_country_flag = show_focus_queue
+			}
+		}
+		
+		dirty = ui_focus_queue
+		
+		dynamic_lists = {
+			focus_queue_selection_list = {
+				array = focus_tree
+				change_scope = no
+				entry_container = "BI_focus_queue_selection"
+			}
+		}
+		
+		properties = {
+			add_to_queue = {
+				x = focus_x@var:v
+				y = focus_y@var:v
+			}
+		}
+		
+		effects = {
+			add_to_queue_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue_selection|add_to_queue_click"
+				set_country_flag = show_focus_queue
+				ui_queue_focus = yes
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+			add_to_queue_shift_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue_selection|add_to_queue_shift_click"
+				set_country_flag = show_focus_queue
+				set_temp_variable = { shift = 1 }
+				ui_queue_focus = yes
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+			add_to_queue_control_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue_selection|add_to_queue_control_click"
+				set_country_flag = show_focus_queue
+				ui_queue_focus_and_prerequisites = yes
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+		}
+	}
+	
+	BI_focus_queue_selection_overlay = {
+		context_type = national_focus_context
+		
+		window_name = "BI_focus_queue_selection_overlay_container"
+		parent_scripted_gui = BI_focus_queue_selection_parent
+		
+		visible = {
+			has_country_flag = focus_overlay
+			if = {
+				limit = {
+					NOT = { has_country_flag = focus_display_when_closed }
+				}
+				has_country_flag = show_focus_queue
+			}
+		}
+		
+		dirty = ui_focus_queue
+		
+		dynamic_lists = {
+			focus_queue_selection_list = {
+				array = focus_tree
+				change_scope = no
+				entry_container = "BI_focus_queue_selection_overlay"
+			}
+		}
+		
+		properties = {
+			add_to_queue = {
+				x = focus_x@var:v
+				y = focus_y@var:v
+			}
+		}
+		
+		effects = {
+			add_to_queue_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue_selection_overlay|add_to_queue_click"
+				set_country_flag = show_focus_queue
+				ui_queue_focus = yes
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+			add_to_queue_shift_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue_selection_overlay|add_to_queue_shift_click"
+				set_country_flag = show_focus_queue
+				set_temp_variable = { shift = 1 }
+				ui_queue_focus = yes
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+			add_to_queue_control_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue_selection_overlay|add_to_queue_control_click"
+				set_country_flag = show_focus_queue
+				ui_queue_focus_and_prerequisites = yes
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+		}
+	}
+	BI_focus_queue = {
+		context_type = player_context
+		
+		window_name = "BI_focus_queue_container"
+		#parent_window_token = national_focus 
+		
+		visible = {
+			has_country_flag = show_focus_queue
+		}
+		
+		dirty = ui_focus_queue
+		
+		dynamic_lists = {
+			focus_queue_list = {
+				array = focus_queued
+				change_scope = no
+				entry_container = "focus_queue_entry"
+			}
+		}
+		
+		properties = {
+			skip_unavailable = { frame = skip_frame }
+			display_when_closed = { frame = display_frame }
+			overlay = { frame = overlay_frame }
+			focus_toggle = { frame = focus_toggle_frame }
+			
+			trigger_icon = { frame = true }
+			bg_icon = { image = [GetFocusQueueBackground] }
+			prioritize = { frame = prioritize }
+		}
+	    
+		triggers = {
+			print_focus_list_visible = {
+				is_debug = yes
+			}
+			prioritize_click_enabled = {
+				if = {
+					limit = {
+						is_in_array = { focus_queued_priority = v }
+					}
+					set_temp_variable = { prioritize = 19 }
+				}
+				else = {
+					set_temp_variable = { prioritize = 2 }
+				}
+			}
+			trigger_click_enabled = {
+				meta_trigger = {
+					text = { 
+						f_[X] = yes 
+					}
+					X = "[?v.GetTokenKey]"
+				}
+				clear_temp_array = prerequisite
+			}
+			skip_unavailable_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = focus_skip_unavailable
+					}
+					set_temp_variable = { skip_frame = 2 }
+				}
+				else = {
+					set_temp_variable = { skip_frame = 1 }
+				}
+			}
+			display_when_closed_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = focus_display_when_closed
+					}
+					set_temp_variable = { display_frame = 2 }
+				}
+				else = {
+					set_temp_variable = { display_frame = 1 }
+				}
+			}
+			overlay_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = focus_overlay
+					}
+					set_temp_variable = { overlay_frame = 2 }
+				}
+				else = {
+					set_temp_variable = { overlay_frame = 1 }
+				}
+			}
+			focus_toggle_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = disable_focus_queue
+					}
+					set_temp_variable = { focus_toggle_frame = 1 }
+				}
+				else = {
+					set_temp_variable = { focus_toggle_frame = 2 }
+				}
+			}
+			queue_up_click_enabled = {
+				if = {
+					limit = {
+						meta_trigger = {
+							text = { 
+								f_[X] = yes 
+							}
+							X = "[?v.GetTokenKey]"
+						}
+						clear_temp_array = prerequisite
+					}
+					set_temp_variable = { true = 2 }
+				}
+				else = {
+					set_temp_variable = { true = 1 }
+				}
+					
+				check_variable = { i > 0 }
+			}
+			queue_down_click_enabled = {
+				check_expr = {
+					value = i
+					add = 1
+					
+					less_than = focus_queued^num
+				}
+			}
+		}
+		
+		effects = {
+			print_focus_list_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue|print_focus_list_click"
+				d_print_ai_focus_list = yes
+			}
+			close_button_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue|close_button_click"
+				clr_country_flag = show_focus_queue
+			}
+			skip_unavailable_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue|skip_unavailable_click"
+				if = {
+					limit = {
+						has_country_flag = focus_skip_unavailable
+					}
+					clr_country_flag = focus_skip_unavailable
+				}
+				else = {
+					set_country_flag = focus_skip_unavailable
+				}
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+			display_when_closed_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue|display_when_closed_click"
+				if = {
+					limit = {
+						has_country_flag = focus_display_when_closed
+					}
+					clr_country_flag = focus_display_when_closed
+				}
+				else = {
+					set_country_flag = focus_display_when_closed
+				}
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+			overlay_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue|overlay_click"
+				if = {
+					limit = {
+						has_country_flag = focus_overlay
+					}
+					clr_country_flag = focus_overlay
+				}
+				else = {
+					set_country_flag = focus_overlay
+				}
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+			focus_toggle_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue|focus_toggle_click"
+				if = {
+					limit = {
+						has_country_flag = disable_focus_queue
+					}
+					clr_country_flag = disable_focus_queue
+				}
+				else = {
+					set_country_flag = disable_focus_queue
+				}
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+			remove_from_queue_button_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue|remove_from_queue_button_click"
+				ui_remove_focus_from_queue = yes
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+			prioritize_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue|prioritize_click"
+				if = {
+					limit = {
+						NOT = {	
+							meta_trigger = {
+								text = {
+									has_shine_effect_on_focus = "[X]"
+								}
+								X = "[?v.GetTokenKey]"
+							}
+						}
+					}
+					if = {
+						limit = {
+							is_in_array = { focus_queued_priority = v }
+						}
+						remove_from_array = { focus_queued_priority = v }
+					}
+					else = {
+						add_to_array = { focus_queued_priority = v }
+					}
+				}
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+			queue_up_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue|queue_up_click"
+				set_temp_variable = { index_up = i }
+				add_to_temp_variable = { index_up = -1 }
+				set_temp_variable = { swap_value = focus_queued^index_up }
+
+				set_variable = { var = focus_queued^index_up value = v }
+				set_variable = { var = focus_queued^i value = swap_value }
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+			queue_up_shift_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue|queue_up_shift_click"
+				set_temp_variable = { old_index = i }
+				add_to_temp_variable = { old_index = 1 }
+
+				add_to_array = { array = focus_queued value = v index = 0 }
+				remove_from_array = { array = focus_queued index = old_index }
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+			queue_down_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue|queue_down_click"
+				set_temp_variable = { index_down = i }
+				add_to_temp_variable = { index_down = 1 }
+
+				if = {
+					limit = {
+						check_variable = { var = i value = 0 compare = greater_than_or_equals }
+						check_variable = { var = index_down value = focus_queued^num compare = less_than }
+						check_variable = { focus_queued^i = v }
+					}
+
+					set_temp_variable = { swap_value = focus_queued^index_down }
+
+					set_variable = { var = focus_queued^index_down value = v }
+					set_variable = { var = focus_queued^i value = swap_value }
+				}
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+			queue_down_shift_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_focus_queue|queue_down_shift_click"
+				add_to_array = { array = focus_queued value = v }
+				remove_from_array = { array = focus_queued index = i }
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+		}
+	}
+	
+	BI_tech_queue_infantry_folder = {
+		context_type = player_context
+		
+		window_name = "BI_tech_queue_parent_container"
+		parent_window_name = "infantry_folder"
+		
+		dynamic_lists = {
+			tech_queue_select_list = {
+				array = add_to_queue
+				change_scope = no
+				entry_container = "BI_tech_queue_select"
+			}
+			tech_queue_select_list_MIO = {
+				array = mio@var:v
+				change_scope = no
+				entry_container = "BI_tech_queue_select_MIO"
+				value = mio
+			}
+			
+			tech_queue_select_list_xp = {
+				array = xp_bonus
+				change_scope = no
+				entry_container = "BI_tech_queue_select_xp"
+			}
+			tech_queue_select_list_bonus = {
+				array = add_to_queue
+				change_scope = no
+				entry_container = "BI_tech_queue_select_bonus"
+			}
+			
+			tech_queue_selected_list = {
+				array = ROOT.current_research@infantry_folder
+				change_scope = no
+				entry_container = "BI_tech_queue_selected"
+			}
+			
+			# Overlay
+			tech_queue_select_list_overlay = {
+				array = add_to_queue_overlay
+				change_scope = no
+				entry_container = "BI_tech_queue_select_overlay"
+			}
+			tech_queue_select_list_MIO_overlay = {
+				array = mio@var:v
+				change_scope = no
+				entry_container = "BI_tech_queue_select_MIO_overlay"
+				value = mio
+			}
+			tech_queue_select_list_bonus_overlay = {
+				array = add_to_queue_overlay
+				change_scope = no
+				entry_container = "BI_tech_queue_select_bonus"
+			}
+			
+			tech_queue_slots = {
+				array = ROOT.research_slots
+				change_scope = yes
+				entry_container = "BI_tech_queue_slots"
+				index = slot_i
+			}
+			tech_queue_slots_in_queue = {
+				array = research_queue
+				change_scope = no
+				entry_container = "BI_tech_queue_slots_in_queue"
+			}
+		}
+		
+		properties = {
+			bonus = {
+				x = global.tech_x@var:v
+				y = by
+				frame = bf
+			}
+			add_to_queue = {
+				x = global.tech_x@var:v
+				y = global.tech_y@var:v
+			}
+			add_to_queue_MIO_bg = {
+				x = mx
+				y = global.tech_y@var:v
+			}
+			add_to_queue_MIO = {
+				x = mx
+				y = global.tech_y@var:v
+				image = GFX_mio_[?mio.GetTokenKey]
+			}
+			in_queue = {
+				frame = queue_i
+				x = global.tech_x@var:v
+				y = global.tech_y@var:v
+			}
+			xp_research = {
+				x = global.tech_x@var:v
+				y = xy
+				frame = global.tech_xp_type@var:v
+			}
+			
+			# Overlay
+			add_to_queue_overlay = {
+				x = ox
+				y = oy
+				image = "[GetResearchOverlay]"
+			}
+			add_to_queue_MIO_bg_overlay = {
+				x = mx
+				y = global.tech_y@var:v
+			}
+			add_to_queue_MIO_overlay = {
+				x = mx
+				y = global.tech_y@var:v
+				image = GFX_mio_[?mio.GetTokenKey]
+			}
+			
+			active = {
+				image = "[GetResearchActiveOverlay]"
+				x = tx
+				y = ty
+			}
+			progress = {
+				image = "[GetResearchActiveProgress]"
+				frame = ROOT.research_progress@var:v
+				x = tx
+				y = py
+			}
+		}
+		
+		triggers = {	
+			generate_array_click_enabled = {
+				has_country_flag = infantry_folder
+				if = {
+					limit = {
+						has_country_flag = ui_research_overlay
+					}
+					
+					all_of = {
+						array = global.infantry_folder
+						
+						if = {
+							limit = {
+								NOT = { has_tech = var:v }
+							}
+							if = {
+								limit = {
+									NOT = { has_variable = research_linked_slot@var:v }
+								}
+								if = {
+									limit = {
+										check_variable = { global.tech_unlocks@var:v^num > 0 }
+									}
+									all_of = {
+										array = ROOT.research_mios@var:v
+										value = m
+										if = {
+											limit = {
+												has_variable = research_mio_available@var:m
+											}
+											add_to_temp_array = { mio@var:v = m }
+										}
+									}
+								}
+								add_to_temp_array = { add_to_queue_overlay = v }
+							}
+							if = {
+								limit = {
+									check_variable = { global.tech_xp_type@var:v > 0 }
+									NOT = { has_variable = ROOT.tech_xp_bonus@var:v }
+								}
+								add_to_temp_array = { xp_bonus = v }
+							}
+						}
+					}
+					all_of = {
+						array = global.infantry_folder_xor
+						
+						if = {
+							limit = {
+								check_variable = { research_xor_blocked@var:v = 0 }
+								NOT = { has_tech = var:v }
+							}
+							if = {
+								limit = {
+									NOT = { has_variable = research_linked_slot@var:v }
+								}
+								if = {
+									limit = {
+										check_variable = { global.tech_unlocks@var:v^num > 0 }
+									}
+									all_of = {
+										array = ROOT.research_mios@var:v
+										value = m
+										if = {
+											limit = {
+												has_variable = research_mio_available@var:m
+											}
+											add_to_temp_array = { mio@var:v = m }
+										}
+									}
+								}
+								add_to_temp_array = { add_to_queue_overlay = v }
+							}
+							if = {
+								limit = {
+									check_variable = { global.tech_xp_type@var:v > 0 }
+									NOT = { has_variable = ROOT.tech_xp_bonus@var:v }
+								}
+								add_to_temp_array = { xp_bonus = v }
+							}
+						}
+					}
+					all_of = {
+						array = global.infantry_folder_dynamic
+						
+						if = {
+							limit = {
+								NOT = { has_tech = var:v }
+								meta_trigger = {
+									text = { v_[X] = yes }
+									X = "[?v.GetTokenKey]"
+								}
+							}
+							if = {
+								limit = {
+									NOT = { has_variable = research_linked_slot@var:v }
+								}
+								if = {
+									limit = {
+										check_variable = { global.tech_unlocks@var:v^num > 0 }
+									}
+									all_of = {
+										array = ROOT.research_mios@var:v
+										value = m
+										if = {
+											limit = {
+												has_variable = research_mio_available@var:m
+											}
+											add_to_temp_array = { mio@var:v = m }
+										}
+									}
+								}
+								add_to_temp_array = { add_to_queue_overlay = v }
+							}
+							if = {
+								limit = {
+									check_variable = { global.tech_xp_type@var:v > 0 }
+									NOT = { has_variable = ROOT.tech_xp_bonus@var:v }
+								}
+								add_to_temp_array = { xp_bonus = v }
+							}
+						}
+					}
+				}
+				else = {
+					all_of = {
+						array = global.infantry_folder
+						
+						if = {
+							limit = {
+								NOT = { has_tech = var:v }
+							}
+							if = {
+								limit = {
+									NOT = { has_variable = research_linked_slot@var:v }
+								}
+								if = {
+									limit = {
+										check_variable = { global.tech_unlocks@var:v^num > 0 }
+									}
+									all_of = {
+										array = ROOT.research_mios@var:v
+										value = m
+										if = {
+											limit = {
+												has_variable = research_mio_available@var:m
+											}
+											add_to_temp_array = { mio@var:v = m }
+										}
+									}
+								}
+								add_to_temp_array = { add_to_queue = v }
+							}
+							if = {
+								limit = {
+									check_variable = { global.tech_xp_type@var:v > 0 }
+									NOT = { has_variable = ROOT.tech_xp_bonus@var:v }
+								}
+								add_to_temp_array = { xp_bonus = v }
+							}
+						}
+					}
+					all_of = {
+						array = global.infantry_folder_xor
+						
+						if = {
+							limit = {
+								check_variable = { research_xor_blocked@var:v = 0 }
+								NOT = { has_tech = var:v }
+							}
+							if = {
+								limit = {
+									NOT = { has_variable = research_linked_slot@var:v }
+								}
+								if = {
+									limit = {
+										check_variable = { global.tech_unlocks@var:v^num > 0 }
+									}
+									all_of = {
+										array = ROOT.research_mios@var:v
+										value = m
+										if = {
+											limit = {
+												has_variable = research_mio_available@var:m
+											}
+											add_to_temp_array = { mio@var:v = m }
+										}
+									}
+								}
+								add_to_temp_array = { add_to_queue = v }
+							}
+							if = {
+								limit = {
+									check_variable = { global.tech_xp_type@var:v > 0 }
+									NOT = { has_variable = ROOT.tech_xp_bonus@var:v }
+								}
+								add_to_temp_array = { xp_bonus = v }
+							}
+						}
+					}
+					all_of = {
+						array = global.infantry_folder_dynamic
+						
+						if = {
+							limit = {
+								NOT = { has_tech = var:v }
+								meta_trigger = {
+									text = { v_[X] = yes }
+									X = "[?v.GetTokenKey]"
+								}
+							}
+							if = {
+								limit = {
+									NOT = { has_variable = research_linked_slot@var:v }
+								}
+								if = {
+									limit = {
+										check_variable = { global.tech_unlocks@var:v^num > 0 }
+									}
+									all_of = {
+										array = ROOT.research_mios@var:v
+										value = m
+										if = {
+											limit = {
+												has_variable = research_mio_available@var:m
+											}
+											add_to_temp_array = { mio@var:v = m }
+										}
+									}
+								}
+								add_to_temp_array = { add_to_queue = v }
+							}
+							if = {
+								limit = {
+									check_variable = { global.tech_xp_type@var:v > 0 }
+									NOT = { has_variable = ROOT.tech_xp_bonus@var:v }
+								}
+								add_to_temp_array = { xp_bonus = v }
+							}
+						}
+					}
+				}
+			}
+			bonus_visible = {
+				ui_research_bonus = yes
+			}
+			add_to_queue_MIO_visible = {
+				set_temp_variable = {
+					mx = {
+						value = global.tech_x@var:v
+						add = {
+							value = -30
+							multiply = i
+						}
+					}
+				}
+			}
+			add_to_queue_MIO_overlay_visible = {
+				set_temp_variable = {
+					mx = {
+						value = global.tech_x@var:v
+						add = 30
+						add = {
+							value = -30
+							multiply = i
+						}
+					}
+				}
+			}
+			xp_research_click_enabled = {
+				ui_xp_research_bonus = yes
+			}
+			xp_research_dynamic_click_enabled = {
+				ui_xp_research_bonus = yes
+			}
+			
+			in_queue_visible = {
+				set_temp_variable = {
+					queue_i = { 
+						value = slot_i
+						add = 1
+					}
+				}
+				check_variable = { ROOT.research_folder@var:v = token:infantry_folder }
+			}
+		}
+		
+		effects = {
+			xp_research_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|xp_research_click"
+				ui_add_xp_research_bonus = yes
+			}
+			add_to_queue_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|add_to_queue_click"
+				set_temp_variable = { folder = token:infantry_folder }
+				ui_select_technology_click = yes
+			}
+			add_to_queue_shift_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|add_to_queue_shift_click"
+				set_temp_variable = { folder = token:infantry_folder }
+				ui_select_technology_shift_click = yes
+			}
+			add_to_queue_MIO_bg_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|add_to_queue_MIO_bg_click"
+				set_temp_variable = { folder = token:infantry_folder }
+				ui_select_technology_MIO_click = yes
+			}
+			add_to_queue_MIO_bg_shift_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|add_to_queue_MIO_bg_shift_click"
+				set_temp_variable = { folder = token:infantry_folder }
+				ui_select_technology_MIO_shift_click = yes
+			}
+			
+			add_to_queue_overlay_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|add_to_queue_overlay_click"
+				set_temp_variable = { folder = token:infantry_folder }
+				ui_select_technology_click = yes
+				meta_effect = {
+					text = {
+						custom_effect_tooltip = tech_effect|[X]
+					}
+					X = "[?v.GetTokenKey]"
+				}
+			}
+			add_to_queue_overlay_shift_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|add_to_queue_overlay_shift_click"
+				set_temp_variable = { folder = token:infantry_folder }
+				ui_select_technology_shift_click = yes
+			}
+			add_to_queue_MIO_bg_overlay_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|add_to_queue_MIO_bg_overlay_click"
+				set_temp_variable = { folder = token:infantry_folder }
+				ui_select_technology_MIO_click = yes
+			}
+			add_to_queue_MIO_bg_overlay_shift_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|add_to_queue_MIO_bg_overlay_shift_click"
+				set_temp_variable = { folder = token:infantry_folder }
+				ui_select_technology_MIO_shift_click = yes
+			}
+			
+			in_queue_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|in_queue_click"
+				ui_in_queue_click = yes
+			}
+			in_queue_shift_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|in_queue_shift_click"
+				ui_in_queue_shift_click = yes
+			}
+			in_queue_right_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|in_queue_right_click" 
+				ui_in_queue_right_click = yes
+			}
+			in_queue_shift_right_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|in_queue_shift_right_click"
+				add_to_array = { array = research_queue value = v }
+				remove_from_array = { array = research_queue index = i }
+			}
+			in_queue_control_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_tech_queue_infantry_folder|in_queue_control_click"
+				ui_remove_technology = yes
+			}
+		}
+	}
+	BI_research_slots = {
+		context_type = player_context
+		
+		window_name = "BI_research_queue_container"
+		parent_window_name = "countrytechtreeview"
+		
+		#dirty = ui_focus_queue
+		
+		dynamic_lists = {
+			research_queue_list = {
+				array = slots_and_queue
+				change_scope = yes
+				entry_container = "[GetResearchQueueEntry]"
+			}
+			research_queue_list_small = {
+				array = slots_and_queue_small
+				change_scope = yes
+				entry_container = "[GetResearchQueueEntrySmall]"
+			}
+		}
+		
+		properties = {
+			progressbar = {
+				frame = progress
+			}
+			expand_collapse = { frame = collapse }
+			
+			tech_icon = {
+				image = GFX_[?v.GetTokenKey]_medium
+			}
+			current_tech_icon = {
+				image = GFX_[?current_research@ROOT.GetTokenKey]_medium
+			}
+			trigger_icon = {
+				frame = true
+			}
+			mio_icon = {
+				image = GFX_mio_[?mio.GetTokenKey]
+			}
+			mio_icon_research = {
+				image = GFX_mio_[?current_research_MIO@ROOT.GetTokenKey]
+			}
+		}
+		
+		triggers = {
+			infantry_folder_visible = { NOT = { has_country_flag = infantry_folder } }
+			support_folder_visible = { NOT = { has_country_flag = support_folder } }
+			artillery_folder_visible = { NOT = { has_country_flag = artillery_folder } }
+			tank_techs_folder_visible = { NOT = { has_country_flag = tank_techs_folder } }
+			armor_folder_visible = { NOT = { has_country_flag = armor_folder } }
+			ww1_land_doctrine_folder_visible = { NOT = { has_country_flag = ww1_land_doctrine_folder } }
+			land_doctrine_folder_visible = { NOT = { has_country_flag = land_doctrine_folder } }
+			mtg_navaltechs_folder_visible = { NOT = { has_country_flag = naval_techs_folder } }
+			mtgnavalfolder_visible = { NOT = { has_country_flag = naval_folder } }
+			naval_doctrine_folder_visible = { NOT = { has_country_flag = naval_doctrine_folder } }
+			air_techs_folder_visible = { NOT = { has_country_flag = air_techs_folder } }
+			air_doctrine_folder_visible = { NOT = { has_country_flag = air_doctrine_folder } }
+			electronics_folder_visible = { NOT = { has_country_flag = electronics_folder } }
+			industry_folder_visible = { NOT = { has_country_flag = industry_folder } }
+			raw_materials_folder_visible = { NOT = { has_country_flag = raw_materials_folder } }
+			
+			generate_array_click_enabled = {
+				all_of_scopes = {
+					array = research_slots
+					
+					add_to_temp_array = { slots_and_queue = THIS }
+					if = {
+						limit = {
+							NOT = { has_state_flag = research_collapse@ROOT }
+						}
+						all_of = {
+							array = research_queue
+							
+							add_to_temp_array = { slots_and_queue = v }
+						}
+					}
+				}
+			}
+			
+			select_research_slot_click_enabled = {
+				set_temp_variable = { entry_text_small = -1 }
+				set_temp_variable = { entry = -1 }
+			}
+			location_visible = {
+				NOT = {
+					state = 273
+					state = 514
+				}
+			}
+			highlight_visible = {
+				check_variable = { ROOT.research_slot_selected = THIS }
+			}
+			expand_collapse_visible = {
+				check_variable = { research_queue^num > 0 }
+			}
+			techs_in_queue_visible = {
+				check_variable = { research_queue^num > 0 }
+			}
+			progressbar_click_enabled = {
+				set_temp_variable = {
+					progress = {
+						value = current_research_progress@ROOT
+						divide = global.tech_cost@var:current_research@ROOT
+						multiply = 100
+					}
+				}
+				if = {
+					limit = {
+						has_state_flag = research_collapse@ROOT
+					}
+					set_temp_variable = { collapse = 1 }
+				}
+				else = {
+					set_temp_variable = { collapse = 2 }
+				}
+				
+			}
+			 
+			trigger_click_enabled = {
+				can_research = var:v
+				if = { limit = { can_research = var:v }
+					set_temp_variable = { true = 2 }
+				}
+				else = { 
+					set_temp_variable = { true = 1 }
+				}
+			}
+			
+			mio_icon_research_visible = {
+				has_dlc = "Arms Against Tyranny"
+				has_variable = current_research_MIO@ROOT
+			}
+			mio_icon_visible = {
+				has_dlc = "Arms Against Tyranny"
+				check_variable = { ROOT.research_mios@var:v^num > 0 }
+				if = {
+					limit = {
+						has_variable = ROOT.research_queue_MIO@var:v
+					}
+					set_temp_variable = { mio = ROOT.research_queue_MIO@var:v }
+				}
+				else = {
+					set_temp_variable = { mio = token:unknown }
+				}
+				
+				if = {
+					limit = {
+						has_variable = ROOT.research_selected_mio
+					}
+					is_in_array = { ROOT.research_mios@var:v = ROOT.research_selected_mio }
+				}
+			}
+		}
+		
+		effects = {
+			open_settings_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|open_settings_click"
+				if = {
+					limit = {
+						has_country_flag = ui_show_research_settings
+					}
+					clr_country_flag = ui_show_research_settings
+				}
+				else = { set_country_flag = ui_show_research_settings }
+			}
+			select_research_slot_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|select_research_slot_click"
+				ROOT = {
+					clear_research_rights = yes
+					for_each_loop = {
+						array = PREV.research_rights@ROOT
+						
+						meta_effect = {
+							text = { set_country_flag = [X] }
+							X = "[?v.GetTokenKey]"
+						}
+					}
+				}
+				set_variable = { ROOT.research_slot_selected = THIS }
+				if = {
+					limit = {
+						has_variable = current_research@ROOT
+					}
+					ROOT = {
+						meta_effect = {
+							text = {
+								custom_effect_tooltip = tech_effect|[X]
+								custom_effect_tooltip = [X]_desc
+							}
+							X = "[?PREV.current_research@ROOT.GetTokenKey]"
+						}
+					}
+				}
+			}
+			expand_collapse_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|expand_collapse_click"
+				if = {
+					limit = {
+						has_state_flag = research_collapse@ROOT
+					}
+					clr_state_flag = research_collapse@ROOT
+				}
+				else = {
+					set_state_flag = research_collapse@ROOT
+				}
+			}
+			expand_collapse_shift_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|expand_collapse_shift_click"
+				if = {
+					limit = {
+						has_state_flag = research_collapse@ROOT
+					}
+					for_each_scope_loop = {
+						array = ROOT.research_slots
+						clr_state_flag = research_collapse@ROOT
+					}
+				}
+				else = {
+					for_each_scope_loop = {
+						array = ROOT.research_slots
+						set_state_flag = research_collapse@ROOT
+					}
+				}
+			}
+			mio_icon_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|mio_icon_click"
+				if = {
+					limit = {
+						has_country_flag = ui_show_research_MIO
+					}
+					if = {
+						limit = {
+							check_variable = { ROOT.research_queue_MIO@var:v = ROOT.research_selected_mio }
+						}
+						clear_variable = ROOT.research_queue_MIO@var:v
+					}
+					else = {
+						set_variable = { ROOT.research_queue_MIO@var:v = ROOT.research_selected_mio }
+					}
+				}
+				else = {
+					set_variable = { ROOT.select_MIO_for = v }
+					set_country_flag = ui_show_research_MIO
+					if = {
+						limit = {
+							has_variable = ROOT.research_queue_MIO@var:v
+						}
+						set_variable = { ROOT.research_selected_mio = ROOT.research_queue_MIO@var:v }
+					}
+				}
+			}
+			mio_icon_shift_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|mio_icon_shift_click"
+				if = {
+					limit = {
+						NOT = { has_variable = ROOT.research_selected_mio }
+					}
+					set_variable = { ROOT.research_queue_MIO@var:ROOT.select_MIO_for = v }
+				}
+				var:research_linked_slot@var:v = {
+					for_each_loop = {
+						array = research_queue
+						value = tech
+						
+						if = {
+							limit = {
+								NOT = { has_variable = ROOT.research_queue_MIO@var:tech }
+								is_in_array = { ROOT.research_mios@var:tech = ROOT.research_selected_mio }
+							}
+							set_variable = { ROOT.research_queue_MIO@var:tech = ROOT.research_selected_mio }
+						}
+					}
+				}
+			}
+			queue_up_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|queue_up_click"
+				var:research_linked_slot@var:v = {
+					ui_find_research_queue_index = yes
+
+					if = {
+						limit = {
+							check_variable = { var = queue_index value = 0 compare = greater_than }
+						}
+
+						set_temp_variable = { index_up = queue_index }
+						add_to_temp_variable = { index_up = -1 }
+						set_temp_variable = { swap_value = research_queue^index_up }
+
+						set_variable = { var = research_queue^index_up value = queue_target }
+						set_variable = { var = research_queue^queue_index value = swap_value }
+					}
+				}
+			}
+			queue_up_shift_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|queue_up_shift_click"
+				var:research_linked_slot@var:v = {
+					ui_find_research_queue_index = yes
+
+					if = {
+						limit = {
+							check_variable = { var = queue_index value = 0 compare = greater_than }
+						}
+
+						set_temp_variable = { old_index = queue_index }
+						add_to_temp_variable = { old_index = 1 }
+
+						add_to_array = { array = research_queue value = queue_target index = 0 }
+						remove_from_array = { array = research_queue index = old_index }
+					}
+				}
+			}
+			queue_down_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|queue_down_click"
+				var:research_linked_slot@var:v = {
+					ui_find_research_queue_index = yes
+
+					set_temp_variable = { index_down = queue_index }
+					add_to_temp_variable = { index_down = 1 }
+
+					if = {
+						limit = {
+							check_variable = { var = queue_index value = 0 compare = greater_than_or_equals }
+							check_variable = { var = index_down value = research_queue^num compare = less_than }
+						}
+
+						set_temp_variable = { swap_value = research_queue^index_down }
+
+						set_variable = { var = research_queue^index_down value = queue_target }
+						set_variable = { var = research_queue^queue_index value = swap_value }
+					}
+				}
+			}
+			queue_down_shift_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|queue_down_shift_click"
+				var:research_linked_slot@var:v = {
+					ui_find_research_queue_index = yes
+
+					if = {
+						limit = {
+							check_variable = { var = queue_index value = 0 compare = greater_than_or_equals }
+							check_variable = { var = queue_index value = research_queue^num compare = less_than }
+						}
+
+						add_to_array = { array = research_queue value = queue_target }
+						remove_from_array = { array = research_queue index = queue_index }
+					}
+				}
+			}
+			remove_from_queue_button_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_research_slots|remove_from_queue_button_click"
+				ui_remove_technology = yes
+			}
+		}
+	}
+	BI_research_settings = {
+		context_type = player_context
+		
+		window_name = "BI_research_settings_container"
+		parent_scripted_gui = BI_research_slots
+		
+		visible = {
+			has_country_flag = ui_show_research_settings
+		}
+		
+		properties = {
+			show_popup = { frame = show_popup }
+			skip_unavailable = { frame = skip_unavailable }
+			overlay = { frame = overlay }
+		}
+		
+		triggers = {
+			show_popup_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = ui_research_show_popup_disable
+					}
+					set_temp_variable = { show_popup = 1 }
+				}
+				else = {
+					set_temp_variable = { show_popup = 2 }
+				}
+			}
+			skip_unavailable_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = ui_research_skip_unavailable
+					}
+					set_temp_variable = { skip_unavailable = 2 }
+				}
+				else = {
+					set_temp_variable = { skip_unavailable = 1 }
+				}
+			}
+			overlay_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = ui_research_overlay
+					}
+					set_temp_variable = { overlay = 2 }
+				}
+				else = {
+					set_temp_variable = { overlay = 1 }
+				}
+			}
+		}
+		
+		effects = {
+			show_popup_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_research_settings|show_popup_click"
+				if = {
+					limit = {
+						has_country_flag = ui_research_show_popup_disable
+					}
+					clr_country_flag = ui_research_show_popup_disable
+				}
+				else = {
+					set_country_flag = ui_research_show_popup_disable
+				}
+			}
+			skip_unavailable_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_research_settings|skip_unavailable_click"
+				if = {
+					limit = {
+						has_country_flag = ui_research_skip_unavailable
+					}
+					clr_country_flag = ui_research_skip_unavailable
+				}
+				else = {
+					set_country_flag = ui_research_skip_unavailable
+				}
+			}
+			overlay_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_research_settings|overlay_click"
+				if = {
+					limit = {
+						has_country_flag = ui_research_overlay
+					}
+					clr_country_flag = ui_research_overlay
+				}
+				else = {
+					set_country_flag = ui_research_overlay
+				}
+			}
+		}
+	}
+	BI_research_select_MIO = {
+		context_type = player_context
+		
+		window_name = "BI_research_select_MIO_container"
+		parent_scripted_gui = BI_research_slots
+		
+		visible = {
+			has_country_flag = ui_show_research_MIO
+		}
+		
+		dynamic_lists = {
+			research_select_mio_list = {
+				array = ROOT.research_mios@var:select_MIO_for^num
+				change_scope = yes
+				entry_container = research_select_mio_entry
+			}
+		}
+		
+		properties = {
+			select_mio_button = {
+				frame = mio_frame
+			}
+			mio_icon = {
+				image = GFX_mio_[?v.GetTokenKey]
+			}
+		}
+		
+		triggers = {
+			select_mio_button_click_enabled = {
+				if = {
+					limit = {
+						check_variable = { ROOT.research_selected_mio = v }
+					}
+					set_temp_variable = { mio_frame = 2 }
+				}
+				else = {
+					set_temp_variable = { mio_frame = 1 }
+				}
+				meta_trigger = {
+					text = {
+						mio:[X] = { 
+							is_mio_available = yes 
+							set_temp_variable = { research = research_bonus }
+							set_temp_variable = { sizem = size }
+						}
+					}
+					X = "[?v.GetTokenKey]"
+				}
+			}
+		}
+		
+		effects = {
+			close_button_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_research_select_MIO|close_button_click"
+				clear_variable = ROOT.research_selected_mio
+				clear_variable = ROOT.select_MIO_for
+				clr_country_flag = ui_show_research_MIO
+			}
+			select_mio_button_click = {
+				log = "[KI-SPY] BI_tab_view.txt|BI_research_select_MIO|select_mio_button_click"
+				meta_effect = {
+					text = {
+						show_mio_tooltip = [X]
+					}
+					X = "[?v.GetTokenKey]"
+				}
+				if = {
+					limit = {
+						NOT = { has_variable = ROOT.research_selected_mio }
+					}
+					set_variable = { ROOT.research_queue_MIO@var:ROOT.select_MIO_for = v }
+				}
+				set_variable = { ROOT.research_selected_mio = v }
+			}
+		}
+	}
+	BI_research_tab_bonuses = {
+		context_type = player_context
+		
+		window_name = "BI_research_tab_bonuses_container"
+		parent_window_name = "research_slots"
+		
+		visible = {
+			#has_country_flag = ui_show_research_MIO
+		}
+		
+		dynamic_lists = {
+			research_bonus_list = {
+				array = research_bonuses
+				change_scope = no
+				entry_container = research_bonus_list_entry
+			}
+		}
+		
+		triggers = {
+			tooltip_click_enabled = {
+				set_temp_variable = { iteration = -1 }
+			}
+		}
+	}
+}

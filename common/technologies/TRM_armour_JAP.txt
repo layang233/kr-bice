@@ -1,0 +1,1916 @@
+technologies = {
+	#Vertical position
+	@1930 = 0
+	@1932 = 2
+	@1934 = 4
+	@1935 = 6
+	@1936 = 8
+	@1937 = 10
+	@1938 = 12
+	@1939 = 14
+	@1940 = 16
+	@1941 = 18
+	@1942 = 20
+	@1943 = 22
+	@1944 = 24
+	@1945 = 26
+	#Horizontal position
+	@GUN_COL1 = 1
+	@GUN_COL2 = 2
+	@GUN_COL3 = 3
+	@GUN_COL4 = 4
+	@GUN_COL5 = 5
+	
+	@AMMO_COL1 = 6
+	
+	@CHASSIS_TANKETTE1 = 6
+	@CHASSIS_TANKETTE2 = 7
+	@CHASSIS_TANKETTE3 = 8
+	
+	@CHASSIS_LIGHT1 = 9
+	@CHASSIS_LIGHT2 = 10
+	@CHASSIS_LIGHT3 = 11
+	@CHASSIS_LIGHT4 = 12
+	@CHASSIS_LIGHT5 = 13
+		
+	@CHASSIS_AMPH1 = 14
+	@CHASSIS_AMPH2 = 15
+	@CHASSIS_AMPH3 = 16
+		
+	@CHASSIS_MEDIUM1 = 17
+	@CHASSIS_MEDIUM2 = 18
+	@CHASSIS_MEDIUM3 = 19
+	@CHASSIS_MEDIUM4 = 20
+	@CHASSIS_MEDIUM5 = 21
+	@CHASSIS_MEDIUM6 = 22
+	@CHASSIS_MEDIUM7 = 23
+	
+	@CHASSIS_HEAVY1 = 22
+	@CHASSIS_HEAVY2 = 23
+	
+	tech_trm_japan_armour = {
+		
+		enable_equipments = {
+			trm_medium_tank_chassis_jap_type89_1
+		}
+
+		enable_equipment_modules = {
+			trm_transmission_brake_front
+			trm_transmission_brake_rear
+			trm_transmission_twin_drive_front
+			trm_transmission_twin_drive_rear
+			trm_transmission_twin_transmission_front
+			trm_transmission_twin_transmission_rear
+
+			trm_suspension_spring_leaf
+			trm_suspension_spring_coil
+
+			trm_armour_design_light_partial_sloped
+
+			trm_ergonomics_light_standard
+			trm_ergonomics_light_poor
+	
+			trm_ergonomics_standard
+			trm_ergonomics_poor
+	
+			trm_ergonomics_heavy_standard
+			trm_ergonomics_heavy_poor
+
+			trm_special_cupola
+
+			trm_gearbox_simple
+			
+			trm_tank_construction_standard
+
+			trm_weapon_mg_jap_type91
+			
+			trm_weapon_mg_jap_type92_heavy
+			
+			trm_weapon_c_jap_57_type90
+
+			trm_weapon_c_jap_70_type94
+
+			trm_weapon_c_jap_105_type91
+
+			trm_weapon_c_jap_120_type38
+
+			trm_weapon_c_jap_150_type38
+
+			trm_weapon_coax_mg_jap_type91
+
+			trm_weapon_hull_mg_jap_type91
+
+			trm_weapon_hull_mg_jap_type92_heavy
+
+			trm_special_offset_mg_jap_type91
+			
+			trm_special_turret_mg_jap_type91
+
+			trm_medium_tank_jap_type89_turret_1
+		}
+		
+		show_equipment_icon = yes
+
+		path = {
+			leads_to_tech = tech_trm_tankette_tank_chassis_jap_type92_1
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_light_tank_chassis_jap_type95_1
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_tank_chassis_jap_type89_2
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_heavy_tank_chassis_jap_type91_1
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 1.6
+		start_year = 1930
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_LIGHT4 y = @1930 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_french_armour }
+			on_tank_tech_research_complete = yes
+		}
+	}
+	
+	## CHASSIS/TURRETS
+	
+	#Type 92 Chassis
+	tech_trm_tankette_tank_chassis_jap_type92_1 = {
+		custom_modifier_tooltip = tech_trm_tankette_tank_chassis_jap_type92_1_tooltip
+		
+		enable_equipments = {
+			trm_tankette_tank_chassis_jap_type92_1
+		}
+		
+		enable_equipment_modules = {
+			trm_tankette_tank_jap_type92_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_tankette_tank_chassis_jap_type94_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1932
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_TANKETTE2 y = @1932 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_tankette_tank_chassis_jap_type92_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	#Type 94 Chassis
+	tech_trm_tankette_tank_chassis_jap_type94_1 = {
+		custom_modifier_tooltip = tech_trm_tankette_tank_chassis_jap_type94_1_tooltip
+		
+		enable_equipments = {
+			trm_tankette_tank_chassis_jap_type94_1
+		}
+		
+		enable_equipment_modules = {
+			trm_tankette_tank_jap_type94_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_tankette_tank_chassis_jap_type97_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1934
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_TANKETTE2 y = @1934 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_tankette_tank_chassis_jap_type94_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	#Type 97 Chassis
+	tech_trm_tankette_tank_chassis_jap_type97_1 = {
+		custom_modifier_tooltip = tech_trm_tankette_tank_chassis_jap_type97_1_tooltip
+		
+		enable_equipments = {
+			trm_tankette_tank_chassis_jap_type97_1
+		}
+		
+		enable_equipment_modules = {
+			trm_tankette_tank_jap_type97_turret_1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1937
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_TANKETTE2 y = @1937 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_tankette_tank_chassis_jap_type97_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	#Type 95 Chassis
+	tech_trm_light_tank_chassis_jap_type95_1 = {
+		custom_modifier_tooltip = tech_trm_light_tank_chassis_jap_type95_1_tooltip
+		
+		enable_equipments = {
+			trm_light_tank_chassis_jap_type95_1
+		}
+		
+		enable_equipment_modules = {
+			trm_light_tank_jap_type95_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_light_tank_jap_type95_turret_2
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = tech_trm_light_tank_jap_type95_superstructure_open_1
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = tech_trm_light_tank_chassis_jap_type98_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1936
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_LIGHT2 y = @1936 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_light_tank_chassis_jap_type95_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	#Type 95 CS Turret
+	tech_trm_light_tank_jap_type95_turret_2 = {
+		custom_modifier_tooltip = tech_trm_light_tank_jap_type95_turret_2_tooltip
+
+		enable_equipment_modules = {
+			trm_light_tank_jap_type95_turret_2
+		}
+		
+		dependencies = {
+			tech_trm_medium_tank_chassis_jap_type97_1 = 1
+		}
+		
+		research_cost = 0.6
+		start_year = 1944
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_LIGHT2 y = @1944 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_light_tank_jap_type95_turret_2 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_light_armor_component
+		}
+	}
+	
+	#Type 95 Open Superstructure
+	tech_trm_light_tank_jap_type95_superstructure_open_1 = {
+		custom_modifier_tooltip = tech_trm_light_tank_jap_type95_superstructure_open_1_tooltip
+
+		enable_equipment_modules = {
+			trm_light_tank_jap_type95_superstructure_open_1
+		}
+		
+		research_cost = 0.6
+		start_year = 1944
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_LIGHT1 y = @1944 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_light_tank_jap_type95_superstructure_open_1 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_light_armor_component
+			cat_spg_components
+		}
+	}
+	
+	#Type 98 Chassis
+	tech_trm_light_tank_chassis_jap_type98_1 = {
+		custom_modifier_tooltip = tech_trm_light_tank_chassis_jap_type98_1_tooltip
+		
+		enable_equipments = {
+			trm_light_tank_chassis_jap_type98_1
+		}
+		
+		enable_equipment_modules = {
+			trm_light_tank_jap_type98_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_light_tank_jap_type98_aa_open_1
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = tech_trm_light_tank_chassis_jap_type2_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1939
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_LIGHT4 y = @1939 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_light_tank_chassis_jap_type98_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	#Type 98 Open AA Mount
+	tech_trm_light_tank_jap_type98_aa_open_1 = {
+		custom_modifier_tooltip = tech_trm_light_tank_jap_type98_aa_open_1_tooltip
+
+		enable_equipment_modules = {
+			trm_light_tank_jap_type98_aa_open_1
+		}
+		
+		research_cost = 0.4
+		start_year = 1941
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_LIGHT5 y = @1941 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_light_tank_jap_type98_aa_open_1 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_light_armor_component
+			cat_spg_components
+		}
+	}
+	
+	#Type 2 Chassis
+	tech_trm_light_tank_chassis_jap_type2_1 = {
+		custom_modifier_tooltip = tech_trm_light_tank_chassis_jap_type2_1_tooltip
+		
+		enable_equipments = {
+			trm_light_tank_chassis_jap_type2_1
+		}
+		
+		enable_equipment_modules = {
+			trm_light_tank_jap_type2_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_light_tank_chassis_jap_type5_1
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1942
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_LIGHT4 y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_light_tank_chassis_jap_type2_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	#Type 5 Chassis
+	tech_trm_light_tank_chassis_jap_type5_1 = {
+		custom_modifier_tooltip = tech_trm_light_tank_chassis_jap_type5_1_tooltip
+		
+		enable_equipments = {
+			trm_light_tank_chassis_jap_type5_1
+		}
+		
+		enable_equipment_modules = {
+			trm_light_tank_jap_type5_turret_1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1945
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_LIGHT4 y = @1945 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_light_tank_chassis_jap_type5_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	#Type 2 Chassis
+	tech_trm_amph_tank_chassis_jap_type2_1 = {
+		custom_modifier_tooltip = tech_trm_amph_tank_chassis_jap_type2_1_tooltip
+		
+		enable_equipments = {
+			trm_amph_tank_chassis_jap_type2_1
+		}
+		
+		enable_equipment_modules = {
+			trm_amph_tank_jap_type2_turret_1
+		}
+		
+		dependencies = {
+			tech_trm_light_tank_chassis_jap_type95_1 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.0
+		start_year = 1942
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_AMPH2 y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_amph_tank_chassis_jap_type2_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_amph_armor
+		}
+	}
+	
+	#Type 3 Chassis
+	tech_trm_amph_tank_chassis_jap_type3_1 = {
+		custom_modifier_tooltip = tech_trm_amph_tank_chassis_jap_type3_1_tooltip
+		
+		enable_equipments = {
+			trm_amph_tank_chassis_jap_type3_1
+		}
+		
+		enable_equipment_modules = {
+			trm_amph_tank_jap_type3_turret_1
+		}
+		
+		dependencies = {
+			tech_trm_medium_tank_chassis_jap_type1_1 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.0
+		start_year = 1943
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_AMPH3 y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_amph_tank_chassis_jap_type3_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_amph_armor
+		}
+	}
+	
+	#Type 89B Chassis
+	tech_trm_medium_tank_chassis_jap_type89_2 = {
+		custom_modifier_tooltip = tech_trm_medium_tank_chassis_jap_type89_2_tooltip
+		
+		enable_equipments = {
+			trm_medium_tank_chassis_jap_type89_2
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_tank_chassis_jap_type97_1
+			research_cost_coeff = 1
+		}
+
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1934
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_MEDIUM3 y = @1934 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_chassis_jap_type89_2 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_light_armor
+		}
+	}
+	
+	#Type 97 Chassis
+	tech_trm_medium_tank_chassis_jap_type97_1 = {
+		custom_modifier_tooltip = tech_trm_medium_tank_chassis_jap_type97_1_tooltip
+		
+		enable_equipments = {
+			trm_medium_tank_chassis_jap_type97_1
+		}
+		
+		enable_equipment_modules = {
+			trm_medium_tank_jap_type97_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_tank_jap_type97_turret_2
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = tech_trm_medium_tank_jap_type97_superstructure_open_1
+			research_cost_coeff = 1
+		}
+
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1937
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_MEDIUM3 y = @1937 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_chassis_jap_type97_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_medium_armor
+		}
+	}
+
+	#Type 97 Improved Turret
+	tech_trm_medium_tank_jap_type97_turret_2 = {
+		custom_modifier_tooltip = tech_trm_medium_tank_jap_type97_turret_2_tooltip
+
+		enable_equipment_modules = {
+			trm_medium_tank_jap_type97_turret_2
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_tank_jap_type97_turret_3
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_tank_chassis_jap_type1_1
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 0.8
+		start_year = 1940
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_MEDIUM3 y = @1940 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_jap_type97_turret_2 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_medium_armor_component
+		}
+	}
+	
+	#Type 97 12cm CS Turret
+	tech_trm_medium_tank_jap_type97_turret_3 = {
+		custom_modifier_tooltip = tech_trm_medium_tank_jap_type97_turret_3_tooltip
+
+		enable_equipment_modules = {
+			trm_medium_tank_jap_type97_turret_3
+		}
+		
+		research_cost = 0.6
+		start_year = 1942
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_MEDIUM3 y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_jap_type97_turret_3 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_medium_armor_component
+		}
+	}
+	
+	#Type 97 Open Superstructure
+	tech_trm_medium_tank_jap_type97_superstructure_open_1 = {
+		custom_modifier_tooltip = tech_trm_medium_tank_jap_type97_superstructure_open_1_tooltip
+
+		enable_equipment_modules = {
+			trm_medium_tank_jap_type97_superstructure_open_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_tank_jap_type97_superstructure_1
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 0.6
+		start_year = 1941
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_MEDIUM2 y = @1941 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_jap_type97_superstructure_open_1 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_medium_armor_component
+			cat_spg_components
+		}
+	}
+	
+	#Type 97 Enclosed Superstructure
+	tech_trm_medium_tank_jap_type97_superstructure_1 = {
+		custom_modifier_tooltip = tech_trm_medium_tank_jap_type97_superstructure_1_tooltip
+
+		enable_equipment_modules = {
+			trm_medium_tank_jap_type97_superstructure_1
+		}
+		
+		research_cost = 0.6
+		start_year = 1943
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_MEDIUM2 y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_jap_type97_superstructure_1 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_medium_armor_component
+			cat_spg_components
+		}
+	}
+	
+	#Type 1 Chassis
+	tech_trm_medium_tank_chassis_jap_type1_1 = {
+		custom_modifier_tooltip = tech_trm_medium_tank_chassis_jap_type1_1_tooltip
+		
+		enable_equipments = {
+			trm_medium_tank_chassis_jap_type1_1
+		}
+		
+		enable_equipment_modules = {
+			trm_medium_tank_jap_type1_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_tank_chassis_jap_type3_1
+			research_cost_coeff = 1
+		}
+
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1941
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_MEDIUM5 y = @1941 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_chassis_jap_type1_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_medium_armor
+		}
+	}
+	
+	#Type 3 Chassis
+	tech_trm_medium_tank_chassis_jap_type3_1 = {
+		custom_modifier_tooltip = tech_trm_medium_tank_chassis_jap_type3_1_tooltip
+		
+		enable_equipments = {
+			trm_medium_tank_chassis_jap_type3_1
+		}
+		
+		enable_equipment_modules = {
+			trm_medium_tank_jap_type3_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_tank_chassis_jap_type4_1
+			research_cost_coeff = 1
+		}
+
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1943
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_MEDIUM5 y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_chassis_jap_type3_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_medium_armor
+		}
+	}
+	
+	#Type 4 Chassis
+	tech_trm_medium_tank_chassis_jap_type4_1 = {
+		custom_modifier_tooltip = tech_trm_medium_tank_chassis_jap_type4_1_tooltip
+		
+		enable_equipments = {
+			trm_medium_tank_chassis_jap_type4_1
+		}
+		
+		enable_equipment_modules = {
+			trm_medium_tank_jap_type4_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_advanced_tank_chassis_jap_type5_1
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_tank_jap_type4_superstructure_open_1
+			research_cost_coeff = 1
+		}
+
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1944
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_MEDIUM5 y = @1944 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_chassis_jap_type4_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_medium_armor
+		}
+	}
+	
+	#Type 4 Superstructure
+	tech_trm_medium_tank_jap_type4_superstructure_open_1 = {
+		custom_modifier_tooltip = tech_trm_medium_tank_jap_type4_superstructure_open_1_tooltip
+
+		enable_equipment_modules = {
+			trm_medium_tank_jap_type4_superstructure_open_1
+		}
+		
+		research_cost = 0.6
+		start_year = 1945
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_MEDIUM7 y = @1945 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_jap_type4_superstructure_open_1 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_medium_armor_component
+			cat_spg_components
+		}
+	}
+	
+	#Type 5 Chassis
+	tech_trm_medium_advanced_tank_chassis_jap_type5_1 = {
+		custom_modifier_tooltip = tech_trm_medium_advanced_tank_chassis_jap_type5_1_tooltip
+		
+		enable_equipments = {
+			trm_medium_advanced_tank_chassis_jap_type5_1
+		}
+		
+		enable_equipment_modules = {
+			trm_medium_advanced_tank_jap_type5_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_medium_advanced_tank_jap_type5_casemate_1
+			research_cost_coeff = 1
+		}
+
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1945
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_MEDIUM5 y = @1945 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_advanced_tank_chassis_jap_type5_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_medium_armor
+		}
+	}
+	
+	#Type 5 Casemate
+	tech_trm_medium_advanced_tank_jap_type5_casemate_1 = {
+		custom_modifier_tooltip = tech_trm_medium_advanced_tank_jap_type5_casemate_1_tooltip
+
+		enable_equipment_modules = {
+			trm_medium_advanced_tank_jap_type5_casemate_1
+		}
+		
+		research_cost = 0.8
+		start_year = 1945
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_MEDIUM3 y = @1945 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_advanced_tank_jap_type5_casemate_1 }
+			on_tank_tech_research_complete = yes
+		}
+
+		categories = {
+			armor_tech
+			cat_medium_armor_component
+			cat_spg_components
+		}
+	}
+	
+	#Type 4 APC Chassis
+	tech_trm_medium_tank_chassis_jap_apc_type4_1 = {
+		custom_modifier_tooltip = tech_trm_medium_tank_chassis_jap_apc_type4_1_tooltip
+		
+		enable_equipments = {
+			trm_medium_tank_chassis_jap_apc_type4_1
+		}
+		
+		enable_equipment_modules = {
+			trm_medium_tank_jap_apc_type4_superstructure_open_1
+		}
+		
+		dependencies = {
+			mechanised_infantry3 = 1
+		}
+
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1944
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_MEDIUM2 y = @1944 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_medium_tank_chassis_jap_apc_type4_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_medium_armor
+		}
+	}
+	
+	#Type 91 Chassis
+	tech_trm_heavy_tank_chassis_jap_type91_1 = {
+		custom_modifier_tooltip = tech_trm_heavy_tank_chassis_jap_type91_1_tooltip
+		
+		enable_equipments = {
+			trm_heavy_tank_chassis_jap_type91_1
+		}
+		
+		enable_equipment_modules = {
+			trm_heavy_tank_jap_type91_turret_1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_heavy_tank_chassis_jap_type95_1
+			research_cost_coeff = 1
+		}
+
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1932
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_HEAVY2 y = @1932 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_heavy_tank_chassis_jap_type91_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_heavy_armor
+		}
+	}
+	
+	#Type 95 Chassis
+	tech_trm_heavy_tank_chassis_jap_type95_1 = {
+		custom_modifier_tooltip = tech_trm_heavy_tank_chassis_jap_type95_1_tooltip
+		
+		enable_equipments = {
+			trm_heavy_tank_chassis_jap_type95_1
+		}
+		
+		enable_equipment_modules = {
+			trm_heavy_tank_jap_type95_turret_1
+		}
+
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1935
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @CHASSIS_HEAVY2 y = @1935 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_heavy_tank_chassis_jap_type95_1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_chassis
+			cat_heavy_armor
+		}
+	}
+	
+	## WEAPONS
+
+	#Type 97 MG
+	tech_trm_weapon_mg_jap_type97 = {
+		custom_modifier_tooltip = tech_trm_weapon_mg_jap_type97_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_mg_jap_type97
+			trm_weapon_coax_mg_jap_type97
+			trm_weapon_hull_mg_jap_type97
+			trm_special_aamg_jap_type97
+			trm_special_offset_mg_jap_type97
+			trm_special_turret_mg_jap_type97
+		}
+		
+		dependencies = {
+			hmg = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.4
+		start_year = 1937
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @GUN_COL1 y = @1937 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_mg_jap_type97 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#37mm Type 94
+	tech_trm_weapon_c_jap_37_type94 = {
+		custom_modifier_tooltip = tech_trm_weapon_c_jap_37_type94_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_jap_37_type94
+			trm_weapon_hull_c_jap_37_type94
+			trm_special_turret_c_jap_37_type94
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_c_jap_37_type100
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			interwar_antitank = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.6
+		start_year = 1934
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @GUN_COL2 y = @1934 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_jap_37_type94 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#37mm Type 100
+	tech_trm_weapon_c_jap_37_type100 = {
+		custom_modifier_tooltip = tech_trm_weapon_c_jap_37_type100_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_jap_37_type100
+			trm_weapon_hull_c_jap_37_type100
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_c_jap_37_type1
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_c_jap_47_type1
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			antitank1 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.6
+		start_year = 1939
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @GUN_COL2 y = @1939 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_jap_37_type100 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#37mm Type 1
+	tech_trm_weapon_c_jap_37_type1 = {
+		custom_modifier_tooltip = tech_trm_weapon_c_jap_37_type1_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_jap_37_type1
+			trm_weapon_hull_c_jap_37_type1
+		}
+		
+		dependencies = {
+			improved_antitank = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.6
+		start_year = 1940
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @GUN_COL2 y = @1940 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_jap_37_type1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+
+	#47mm Type 1
+	tech_trm_weapon_c_jap_47_type1 = {
+		custom_modifier_tooltip = tech_trm_weapon_c_jap_47_type1_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_jap_47_type1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_c_jap_57_type2
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			antitank2 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1940
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @GUN_COL3 y = @1940 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_jap_47_type1 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#57mm Type 2
+	tech_trm_weapon_c_jap_57_type2 = {
+		custom_modifier_tooltip = tech_trm_weapon_c_jap_57_type2_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_jap_57_type2
+		}
+		
+		dependencies = {
+			antitank5 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1943
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @GUN_COL3 y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_jap_57_type2 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#57mm Type 97
+	tech_trm_weapon_c_jap_57_type97 = {
+		custom_modifier_tooltip = tech_trm_weapon_c_jap_57_type97_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_jap_57_type97
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1937
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @GUN_COL3 y = @1937 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_jap_57_type97 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#75mm Type 99
+	tech_trm_weapon_c_jap_75_type99 = {
+		custom_modifier_tooltip = tech_trm_weapon_c_jap_75_type99_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_jap_75_type99
+		}
+		
+		dependencies = {
+			artillery1 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1940
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @GUN_COL4 y = @1940 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_jap_75_type99 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#75mm Type 3
+	tech_trm_weapon_c_jap_75_type3 = {
+		custom_modifier_tooltip = tech_trm_weapon_c_jap_75_type3_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_jap_75_type3
+		}
+		
+		dependencies = {
+			artillery2 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1942
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @GUN_COL4 y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_jap_75_type3 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#75mm Type 4
+	tech_trm_weapon_c_jap_75_type4 = {
+		custom_modifier_tooltip = tech_trm_weapon_c_jap_75_type4_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_jap_75_type4
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_c_jap_75_type5
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			HVantitank1 = 1
+			HVantiair3 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1943
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @GUN_COL4 y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_jap_75_type4 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#75mm Type 5
+	tech_trm_weapon_c_jap_75_type5 = {
+		custom_modifier_tooltip = tech_trm_weapon_c_jap_75_type5_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_jap_75_type5
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_c_jap_75_type5_semi
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_c_jap_105_type5
+			research_cost_coeff = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1944
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @GUN_COL4 y = @1944 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_jap_75_type5 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#75mm Type 5 (Loading Tray)
+	tech_trm_weapon_c_jap_75_type5_semi = {
+		custom_modifier_tooltip = tech_trm_weapon_c_jap_75_type5_semi_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_jap_75_type5_semi
+		}
+		
+		dependencies = {
+			modern_machine_tools = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1945
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @GUN_COL4 y = @1945 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_jap_75_type5_semi }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#88mm Type 99
+	tech_trm_weapon_c_jap_88_type99 = {
+		custom_modifier_tooltip = tech_trm_weapon_c_jap_88_type99_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_jap_88_type99
+		}
+		
+		dependencies = {
+			HVantiair2 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1944
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @GUN_COL5 y = @1944 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_jap_88_type99 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#105mm Type 5
+	tech_trm_weapon_c_jap_105_type5 = {
+		custom_modifier_tooltip = tech_trm_weapon_c_jap_105_type5_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_jap_105_type5
+		}
+		
+		dependencies = {
+			HVantitank4 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1945
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @GUN_COL5 y = @1945 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_jap_105_type5 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#120mm Naval
+	tech_trm_weapon_c_jap_120_naval = {
+		custom_modifier_tooltip = tech_trm_weapon_c_jap_120_naval_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_c_jap_120_naval
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1942
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @GUN_COL5 y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_c_jap_120_naval }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#20mm AA Type 98
+	tech_trm_weapon_aa_ac_jap_20_type98 = {
+		custom_modifier_tooltip = tech_trm_weapon_aa_ac_jap_20_type98_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_aa_ac_jap_20_type98
+			trm_weapon_aa_ac_jap_20_type98_x2
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_weapon_aa_ac_jap_20_type2
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			antiair2 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1940
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @GUN_COL1 y = @1940 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_aa_ac_jap_20_type98 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	#20mm AA Type 2
+	tech_trm_weapon_aa_ac_jap_20_type2 = {
+		custom_modifier_tooltip = tech_trm_weapon_aa_ac_jap_20_type2_tooltip
+		
+		enable_equipment_modules = {
+			trm_weapon_aa_ac_jap_20_type2
+			trm_weapon_aa_ac_jap_20_type2_x2
+		}
+		
+		dependencies = {
+			antiair4 = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 0.8
+		start_year = 1942
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @GUN_COL1 y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_weapon_aa_ac_jap_20_type2 }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_gun
+		}
+	}
+	
+	## AMMO
+	
+	#75mm/88mm APCR
+	tech_trm_ammo_jap_apcr = {
+		custom_modifier_tooltip = tech_trm_ammo_jap_apcr_tooltip
+		
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.25
+		
+		enable_equipment_modules = {
+			trm_ammo_c_jap_75_type5
+			trm_ammo_c_jap_75_type5_semi
+			trm_ammo_c_jap_88_type99
+		}
+		
+		dependencies = {
+			assembly_line_production = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.6
+		start_year = 1944
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @AMMO_COL1 y = @1944 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_ammo_jap_apcr }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_ammo
+		}
+	}
+	
+	#57mm/70mm/75mm HEAT
+	tech_trm_ammo_jap_heat = {
+		custom_modifier_tooltip = tech_trm_ammo_jap_heat_tooltip
+		
+		xp_research_type = army
+		xp_boost_cost = 25
+		xp_research_bonus = 0.25
+		
+		enable_equipment_modules = {
+			trm_ammo_c_jap_57_type90
+			trm_ammo_c_jap_57_type97
+			trm_ammo_c_jap_70_type94
+			trm_ammo_c_jap_75_type99
+		}
+		
+		dependencies = {
+			chemical_industry_ii = 1
+		}
+		
+		show_equipment_icon = yes
+		
+		research_cost = 1.2
+		start_year = 1943
+		folder = {
+			name = trm_armour_jap_folder
+			position = { x = @AMMO_COL1 y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_ammo_jap_heat }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_ammo
+		}
+	}
+}
+### EOF ###

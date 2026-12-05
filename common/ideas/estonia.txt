@@ -1,0 +1,134 @@
+ideas = {
+	country = {
+		EST_military_cooperation = {
+			picture = foreign_legion
+			allowed = {
+				always = no
+			}			
+			modifier = {
+				max_army_experience = 5
+				amphibious_invasion_defence = 0.03
+				convoy_raiding_efficiency_factor 0.02
+				war_support_weekly = 0.001
+			}
+			research_bonus = {
+				ww1_doctrine = 0.02
+				naval_doctrine_submarine = 0.02
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_EST_military_cooperation } }
+					set_country_flag = has_research_idea_EST_military_cooperation
+					add_to_variable = { research_modifier@ww1_doctrine = 0.02 }
+					add_to_variable = { research_modifier@naval_doctrine_submarine = 0.02 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_EST_military_cooperation }
+					clr_country_flag = has_research_idea_EST_military_cooperation
+					subtract_from_variable = { research_modifier@ww1_doctrine = 0.02 }
+					subtract_from_variable = { research_modifier@naval_doctrine_submarine = 0.02 }
+				}
+			}
+		}
+		EST_sub_building = {
+			picture = subyardfactory2
+			allowed = {
+				always = no
+			}			
+			modifier = {
+				consumer_goods_expected_value = 0.02
+			}
+		}
+		EST_democratic_opposition = {
+
+			picture = EST_democratic_opposition
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = paternal_autocrat
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conservatism_drift = 0.01
+				agrarianism_drift = 0.01
+				liberalism_drift = 0.01
+				political_power_factor = -0.05
+				stability_factor = -0.05
+			}
+		}
+	}
+	#Designers
+	#Naval
+	naval_manufacturer = { 
+		designer = yes
+		
+		paldiski_port = {
+			picture = generic_naval_manufacturer_3
+			
+			allowed = {
+				original_tag = EST
+			}
+			
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+			
+			traits = { ships_manufacturer  naval_manufacturers_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_paldiski_port } }
+					set_country_flag = has_research_idea_paldiski_port
+					add_to_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_paldiski_port }
+					clr_country_flag = has_research_idea_paldiski_port
+					subtract_from_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+		}
+	}
+	#Materials
+	materiel_manufacturer = {
+		designer = yes
+		
+		arsenal = {
+			picture = generic_infantry_equipment_manufacturer_3
+			
+			allowed = {
+				original_tag = EST
+			}
+			
+			research_bonus = {
+				infantry_weapons = 0.10
+			}
+			# rifles and pistols
+			
+			traits = { infantry_equipment_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_arsenal } }
+					set_country_flag = has_research_idea_arsenal
+					add_to_variable = { research_modifier@infantry_weapons = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_arsenal }
+					clr_country_flag = has_research_idea_arsenal
+					subtract_from_variable = { research_modifier@infantry_weapons = 0.10 }
+				}
+			}
+		}
+	}
+}
+### EOF ###

@@ -1,0 +1,1062 @@
+technologies = {
+	@1918 = 0
+	@1932 = 2
+	@1934 = 4
+	@1936 = 6
+	@1937 = 8
+	@1938 = 10
+	@1939 = 12
+	@1939_1 = 13
+	@1940 = 14
+	@1941 = 16
+	@1942 = 18
+	@1943 = 20
+	@1944 = 22
+	@1945 = 24
+	@1946 = 26
+	# Horizontal position
+	@AC_RECON = 1
+	@TANKET = 3
+	@LT_VEH = 5
+	
+	@TECH_AMPH = 9
+	@TECH_MODULE1 = 10
+	@TECH_MODULE2 = 11
+	@TECH_ATHICK = 12
+	@TECH_ASLOPE = 13
+	@TECH_AWELD = 14
+	@TECH_ACAST1 = 15
+	@TECH_ACAST2 = 16
+	@TECH_ERGO = 24
+	@TECH_DESIGN = 23
+	@TECH_SUSPENSION = 22
+	@TECH_TRANSMISSION = 21
+	@TECH_GEARBOX = 20
+	@TECH_ENGINE1 = 17
+	@TECH_ENGINE2 = 18
+	@TECH_ENGINE3 = 19
+	
+	@BERGER = 28
+	@COM = 28
+	
+	@CAR_PRIORITY = 2000
+	@ARMOR_CAR_PRIORITY = 8000
+	@TANKETTE_PRIORITY = 6000
+	@TANK_TECH_PRIORITY = 5000
+	@RECOVERY_PRIORITY = 12000 
+	@COMMAND_PRIORITY = 12000
+	
+	##########################
+	## JAP
+	
+	tech_trm_armour_construction_welded_jap = { 
+		custom_modifier_tooltip = tech_trm_armour_construction_welded_jap_tooltip
+		
+		enable_equipment_modules = {
+			trm_armour_construction_welded
+			trm_turret_construction_opentop_welded
+			trm_turret_construction_enclosed_welded
+		}
+		
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		
+		dependencies = {
+			improved_machine_tools = 1
+			submerged_arc_weld = 1
+			armor_industry = 1
+		}
+		
+		
+		
+		research_cost = 1.2
+		start_year = 1940
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_AWELD y = @1940 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_armour_construction_welded_jap }
+			on_tank_tech_research_complete = yes
+			if = {
+				limit = { has_tech = tech_trm_armour_construction_cast_partial_jap }
+				set_technology = { popup = no tech_trm_armour_construction_cast_welded_hidden = 1 }
+			}
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_armor
+			armor_tech_armor_construction
+		}
+	}
+	
+	tech_trm_armour_construction_cast_partial_jap = { 
+		custom_modifier_tooltip = tech_trm_armour_construction_cast_partial_jap_tooltip
+		
+		enable_equipment_modules = {
+			trm_armour_construction_cast_riveted
+			trm_turret_construction_opentop_cast
+			trm_turret_construction_enclosed_cast
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_armour_construction_cast_jap
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = tech_trm_armour_construction_cast_round_jap
+			research_cost_coeff = 1
+		}
+		
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		
+		dependencies = {
+			advanced_machine_tools = 1
+			steel_industry_ii = 1
+			armor_industry2 = 1
+		}
+		
+		
+		
+		research_cost = 1.2
+		start_year = 1943
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_ACAST1 y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_armour_construction_cast_partial_jap }
+			on_tank_tech_research_complete = yes
+			if = {
+				limit = { has_tech = tech_trm_armour_construction_welded_jap }
+				set_technology = { popup = no tech_trm_armour_construction_cast_welded_hidden = 1 }
+			}
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_armor
+			armor_tech_armor_construction
+		}
+	}
+	
+	tech_trm_armour_construction_cast_round_jap = { 
+		custom_modifier_tooltip = tech_trm_armour_construction_cast_round_jap_tooltip
+		
+		enable_equipment_modules = {
+			trm_turret_construction_enclosed_cast_rounded
+
+		}
+		
+		dependencies = {
+			steel_industry_iii = 1
+		}
+		
+		
+		
+		research_cost = 0.8
+		start_year = 1945
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_ACAST1 y = @1945 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_armour_construction_cast_round_jap }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_armor
+			armor_tech_armor_construction
+		}
+	}
+	
+	tech_trm_armour_construction_cast_jap = { 
+		custom_modifier_tooltip = tech_trm_armour_construction_cast_jap_tooltip
+		
+		enable_equipment_modules = {
+			trm_armour_construction_cast
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_armour_construction_cast_improved_jap
+			research_cost_coeff = 1
+		}
+		
+		dependencies = {
+			steel_industry_iii = 1
+			assembly_line_production = 1
+			tech_trm_armour_construction_welded_jap = 1
+		}
+		
+		
+		
+		research_cost = 1.2
+		start_year = 1944
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_ACAST2 y = @1944 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_armour_construction_cast_jap }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_armor
+			armor_tech_armor_construction
+		}
+	}
+	
+	tech_trm_armour_construction_cast_improved_jap = { 
+		custom_modifier_tooltip = tech_trm_armour_construction_cast_improved_jap_tooltip
+		
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		enable_equipment_modules = {
+			trm_tank_construction_cast_standard
+		}
+		
+		dependencies = {
+			armor_industry3 = 1
+			modern_machine_tools = 1
+		}
+		
+		
+		
+		research_cost = 1.6
+		start_year = 1945
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_ACAST2 y = @1945 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_armour_construction_cast_improved_jap }
+			on_tank_tech_research_complete = yes
+			if = {
+				limit = { has_tech = tech_trm_tank_construction_fast_jap }
+				set_technology = { popup = no tech_trm_tank_construction_cast_fast_hidden = 1 }
+			}
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_armor
+			armor_tech_armor_construction
+		}
+	}
+	
+	tech_trm_armour_design_partial_sloped_jap = { 
+		custom_modifier_tooltip = tech_trm_armour_design_partial_sloped_jap_tooltip
+		
+		xp_research_type = army
+		xp_boost_cost = 50
+		xp_research_bonus = 0.4
+		
+		enable_equipment_modules = {
+			trm_armour_design_partial_sloped
+			trm_armour_design_light_sloped
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_armour_design_sloped_jap
+			research_cost_coeff = 1
+		}
+		
+
+		
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		
+		
+		
+		research_cost = 1.6
+		start_year = 1937
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_ASLOPE y = @1937 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_armour_design_partial_sloped_jap }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_armor
+			armor_tech_armor_design
+		}
+	}
+	
+	tech_trm_armour_design_sloped_jap = { 
+		custom_modifier_tooltip = tech_trm_armour_design_sloped_jap_tooltip
+		
+		xp_research_type = army
+		xp_boost_cost = 50
+		xp_research_bonus = 0.4
+		
+		enable_equipment_modules = {
+			trm_armour_design_sloped
+			trm_armour_design_heavy_partial_sloped
+			trm_armour_design_heavy_sloped
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_armour_design_sloped_high_jap
+			research_cost_coeff = 1
+		}
+		
+
+		
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		
+		
+		
+		research_cost = 1.6
+		start_year = 1943
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_ASLOPE y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_armour_design_sloped_jap }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_armor
+			armor_tech_armor_design
+		}
+	}
+	
+	tech_trm_armour_design_sloped_high_jap = { 
+		custom_modifier_tooltip = tech_trm_armour_design_sloped_high_jap_tooltip
+		
+		xp_research_type = army
+		xp_boost_cost = 50
+		xp_research_bonus = 0.4
+		
+		enable_equipment_modules = {
+			trm_armour_design_light_sloped_high
+			trm_armour_design_sloped_high
+			trm_armour_design_heavy_sloped_high
+		}
+		
+
+		
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		
+		
+		
+		research_cost = 1.6
+		start_year = 1945
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_ASLOPE y = @1945 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_armour_design_sloped_high_jap }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_armor
+			armor_tech_armor_design
+		}
+	}
+	
+	tech_trm_tank_construction_fast_jap = { 
+		custom_modifier_tooltip = tech_trm_tank_construction_fast_jap_tooltip
+		
+		enable_equipment_modules = {
+			trm_tank_construction_fast
+		}
+		
+
+		
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		
+		
+		
+		research_cost = 1.2
+		start_year = 1943
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_DESIGN y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_tank_construction_fast_jap }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+		}
+	}
+	
+	tech_trm_suspension_christie_jap = { 
+		custom_modifier_tooltip = tech_trm_suspension_christie_jap_tooltip
+		
+		enable_equipment_modules = {
+			trm_suspension_christie
+		}
+		
+
+		
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		
+		
+		
+		research_cost = 1.2
+		start_year = 1938
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_SUSPENSION y = @1938 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_suspension_christie_jap }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_suspension
+		}
+	}
+
+	tech_trm_suspension_torsion_jap = { 
+		custom_modifier_tooltip = tech_trm_suspension_torsion_jap_tooltip
+		
+		enable_equipment_modules = {
+			trm_suspension_torsion
+		}
+		
+
+		
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		
+		
+		
+		research_cost = 1.2
+		start_year = 1942
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_SUSPENSION y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_suspension_torsion_jap }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_suspension
+		}
+	}
+	
+	tech_trm_transmission_differential_jap = { 
+		custom_modifier_tooltip = tech_trm_transmission_differential_jap_tooltip
+		
+		enable_equipment_modules = {
+			trm_transmission_differential_front
+			trm_transmission_differential_rear
+		}
+		
+
+		
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		
+		
+		
+		research_cost = 1.2
+		start_year = 1942
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_TRANSMISSION y = @1942 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_transmission_differential_jap }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_transmission
+		}
+	}
+	
+	tech_trm_gearbox_standard_jap = { 
+		custom_modifier_tooltip = tech_trm_gearbox_standard_jap_tooltip
+		
+		enable_equipment_modules = {
+			trm_gearbox_standard
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_gearbox_advanced_jap
+			research_cost_coeff = 1
+		}
+		
+
+		
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		
+		
+		
+		research_cost = 1.2
+		start_year = 1939
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_GEARBOX y = @1939 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_gearbox_standard_jap }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_transmission
+		}
+	}
+	
+	tech_trm_gearbox_advanced_jap = { 
+		custom_modifier_tooltip = tech_trm_gearbox_advanced_jap_tooltip
+		
+		enable_equipment_modules = {
+			trm_gearbox_advanced
+		}
+		
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		
+		
+		
+		research_cost = 1.2
+		start_year = 1945
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_GEARBOX y = @1945 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_gearbox_advanced_jap }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_transmission
+		}
+	}
+	
+	tech_trm_engine_gasoline_basic_jap = { 
+		custom_modifier_tooltip = tech_trm_engine_gasoline_basic_jap_tooltip
+		
+		enable_equipment_modules = {
+			trm_engine_G1_0020
+			trm_engine_G1_0030
+			trm_engine_G1_0040
+			trm_engine_G1_0050
+			trm_engine_G1_0060
+			trm_engine_G1_0070
+			trm_engine_G1_0080
+			trm_engine_G1_0090
+			trm_engine_G1_0100
+			trm_engine_G1_0120
+			trm_engine_G1_0140
+			trm_engine_G1_0160
+			trm_engine_G1_0180
+			trm_engine_G1_0200
+			trm_engine_G1_0225
+			trm_engine_G1_0250
+			
+			trm_engine_G1x_0040
+			trm_engine_G1x_0050
+			trm_engine_G1x_0060
+			trm_engine_G1x_0070
+			trm_engine_G1x_0080
+			trm_engine_G1x_0090
+			trm_engine_G1x_0100
+			trm_engine_G1x_0120
+			trm_engine_G1x_0140
+			trm_engine_G1x_0160
+			trm_engine_G1x_0180
+			trm_engine_G1x_0200
+			trm_engine_G1x_0225
+			trm_engine_G1x_0250
+			trm_engine_G1x_0275
+			trm_engine_G1x_0300
+			trm_engine_G1x_0325
+			trm_engine_G1x_0350
+			trm_engine_G1x_0375
+			trm_engine_G1x_0400
+			trm_engine_G1x_0450
+			trm_engine_G1x_0500
+		}
+		
+
+		
+		path = {
+			leads_to_tech = tech_trm_engine_gasoline_interwar_jap
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_trm_engine_diesel_interwar_jap
+			research_cost_coeff = 1
+		}
+		
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		
+		
+		
+		research_cost = 1.2
+		start_year = 1918
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_ENGINE2 y = @1918 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_engine_gasoline_basic_jap }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_engine
+			armor_tech_engine_gasoline
+		}
+	}
+	
+	tech_trm_engine_gasoline_interwar_jap = { 
+		custom_modifier_tooltip = tech_trm_engine_gasoline_interwar_jap_tooltip
+		
+		enable_equipment_modules = {
+			trm_engine_G1_0275
+			trm_engine_G1_0300
+			trm_engine_G1_0325
+			trm_engine_G1_0350
+			trm_engine_G1_0375
+			trm_engine_G1_0400
+			
+			trm_engine_G1x_0475
+			trm_engine_G1x_0500
+			trm_engine_G1x_0525
+			trm_engine_G1x_0550
+			trm_engine_G1x_0575
+			trm_engine_G1x_0600
+			trm_engine_G1x_0650
+			trm_engine_G1x_0700
+			trm_engine_G1x_0750
+			trm_engine_G1x_0800
+		}
+		
+
+		
+		path = {
+			leads_to_tech = tech_trm_engine_gasoline_improved_jap
+			research_cost_coeff = 1
+		}
+		
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		
+		
+		
+		research_cost = 1.2
+		start_year = 1940
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_ENGINE2 y = @1940 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_engine_gasoline_interwar_jap }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_engine
+			armor_tech_engine_gasoline
+		}
+	}
+	
+	tech_trm_engine_gasoline_improved_jap = { 
+		custom_modifier_tooltip = tech_trm_engine_gasoline_improved_jap_tooltip
+		
+		enable_equipment_modules = {
+			trm_engine_G1_0425
+			trm_engine_G1_0450
+			trm_engine_G1_0475
+			trm_engine_G1_0500
+			trm_engine_G1_0525
+			trm_engine_G1_0550
+			trm_engine_G1_0575
+			trm_engine_G1_0600
+			
+			trm_engine_G1x_0850
+			trm_engine_G1x_0900
+			trm_engine_G1x_0950
+			trm_engine_G1x_1000
+			trm_engine_G1x_1050
+			trm_engine_G1x_1100
+			trm_engine_G1x_1150
+			trm_engine_G1x_1200
+		}
+		
+
+		
+		path = {
+			leads_to_tech = tech_trm_engine_gasoline_advanced_jap
+			research_cost_coeff = 1
+		}
+		
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		
+		
+		
+		research_cost = 1.2
+		start_year = 1943
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_ENGINE2 y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_engine_gasoline_improved_jap }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_engine
+			armor_tech_engine_gasoline
+		}
+	}
+	
+	tech_trm_engine_gasoline_advanced_jap = { 
+		custom_modifier_tooltip = tech_trm_engine_gasoline_advanced_jap_tooltip
+		
+		enable_equipment_modules = {
+			trm_engine_G1_0650
+			trm_engine_G1_0700
+			trm_engine_G1_0750
+			trm_engine_G1_0800
+			trm_engine_G1_0850
+			trm_engine_G1_0900
+			trm_engine_G1_0950
+			trm_engine_G1_1000
+			trm_engine_G1_1050
+			trm_engine_G1_1100
+			trm_engine_G1_1150
+			trm_engine_G1_1200
+		}
+		
+
+
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		
+		
+		
+		research_cost = 1.2
+		start_year = 1945
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_ENGINE2 y = @1945 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_engine_gasoline_advanced_jap }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_engine
+			armor_tech_engine_gasoline
+		}
+	}
+	
+	tech_trm_engine_diesel_interwar_jap = { 
+		custom_modifier_tooltip = tech_trm_engine_diesel_interwar_jap_tooltip
+		
+		enable_equipment_modules = {
+			trm_engine_D1_0020
+			trm_engine_D1_0030
+			trm_engine_D1_0040
+			trm_engine_D1_0050
+			trm_engine_D1_0060
+			trm_engine_D1_0070
+			trm_engine_D1_0080
+			trm_engine_D1_0090
+			trm_engine_D1_0100
+			trm_engine_D1_0120
+			trm_engine_D1_0140
+			trm_engine_D1_0160
+			trm_engine_D1_0180
+			trm_engine_D1_0200
+			trm_engine_D1_0225
+			trm_engine_D1_0250
+			trm_engine_D1_0275
+			trm_engine_D1_0300
+		}
+		
+
+		
+		path = {
+			leads_to_tech = tech_trm_engine_diesel_improved_jap
+			research_cost_coeff = 1
+		}
+		
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		
+		
+		
+		research_cost = 1.2
+		start_year = 1934
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_ENGINE1 y = @1934 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_engine_diesel_interwar_jap }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_engine
+			armor_tech_engine_diesel
+		}
+	}
+	
+	tech_trm_engine_diesel_improved_jap = { 
+		custom_modifier_tooltip = tech_trm_engine_diesel_improved_jap_tooltip
+		
+		enable_equipment_modules = {
+			trm_engine_D1_0325
+			trm_engine_D1_0350
+			trm_engine_D1_0375
+			trm_engine_D1_0400
+			trm_engine_D1_0425
+			trm_engine_D1_0450
+			trm_engine_D1_0475
+			trm_engine_D1_0500
+			trm_engine_D1_0525
+			trm_engine_D1_0550
+			trm_engine_D1_0575
+			trm_engine_D1_0600
+		}
+		
+
+		
+		path = {
+			leads_to_tech = tech_trm_engine_diesel_advanced_jap
+			research_cost_coeff = 1
+		}
+		
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		
+		
+		
+		research_cost = 1.2
+		start_year = 1943
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_ENGINE1 y = @1943 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_engine_diesel_improved_jap }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_engine
+			armor_tech_engine_diesel
+		}
+	}
+	
+	tech_trm_engine_diesel_advanced_jap = { 
+		custom_modifier_tooltip = tech_trm_engine_diesel_advanced_jap_tooltip
+		
+		enable_equipment_modules = {
+			trm_engine_D1_0650
+			trm_engine_D1_0700
+			trm_engine_D1_0750
+			trm_engine_D1_0800
+			trm_engine_D1_0850
+			trm_engine_D1_0900
+			trm_engine_D1_0950
+			trm_engine_D1_1000
+			trm_engine_D1_1050
+			trm_engine_D1_1100
+			trm_engine_D1_1150
+			trm_engine_D1_1200
+		}
+		
+
+		
+		allow_branch = {
+			has_country_flag = JAP_armor_techs
+		}
+		
+		
+		
+		research_cost = 1.2
+		start_year = 1945
+		folder = {
+			name = tank_techs_folder
+			position = { x = @TECH_ENGINE1 y = @1945 }
+		}
+		special_project_specialization = { specialization_land }
+		ai_will_do = {
+			factor = 0
+		}
+		on_research_complete = {
+			set_temp_variable = { tech = token:tech_trm_engine_diesel_advanced_jap }
+			on_tank_tech_research_complete = yes
+		}
+		
+		categories = {
+			armor_tech
+			armor_tech_component
+			armor_tech_engine
+			armor_tech_engine_diesel
+		}
+	}
+}

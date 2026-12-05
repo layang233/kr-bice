@@ -1,0 +1,2820 @@
+# 381: BICE 法案 trigger 全量补齐（源 common/scripted_triggers/laws_war_support.txt）
+# 共 198 个块：has_supported_*/can_take_<law>/can_level_up_*/law_* 等
+# 注意：本目录是裸定义，无 scripted_triggers 外壳
+has_supported_economic_law = {
+	if = {
+		limit = {
+			has_idea = partial_economic_mobilisation
+		}
+		OR = {
+			has_war_support > 0.25
+			NOT = { has_idea = partial_economic_mobilisation }
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = war_economy
+		}
+		OR = {
+			has_war_support > 0.5
+			NOT = { has_idea = war_economy }
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = tot_economic_mobilisation
+		}
+		OR = {
+			has_war_support > 0.8
+			NOT = { has_idea = tot_economic_mobilisation }
+		}
+	}
+}
+
+has_supported_manpower_law = {
+	if = {
+		limit = {
+			has_idea = age_18
+		}
+		OR = {
+			has_war_support > 0.15
+			NOT = { has_idea = age_18 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = age_17
+		}	
+		OR = {
+			has_war_support > 0.20
+			NOT = { has_idea = age_17 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = age_16
+		}
+		OR = {
+			has_war_support > 0.25
+			NOT = { has_idea = age_16 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = age_15
+		}
+		OR = {
+			has_war_support > 0.3
+			NOT = { has_idea = age_15 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = age_14
+		}
+		NOT = { has_idea = age_14 }
+	}
+	else_if = {
+		limit = {
+			has_idea = age_13
+		}
+		NOT = { has_idea = age_13 }
+	}
+	else_if = {
+		limit = {
+			has_idea = age_12
+		}
+		NOT = { has_idea = age_12 }
+	}
+	else_if = {
+		limit = {
+			has_idea = age_11
+		}
+		NOT = { has_idea = age_11 }
+	}
+	else_if = {
+		limit = {
+			has_idea = age_10
+		}
+		NOT = { has_idea = age_10 }
+	}
+}
+
+has_supported_conscription_law = {
+	if = {
+		limit = {
+			has_idea = cons_one
+		}
+		OR = {
+			has_war_support > 0.1
+			NOT = { has_idea = cons_one }
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = cons_two
+		}	
+		OR = {
+			has_war_support > 0.25
+			NOT = { has_idea = cons_two }
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = cons_three
+		}
+		OR = {
+			has_war_support > 0.40
+			NOT = { has_idea = cons_three }
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = cons_expanded_draft
+		}
+		OR = {
+			has_war_support > 0.50
+			NOT = { has_idea = cons_expanded_draft }
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = cons_extensive_draft
+		}
+		NOT = { has_idea = cons_extensive_draft }
+	}
+	else_if = {
+		limit = {
+			has_idea = cons_barrel
+		}
+		NOT = { has_idea = cons_barrel }
+	}
+}
+
+can_take_mob_reserve = {
+	#set_temp_variable = { cost = 30 }
+	check_variable = { law_change_days@token:mobilization_laws = 0 }
+}
+
+can_take_undisturbed_isolation = {
+	#set_temp_variable = { cost = 100 }
+	check_variable = { law_change_days@token:economy = 0 }
+	
+}
+
+can_take_isolation = {
+	#set_temp_variable = { cost = 100 }
+	check_variable = { law_change_days@token:economy = 0 }
+	
+}
+
+can_take_civilian_economy = {
+	#set_temp_variable = { cost = 75 }
+	check_variable = { law_change_days@token:economy = 0 }
+	
+}
+
+can_take_low_economic_mobilisation = {
+	#set_temp_variable = { cost = 100 }
+	check_variable = { law_change_days@token:economy = 0 }
+	
+	OR = {
+		has_war = yes
+		threat > 0.15
+		has_government = national_populist
+		has_government = totalist	
+		has_government = paternal_autocrat
+		
+	}
+	if = {
+		limit = {
+			original_tag = HUN
+		}
+		NOT = { has_idea = trianon_restrictions }
+	}
+	if = {
+		limit = {
+			original_tag = USA
+		}
+		always = no
+		OR = {
+			AND = {
+				has_war_support > 0.3
+				congress_high_support_trigger = yes
+			}
+			has_defensive_war = yes
+		}
+	}
+}
+
+can_take_partial_economic_mobilisation = {
+	#set_temp_variable = { cost = 125 }
+	check_variable = { law_change_days@token:economy = 0 }
+	
+	OR = {	
+		has_war = yes
+		threat > 0.3
+		
+		if = {
+			limit = {
+				tag = ROM
+				always = no
+			}
+			always = no
+		}
+		else = {
+			has_government = national_populist
+		}
+		has_government = totalist	
+		if = {
+			limit = {
+				has_government = paternal_autocrat 
+			}
+			AND = {
+				paternal_autocrat > 0.80
+				threat > 0.20
+			}
+		}
+		else = {
+			hidden_trigger = { always = no }
+		}
+	}
+	if = {
+		limit = {
+			original_tag = HUN
+		}
+		OR = {
+			always = no
+			AND = {
+				NOT = { has_idea = trianon_restrictions }
+				NOT = { has_idea = trianon_restrictions_bled_agreement }
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			original_tag = SOV
+		}
+		custom_trigger_tooltip = {
+				tooltip = SOV_part_econ_tractors
+				check_variable = { tractors_produced > part_econ_tractors_target }
+		}
+
+		custom_trigger_tooltip = {
+			tooltip = SOV_part_econ_farms
+			NOT = {
+				has_idea = SOV_pre_industry_farms
+				has_idea = SOV_pre_industry_farms_II
+				has_idea = SOV_pre_industry_farms_III
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_defensive_war = no
+			original_tag = USA		}
+		always = no
+		OR = {
+			AND = {
+				has_war_support > 0.5
+				congress_high_support_trigger = yes
+			}
+			has_defensive_war = yes
+		}
+	}
+}
+
+can_take_war_economy = {
+	#set_temp_variable = { cost = 150 }
+	check_variable = { law_change_days@token:economy = 0 }
+	
+	OR = {
+		if = {
+			limit = {
+				has_government = national_populist
+			}
+			threat > 0.4
+		}
+		else_if = {
+			limit = {
+				has_government = totalist
+			}
+			if = {
+				limit = {
+					original_tag = SOV
+				}
+				custom_trigger_tooltip = {
+						tooltip = SOV_war_economy_tractors
+						check_variable = { tractors_produced > war_economy_tractors_target }
+				}
+				custom_trigger_tooltip = {
+					tooltip = SOV_war_economy_farms
+					NOT = {
+						has_idea = SOV_pre_industry_farms_IV
+						has_idea = SOV_pre_industry_farms_V
+						has_idea = SOV_pre_industry_farms_VI
+						has_idea = SOV_pre_industry_farms_VII
+					}
+				}
+			}
+			else = {
+				threat > 0.4
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_government = national_populist
+					has_government = totalist
+				}
+			}
+			threat > 0.5
+		}
+		else = {
+			hidden_trigger = { always = no }
+		}
+		any_enemy_country = {
+			ic_ratio = { 
+				tag = ROOT 
+				ratio > 0.5
+			}
+		}
+	}
+	
+	if = {
+		limit = {
+			original_tag = HUN
+		}
+		NOT = { has_idea = trianon_restrictions }
+		NOT = { has_idea = trianon_restrictions_bled_agreement }
+	}
+	if = {
+		limit = {
+			original_tag = USA
+		}
+		always = no
+		OR = {
+			AND = {
+				has_war_support > 0.75
+				congress_high_support_trigger = yes
+			}
+			has_defensive_war = yes
+		}
+	}	
+}
+
+can_take_tot_economic_mobilisation = {
+	#set_temp_variable = { cost = 200 }
+	check_variable = { law_change_days@token:economy = 0 }
+	
+	has_idea = war_economy
+	threat > 0.75
+	any_enemy_country = {
+		ic_ratio = { 
+			tag = ROOT 
+			ratio > 0.6
+		}
+	}
+	if = {
+		limit = {
+			original_tag = HUN
+		}
+		NOT = { has_idea = trianon_restrictions }
+		NOT = { has_idea = trianon_restrictions_bled_agreement }
+	}
+	if = {
+		limit = {
+			original_tag = USA
+		}
+		always = no
+		OR = {
+			AND = {
+				has_war_support > 0.9
+				congress_high_support_trigger = yes
+			}
+			has_defensive_war = yes
+		}
+	}
+	if = {
+		limit = {
+			original_tag = GER
+		}
+		always = no
+	}
+}
+
+can_take_KMT_corrupted_government = {
+	#set_temp_variable = { cost = 0 }
+	
+}
+
+can_take_KMT_corrupted_government_lesser = {
+	#set_temp_variable = { cost = 0 }
+	
+}
+
+can_take_KMT_corrupted_government_wartime = {
+	#set_temp_variable = { cost = 0 }
+	
+}
+
+can_take_KMT_corrupted_government_wartime_lesser = {
+	#set_temp_variable = { cost = 0 }
+	
+}
+
+can_take_PRC_guerrilla_warfare = {
+	#set_temp_variable = { cost = 0 }
+	
+}
+
+can_take_cons_volunteer = {
+	#set_temp_variable = { cost = 50 }
+	not = { has_government = totalist }
+	has_war = no
+	custom_trigger_tooltip = {
+		tooltip = age_18_or_lower 
+		OR = {
+			has_idea  = age_19 
+			has_idea  = age_18
+		}		
+	}
+}
+
+can_take_cons_one = {
+	#set_temp_variable = { cost = 100 }
+	if = {
+		limit = {
+			not = { has_idea = cons_volunteer }
+		}
+		has_war = no
+	}
+	if = {
+		limit = {
+			tag = BUL
+		}
+		not = { has_idea = BUL_second_national_catastrophe }
+	}
+	if = {
+		limit = {
+			tag = BUL
+		}
+		not = { has_idea = BUL_second_national_catastrophe }
+	}
+	if = {
+		limit = {
+			tag = USA
+		}
+		OR = {
+			always = no
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			original_tag = AST
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = CAN
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = RAJ
+		}
+		or = {
+			is_subject = no
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			original_tag = HUN
+		}
+		OR = {
+			always = no
+			AND = {
+				NOT = { has_idea = trianon_restrictions }
+				NOT = { has_idea = trianon_restrictions_bled_agreement }
+			}
+		}
+	}
+}
+
+can_take_cons_two = {
+	#set_temp_variable = { cost = 125 }
+	OR = {
+		has_government = national_populist
+		has_government = totalist
+		has_government = paternal_autocrat
+		has_government = paternal_autocrat
+		AND = {
+			has_war = yes
+			enemies_strength_ratio > 0.3
+		}					
+	}
+	if = {
+		limit = {
+			tag = BUL
+		}
+		not = { has_idea = BUL_second_national_catastrophe }
+	}
+	if = {
+		limit = {
+			tag = USA
+		}
+		OR = {
+			always = no
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			original_tag = AST
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = CAN
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = RAJ
+		}
+		or = {
+			is_subject = no
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			original_tag = HUN
+		}
+		NOT = { has_idea = trianon_restrictions }
+		NOT = { has_idea = trianon_restrictions_bled_agreement }
+	}
+}
+
+can_take_cons_three = {
+	#set_temp_variable = { cost = 150 }
+	OR = {
+		has_government = national_populist
+		has_government = totalist
+		has_government = paternal_autocrat
+		has_government = paternal_autocrat
+		AND = {
+			has_war = yes
+			enemies_strength_ratio > 0.3
+		}					
+	}
+	if = {
+		limit = {
+			tag = BUL
+		}
+		not = { has_idea = BUL_second_national_catastrophe }
+	}
+	if = {
+		limit = {
+			tag = USA
+		}
+		OR = {
+			always = no
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			original_tag = AST
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = CAN
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = RAJ
+		}
+		or = {
+			is_subject = no
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			original_tag = HUN
+		}
+		NOT = { has_idea = trianon_restrictions }
+		NOT = { has_idea = trianon_restrictions_bled_agreement }
+	}
+}
+
+can_take_cons_expanded_draft = {
+	#set_temp_variable = { cost = 150 }
+	has_war = yes
+	enemies_strength_ratio > 0.5
+	has_war_support > 0.5 
+	custom_trigger_tooltip = {
+		tooltip = tax_average_or_higher 
+		
+		check_variable = { law_level@token:taxes > 1 }
+	}
+	if = {
+		limit = {
+			tag = USA
+		}
+		OR = {
+			always = no
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			original_tag = AST
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = CAN
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = RAJ
+		}
+		or = {
+			is_subject = no
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			original_tag = HUN
+		}
+		NOT = { has_idea = trianon_restrictions }
+		NOT = { has_idea = trianon_restrictions_bled_agreement }
+	}
+}
+
+can_take_cons_extensive_draft = {
+	#set_temp_variable = { cost = 175 }
+	has_idea = cons_expanded_draft
+	has_war = yes
+	enemies_strength_ratio > 0.8
+	OR = {
+		has_war_support > 0.6
+		surrender_progress > 0
+	}
+	custom_trigger_tooltip = {
+		tooltip = tax_average_or_higher 
+		
+		check_variable = { law_level@token:taxes > 1 }
+	}
+	custom_trigger_tooltip = {
+		tooltip = age_15_or_higher 
+		
+		check_variable = { law_level@token:age_laws > 3 }
+	}	
+}
+
+can_take_cons_barrel = {
+	#set_temp_variable = { cost = 200 }
+	has_idea  = cons_extensive_draft
+	has_war = yes
+	enemies_strength_ratio > 1
+	OR = {
+		has_war_support > 0.7
+		surrender_progress > 0
+	}
+	custom_trigger_tooltip = {
+		tooltip = tax_average_or_higher 
+		
+		check_variable = { law_level@token:taxes > 1 }
+	}
+	custom_trigger_tooltip = {
+		tooltip = age_12_or_higher 
+		
+		check_variable = { law_level@token:age_laws > 6 }
+	}	
+}
+
+can_take_SWI_citizen_militia_1 = {
+
+}
+
+can_take_SWI_citizen_militia_2 = {
+
+}
+
+can_take_propaganda_recruits = {
+
+}
+
+can_take_age_19 = {
+	#set_temp_variable = { cost = 25 }
+
+}
+
+can_take_age_18 = {
+	#set_temp_variable = { cost = 50 }
+
+}
+
+can_take_age_17 = {
+	#set_temp_variable = { cost = 75 }
+	custom_trigger_tooltip = {
+		tooltip = cons_one_or_higher
+		NOT = { has_idea = cons_volunteer }
+	}
+}
+
+can_take_age_16 = {
+	#set_temp_variable = { cost = 100 }
+	has_war = yes
+	custom_trigger_tooltip = {
+		tooltip = cons_three_or_higher
+		
+		check_variable = { law_level@token:conscription_law > 2 }
+	}
+	
+	if = {
+		limit = {
+			original_tag = AST
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = CAN
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = RAJ
+		}
+		or = {
+			is_subject = no
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			original_tag = HUN
+		}
+		OR = {
+			always = no
+			AND = {
+				NOT = { has_idea = trianon_restrictions }
+				NOT = { has_idea = trianon_restrictions_bled_agreement }
+			}
+		}
+	}
+}
+
+can_take_age_15 = {
+	#set_temp_variable = { cost = 110 }
+	has_war = yes
+	custom_trigger_tooltip = {
+		tooltip = cons_three_or_higher
+		
+		check_variable = { law_level@token:conscription_law > 2 }
+	}
+	if = {
+		limit = {
+			original_tag = AST
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = CAN
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = RAJ
+		}
+		or = {
+			is_subject = no
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			original_tag = HUN
+		}
+		OR = {
+			always = no
+			AND = {
+				NOT = { has_idea = trianon_restrictions }
+				NOT = { has_idea = trianon_restrictions_bled_agreement }
+			}
+		}
+	}
+}
+
+can_take_age_14 = {
+	#set_temp_variable = { cost = 120 }
+	has_war = yes
+	custom_trigger_tooltip = {
+		tooltip = cons_expanded_draft_or_higher
+		
+		check_variable = { law_level@token:conscription_law > 3 }
+	}
+	if = {
+		limit = {
+			original_tag = AST
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = CAN
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = RAJ
+		}
+		or = {
+			is_subject = no
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			original_tag = HUN
+		}
+		OR = {
+			always = no
+			AND = {
+				NOT = { has_idea = trianon_restrictions }
+				NOT = { has_idea = trianon_restrictions_bled_agreement }
+			}
+		}
+	}
+}
+
+can_take_age_13 = {
+	#set_temp_variable = { cost = 130 }
+	has_war = yes
+	OR = {
+		has_war_support > 0.4
+		surrender_progress > 0
+	}
+	custom_trigger_tooltip = {
+		tooltip = cons_expanded_draft_or_higher
+		
+		check_variable = { law_level@token:conscription_law > 3 }
+	}
+	if = {
+		limit = {
+			original_tag = AST
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = CAN
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = RAJ
+		}
+		or = {
+			is_subject = no
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			original_tag = HUN
+		}
+		NOT = { has_idea = trianon_restrictions }
+		NOT = { has_idea = trianon_restrictions_bled_agreement }
+	}
+}
+
+can_take_age_12 = {
+	#set_temp_variable = { cost = 140 }
+	OR = {
+		has_war_support > 0.5
+		surrender_progress > 0
+	}
+	has_war = yes
+	custom_trigger_tooltip = {
+		tooltip = cons_expanded_draft_or_higher
+		
+		check_variable = { law_level@token:conscription_law > 3 }
+	}
+	if = {
+		limit = {
+			original_tag = AST
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = CAN
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = RAJ
+		}
+		or = {
+			is_subject = no
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			original_tag = HUN
+		}
+		NOT = { has_idea = trianon_restrictions }
+		NOT = { has_idea = trianon_restrictions_bled_agreement }
+	}
+}
+
+can_take_age_11 = {
+	#set_temp_variable = { cost = 150 }
+	has_war = yes
+	OR = {
+		has_war_support > 0.6
+		surrender_progress > 0
+	}
+	custom_trigger_tooltip = {
+		tooltip = cons_extensive_draft_or_higher
+		
+		check_variable = { law_level@token:conscription_law > 4 }
+	}
+	if = {
+		limit = {
+			original_tag = AST
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = CAN
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = RAJ
+		}
+		or = {
+			is_subject = no
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			original_tag = HUN
+		}
+		NOT = { has_idea = trianon_restrictions }
+		NOT = { has_idea = trianon_restrictions_bled_agreement }
+	}
+}
+
+can_take_age_10 = {
+	#set_temp_variable = { cost = 150 }
+	has_war = yes
+	OR = {
+		has_war_support > 0.7
+		surrender_progress > 0
+	}
+	custom_trigger_tooltip = {
+		tooltip = cons_extensive_draft_or_higher
+		
+		check_variable = { law_level@token:conscription_law > 4 }
+	}
+	if = {
+		limit = {
+			original_tag = AST
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = CAN
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			original_tag = RAJ
+		}
+		or = {
+			is_subject = no
+			always = no
+		}
+	}
+	if = {
+		limit = {
+			original_tag = HUN
+		}
+		NOT = { has_idea = trianon_restrictions }
+		NOT = { has_idea = trianon_restrictions_bled_agreement }
+	}
+}
+
+can_take_bonds_peace = {
+	#set_temp_variable = { cost = 50 }
+	hidden_trigger = {
+		NOT = {
+			has_idea = bonds_basic
+			has_idea = bonds_war_international
+			has_idea = bonds_war_domestic
+			has_idea = bonds_state_requisition
+			has_idea = bonds_war_public
+			has_idea = bonds_print
+		}	
+	}
+}
+
+can_take_bonds_basic = {
+	#set_temp_variable = { cost = 50 }
+	hidden_trigger = {
+		NOT = {
+			has_idea = bonds_war_international
+			has_idea = bonds_war_domestic
+			has_idea = bonds_state_requisition
+			has_idea = bonds_war_public
+			has_idea = bonds_print
+		}	
+	}
+}
+
+can_take_bonds_print = {
+	#set_temp_variable = { cost = 200 }
+	OR = {
+		has_idea = bonds_state_requisition
+		has_idea = bonds_war_public
+	}
+	has_war = yes
+}
+
+can_level_up_bonds = {
+	if = {
+		limit = {
+			has_idea = bonds_peace
+		}
+		can_take_bonds_basic = yes
+	}
+	else_if = {
+		limit = {
+			has_idea = bonds_basic
+		}
+		OR = {
+			can_take_bonds_war_domestic = yes
+			can_take_bonds_war_international = yes
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = bonds_war_domestic
+		}
+		can_take_bonds_state_requisition = yes
+	}
+	else_if = {
+		limit = {
+			has_idea = bonds_war_international
+		}
+		can_take_bonds_war_public = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_idea = bonds_state_requisition
+				has_idea = bonds_war_public
+			}
+		}
+		can_take_bonds_print = yes
+	}
+}
+
+can_take_train_none = {
+	#set_temp_variable = { cost = 50 }
+
+}
+
+can_take_train_low = { 
+	#set_temp_variable = { cost = 50 }
+	
+	if = {
+		limit = { 
+			OR = {
+				tag = SOV
+				tag = MON
+				tag = SIK
+				tag = TAN
+			}
+															
+		}	
+		has_dynamic_modifier = {
+			modifier = officers_purged 	
+		}
+	}
+}
+
+can_take_train_medium = {
+	#set_temp_variable = { cost = 75 }
+	
+	if = {
+		limit = {
+			OR = {
+				has_idea = CHI_army_corruption_1
+				has_idea = CHI_army_corruption_2
+				has_idea = CHI_army_corruption_3
+				has_idea = CHI_army_corruption_4
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = KMT_no_army_corruption_tt
+			NOT = {
+				has_idea = CHI_army_corruption_1
+				has_idea = CHI_army_corruption_2
+				has_idea = CHI_army_corruption_3
+				has_idea = CHI_army_corruption_4
+			}
+		}
+	}
+	custom_trigger_tooltip = {
+		tooltip = tax_low_or_higher 
+		NOT = { has_idea = tax_minimal }
+	}
+	if = {
+		limit = { 
+			OR = {
+				tag = SOV
+				tag = MON
+				tag = SIK
+				tag = TAN
+			}	
+			has_dynamic_modifier = {
+				modifier = officers_purged 	
+			}										
+		}
+		custom_trigger_tooltip = {
+			tooltip = SOV_has_not_officers_purged_tt
+			NOT = { 
+				has_dynamic_modifier = {
+					modifier = officers_purged 	
+				}
+			}					
+		}
+	}
+	else_if = {
+		limit = {
+			tag = AST
+		}
+		always = no
+	}
+}
+
+can_take_train_high = {
+	#set_temp_variable = { cost = 100 }
+	
+	if = {
+		limit = {
+			OR = {
+				has_idea = CHI_army_corruption_1
+				has_idea = CHI_army_corruption_2
+				has_idea = CHI_army_corruption_3
+				has_idea = CHI_army_corruption_4
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = KMT_no_army_corruption_tt
+			NOT = {
+				has_idea = CHI_army_corruption_1
+				has_idea = CHI_army_corruption_2
+				has_idea = CHI_army_corruption_3
+				has_idea = CHI_army_corruption_4
+			}
+		}
+	}
+	custom_trigger_tooltip = {
+		tooltip = tax_average_or_higher 
+		
+		check_variable = { law_level@token:taxes > 1 }
+	}
+	if = {
+		limit = { 
+			OR = {
+				tag = SOV
+				tag = MON
+				tag = SIK
+				tag = TAN
+			}
+			has_dynamic_modifier = {
+				modifier = officers_purged 	
+			}									
+		}	
+		custom_trigger_tooltip = {
+			tooltip = SOV_has_not_officers_purged_tt
+			NOT = { 
+				has_dynamic_modifier = {
+					modifier = officers_purged 	
+				}
+			}					
+		}
+	}
+	else_if = {
+		limit = {
+			tag = AST
+		}
+		always = no
+	}
+}
+
+can_take_train_elite = {
+	#set_temp_variable = { cost = 150 }
+	
+	if = {
+		limit = {
+			OR = {
+				has_idea = CHI_army_corruption_1
+				has_idea = CHI_army_corruption_2
+				has_idea = CHI_army_corruption_3
+				has_idea = CHI_army_corruption_4
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = KMT_no_army_corruption_tt
+			NOT = {
+				has_idea = CHI_army_corruption_1
+				has_idea = CHI_army_corruption_2
+				has_idea = CHI_army_corruption_3
+				has_idea = CHI_army_corruption_4
+			}
+		}
+	}
+	custom_trigger_tooltip = {
+		tooltip = tax_high_or_higher 
+		
+		check_variable = { law_level@token:taxes > 2 }
+	}
+	custom_trigger_tooltip = {
+		tooltip = officer_train_low_or_higher 
+		NOT = { has_idea = officer_train_none }
+	}
+	if = {
+		limit = { 
+			OR = {
+				tag = SOV
+				tag = MON
+				tag = SIK
+				tag = TAN
+			}
+			has_dynamic_modifier = {
+				modifier = officers_purged 	
+			}								
+		}
+		custom_trigger_tooltip = {
+			tooltip = SOV_has_not_officers_purged_tt
+			NOT = { 
+				has_dynamic_modifier = {
+					modifier = officers_purged 	
+				} 
+			}							
+		}
+	}
+	else_if = {
+		limit = {
+			tag = AST
+		}
+		always = no
+	}
+}
+
+can_take_free_trade = {
+	#set_temp_variable = { cost = 100 }
+	if = {
+		limit = {
+			is_subject = no
+		}
+		NOT = {
+			has_government = national_populist
+			has_government = totalist
+			has_government = paternal_autocrat
+			has_government = paternal_autocrat
+		}
+		NOT = {
+			has_idea = tariffs_extreme
+			has_idea = tariffs_high
+		}
+	}
+}
+
+can_take_export_focus = {
+	#set_temp_variable = { cost = 100 }
+	if = {
+		limit = {
+			is_subject = no
+		}
+		NOT = { 
+			has_idea = tariffs_extreme 
+		}
+	}
+}
+
+can_take_limited_exports = {
+	#set_temp_variable = { cost = 125 }
+	if = {
+		limit = {
+			is_chinese	= yes
+		}
+		not = { has_idea = CHI_nine_power_treaty }
+	}
+	NOT = {
+		has_idea = tariffs_none
+		has_idea = private_control
+	}
+}
+
+can_take_closed_economy = {
+	#set_temp_variable = { cost = 150 }
+	is_subject = no
+	if = {
+		limit = {
+			is_chinese = yes
+		}
+		not = { has_idea = CHI_nine_power_treaty }
+	}
+	has_war = yes
+	OR = { 
+		has_government = national_populist
+		has_government = totalist
+		has_government = paternal_autocrat
+		has_government = paternal_autocrat
+	}
+	NOT = { 
+		has_idea = private_control 
+		has_idea = press_free
+	}
+	custom_trigger_tooltip = {
+		tooltip = war_economy_or_higher 
+		
+		check_variable = { law_level@token:economy > 4 }
+	}
+	custom_trigger_tooltip = {
+		tooltip = tariffs_average_or_higher
+		
+		check_variable = { law_level@token:tariffs > 1 }
+	}
+	NOT = { has_opinion_modifier = MR_pact }
+}
+
+can_take_tax_minimal = {
+	#set_temp_variable = { cost = 125 }
+	NOT = { 
+		has_government = totalist 
+		has_government = paternal_autocrat 
+		has_government = national_populist 
+	}
+	
+	NOT = {	has_idea = planned_economy }
+	
+	has_idea = edu_minimal
+	
+	has_idea = officer_train_none
+	
+	custom_trigger_tooltip = {
+		tooltip = train_low_or_lower
+		
+		check_variable = { law_level@token:cadet_training_standards < 2 }
+	}
+		
+}
+
+can_take_tax_extreme = {
+	#set_temp_variable = { cost = 125 }
+	OR = { 
+		has_government = national_populist
+		has_government = totalist
+		has_government = paternal_autocrat
+		has_government = paternal_autocrat
+	}
+	NOT = {
+		has_idea  = private_control
+	}
+}
+
+can_take_tariffs_none = {
+	#set_temp_variable = { cost = 125 }
+	NOT = {
+		has_government = national_populist
+		has_government = totalist
+		has_government = paternal_autocrat
+		has_government = social_conservative
+	}
+	OR = {
+		has_country_flag = has_free_trade
+		has_country_flag = has_export_focus
+	}
+}
+
+can_take_tariffs_low = {
+	#set_temp_variable = { cost = 100 }
+	NOT = {
+		has_government = totalist
+		has_government = national_populist
+	}
+	OR = {
+		has_country_flag = has_free_trade
+		has_country_flag = has_export_focus
+		has_country_flag = has_limited_exports
+	}
+}
+
+can_take_tariffs_average = {
+	#set_temp_variable = { cost = 100 }
+	
+}
+
+can_take_tariffs_extreme = {
+	#set_temp_variable = { cost = 125 }
+	OR = { 
+		has_government = national_populist
+		has_government = totalist
+		has_government = paternal_autocrat
+		has_government = paternal_autocrat
+	}
+	OR = {
+		has_country_flag = has_limited_exports
+		has_country_flag = has_closed_economy
+	}
+	if = {
+		limit = {
+			NOT = { democratic_govt = yes }
+		}
+		custom_trigger_tooltip = {
+			tooltip = partial_economic_mobilisation_or_higher
+			
+			check_variable = { law_level@token:economy > 3 }
+		}
+	}
+}
+
+can_take_press_free = {
+	#set_temp_variable = { cost = 75 }
+	NOT = {
+		has_government = national_populist
+		has_government = paternal_autocrat
+		has_government = totalist
+		has_government = paternal_autocrat
+		has_idea = security_police_state
+		has_idea = security_major_restrictions
+	}
+	if = {
+		limit = {
+			tag = SWI
+		}
+		always = yes
+	}
+}
+
+can_take_press_state = {
+	#set_temp_variable = { cost = 150 }
+	OR = { 
+		has_government = national_populist
+		has_government = totalist
+		has_government = paternal_autocrat
+		has_government = paternal_autocrat
+	}
+	NOT = {
+		has_idea = security_liberty_first
+		has_idea = security_minor_restrictions
+	}
+	if = {
+		limit = {
+			original_tag = USA
+		}
+		congress_high_support_trigger = yes
+	}
+}
+
+can_take_edu_minimal = {
+	#set_temp_variable = { cost = 125 }
+	if = {
+		limit = {
+			tag = HUN
+		}
+		always = yes
+	}
+}
+
+can_take_edu_soviets = {
+	#set_temp_variable = { cost = 125 }
+	
+}
+
+can_take_edu_high = {
+	#set_temp_variable = { cost = 250 }
+	custom_trigger_tooltip = {
+		tooltip = tax_average_or_higher 
+		
+		check_variable = { law_level@token:taxes > 1 }
+	}	
+}
+
+can_take_edu_excellent = {
+	#set_temp_variable = { cost = 250 }
+	if = {
+		limit = {
+			tag = ENG
+			always = no
+		}
+	}
+	else = {
+		custom_trigger_tooltip = {
+			tooltip = tax_high_or_higher 
+			
+			check_variable = { law_level@token:taxes > 2 }
+		}
+	}
+}
+
+can_take_fdi_encouraged = {
+	#set_temp_variable = { cost = 100 }
+	NOT = {
+		has_government = national_populist
+		has_government = totalist
+		has_government = paternal_autocrat
+	}
+	NOT = { has_idea = tariffs_high }
+	OR = {
+		has_country_flag = has_free_trade
+		has_country_flag = has_export_focus
+		has_country_flag = has_limited_exports
+	}
+}
+
+can_take_fdi_allowed = {
+	#set_temp_variable = { cost = 100 }
+	NOT = { has_government = totalist }
+}
+
+can_take_fdi_regulated = {
+	#set_temp_variable = { cost = 100 }
+	if = {
+		limit = {
+			is_chinese = yes
+		}
+		not = { has_idea = CHI_nine_power_treaty }
+	}
+	NOT = {
+		has_government = social_liberal
+	}
+}
+
+can_take_fdi_banned = {
+	#set_temp_variable = { cost = 100 }
+	if = {
+		limit = {
+			is_chinese = yes
+		}
+		not = { has_idea = CHI_nine_power_treaty }
+	}
+	OR = { 
+		has_government = national_populist
+		has_government = totalist
+		has_government = paternal_autocrat
+		has_government = paternal_autocrat
+	}
+	NOT = {
+		has_idea = tariffs_none
+	}
+	OR = {
+		has_country_flag = has_export_focus
+		has_country_flag = has_limited_exports
+		has_country_flag = has_closed_economy
+	}
+}
+
+can_take_labor_none = {
+	#set_temp_variable = { cost = 125 }
+	OR = {
+		has_government = paternal_autocrat
+		has_government = social_conservative
+		has_government = paternal_autocrat
+	}	
+}
+
+can_take_labor_allowed = {
+	#set_temp_variable = { cost = 125 }
+	has_idea = labor_none
+}
+
+can_take_labor_encouraged = {
+	#set_temp_variable = { cost = 125 }
+	has_idea = labor_allowed
+	has_war_support > 0.4
+	if = {
+		limit = {
+			tag = TUR
+		}
+		always = no
+	}
+	else_if = {
+		limit = {
+			tag = CAN
+		}
+		always = no
+	}
+	else_if = {
+		limit = {
+			tag = SWE
+		}
+		always = no
+	}
+}
+
+can_take_labor_homefront = {
+	#set_temp_variable = { cost = 150 }
+	has_idea = labor_encouraged
+	has_war = yes
+	#is_major = yes
+	custom_trigger_tooltip = {
+		tooltip = war_economy_or_higher
+		
+		check_variable = { law_level@token:economy > 4 }
+	}
+	
+	has_war_support > 0.8
+	if = {
+		limit = {
+			OR = {
+				democratic_govt = yes
+				has_government = paternal_autocrat
+			}
+		}
+		has_defensive_war = yes
+		#surrender_progress > 0.25
+	}
+	if = {
+		limit = {
+			tag = TUR
+		}
+		always = no
+	}	
+	else_if = {
+		limit = {
+			tag = CAN
+		}
+		always = no
+	}
+}
+
+can_take_foreign_isolationism = {
+	#set_temp_variable = { cost = 150 }
+	OR = {
+		has_idea = undisturbed_isolation
+		has_idea = isolation
+	}
+}
+
+can_take_foreign_neutral = {
+	#set_temp_variable = { cost = 75 }
+	is_in_faction = no
+	NOT = {
+		has_idea = undisturbed_isolation
+		has_idea = isolation
+	}
+}
+
+can_take_foreign_interventionism = {
+	#set_temp_variable = { cost = 75 }
+	OR = {
+		has_government = national_populist
+		has_government = totalist
+		has_government = paternal_autocrat
+		has_government = paternal_autocrat
+		has_war_support > 0.6
+		is_faction_leader = yes 
+	}
+	NOT = {
+		has_idea = undisturbed_isolation
+		has_idea = isolation
+	}
+}
+
+can_take_foreign_warmonger = {
+	#set_temp_variable = { cost = 75 }
+	has_war_support > 0.6
+	OR = { 
+		has_government = national_populist
+		has_government = totalist
+		has_government = paternal_autocrat
+		has_government = paternal_autocrat
+	}
+	NOT = {
+		has_idea = undisturbed_isolation
+		has_idea = isolation
+	}
+}
+
+can_take_private_control = {
+	#set_temp_variable = { cost = 200 }
+	if = { 
+		limit = {
+			is_subject = no
+		}
+		NOT = {
+			has_government = national_populist
+			has_government = totalist
+			has_government = paternal_autocrat
+			has_government = paternal_autocrat
+			has_government = syndicalist
+			has_idea = tax_extreme
+			has_idea = press_state
+		}
+	}
+	else = {
+		overlord = {
+			NOT = {	
+				has_government = national_populist
+				has_government = totalist
+				has_government = paternal_autocrat
+				has_government = paternal_autocrat
+				has_government = syndicalist
+			}
+		}
+	}
+}
+
+can_take_key_industries = {
+	#set_temp_variable = { cost = 200 }
+}
+
+can_take_major_industries = {
+	#set_temp_variable = { cost = 200 }
+	OR = {
+		has_government = national_populist
+		has_government = totalist
+		has_government = paternal_autocrat
+		has_government = paternal_autocrat
+		AND = {
+			OR = {
+				has_government = social_liberal
+				has_government = syndicalist
+			}
+			has_war = yes
+			any_enemy_country = {
+				ic_ratio = { 
+					tag = ROOT 
+					ratio > 0.8
+				}
+			}
+		}
+		if = {
+			limit = {
+				tag = TUR
+			}
+			always = no
+		}
+	}
+}
+
+can_take_planned_economy = {
+	#set_temp_variable = { cost = 200 }
+	OR = { 
+		has_government = national_populist
+		has_government = totalist
+		has_government = paternal_autocrat
+	}
+	NOT = {
+		has_idea = tax_minimal
+		has_idea = press_free
+	}
+}
+
+can_take_stalin_economy = {
+	#set_temp_variable = { cost = 200 }
+
+}
+
+can_take_foreign_none = {
+	#set_temp_variable = { cost = 150 }
+
+}
+
+can_take_foreign_volunteers = {
+	#set_temp_variable = { cost = 150 }
+	has_war = yes
+}
+
+can_take_foreign_encouraged = {
+	#set_temp_variable = { cost = 150 }
+	if = {
+		limit = {	
+			tag = ENG
+		}
+		OR = {
+			has_war = yes
+			always = no
+		}
+	}
+	else = {
+		has_war = yes
+	}
+}
+
+can_take_foreign_legion = {
+	#set_temp_variable = { cost = 150 }
+	if = {
+		limit = {	
+			tag = ENG
+		}
+		OR = {
+			has_war = yes
+			always = no
+		}
+	}
+	else = {
+		has_war = yes
+	}
+}
+
+can_take_foreign_conscript = {
+	#set_temp_variable = { cost = 150 }
+	OR = {
+		has_government = paternal_autocrat
+		has_government = national_populist
+		has_government = totalist
+		has_government = paternal_autocrat
+	}
+	has_war = yes
+}
+
+can_take_security_liberty_first = {
+	#set_temp_variable = { cost = 75 }
+	NOT = {
+		has_government = totalist
+		has_government = national_populist
+		has_government = paternal_autocrat
+		has_government = paternal_autocrat
+		has_idea = press_state
+		has_idea = press_censored
+	}
+}
+
+can_take_security_minor_restrictions = {
+	#set_temp_variable = { cost = 75 }
+	NOT = {
+		has_government = totalist
+		has_government = national_populist
+		has_government = paternal_autocrat
+		has_government = paternal_autocrat
+		has_idea = press_state
+	}
+}
+
+can_take_security_major_restrictions = {
+	#set_temp_variable = { cost = 75 }
+	NOT = { has_idea = press_free }
+	OR = {
+		AND = {
+			democratic_govt = yes
+			has_war = yes
+		}
+		has_government = national_populist
+		has_government = totalist
+		has_government = paternal_autocrat
+		has_government = paternal_autocrat
+		if = {
+			limit = {
+				tag = TUR
+			}
+			always = no
+		}
+		else = {
+			hidden_trigger = { always = no }
+		}
+	}
+}
+
+can_take_security_police_state = {
+	#set_temp_variable = { cost = 75 }
+	OR = {
+		has_government = totalist
+		has_government = national_populist
+		has_government = paternal_autocrat
+		has_government = paternal_autocrat
+	}
+	NOT = {
+		has_idea = press_free
+		has_idea = press_regulated
+	}
+}
+
+can_take_security_martial_law = {
+	#set_temp_variable = { cost = 75 }
+	
+	OR = {
+		has_government = totalist
+		has_government = national_populist
+		has_government = paternal_autocrat
+		has_government = paternal_autocrat
+	}
+	NOT = {
+		has_idea = press_free
+		has_idea = press_regulated
+	}
+	
+}
+
+can_take_officer_train_none = {
+	#set_temp_variable = { cost = 100 }
+}
+
+can_take_officer_train_low = {
+	#set_temp_variable = { cost = 100 }
+	
+	custom_trigger_tooltip = {
+		tooltip = tax_low_or_higher 
+		
+		check_variable = { law_level@token:taxes > 0 }
+	}
+	
+	set_temp_variable = { trigger = 1 }
+	set_temp_variable = { staff_trigger = officers_trained }
+	divide_temp_variable = { staff_trigger = num_battalions }
+	multiply_temp_variable = { staff_trigger = 75 }
+	if = {
+		limit = {
+			NOT = { tag = SIA }
+		}
+		OR = {
+			AND = {
+				custom_trigger_tooltip = {
+					tooltip = upper_average_trigger_TT
+					check_variable = { upper_average > trigger }
+				}
+				custom_trigger_tooltip = {
+					tooltip = num_skill_2_trigger_TT
+					check_variable = { num_skill_2 > 4 }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = enough_trained_2_TT
+				check_variable = { staff_trigger > 2 }
+			}
+		}
+	}
+	if = {
+		limit = { #Visible only when not true
+			OR = {
+				tag = SOV
+				tag = MON
+				tag = SIK
+				tag = TAN
+			}
+			has_dynamic_modifier = {
+				modifier = officers_purged 	
+			}
+		}	
+		custom_trigger_tooltip = {
+			tooltip = SOV_has_not_officers_purged_tt
+			NOT = { 
+				has_dynamic_modifier = {
+					modifier = officers_purged 	
+				} 
+			}							
+		}
+	}	
+}
+
+can_take_officer_train_high = {
+	#set_temp_variable = { cost = 100 }
+	
+	if = {
+		limit = { has_dynamic_modifier = { modifier = KMT_weak_army } }
+		custom_trigger_tooltip = {
+			tooltip = KMT_no_incompetent_army_tt
+			NOT = { has_dynamic_modifier = { modifier = KMT_weak_army } }
+		}
+	}
+	set_temp_variable = { trigger = 2 }
+	set_temp_variable = { staff_trigger = officers_trained }
+	divide_temp_variable = { staff_trigger = num_battalions }
+	multiply_temp_variable = { staff_trigger = 75 }
+	if = {
+		limit = {
+			NOT = { tag = SIA }
+		}
+		OR = {
+			AND = {
+				custom_trigger_tooltip = {
+					tooltip = upper_average_trigger_TT
+					check_variable = { upper_average > trigger }
+				}
+
+					custom_trigger_tooltip = {
+						tooltip = num_skill_3_trigger_TT
+						check_variable = { num_skill_3 > 4 }
+					}
+			}
+			custom_trigger_tooltip = {
+				tooltip = enough_trained_3_TT
+				check_variable = { staff_trigger > 3 }
+			}
+		}
+	}			
+	else = {
+		always = no
+	}
+	custom_trigger_tooltip = {
+		tooltip = tax_average_or_higher 
+		
+		check_variable = { law_level@token:taxes > 1 }
+	}
+	if = {
+		limit = {
+			tag = CHI 
+		}
+		NOT = { has_idea = CHI_incompetent_officers }
+	}
+	
+	if = {
+		limit = { #Visible only when not true
+			OR = {
+				tag = SOV
+				tag = MON
+				tag = SIK
+				tag = TAN
+			}
+			has_dynamic_modifier = {
+				modifier = officers_purged 	
+			}
+		}	
+		custom_trigger_tooltip = {
+			tooltip = SOV_has_not_officers_purged_tt
+			NOT = { 
+				has_dynamic_modifier = {
+					modifier = officers_purged 	
+				} 
+			}							
+		}
+	}
+	if = {
+		limit = {
+			original_tag = USA
+		}
+		always = no
+	}	
+}
+
+can_take_officer_train_elite = {
+	#set_temp_variable = { cost = 100 }
+	
+	if = {
+		limit = { has_dynamic_modifier = { modifier = KMT_weak_army } }
+		custom_trigger_tooltip = {
+			tooltip = KMT_no_incompetent_army_tt
+			NOT = { has_dynamic_modifier = { modifier = KMT_weak_army } }
+		}
+	}
+	set_temp_variable = { trigger = 3 }
+	set_temp_variable = { staff_trigger = officers_trained }
+	divide_temp_variable = { staff_trigger = num_battalions }
+	multiply_temp_variable = { staff_trigger = 75 }
+	OR = {
+		AND = {
+			custom_trigger_tooltip = {
+				tooltip = upper_average_trigger_TT
+				check_variable = { upper_average > trigger }
+			}
+			custom_trigger_tooltip = { 
+				tooltip = num_skill_4_trigger_TT
+				check_variable = { num_skill_4 > 4 }
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = enough_trained_4_TT
+			check_variable = { staff_trigger > 4 }
+		}		
+	}
+	custom_trigger_tooltip = {
+		tooltip = tax_high_or_higher 
+		
+		check_variable = { law_level@token:taxes > 2 }
+	}
+	if = {
+		limit = {
+			tag = CHI 
+		}
+		NOT = { has_idea = CHI_incompetent_officers }
+	}
+	
+	if = {
+		limit = { #Visible only when not true
+			OR = {
+				tag = SOV
+				tag = MON
+				tag = SIK
+				tag = TAN
+			}
+			has_dynamic_modifier = {
+				modifier = officers_purged 	
+			}
+		}	
+		custom_trigger_tooltip = {
+			tooltip = SOV_has_not_officers_purged_tt
+			NOT = { 
+				has_dynamic_modifier = {
+					modifier = officers_purged 	
+				} 
+			}							
+		}
+	}
+	if = {
+		limit = {
+			original_tag = USA
+		}
+		always = no
+	}	
+}
+
+can_take_very_low_civ_fuel_usage = {
+	#set_temp_variable = { cost = 150 }
+	
+	NOT = {
+		has_idea = security_liberty_first
+		has_idea = security_minor_restrictions
+		has_idea = civilian_economy
+	}	
+}
+
+can_take_low_civ_fuel_usage = {
+	#set_temp_variable = { cost = 150 }
+	
+	NOT = {
+		has_idea = security_liberty_first
+		has_idea = civilian_economy
+	}	
+}
+
+can_take_normal_civ_fuel_usage = {
+	#set_temp_variable = { cost = 150 }
+	
+}
+
+can_take_medium_civ_fuel_usage = {
+	#set_temp_variable = { cost = 150 }
+	
+	fuel_ratio > 0.1
+}
+
+can_take_high_civ_fuel_usage = {
+	#set_temp_variable = { cost = 150 }
+	
+	fuel_ratio > 0.1
+}
+
+can_take_extravagant_diet = {
+	#set_temp_variable = { cost = 420 }
+
+}
+
+can_take_modern_diet = {
+	#set_temp_variable = { cost = 420 }
+	hidden_trigger = {
+		NOT = {
+			has_idea = extravagant_diet
+		}	
+	}
+}
+
+can_take_basic_diet = {
+	#set_temp_variable = { cost = 420 }
+	hidden_trigger = {
+		OR = {
+			has_idea = subsistence_diet
+			has_idea = subsistence_diet_CHI
+			has_idea = poor_diet
+		}	
+	}
+}
+
+can_take_poor_diet = {
+	#set_temp_variable = { cost = 420 }
+	hidden_trigger = {
+		has_idea = subsistence_diet	
+		has_idea = subsistence_diet_CHI
+	}
+}
+
+can_take_subsistence_diet = {
+	hidden_trigger = {
+		always = no
+	}
+}
+
+can_take_subsistence_diet_CHI = {
+	hidden_trigger = {
+		always = no
+	}
+}
+
+can_political_loyalty_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	set_temp_variable = { requires_fascism = 1 }
+	set_temp_variable = { requires_monarchism = 1 }
+	set_temp_variable = { requires_neutrality = 1 }
+
+	OR = {
+		has_government = national_populist
+		has_government = paternal_autocrat
+		has_government = paternal_autocrat
+	}
+
+}
+
+can_bold_attack_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+}
+
+can_tenacious_defense_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+}
+
+can_meticulous_preparation_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+}
+
+can_best_of_the_best_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	set_temp_variable = { requires_democratic = 1 }
+	
+	democratic_govt = yes
+}
+
+can_academy_scholarships_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	set_temp_variable = { requires_communism = 1 }
+	
+	has_government = totalist
+}
+
+can_mass_assault_academy_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+}
+
+can_mobile_warfare_academy_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+}
+
+can_superior_firepower_academy_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+}
+
+can_inventive_leadership_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+
+}
+
+can_theatre_training_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+	has_tech = trench_warfare
+}
+
+can_generic_academy = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+}
+
+can_officer_academy = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+}
+
+can_boot_academy = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+}
+
+can_research_academy = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+	amount_research_slots > 4
+}
+
+can_aux_academy = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+}
+
+can_attack_academy = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+}
+
+can_defend_academy = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+}
+
+can_logistics_academy = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+}
+
+can_plans_academy = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+}
+
+can_Per_academy = {
+	set_temp_variable = { army_xp_cost = 100 }
+	
+	if = { #visible trigger
+		limit = {
+			NOT = { original_tag = PER }
+		}
+		set_temp_variable = { allowed = 0 }
+	}
+	
+	set_temp_variable = { requires_monarchism = 1 }
+	has_government = paternal_autocrat
+	always = no
+	
+}
+
+can_NZL_academy = {
+	set_temp_variable = { army_xp_cost = 100 }
+	
+	if = { #visible trigger
+		limit = {
+			NOT = { original_tag = NZL }
+		}
+		set_temp_variable = { allowed = 0 }
+	}
+	
+	always = no
+	
+}
+
+can_AST_duntroon = {
+	set_temp_variable = { army_xp_cost = 100 }
+	
+	if = { #visible trigger
+		limit = {
+			NOT = { original_tag = AST }
+		}
+		set_temp_variable = { allowed = 0 }
+	}
+	
+	always = no
+	
+}
+
+can_AST_kapooka = {
+	set_temp_variable = { army_xp_cost = 100 }
+	
+	if = { #visible trigger
+		limit = {
+			NOT = { original_tag = AST }
+		}
+		set_temp_variable = { allowed = 0 }
+	}
+	
+	always = no
+	
+}
+
+can_arab_academy = {
+	set_temp_variable = { army_xp_cost = 100 }
+	
+	if = { #visible trigger
+		limit = {
+			NOT = { is_arab = yes }
+		}
+		set_temp_variable = { allowed = 0 }
+	}
+	
+	set_temp_variable = { requires_monarchism = 1 }
+	has_government = paternal_autocrat
+}
+
+can_professional_officer_corps_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+
+	has_tech = battlefield_commissions
+}
+
+can_elevated_engineering_corps_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+	has_tech = operational_support
+	has_tech = brigade_doctrine
+}
+
+can_proper_heritage_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+	has_tech = cavalry_exploitation
+}
+
+can_quick_improvisation_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+	has_tech = corps_hq 
+}
+
+can_relief_of_command_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	set_temp_variable = { requires_democratic = 1 }
+	
+	democratic_govt = yes
+}
+
+can_ideological_loyalty_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	set_temp_variable = { requires_communism = 1 }
+	
+	has_government = totalist
+}
+
+can_state_serves_the_military_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	set_temp_variable = { requires_fascism = 1 }
+	
+	has_government = national_populist
+}
+
+can_mobile_warfare_army_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	 
+	has_tech = mobile_training_doc
+}
+
+can_superior_firepower_army_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+	has_tech = artillery_training_doc
+}
+
+can_grand_battleplan_army_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+	has_tech = elite_forces
+}
+
+can_mass_assault_army_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+	has_tech = infantry_training_doc
+}
+
+can_heritage_of_accomplishment = {
+	set_temp_variable = { army_xp_cost = 75 }
+}
+
+can_living_off_the_land_army_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+}
+
+can_spirit_of_defiance_army_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+}
+
+can_proxy_wars_army_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+}
+
+can_cult_of_heroism_army_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+}
+
+can_static_warfare_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+	has_tech = fortress_trenches
+}
+
+can_flexible_organization_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+	has_tech = improved_combined_doc
+}
+
+can_aggressive_reconnaisance_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+	has_tech = recon_training_doc
+}
+
+can_reserve_officers_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+	OR = {
+		has_idea = officer_train_elite
+		has_idea = officer_train_high
+	}
+}
+
+can_victory_or_death_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+	has_tech = infantry_training_doc
+}
+
+can_maneuver_warfare_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+	has_tech = armor_training_doc
+}
+
+can_smoke_and_fire_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+	has_tech = artillery_training_doc
+}
+
+can_logistical_focus_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+	has_tech = supply_organisation_doc
+}
+
+can_operational_reserve_spirit = {
+	set_temp_variable = { army_xp_cost = 75 }
+	
+	has_tech = medical_evacuation
+}
+
+can_instilled_aggression_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+}
+
+can_calculated_restraint_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+
+}
+
+can_signals_training_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+
+}
+
+can_best_of_the_best_naval_academy_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+
+}
+
+can_naval_academy_scholarships_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+
+}
+
+can_fleet_in_being_academy_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+	
+	has_tech = nrm_fleet_coordination
+}
+
+can_trade_interdiction_academy_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+	
+	has_tech = nrm_submarine_tactics_improved
+}
+
+can_base_strike_academy_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+	
+	has_tech = nrm_carrier_development
+}
+
+can_jeune_ecole_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+
+}
+
+can_big_gun_club_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+
+}
+
+can_aviation_enthusiasts_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+
+}
+
+can_cruiser_warfare_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+
+}
+
+can_wolfpacks_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+
+}
+
+can_flexible_contracts_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+
+}
+
+can_integrated_designers_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+
+}
+
+can_naval_reform_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+
+}
+
+can_naval_refit_yards_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+
+}
+
+can_close_combat_navy_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+
+}
+
+can_night_fighting_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+	
+	OR = {
+		tag = JAP
+		has_tech = improved_naval_radar
+	}
+}
+
+can_surprise_attacks_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+	
+	has_tech = nrm_independent_cruiser_operation
+}
+
+can_efficient_communications_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+
+}
+
+can_surface_raiders_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+	
+	has_tech = nrm_ti_capital_raiders
+}
+
+can_decisive_battle_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+	
+	has_tech = nrm_db_battleline_tactics
+}
+
+can_fleet_in_being_navy_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+	
+	has_tech = nrm_fib_patrol_operation
+}
+
+can_base_strike_navy_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+	
+	OR = {
+		has_tech = nrm_fib_forward_basing
+		has_tech = nrm_db_combined_carrier
+	}
+}
+
+can_inclimate_weather_experience_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+
+}
+
+can_brave_commanders_spirit = {
+	set_temp_variable = { navy_xp_cost = 75 }
+
+}
+
+can_independent_air_force_spirit = {
+	set_temp_variable = { air_xp_cost = 75 }
+
+}
+
+can_industrial_destruction_spirit = {
+	set_temp_variable = { air_xp_cost = 75 }
+	
+	has_tech = air_superiority
+}
+
+can_dive_bombing_spirit = {
+	set_temp_variable = { air_xp_cost = 75 }
+	
+	has_tech = formation_flying
+}
+
+can_material_destruction_spirit = {
+	set_temp_variable = { air_xp_cost = 75 }
+	
+	has_tech = force_rotation
+}
+
+can_industry_liasons_spirit = {
+	set_temp_variable = { air_xp_cost = 75 }
+
+}
+
+can_effective_training_programs_spirit = {
+	set_temp_variable = { air_xp_cost = 75 }
+	set_temp_variable = { requires_democratic = 1 }
+	
+	democratic_govt = yes
+}
+
+can_air_crew_surveys_spirit = {
+	set_temp_variable = { air_xp_cost = 75 }
+
+}
+
+can_battlefield_air_interdiction_spirit = {
+	set_temp_variable = { air_xp_cost = 75 }
+
+}
+
+can_cag_night_fighting_spirit = {
+	set_temp_variable = { air_xp_cost = 75 }
+	
+	has_tech = advanced_centimetric_radar
+	has_tech = improved_avionics
+}
+
+can_veteran_air_instructors_spirit = {
+	set_temp_variable = { air_xp_cost = 75 }
+	set_temp_variable = { requires_democratic = 1 }
+	
+	democratic_govt = yes
+}
+
+can_centralized_control_spirit = {
+	set_temp_variable = { air_xp_cost = 75 }
+
+}
+
+can_steel_wings_steel_hearts_spirit = {
+	set_temp_variable = { air_xp_cost = 75 }
+	set_temp_variable = { requires_communism = 1 }
+	
+	has_government = totalist
+}
+
+can_home_defence_spirit = {
+	set_temp_variable = { air_xp_cost = 75 }
+
+}
+
+can_air_power_projection_spirit = {
+	set_temp_variable = { air_xp_cost = 75 }
+
+}
+
+can_massed_strike_spirit = {
+	set_temp_variable = { air_xp_cost = 75 }
+	
+	has_tech = force_rotation
+}
+
+can_continuous_strike_spirit = {
+	set_temp_variable = { air_xp_cost = 75 }
+	
+	has_tech = formation_flying
+}
+
+can_strategic_strike_spirit = {
+	set_temp_variable = { air_xp_cost = 75 }
+	
+	has_tech = air_superiority
+}
+
+is_arab = { 
+	has_country_flag = is_arab
+}

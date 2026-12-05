@@ -1,0 +1,1489 @@
+
+settings_startup_configuration = {
+	#if = {
+	#	limit = {
+	#		#NOT = {
+	#		#	USA = { is_ai = yes }
+	#		#	ENG = { is_ai = yes }
+	#		#}
+	#	}
+	#	set_variable = { global.setting_status@ai_forced_d_day_enable = 2 }
+	#	CIV = { add_ideas = ai_forced_d_day_enable }
+	#	
+	#}
+	
+	#set_variable = { global.setting_status@ai_forced_d_day_strength = token:ai_forced_d_day_strength_med }
+	#set_variable = { global.setting_status@ai_forced_d_day_date = token:ai_forced_d_day_date_1944_6 }
+	
+	set_variable = { global.setting_status@diplomacy_justify_war = token:diplomacy_justify_war_focus }
+}
+
+create_settings = {
+	for_each_loop = {
+		array = global.settings
+		
+		clear_array = global.options@var:v
+	}
+	
+	clear_array = global.settings
+	clear_array = global.settings_header
+	clear_array = global.settings_static
+	
+	## SETTINGS
+	
+	add_to_array = { global.settings = token:diplomacy_header }
+		add_to_array = { global.settings = token:diplomacy_justify_war  }
+			add_to_array = { global.options@diplomacy_justify_war = token:diplomacy_justify_war_free }
+			add_to_array = { global.options@diplomacy_justify_war = token:diplomacy_justify_war_limited }
+			add_to_array = { global.options@diplomacy_justify_war = token:diplomacy_justify_war_25 }
+			add_to_array = { global.options@diplomacy_justify_war = token:diplomacy_justify_war_50 }
+			add_to_array = { global.options@diplomacy_justify_war = token:diplomacy_justify_war_75 }
+			add_to_array = { global.options@diplomacy_justify_war = token:diplomacy_justify_war_100 }
+			add_to_array = { global.options@diplomacy_justify_war = token:diplomacy_justify_war_focus }
+			add_to_array = { global.options@diplomacy_justify_war = token:diplomacy_justify_war_focus_38 }
+			add_to_array = { global.options@diplomacy_justify_war = token:diplomacy_justify_war_focus_39 }
+			add_to_array = { global.options@diplomacy_justify_war = token:diplomacy_justify_war_focus_40 }
+			add_to_array = { global.options@diplomacy_justify_war = token:diplomacy_justify_war_focus_41 }
+			add_to_array = { global.options@diplomacy_justify_war = token:diplomacy_justify_war_focus_42 }
+			add_to_array = { global.options@diplomacy_justify_war = token:diplomacy_justify_war_focus_43 }
+			add_to_array = { global.options@diplomacy_justify_war = token:diplomacy_justify_war_focus_44 }
+			add_to_array = { global.options@diplomacy_justify_war = token:diplomacy_justify_war_focus_45 }
+			add_to_array = { global.options@diplomacy_justify_war = token:diplomacy_justify_war_focus_46 }
+		
+	add_to_array = { global.settings = token:difficulty_header }
+		
+		add_to_array = { global.settings = token:difficulty_player }
+		add_to_array = { global.settings = token:difficulty_ai }
+			add_to_array = { global.options@difficulty_ai = token:difficulty_ai_0 }
+			add_to_array = { global.options@difficulty_ai = token:difficulty_ai_1 }
+			add_to_array = { global.options@difficulty_ai = token:difficulty_ai_2 }
+			add_to_array = { global.options@difficulty_ai = token:difficulty_ai_3 }
+			add_to_array = { global.options@difficulty_ai = token:difficulty_ai_4 }
+			
+		add_to_array = { global.settings = token:difficulty_purge }
+			add_to_array = { global.options@difficulty_purge = token:difficulty_purge_0 }
+			add_to_array = { global.options@difficulty_purge = token:difficulty_purge_1 }
+			add_to_array = { global.options@difficulty_purge = token:difficulty_purge_2 }
+			add_to_array = { global.options@difficulty_purge = token:difficulty_purge_3 }
+			add_to_array = { global.options@difficulty_purge = token:difficulty_purge_4 }
+			
+		add_to_array = { global.settings = token:difficulty_5yp }
+			add_to_array = { global.options@difficulty_5yp = token:difficulty_5yp_0 }
+			add_to_array = { global.options@difficulty_5yp = token:difficulty_5yp_1 }
+			add_to_array = { global.options@difficulty_5yp = token:difficulty_5yp_2 }
+			add_to_array = { global.options@difficulty_5yp = token:difficulty_5yp_3 }
+			add_to_array = { global.options@difficulty_5yp = token:difficulty_5yp_4 }
+			
+		add_to_array = { global.settings = token:difficulty_congress }
+			add_to_array = { global.options@difficulty_congress = token:difficulty_congress_0 }
+			add_to_array = { global.options@difficulty_congress = token:difficulty_congress_1 }
+			add_to_array = { global.options@difficulty_congress = token:difficulty_congress_2 }
+			add_to_array = { global.options@difficulty_congress = token:difficulty_congress_3 }
+			add_to_array = { global.options@difficulty_congress = token:difficulty_congress_4 }
+			
+		add_to_array = { global.settings = token:difficulty_plan }
+			add_to_array = { global.options@difficulty_plan = token:difficulty_plan_0 }
+			add_to_array = { global.options@difficulty_plan = token:difficulty_plan_1 }
+			add_to_array = { global.options@difficulty_plan = token:difficulty_plan_2 }
+			add_to_array = { global.options@difficulty_plan = token:difficulty_plan_3 }
+			add_to_array = { global.options@difficulty_plan = token:difficulty_plan_4 }
+			
+		add_to_array = { global.settings = token:difficulty_colonial_boot }
+			add_to_array = { global.options@difficulty_colonial_boot = token:difficulty_colonial_boot_0 }
+			add_to_array = { global.options@difficulty_colonial_boot = token:difficulty_colonial_boot_1 }
+			add_to_array = { global.options@difficulty_colonial_boot = token:difficulty_colonial_boot_2 }
+			add_to_array = { global.options@difficulty_colonial_boot = token:difficulty_colonial_boot_3 }
+			add_to_array = { global.options@difficulty_colonial_boot = token:difficulty_colonial_boot_4 }
+			
+		add_to_array = { global.settings = token:difficulty_allied_anger }
+			add_to_array = { global.options@difficulty_allied_anger = token:difficulty_allied_anger_0 }
+			add_to_array = { global.options@difficulty_allied_anger = token:difficulty_allied_anger_1 }
+			add_to_array = { global.options@difficulty_allied_anger = token:difficulty_allied_anger_2 }
+			add_to_array = { global.options@difficulty_allied_anger = token:difficulty_allied_anger_3 }
+			add_to_array = { global.options@difficulty_allied_anger = token:difficulty_allied_anger_4 }
+			
+		add_to_array = { global.settings = token:difficulty_spain_cost }
+			add_to_array = { global.options@difficulty_spain_cost = token:difficulty_spain_cost_0 }
+			add_to_array = { global.options@difficulty_spain_cost = token:difficulty_spain_cost_1 }
+			add_to_array = { global.options@difficulty_spain_cost = token:difficulty_spain_cost_2 }
+			add_to_array = { global.options@difficulty_spain_cost = token:difficulty_spain_cost_3 }
+			add_to_array = { global.options@difficulty_spain_cost = token:difficulty_spain_cost_4 }
+			
+		add_to_array = { global.settings = token:difficulty_ita_pp_cost }
+			add_to_array = { global.options@difficulty_ita_pp_cost = token:difficulty_ita_pp_cost_0 }
+			add_to_array = { global.options@difficulty_ita_pp_cost = token:difficulty_ita_pp_cost_1 }
+			add_to_array = { global.options@difficulty_ita_pp_cost = token:difficulty_ita_pp_cost_2 }
+			add_to_array = { global.options@difficulty_ita_pp_cost = token:difficulty_ita_pp_cost_3 }
+			add_to_array = { global.options@difficulty_ita_pp_cost = token:difficulty_ita_pp_cost_4 }
+		
+	#add_to_array = { global.settings = token:desync_testing }
+	#	add_to_array = { global.settings = token:disable_daily }
+	#	add_to_array = { global.settings = token:disable_weekly }
+		
+	## HEADERS - need to be in order!!!
+	
+	add_to_array = { global.settings_header = token:diplomacy_header }
+	add_to_array = { global.settings_header = token:difficulty_header }
+	#add_to_array = { global.settings_header = token:desync_testing }
+	
+	## Options only changeable on day 1
+	
+	add_to_array = { global.settings_static = token:difficulty_player }
+	#add_to_array = { global.settings_static = token:difficulty_ai }
+	add_to_array = { global.settings_static = token:difficulty_purge }
+	add_to_array = { global.settings_static = token:difficulty_5yp }
+	add_to_array = { global.settings_static = token:difficulty_congress }
+	add_to_array = { global.settings_static = token:difficulty_plan }
+	add_to_array = { global.settings_static = token:difficulty_colonial_boot }
+	add_to_array = { global.settings_static = token:difficulty_allied_anger }
+	add_to_array = { global.settings_static = token:difficulty_spain_cost }
+	add_to_array = { global.settings_static = token:difficulty_ita_pp_cost }
+	
+	clear_array = settings
+	for_each_loop = {
+		array = global.settings
+		
+		add_to_array = { settings = v }
+	}
+}
+
+difficulty_player = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		
+		if = {
+			limit = {
+				difficulty > 2
+			}
+			meta_effect = {
+				text = {
+					add_dynamic_modifier = {
+						modifier = player_offset_[X]
+					}
+				}
+				X = "[?global.difficulty]"
+			}
+			force_update_dynamic_modifier = yes
+		}
+		else = {
+			custom_effect_tooltip = "Requires Veteran or BICE difficulty"
+		}
+		
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		if = {
+			limit = {
+				difficulty > 2
+			}
+			meta_effect = {
+				text = {
+					remove_dynamic_modifier = {
+						modifier = player_offset_[X]
+					}
+				}
+				X = "[?global.difficulty]"
+			}
+			force_update_dynamic_modifier = yes
+		}
+		
+	}
+}
+
+difficulty_ai_0 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		
+		set_variable = { global.ai_difficulty = 0 }
+		show_ideas_tooltip = BI_difficulty_ai_modifier/0
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+	}
+}
+
+difficulty_ai_1 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		
+		set_variable = { global.ai_difficulty = 1 }
+		show_ideas_tooltip = BI_difficulty_ai_modifier/1
+		
+		custom_effect_tooltip = line_break
+		show_ideas_tooltip = BI_difficulty_ai_modifier/enemy_player/1
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+	}
+}
+difficulty_ai_2 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		
+		set_variable = { global.ai_difficulty = 2 }
+		show_ideas_tooltip = BI_difficulty_ai_modifier/2
+		
+		custom_effect_tooltip = line_break
+		show_ideas_tooltip = BI_difficulty_ai_modifier/enemy_player/2
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+	}
+}
+difficulty_ai_3 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		
+		set_variable = { global.ai_difficulty = 3 }
+		show_ideas_tooltip = BI_difficulty_ai_modifier/3
+		
+		custom_effect_tooltip = line_break
+		show_ideas_tooltip = BI_difficulty_ai_modifier/enemy_player/3
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+	}
+}
+difficulty_ai_4 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		
+		set_variable = { global.ai_difficulty = 4 }
+		show_ideas_tooltip = BI_difficulty_ai_modifier/4
+		
+		custom_effect_tooltip = line_break
+		show_ideas_tooltip = BI_difficulty_ai_modifier/enemy_player/4
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+	}
+}
+
+
+difficulty_purge_0 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		
+		effect_tooltip = {
+			every_country = {
+				limit = { OR = { tag = SOV tag = TAN tag = MON tag = SIK } }
+			}
+		}
+		
+		custom_effect_tooltip = officer_purge_change_TT
+		add_to_variable = { SOV.officers_purged_train = -0.04 tooltip = officers_purged_train_TT }
+		add_to_variable = { SOV.officers_purged_mobilization = 0.05 tooltip = officers_purged_mobilization_TT }
+		add_to_variable = { SOV.officers_purged_command = 0.02 tooltip = officers_purged_command_TT }
+		add_to_variable = { SOV.officers_purged_experience = 0.03 tooltip = officers_purged_experience_TT }
+		add_to_variable = { SOV.officers_purged_experience_cap = 8 tooltip = officers_purged_experience_cap_TT }
+		
+		hidden_effect = {
+			TAN = {		
+				add_to_variable = { officers_purged_train = -0.04 }
+				add_to_variable = { officers_purged_mobilization = 0.05 }
+				add_to_variable = { officers_purged_command = 0.02 }
+				add_to_variable = { officers_purged_experience = 0.03 }
+				add_to_variable = { officers_purged_experience_cap = 8 }
+			}
+			MON = {		
+				add_to_variable = { officers_purged_train = -0.04 }
+				add_to_variable = { officers_purged_mobilization = 0.05 }
+				add_to_variable = { officers_purged_command = 0.02 }
+				add_to_variable = { officers_purged_experience = 0.03 }
+				add_to_variable = { officers_purged_experience_cap = 8 }
+			}
+			SIK = {		
+				add_to_variable = { officers_purged_train = -0.04 }
+				add_to_variable = { officers_purged_mobilization = 0.05 }
+				add_to_variable = { officers_purged_command = 0.02 }
+				add_to_variable = { officers_purged_experience = 0.03 }
+				add_to_variable = { officers_purged_experience_cap = 8 }
+			}
+		}
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		hidden_effect = {
+			RUS = {		
+				subtract_from_variable = { officers_purged_train = -0.04 }
+				subtract_from_variable = { officers_purged_mobilization = 0.05 }
+				subtract_from_variable = { officers_purged_command = 0.02 }
+				subtract_from_variable = { officers_purged_experience = 0.03 }
+				subtract_from_variable = { officers_purged_experience_cap = 8 }
+			}
+			TAN = {		
+				subtract_from_variable = { officers_purged_train = -0.04 }
+				subtract_from_variable = { officers_purged_mobilization = 0.05 }
+				subtract_from_variable = { officers_purged_command = 0.02 }
+				subtract_from_variable = { officers_purged_experience = 0.03 }
+				subtract_from_variable = { officers_purged_experience_cap = 8 }
+			}
+			MON = {		
+				subtract_from_variable = { officers_purged_train = -0.04 }
+				subtract_from_variable = { officers_purged_mobilization = 0.05 }
+				subtract_from_variable = { officers_purged_command = 0.02 }
+				subtract_from_variable = { officers_purged_experience = 0.03 }
+				subtract_from_variable = { officers_purged_experience_cap = 8 }
+			}
+			SIK = {		
+				subtract_from_variable = { officers_purged_train = -0.04 }
+				subtract_from_variable = { officers_purged_mobilization = 0.05 }
+				subtract_from_variable = { officers_purged_command = 0.02 }
+				subtract_from_variable = { officers_purged_experience = 0.03 }
+				subtract_from_variable = { officers_purged_experience_cap = 8 }
+			}
+		}
+	}
+}
+difficulty_purge_1 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		
+		effect_tooltip = {
+			every_country = {
+				limit = { OR = { tag = SOV tag = TAN tag = MON tag = SIK } }
+			}
+		}
+		
+		custom_effect_tooltip = officer_purge_change_TT
+		add_to_variable = { SOV.officers_purged_train = -0.02 tooltip = officers_purged_train_TT }
+		add_to_variable = { SOV.officers_purged_mobilization = 0.03 tooltip = officers_purged_mobilization_TT }
+		add_to_variable = { SOV.officers_purged_command = 0.01 tooltip = officers_purged_command_TT }
+		add_to_variable = { SOV.officers_purged_experience = 0.01 tooltip = officers_purged_experience_TT }
+		add_to_variable = { SOV.officers_purged_experience_cap = 4 tooltip = officers_purged_experience_cap_TT }
+		
+		hidden_effect = {
+			TAN = {
+				add_to_variable = { officers_purged_train = -0.02 }
+				add_to_variable = { officers_purged_mobilization = 0.03 }
+				add_to_variable = { officers_purged_command = 0.01 }
+				add_to_variable = { officers_purged_experience = 0.01 }
+				add_to_variable = { officers_purged_experience_cap = 4 }
+			}
+			MON = {
+				add_to_variable = { officers_purged_train = -0.02 }
+				add_to_variable = { officers_purged_mobilization = 0.03 }
+				add_to_variable = { officers_purged_command = 0.01 }
+				add_to_variable = { officers_purged_experience = 0.01 }
+				add_to_variable = { officers_purged_experience_cap = 4 }
+			}
+			SIK = {
+				add_to_variable = { officers_purged_train = -0.02 }
+				add_to_variable = { officers_purged_mobilization = 0.03 }
+				add_to_variable = { officers_purged_command = 0.01 }
+				add_to_variable = { officers_purged_experience = 0.01 }
+				add_to_variable = { officers_purged_experience_cap = 4 }
+			}
+		}
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		hidden_effect = {
+			RUS = {		
+				subtract_from_variable = { officers_purged_train = -0.02 }
+				subtract_from_variable = { officers_purged_mobilization = 0.03 }
+				subtract_from_variable = { officers_purged_command = 0.01 }
+				subtract_from_variable = { officers_purged_experience = 0.01 }
+				subtract_from_variable = { officers_purged_experience_cap = 4 }
+			}
+			TAN = {		
+				subtract_from_variable = { officers_purged_train = -0.02 }
+				subtract_from_variable = { officers_purged_mobilization = 0.03 }
+				subtract_from_variable = { officers_purged_command = 0.01 }
+				subtract_from_variable = { officers_purged_experience = 0.01 }
+				subtract_from_variable = { officers_purged_experience_cap = 4 }
+			}
+			MON = {		
+				subtract_from_variable = { officers_purged_train = -0.02 }
+				subtract_from_variable = { officers_purged_mobilization = 0.03 }
+				subtract_from_variable = { officers_purged_command = 0.01 }
+				subtract_from_variable = { officers_purged_experience = 0.01 }
+				subtract_from_variable = { officers_purged_experience_cap = 4 }
+			}
+			SIK = {		
+				subtract_from_variable = { officers_purged_train = -0.02 }
+				subtract_from_variable = { officers_purged_mobilization = 0.03 }
+				subtract_from_variable = { officers_purged_command = 0.01 }
+				subtract_from_variable = { officers_purged_experience = 0.01 }
+				subtract_from_variable = { officers_purged_experience_cap = 4 }
+			}
+		}
+	}
+}
+
+difficulty_purge_2 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+	}
+}
+
+difficulty_purge_3 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		
+		effect_tooltip = {
+			every_country = {
+				limit = { OR = { tag = SOV tag = TAN tag = MON tag = SIK } }
+			}
+		}
+		
+		custom_effect_tooltip = officer_purge_change_TT
+		add_to_variable = { SOV.officers_purged_train = 0.02 tooltip = officers_purged_train_TT }
+		add_to_variable = { SOV.officers_purged_mobilization = -0.03 tooltip = officers_purged_mobilization_TT }
+		add_to_variable = { SOV.officers_purged_command = -0.01 tooltip = officers_purged_command_TT }
+		add_to_variable = { SOV.officers_purged_experience = -0.01 tooltip = officers_purged_experience_TT }
+		add_to_variable = { SOV.officers_purged_experience_cap = -4 tooltip = officers_purged_experience_cap_TT }
+		
+		hidden_effect = {
+			TAN = {
+				add_to_variable = { officers_purged_train = 0.02 }
+				add_to_variable = { officers_purged_mobilization = -0.03 }
+				add_to_variable = { officers_purged_command = -0.01 }
+				add_to_variable = { officers_purged_experience = -0.01 }
+				add_to_variable = { officers_purged_experience_cap = -4 }
+			}
+			MON = {
+				add_to_variable = { officers_purged_train = 0.02 }
+				add_to_variable = { officers_purged_mobilization = -0.03 }
+				add_to_variable = { officers_purged_command = -0.01 }
+				add_to_variable = { officers_purged_experience = -0.01 }
+				add_to_variable = { officers_purged_experience_cap = -4 }
+			}
+			SIK = {
+				add_to_variable = { officers_purged_train = 0.02 }
+				add_to_variable = { officers_purged_mobilization = -0.03 }
+				add_to_variable = { officers_purged_command = -0.01 }
+				add_to_variable = { officers_purged_experience = -0.01 }
+				add_to_variable = { officers_purged_experience_cap = -4 }
+			}
+		}
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		hidden_effect = {
+			RUS = {		
+				subtract_from_variable = { officers_purged_train = 0.02 }
+				subtract_from_variable = { officers_purged_mobilization = -0.03 }
+				subtract_from_variable = { officers_purged_command = -0.01 }
+				subtract_from_variable = { officers_purged_experience = -0.01 }
+				subtract_from_variable = { officers_purged_experience_cap = -4 }
+			}
+			TAN = {	
+				subtract_from_variable = { officers_purged_train = 0.02 }
+				subtract_from_variable = { officers_purged_mobilization = -0.03 }
+				subtract_from_variable = { officers_purged_command = -0.01 }
+				subtract_from_variable = { officers_purged_experience = -0.01 }
+				subtract_from_variable = { officers_purged_experience_cap = -4 }
+			}
+			MON = {	
+				subtract_from_variable = { officers_purged_train = 0.02 }
+				subtract_from_variable = { officers_purged_mobilization = -0.03 }
+				subtract_from_variable = { officers_purged_command = -0.01 }
+				subtract_from_variable = { officers_purged_experience = -0.01 }
+				subtract_from_variable = { officers_purged_experience_cap = -4 }
+			}
+			SIK = {		
+				subtract_from_variable = { officers_purged_train = 0.02 }
+				subtract_from_variable = { officers_purged_mobilization = -0.03 }
+				subtract_from_variable = { officers_purged_command = -0.01 }
+				subtract_from_variable = { officers_purged_experience = -0.01 }
+				subtract_from_variable = { officers_purged_experience_cap = -4 }
+			}
+		}
+	}
+}
+
+difficulty_purge_4 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		
+		effect_tooltip = {
+			every_country = {
+				limit = { OR = { tag = SOV tag = TAN tag = MON tag = SIK } }
+			}
+		}
+		
+		custom_effect_tooltip = officer_purge_change_TT
+		add_to_variable = { SOV.officers_purged_train = 0.04 tooltip = officers_purged_train_TT }
+		add_to_variable = { SOV.officers_purged_mobilization = -0.05 tooltip = officers_purged_mobilization_TT }
+		add_to_variable = { SOV.officers_purged_command = -0.02 tooltip = officers_purged_command_TT }
+		add_to_variable = { SOV.officers_purged_experience = -0.03 tooltip = officers_purged_experience_TT }
+		add_to_variable = { SOV.officers_purged_experience_cap = -8 tooltip = officers_purged_experience_cap_TT }
+		add_to_variable = { SOV.army_learns = 1 }
+		hidden_effect = {
+			TAN = {
+				add_to_variable = { officers_purged_train = 0.04 }
+				add_to_variable = { officers_purged_mobilization = -0.05 }
+				add_to_variable = { officers_purged_command = -0.02 }
+				add_to_variable = { officers_purged_experience = -0.03 }
+				add_to_variable = { officers_purged_experience_cap = -8 }
+				add_to_variable = { army_learns = 1 }
+			}
+			MON = {
+				add_to_variable = { officers_purged_train = 0.04 }
+				add_to_variable = { officers_purged_mobilization = -0.05 }
+				add_to_variable = { officers_purged_command = -0.02 }
+				add_to_variable = { officers_purged_experience = -0.03 }
+				add_to_variable = { officers_purged_experience_cap = -8 }
+				add_to_variable = { army_learns = 1 }
+			}
+			SIK = {
+				add_to_variable = { officers_purged_train = 0.04 }
+				add_to_variable = { officers_purged_mobilization = -0.05 }
+				add_to_variable = { officers_purged_command = -0.02 }
+				add_to_variable = { officers_purged_experience = -0.03 }
+				add_to_variable = { officers_purged_experience_cap = -8 }
+				add_to_variable = { army_learns = 1 }
+			}
+		}
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		hidden_effect = {
+			RUS = {		
+				subtract_from_variable = { officers_purged_train = 0.04 }
+				subtract_from_variable = { officers_purged_mobilization = -0.05 }
+				subtract_from_variable = { officers_purged_command = -0.02 }
+				subtract_from_variable = { officers_purged_experience = -0.03 }
+				subtract_from_variable = { officers_purged_experience_cap = -8 }
+				subtract_from_variable = { army_learns = 1 }
+			}
+			TAN = {	
+				subtract_from_variable = { officers_purged_train = 0.04 }
+				subtract_from_variable = { officers_purged_mobilization = -0.05 }
+				subtract_from_variable = { officers_purged_command = -0.02 }
+				subtract_from_variable = { officers_purged_experience = -0.03 }
+				subtract_from_variable = { officers_purged_experience_cap = -8 }
+				subtract_from_variable = { army_learns = 1 }
+			}
+			MON = {	
+				subtract_from_variable = { officers_purged_train = 0.04 }
+				subtract_from_variable = { officers_purged_mobilization = -0.05 }
+				subtract_from_variable = { officers_purged_command = -0.02 }
+				subtract_from_variable = { officers_purged_experience = -0.03 }
+				subtract_from_variable = { officers_purged_experience_cap = -8 }
+				subtract_from_variable = { army_learns = 1 }
+			}
+			SIK = {		
+				subtract_from_variable = { officers_purged_train = 0.04 }
+				subtract_from_variable = { officers_purged_mobilization = -0.05 }
+				subtract_from_variable = { officers_purged_command = -0.02 }
+				subtract_from_variable = { officers_purged_experience = -0.03 }
+				subtract_from_variable = { officers_purged_experience_cap = -8 }
+				subtract_from_variable = { army_learns = 1 }
+			}
+		}
+	}
+}
+
+difficulty_5yp_0 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = SOV }
+			}
+		}
+		
+		add_to_variable = { SOV.moscov_build = -4 tooltip = SOV_build_target_TT }
+		add_to_variable = { SOV.leningrad_build = -4 }
+		add_to_variable = { SOV.kiev_area_build = -4 }
+		add_to_variable = { SOV.saratov_build = -4 }
+		add_to_variable = { SOV.minsk_build = -4 }
+		add_to_variable = { SOV.stalingrad_build = -4 }
+		add_to_variable = { SOV.gorki_build = -4 }
+		add_to_variable = { SOV.crimea_build = -4 }
+		add_to_variable = { SOV.bryansk_build = -4 }
+		add_to_variable = { SOV.kharkov_build = -4 }
+		add_to_variable = { SOV.steel_ref_target = -4 tooltip = SOV_steel_ref_target_TT }
+		add_to_variable = { SOV.civ_target = -20 tooltip = SOV_civ_target_TT }
+		add_to_variable = { SOV.fuel_target = -75000 tooltip = SOV_fuel_target_TT }
+		add_to_variable = { SOV.iron_target = -200 tooltip = SOV_iron_target_TT }
+		add_to_variable = { SOV.coal_target = -45 tooltip = SOV_coal_target_TT }
+		add_to_variable = { SOV.oil_target = -35 tooltip = SOV_oil_target_TT }
+		add_to_variable = { SOV.focus_tractor = -20 tooltip = SOV_focus_tractor_TT }
+		multiply_variable = { SOV.part_econ_tractors_target = 0.9 tooltip = SOV_part_econ_tractors_target_good }
+		multiply_variable = { SOV.war_economy_tractors_target = 0.9 tooltip = SOV_war_econ_tractors_target_good }
+		multiply_variable = { SOV.farm_tractors = 0.9 tooltip = SOV_farm_tractors_TT }
+		multiply_variable = { SOV.resource_tractors = 0.9 tooltip = SOV_resource_tractors_TT }
+		multiply_variable = { SOV.fort_tractors = 0.9 tooltip = SOV_fort_tractors_TT }
+		multiply_variable = { SOV.fuel_target = 0.9 tooltip = SOV_fuel_target_mult_TT }
+		multiply_variable = { SOV.food_target = 0.9 tooltip = SOV_food_target_mult_TT }
+		add_to_variable = { SOV.tractor_plants = 2 tooltip = SOV_starting_tractor_TT }
+		
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		divide_variable = { SOV.part_econ_tractors_target = 0.9 }
+		divide_variable = { SOV.war_economy_tractors_target = 0.9 }
+		divide_variable = { SOV.farm_tractors = 0.9 }
+		divide_variable = { SOV.resource_tractors = 0.9 }
+		divide_variable = { SOV.fort_tractors = 0.9 }
+		divide_variable = { SOV.fuel_target = 0.9 }
+		divide_variable = { SOV.food_target = 0.9 }
+		
+		subtract_from_variable = { SOV.moscov_build = -4 }
+		subtract_from_variable = { SOV.leningrad_build = -4 }
+		subtract_from_variable = { SOV.kiev_area_build = -4 }
+		subtract_from_variable = { SOV.saratov_build = -4 }
+		subtract_from_variable = { SOV.minsk_build = -4 }
+		subtract_from_variable = { SOV.stalingrad_build = -4 }
+		subtract_from_variable = { SOV.gorki_build = -4 }
+		subtract_from_variable = { SOV.crimea_build = -4 }
+		subtract_from_variable = { SOV.bryansk_build = -4 }
+		subtract_from_variable = { SOV.kharkov_build = -4 }
+		subtract_from_variable = { SOV.steel_ref_target = -4 }
+		subtract_from_variable = { SOV.civ_target = -20 }
+		subtract_from_variable = { SOV.fuel_target = -75000 }
+		subtract_from_variable = { SOV.iron_target = -200 }
+		subtract_from_variable = { SOV.coal_target = -45 }
+		subtract_from_variable = { SOV.oil_target = -35 }
+		subtract_from_variable = { SOV.focus_tractor = -20 }
+		subtract_from_variable = { SOV.tractor_plants = 2 }
+	}
+}
+
+difficulty_5yp_1 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = SOV }
+			}
+		}
+		
+		add_to_variable = { SOV.moscov_build = -2 tooltip = SOV_build_target_TT }
+		add_to_variable = { SOV.leningrad_build = -2 }
+		add_to_variable = { SOV.kiev_area_build = -2 }
+		add_to_variable = { SOV.saratov_build = -2 }
+		add_to_variable = { SOV.minsk_build = -2 }
+		add_to_variable = { SOV.stalingrad_build = -2 }
+		add_to_variable = { SOV.gorki_build = -2 }
+		add_to_variable = { SOV.crimea_build = -2 }
+		add_to_variable = { SOV.bryansk_build = -2 }
+		add_to_variable = { SOV.kharkov_build = -2 }
+		add_to_variable = { SOV.steel_ref_target = -2 tooltip = SOV_steel_ref_target_TT }
+		add_to_variable = { SOV.civ_target = -10 tooltip = SOV_civ_target_TT }
+		add_to_variable = { SOV.fuel_target = -33000 tooltip = SOV_fuel_target_TT }
+		add_to_variable = { SOV.iron_target = -100 tooltip = SOV_iron_target_TT }
+		add_to_variable = { SOV.coal_target = -22 tooltip = SOV_coal_target_TT }
+		add_to_variable = { SOV.oil_target = -17 tooltip = SOV_oil_target_TT }
+		add_to_variable = { SOV.focus_tractor = -10 tooltip = SOV_focus_tractor_TT }
+		multiply_variable = { SOV.part_econ_tractors_target = 0.95 tooltip = SOV_part_econ_tractors_target_good }
+		multiply_variable = { SOV.war_economy_tractors_target = 0.95 tooltip = SOV_war_econ_tractors_target_good }
+		multiply_variable = { SOV.farm_tractors = 0.95 tooltip = SOV_farm_tractors_TT }
+		multiply_variable = { SOV.resource_tractors = 0.95 tooltip = SOV_resource_tractors_TT }
+		multiply_variable = { SOV.fort_tractors = 0.95 tooltip = SOV_fort_tractors_TT }
+		multiply_variable = { SOV.fuel_target = 0.95 tooltip = SOV_fuel_target_mult_TT }
+		multiply_variable = { SOV.food_target = 0.95 tooltip = SOV_food_target_mult_TT }
+		add_to_variable = { SOV.tractor_plants = 1 tooltip = SOV_starting_tractor_TT }
+		
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		divide_variable = { SOV.part_econ_tractors_target = 0.95 }
+		divide_variable = { SOV.war_economy_tractors_target = 0.95 }
+		divide_variable = { SOV.farm_tractors = 0.95 }
+		divide_variable = { SOV.resource_tractors = 0.95 }
+		divide_variable = { SOV.fort_tractors = 0.95 }
+		divide_variable = { SOV.fuel_target = 0.95 }
+		divide_variable = { SOV.food_target = 0.95 }
+		
+		subtract_from_variable = { SOV.moscov_build = -2 }
+		subtract_from_variable = { SOV.leningrad_build = -2 }
+		subtract_from_variable = { SOV.kiev_area_build = -2 }
+		subtract_from_variable = { SOV.saratov_build = -2 }
+		subtract_from_variable = { SOV.minsk_build = -2 }
+		subtract_from_variable = { SOV.stalingrad_build = -2 }
+		subtract_from_variable = { SOV.gorki_build = -2 }
+		subtract_from_variable = { SOV.crimea_build = -2 }
+		subtract_from_variable = { SOV.bryansk_build = -2 }
+		subtract_from_variable = { SOV.kharkov_build = -2 }
+		subtract_from_variable = { SOV.steel_ref_target = -2 }
+		subtract_from_variable = { SOV.civ_target = -10 }
+		subtract_from_variable = { SOV.fuel_target = -33000 }
+		subtract_from_variable = { SOV.iron_target = -100 }
+		subtract_from_variable = { SOV.coal_target = -22 }
+		subtract_from_variable = { SOV.oil_target = -17 }
+		subtract_from_variable = { SOV.focus_tractor = -10 }
+		subtract_from_variable = { SOV.tractor_plants = 1 }
+	}
+}
+
+difficulty_5yp_2 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+	}
+}
+
+difficulty_5yp_3 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = SOV }
+			}
+		}
+		
+		add_to_variable = { SOV.moscov_build = 3 }
+		add_to_variable = { SOV.leningrad_build = 2 tooltip = SOV_build_target_TT }
+		add_to_variable = { SOV.kiev_area_build = 2 }
+		add_to_variable = { SOV.saratov_build = 2 }
+		add_to_variable = { SOV.minsk_build = 2 }
+		add_to_variable = { SOV.stalingrad_build = 2 }
+		add_to_variable = { SOV.gorki_build = 2 }
+		add_to_variable = { SOV.crimea_build = 2 }
+		add_to_variable = { SOV.bryansk_build = 2 }
+		add_to_variable = { SOV.kharkov_build = 2 }
+		add_to_variable = { SOV.steel_ref_target = 2 tooltip = SOV_steel_ref_target_TT }
+		add_to_variable = { SOV.civ_target = 12 tooltip = SOV_civ_target_TT }
+		add_to_variable = { SOV.fuel_target = 25000 tooltip = SOV_fuel_target_TT }
+		add_to_variable = { SOV.iron_target = 100 tooltip = SOV_iron_target_TT }
+		add_to_variable = { SOV.coal_target = 30 tooltip = SOV_coal_target_TT }
+		add_to_variable = { SOV.oil_target = 20 tooltip = SOV_oil_target_TT }
+		add_to_variable = { SOV.focus_tractor = 25 tooltip = SOV_focus_tractor_TT }
+		multiply_variable = { SOV.part_econ_tractors_target = 1.1 tooltip = SOV_part_econ_tractors_target_bad }
+		multiply_variable = { SOV.war_economy_tractors_target = 1.1 tooltip = SOV_war_econ_tractors_target_bad }
+		multiply_variable = { SOV.farm_tractors = 1.05 tooltip = SOV_farm_tractors_TT_bad }
+		multiply_variable = { SOV.resource_tractors = 1.05 tooltip = SOV_resource_tractors_TT_bad }
+		multiply_variable = { SOV.fort_tractors = 1.05 tooltip = SOV_fort_tractors_TT_bad }
+		multiply_variable = { SOV.fuel_target = 1.1 tooltip = SOV_fuel_target_mult_TT_bad }
+		multiply_variable = { SOV.food_target = 1.1 tooltip = SOV_food_target_mult_TT_bad }
+		add_to_variable = { SOV.tractor_plants = -1 tooltip = SOV_starting_tractor_TT }
+		
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		divide_variable = { SOV.part_econ_tractors_target = 1.1 }
+		divide_variable = { SOV.war_economy_tractors_target = 1.1 }
+		divide_variable = { SOV.farm_tractors = 1.05 }
+		divide_variable = { SOV.resource_tractors = 1.05 }
+		divide_variable = { SOV.fort_tractors = 1.05 }
+		divide_variable = { SOV.fuel_target = 1.1 }
+		divide_variable = { SOV.food_target = 1.1 }
+		
+		subtract_from_variable = { SOV.moscov_build = 3 }
+		subtract_from_variable = { SOV.leningrad_build = 2 }
+		subtract_from_variable = { SOV.kiev_area_build = 2 }
+		subtract_from_variable = { SOV.saratov_build = 2 }
+		subtract_from_variable = { SOV.minsk_build = 2 }
+		subtract_from_variable = { SOV.stalingrad_build = 2 }
+		subtract_from_variable = { SOV.gorki_build = 2 }
+		subtract_from_variable = { SOV.crimea_build = 2 }
+		subtract_from_variable = { SOV.bryansk_build = 2 }
+		subtract_from_variable = { SOV.kharkov_build = 2 }
+		subtract_from_variable = { SOV.steel_ref_target = 2 }
+		subtract_from_variable = { SOV.civ_target = 12 }
+		subtract_from_variable = { SOV.fuel_target = 25000 }
+		subtract_from_variable = { SOV.iron_target = 100 }
+		subtract_from_variable = { SOV.coal_target = 30 }
+		subtract_from_variable = { SOV.oil_target = 20 }
+		subtract_from_variable = { SOV.focus_tractor = 25 }
+		add_to_variable = { SOV.tractor_plants = 1 tooltip = SOV_starting_tractor_TT }
+	}
+}
+
+difficulty_5yp_4 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = SOV }
+			}
+		}
+		
+		add_to_variable = { SOV.moscov_build = 5 }
+		add_to_variable = { SOV.leningrad_build = 4 tooltip = SOV_build_target_TT }
+		add_to_variable = { SOV.kiev_area_build = 5 }
+		add_to_variable = { SOV.saratov_build = 3 }
+		add_to_variable = { SOV.minsk_build = 5 }
+		add_to_variable = { SOV.stalingrad_build = 3 }
+		add_to_variable = { SOV.gorki_build = 3 }
+		add_to_variable = { SOV.crimea_build = 3 }
+		add_to_variable = { SOV.bryansk_build = 2 }
+		add_to_variable = { SOV.kharkov_build = 3 }
+		add_to_variable = { SOV.steel_ref_target = 5 tooltip = SOV_steel_ref_target_TT }
+		add_to_variable = { SOV.civ_target = 25 tooltip = SOV_civ_target_TT }
+		add_to_variable = { SOV.fuel_target = 60000 tooltip = SOV_fuel_target_TT }
+		add_to_variable = { SOV.iron_target = 200 tooltip = SOV_iron_target_TT }
+		add_to_variable = { SOV.coal_target = 60 tooltip = SOV_coal_target_TT }
+		add_to_variable = { SOV.oil_target = 30 tooltip = SOV_oil_target_TT }
+		add_to_variable = { SOV.focus_tractor = 25 tooltip = SOV_focus_tractor_TT }
+		multiply_variable = { SOV.part_econ_tractors_target = 1.25 tooltip = SOV_part_econ_tractors_target_bad }
+		multiply_variable = { SOV.war_economy_tractors_target = 1.25 tooltip = SOV_war_econ_tractors_target_bad }
+		multiply_variable = { SOV.farm_tractors = 1.15 tooltip = SOV_farm_tractors_TT_bad }
+		multiply_variable = { SOV.resource_tractors = 1.1 tooltip = SOV_resource_tractors_TT_bad }
+		multiply_variable = { SOV.fort_tractors = 1.1 tooltip = SOV_fort_tractors_TT_bad }
+		multiply_variable = { SOV.fuel_target = 1.25 tooltip = SOV_fuel_target_mult_TT_bad }
+		multiply_variable = { SOV.food_target = 1.25 tooltip = SOV_food_target_mult_TT_bad }
+		add_to_variable = { SOV.tractor_plants = -1 tooltip = SOV_starting_tractor_TT }
+		
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		divide_variable = { SOV.part_econ_tractors_target = 1.25 }
+		divide_variable = { SOV.war_economy_tractors_target = 1.25 }
+		divide_variable = { SOV.farm_tractors = 1.15 }
+		divide_variable = { SOV.resource_tractors = 1.1 }
+		divide_variable = { SOV.fort_tractors = 1.1 }
+		divide_variable = { SOV.fuel_target = 1.25 }
+		divide_variable = { SOV.food_target = 1.25 }
+		
+		subtract_from_variable = { SOV.moscov_build = 5 }
+		subtract_from_variable = { SOV.leningrad_build = 4 }
+		subtract_from_variable = { SOV.kiev_area_build = 5 }
+		subtract_from_variable = { SOV.saratov_build = 3 }
+		subtract_from_variable = { SOV.minsk_build = 5 }
+		subtract_from_variable = { SOV.stalingrad_build = 3 }
+		subtract_from_variable = { SOV.gorki_build = 3 }
+		subtract_from_variable = { SOV.crimea_build = 3 }
+		subtract_from_variable = { SOV.bryansk_build = 2 }
+		subtract_from_variable = { SOV.kharkov_build = 3 }
+		subtract_from_variable = { SOV.steel_ref_target = 5 }
+		subtract_from_variable = { SOV.civ_target = 25 }
+		subtract_from_variable = { SOV.fuel_target = 60000 }
+		subtract_from_variable = { SOV.iron_target = 200 }
+		subtract_from_variable = { SOV.coal_target = 60 }
+		subtract_from_variable = { SOV.oil_target = 30 }
+		subtract_from_variable = { SOV.focus_tractor = 25 }
+		add_to_variable = { SOV.tractor_plants = 1 tooltip = SOV_starting_tractor_TT }
+	}
+}
+
+
+difficulty_congress_0 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = USA }
+			}
+		}
+		
+		add_to_variable = { USA.senators_support = 24 tooltip = USA_senators_support_TT }
+		add_to_variable = { USA.representatives_support = 100 tooltip = USA_representatives_support_TT }
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		subtract_from_variable = { USA.senators_support = 24 }
+		subtract_from_variable = { USA.representatives_support = 100 }
+	}
+}
+
+difficulty_congress_1 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = USA }
+			}
+		}
+		
+		add_to_variable = { USA.senators_support = 12 tooltip = USA_senators_support_TT }
+		add_to_variable = { USA.representatives_support = 50 tooltip = USA_representatives_support_TT }
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		subtract_from_variable = { USA.senators_support = 12 }
+		subtract_from_variable = { USA.representatives_support = 50 }
+	}
+}
+
+difficulty_congress_2 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+	}
+}
+
+difficulty_congress_3 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = USA }
+			}
+		}
+		
+		add_to_variable = { USA.senators_support = -12 tooltip = USA_senators_support_TT }
+		add_to_variable = { USA.representatives_support = -50 tooltip = USA_representatives_support_TT }
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		subtract_from_variable = { USA.senators_support = -12 }
+		subtract_from_variable = { USA.representatives_support = -50 }
+	}
+}
+
+difficulty_congress_4 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = USA }
+			}
+		}
+		
+		add_to_variable = { USA.senators_support = -24 tooltip = USA_senators_support_TT }
+		add_to_variable = { USA.representatives_support = -100 tooltip = USA_representatives_support_TT }
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		subtract_from_variable = { USA.senators_support = -24 }
+		subtract_from_variable = { USA.representatives_support = -100 }
+	}
+}
+
+
+difficulty_plan_0 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = ENG }
+			}
+		}
+		
+		add_to_variable = { ENG.PLAN_training_time = -8 tooltip = PLAN_training_time_TT }
+		add_to_variable = { ENG.PLAN_accident_rate = -0.01 tooltip = PLAN_accident_rate_TT }
+		set_temp_variable = { t = -0.1 tooltip = PLAN_level_TT }
+		multiply_variable = { ENG.PLAN_level_1 = 0.9 }
+		multiply_variable = { ENG.PLAN_level_2 = 0.9 }
+		multiply_variable = { ENG.PLAN_level_3 = 0.9 }
+		multiply_variable = { ENG.PLAN_level_4 = 0.9 }
+		multiply_variable = { ENG.PLAN_level_5 = 0.9 }
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		subtract_from_variable = { ENG.PLAN_training_time = -8 tooltip = PLAN_training_time_TT }
+		subtract_from_variable = { ENG.PLAN_accident_rate = -0.01 tooltip = PLAN_accident_rate_TT }
+		divide_variable = { ENG.PLAN_level_1 = 0.9 tooltip = PLAN_level_TT }
+		divide_variable = { ENG.PLAN_level_2 = 0.9 }
+		divide_variable = { ENG.PLAN_level_3 = 0.9 }
+		divide_variable = { ENG.PLAN_level_4 = 0.9 }
+		divide_variable = { ENG.PLAN_level_5 = 0.9 }
+	}
+}
+difficulty_plan_1 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = ENG }
+			}
+		}
+		
+		add_to_variable = { ENG.PLAN_training_time = -4 tooltip = PLAN_training_time_TT }
+		add_to_variable = { ENG.PLAN_accident_rate = -0.005 tooltip = PLAN_accident_rate_TT }
+		set_temp_variable = { t = -0.05 tooltip = PLAN_level_TT }
+		multiply_variable = { ENG.PLAN_level_1 = 0.95}
+		multiply_variable = { ENG.PLAN_level_2 = 0.95 }
+		multiply_variable = { ENG.PLAN_level_3 = 0.95 }
+		multiply_variable = { ENG.PLAN_level_4 = 0.95 }
+		multiply_variable = { ENG.PLAN_level_5 = 0.95 }
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		subtract_from_variable = { ENG.PLAN_training_time = -4 tooltip = PLAN_training_time_TT }
+		subtract_from_variable = { ENG.PLAN_accident_rate = -0.005 tooltip = PLAN_accident_rate_TT }
+		divide_variable = { ENG.PLAN_level_1 = 0.95 tooltip = PLAN_level_TT }
+		divide_variable = { ENG.PLAN_level_2 = 0.95 }
+		divide_variable = { ENG.PLAN_level_3 = 0.95 }
+		divide_variable = { ENG.PLAN_level_4 = 0.95 }
+		divide_variable = { ENG.PLAN_level_5 = 0.95 }
+	}
+}
+difficulty_plan_2 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+	}
+}
+difficulty_plan_3 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = ENG }
+			}
+		}
+		
+		add_to_variable = { ENG.PLAN_training_time = 4 tooltip = PLAN_training_time_TT }
+		add_to_variable = { ENG.PLAN_accident_rate = 0.005 tooltip = PLAN_accident_rate_TT }
+		
+		set_temp_variable = { t = 0.05 tooltip = PLAN_level_TT }
+		multiply_variable = { ENG.PLAN_level_1 = 1.05}
+		multiply_variable = { ENG.PLAN_level_2 = 1.05 }
+		multiply_variable = { ENG.PLAN_level_3 = 1.05 }
+		multiply_variable = { ENG.PLAN_level_4 = 1.05 }
+		multiply_variable = { ENG.PLAN_level_5 = 1.05 }
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		subtract_from_variable = { ENG.PLAN_training_time = 4 tooltip = PLAN_training_time_TT }
+		subtract_from_variable = { ENG.PLAN_accident_rate = 0.005 tooltip = PLAN_accident_rate_TT }
+		divide_variable = { ENG.PLAN_level_1 = 1.05 tooltip = PLAN_level_TT }
+		divide_variable = { ENG.PLAN_level_2 = 1.05 }
+		divide_variable = { ENG.PLAN_level_3 = 1.05 }
+		divide_variable = { ENG.PLAN_level_4 = 1.05 }
+		divide_variable = { ENG.PLAN_level_5 = 1.05 }
+	}
+}
+difficulty_plan_4 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = ENG }
+			}
+		}
+		
+		add_to_variable = { ENG.PLAN_training_time = 8 tooltip = PLAN_training_time_TT }
+		add_to_variable = { ENG.PLAN_accident_rate = 0.01 tooltip = PLAN_accident_rate_TT }
+		set_temp_variable = { t = 0.1 tooltip = PLAN_level_TT }
+		multiply_variable = { ENG.PLAN_level_1 = 1.1 }
+		multiply_variable = { ENG.PLAN_level_2 = 1.1 }
+		multiply_variable = { ENG.PLAN_level_3 = 1.1 }
+		multiply_variable = { ENG.PLAN_level_4 = 1.1 }
+		multiply_variable = { ENG.PLAN_level_5 = 1.1 }
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		subtract_from_variable = { ENG.PLAN_training_time = 8 tooltip = PLAN_training_time_TT }
+		subtract_from_variable = { ENG.PLAN_accident_rate = 0.01 tooltip = PLAN_accident_rate_TT }
+		divide_variable = { ENG.PLAN_level_1 = 1.1 tooltip = PLAN_level_TT }
+		divide_variable = { ENG.PLAN_level_2 = 1.1 }
+		divide_variable = { ENG.PLAN_level_3 = 1.1 }
+		divide_variable = { ENG.PLAN_level_4 = 1.1 }
+		divide_variable = { ENG.PLAN_level_5 = 1.1 }
+	}
+}
+
+difficulty_colonial_boot_0 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = RAJ }
+			}
+		}
+		
+		custom_effect_tooltip = RAJ_colonial_boot_TT
+		add_to_variable = { RAJ.india_conscription_factor = 0.10 tooltip = india_conscription_factor_TT }
+		add_to_variable = { RAJ.india_stability_factor = 0.04 tooltip = india_stability_factor_TT }
+		add_to_variable = { RAJ.india_stability_weekly = 0.001 tooltip = india_stability_weekly_TT }
+		add_to_variable = { RAJ.india_conscription = 0.003 tooltip = india_conscription_TT }
+		add_to_variable = { RAJ.india_army_org_factor = 0.04 tooltip = india_army_org_factor_TT }
+		add_to_variable = { RAJ.india_consumer_goods_expected_value = -0.01 tooltip = india_consumer_goods_expected_value_TT }
+		add_to_variable = { RAJ.india_food_resource_factor = 0.02 tooltip = india_food_resource_factor_TT }
+		#set_variable = { food = 200 tooltip = food_tt }
+		multiply_variable = { RAJ.india_religous_riots_cap = 2 tooltip = india_religous_riots_cap_TT }
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		subtract_from_variable = { RAJ.india_conscription_factor = 0.10 tooltip = india_conscription_factor_TT }
+		subtract_from_variable = { RAJ.india_stability_factor = 0.04 tooltip = india_stability_factor_TT }
+		subtract_from_variable = { RAJ.india_stability_weekly = 0.001 tooltip = india_stability_weekly_TT }
+		subtract_from_variable = { RAJ.india_conscription = 0.003 tooltip = india_conscription_TT }
+		subtract_from_variable = { RAJ.india_army_org_factor = 0.04 tooltip = india_army_org_factor_TT }
+		subtract_from_variable = { RAJ.india_consumer_goods_expected_value = -0.01 tooltip = india_consumer_goods_expected_value_TT }
+		subtract_from_variable = { RAJ.india_food_resource_factor = 0.02 tooltip = india_food_resource_factor_TT }
+		#set_variable = { food = 200 tooltip = food_tt }
+		divide_variable = { RAJ.india_religous_riots_cap = 2 tooltip = india_religous_riots_cap_TT }
+	}
+}
+difficulty_colonial_boot_1 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = RAJ }
+			}
+		}
+		
+		custom_effect_tooltip = RAJ_colonial_boot_TT
+		add_to_variable = { RAJ.india_conscription_factor = 0.05 tooltip = india_conscription_factor_TT }
+		add_to_variable = { RAJ.india_stability_factor = 0.02 tooltip = india_stability_factor_TT }
+		add_to_variable = { RAJ.india_conscription = 0.001 tooltip = india_conscription_TT }
+		add_to_variable = { RAJ.india_army_org_factor = 0.02 tooltip = india_army_org_factor_TT }
+		add_to_variable = { RAJ.india_food_resource_factor = 0.01 tooltip = india_food_resource_factor_TT }
+		#set_variable = { food = 200 tooltip = food_tt }
+		multiply_variable = { RAJ.india_religous_riots_cap = 1.5 tooltip = india_religous_riots_cap_TT }
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		subtract_from_variable = { RAJ.india_conscription_factor = 0.05 tooltip = india_conscription_factor_TT }
+		subtract_from_variable = { RAJ.india_stability_factor = 0.02 tooltip = india_stability_factor_TT }
+		subtract_from_variable = { RAJ.india_conscription = 0.001 tooltip = india_conscription_TT }
+		subtract_from_variable = { RAJ.india_army_org_factor = 0.02 tooltip = india_army_org_factor_TT }
+		subtract_from_variable = { RAJ.india_food_resource_factor = 0.01 tooltip = india_food_resource_factor_TT }
+		#set_variable = { food = 200 tooltip = food_tt }
+		divide_variable = { RAJ.india_religous_riots_cap = 1.5 tooltip = india_religous_riots_cap_TT }
+	}
+}
+difficulty_colonial_boot_2 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+	}
+}
+difficulty_colonial_boot_3 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = RAJ }
+			}
+		}
+		
+		custom_effect_tooltip = RAJ_colonial_boot_TT
+		add_to_variable = { RAJ.india_conscription_factor = -0.05 tooltip = india_conscription_factor_TT }
+		add_to_variable = { RAJ.india_stability_factor = -0.02 tooltip = india_stability_factor_TT }
+		add_to_variable = { RAJ.india_conscription = -0.001 tooltip = india_conscription_TT }
+		add_to_variable = { RAJ.india_army_org_factor = -0.02 tooltip = india_army_org_factor_TT }
+		add_to_variable = { RAJ.india_food_resource_factor = -0.01 tooltip = india_food_resource_factor_TT }
+		#set_variable = { food = 200 tooltip = food_tt }
+		multiply_variable = { RAJ.india_religous_riots_cap = 0.75 tooltip = india_religous_riots_cap_TT }
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		subtract_from_variable = { RAJ.india_conscription_factor = -0.05 tooltip = india_conscription_factor_TT }
+		subtract_from_variable = { RAJ.india_stability_factor = -0.02 tooltip = india_stability_factor_TT }
+		subtract_from_variable = { RAJ.india_conscription = -0.001 tooltip = india_conscription_TT }
+		subtract_from_variable = { RAJ.india_army_org_factor = -0.02 tooltip = india_army_org_factor_TT }
+		subtract_from_variable = { RAJ.india_food_resource_factor = -0.01 tooltip = india_food_resource_factor_TT }
+		#set_variable = { food = 200 tooltip = food_tt }
+		divide_variable = { RAJ.india_religous_riots_cap = 0.75 tooltip = india_religous_riots_cap_TT }
+	}
+}
+difficulty_colonial_boot_4 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = RAJ }
+			}
+		}
+		
+		custom_effect_tooltip = RAJ_colonial_boot_TT
+		add_to_variable = { RAJ.india_conscription_factor = -0.08 tooltip = india_conscription_factor_TT }
+		add_to_variable = { RAJ.india_stability_factor = -0.05 tooltip = india_stability_factor_TT }
+		add_to_variable = { RAJ.india_conscription = -0.001 tooltip = india_conscription_TT }
+		add_to_variable = { RAJ.india_army_org_factor = -0.05 tooltip = india_army_org_factor_TT }
+		add_to_variable = { RAJ.india_food_resource_factor = -0.05 tooltip = india_food_resource_factor_TT }
+		#set_variable = { food = 200 tooltip = food_tt }
+		multiply_variable = { RAJ.india_religous_riots_cap = 0.5 tooltip = india_religous_riots_cap_TT }
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		subtract_from_variable = { india_conscription_factor = -0.08 tooltip = india_conscription_factor_TT }
+		subtract_from_variable = { india_stability_factor = -0.05 tooltip = india_stability_factor_TT }
+		subtract_from_variable = { india_conscription = -0.001 tooltip = india_conscription_TT }
+		subtract_from_variable = { india_army_org_factor = -0.05 tooltip = india_army_org_factor_TT }
+		subtract_from_variable = { india_food_resource_factor = -0.05 tooltip = india_food_resource_factor_TT }
+		#set_variable = { food = 200 tooltip = food_tt }
+		divide_variable = { india_religous_riots_cap = 0.5 tooltip = india_religous_riots_cap_TT }
+	}
+}
+
+difficulty_allied_anger_0 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+		effect_tooltip = {
+			every_country = {
+				limit = { OR = { tag = ENG tag = FRA is_subject_of = ENG is_subject_of = FRA } }
+			}
+		}
+		
+		set_temp_variable = { t = 0.5 tooltip = anger_modifier_tt }
+		multiply_variable = { ENG.anger_modifier = 1.5 }
+		multiply_variable = { FRA.anger_modifier = 1.5 }
+		hidden_effect = {
+			every_country = {
+				limit = {
+					OR = {
+						is_subject_of = ENG
+						is_subject_of = FRA
+					}
+				}
+				multiply_variable = { anger_modifier = 1.5 }
+			}
+		}
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		divide_variable = { ENG.anger_modifier = 1.5 }
+		divide_variable = { FRA.anger_modifier = 1.5 }
+		every_country = {
+			limit = {
+				OR = {
+					is_subject_of = ENG
+					is_subject_of = FRA
+				}
+			}
+			divide_variable = { anger_modifier = 1.5 }
+		}
+	}
+}
+difficulty_allied_anger_1 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+		effect_tooltip = {
+			every_country = {
+				limit = { OR = { tag = ENG tag = FRA is_subject_of = ENG is_subject_of = FRA } }
+			}
+		}
+		
+		set_temp_variable = { t = 0.25 tooltip = anger_modifier_tt }
+		multiply_variable = { ENG.anger_modifier = 1.25 }
+		multiply_variable = { FRA.anger_modifier = 1.25 }
+		hidden_effect = {
+			every_country = {
+				limit = {
+					OR = {
+						is_subject_of = ENG
+						is_subject_of = FRA
+					}
+				}
+				multiply_variable = { anger_modifier = 1.25 }
+			}
+		}
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		divide_variable = { ENG.anger_modifier = 1.25 }
+		divide_variable = { FRA.anger_modifier = 1.25 }
+		every_country = {
+			limit = {
+				OR = {
+					is_subject_of = ENG
+					is_subject_of = FRA
+				}
+			}
+			divide_variable = { anger_modifier = 1.25 }
+		}
+	}
+}
+difficulty_allied_anger_2 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+	}
+}
+difficulty_allied_anger_3 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+		effect_tooltip = {
+			every_country = {
+				limit = { OR = { tag = ENG tag = FRA is_subject_of = ENG is_subject_of = FRA } }
+			}
+		}
+		
+		set_temp_variable = { t = -0.25 tooltip = anger_modifier_tt }
+		multiply_variable = { ENG.anger_modifier = 0.75 }
+		multiply_variable = { FRA.anger_modifier = 0.75 }
+		
+		hidden_effect = {
+			every_country = {
+				limit = {
+					OR = {
+						is_subject_of = ENG
+						is_subject_of = FRA
+					}
+				}
+				multiply_variable = { anger_modifier = 0.75 }
+			}
+		}
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		divide_variable = { ENG.anger_modifier = 0.75 }
+		divide_variable = { FRA.anger_modifier = 0.75 }
+		every_country = {
+			limit = {
+				OR = {
+					is_subject_of = ENG
+					is_subject_of = FRA
+				}
+			}
+			divide_variable = { anger_modifier = 0.75 }
+		}
+	}
+}
+difficulty_allied_anger_4 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+	
+		effect_tooltip = {
+			every_country = {
+				limit = { OR = { tag = ENG tag = FRA is_subject_of = ENG is_subject_of = FRA } }
+			}
+		}
+		
+		set_temp_variable = { t = -0.5 tooltip = anger_modifier_tt }
+		multiply_variable = { ENG.anger_modifier = 0.5 }
+		multiply_variable = { FRA.anger_modifier = 0.5 }
+		hidden_effect = {
+			every_country = {
+				limit = {
+					OR = {
+						is_subject_of = ENG
+						is_subject_of = FRA
+					}
+				}
+				multiply_variable = { anger_modifier = 0.5 }
+			}
+		}
+	}
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+		divide_variable = { ENG.anger_modifier = 0.5 }
+		divide_variable = { FRA.anger_modifier = 0.5 }
+		every_country = {
+			limit = {
+				OR = {
+					is_subject_of = ENG
+					is_subject_of = FRA
+				}
+			}
+			divide_variable = { anger_modifier = 0.5 }
+		}
+	}
+}
+
+difficulty_spain_cost_0 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = GER }
+			}
+		}
+		
+		set_variable = { GER.spain_cost = -2 tooltip = spain_cost_tt }
+	}	
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		set_variable = { GER.spain_cost = 0 tooltip = spain_cost_tt }
+	}
+}
+difficulty_spain_cost_1 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = GER }
+			}
+		}
+	
+		set_variable = { GER.spain_cost = -1 tooltip = spain_cost_tt }
+	}	
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		set_variable = { GER.spain_cost = 0 tooltip = spain_cost_tt }
+	}
+}
+difficulty_spain_cost_2 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		
+	}	
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+	}
+}
+difficulty_spain_cost_3 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = GER }
+			}
+		}
+	
+		set_variable = { GER.spain_cost = 1 tooltip = spain_cost_tt }
+	}	
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		set_variable = { GER.spain_cost = 0 tooltip = spain_cost_tt }
+	}
+}
+difficulty_spain_cost_4 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = GER }
+			}
+		}
+	
+		set_variable = { GER.spain_cost = 2 tooltip = spain_cost_tt }
+	}	
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		set_variable = { GER.spain_cost = 0 tooltip = spain_cost_tt }
+	}
+}
+
+difficulty_ita_pp_cost_0 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = ITA }
+			}
+		}
+		
+		set_temp_variable = { t = -0.75 tooltip = ITA_focus_cost_tt }
+		multiply_variable = { ITA.focus_cost = 0.25 }
+	}	
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		divide_variable = { ITA.focus_cost = 0.25 }
+	}
+}
+difficulty_ita_pp_cost_1 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = ITA }
+			}
+		}
+		
+		set_temp_variable = { t = -0.5 tooltip = ITA_focus_cost_tt }
+		multiply_variable = { ITA.focus_cost = 0.5 }
+	}	
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		divide_variable = { ITA.focus_cost = 0.5 }
+	}
+}
+difficulty_ita_pp_cost_2 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		
+	}	
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		
+	}
+}
+difficulty_ita_pp_cost_3 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = ITA }
+			}
+		}
+		
+		set_temp_variable = { t = 1 tooltip = ITA_focus_cost_tt }
+		multiply_variable = { ITA.focus_cost = 2 }
+	}	
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		divide_variable = { ITA.focus_cost = 2 }
+	}
+}
+difficulty_ita_pp_cost_4 = {
+	if = { limit = { check_variable = { on_add = 1 } }
+		effect_tooltip = {
+			every_country = {
+				limit = { tag = ITA }
+			}
+		}
+		
+		set_temp_variable = { t = 2 tooltip = ITA_focus_cost_tt }
+		multiply_variable = { ITA.focus_cost = 3 }
+	}	
+	else_if = { limit = { check_variable = { on_remove = 1 } }
+		divide_variable = { ITA.focus_cost = 3 }
+	}
+}

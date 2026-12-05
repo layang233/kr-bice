@@ -1,0 +1,194 @@
+ideas = {
+	hidden_ideas = {
+		independent_air_force_spirit = {
+			allowed = { always = no }
+			modifier = {
+				experience_gain_air = 0.05
+				air_advisor_cost_factor = -0.25
+			}
+		}
+		industrial_destruction_spirit = {
+			allowed = { always = no }
+			research_bonus = {
+				heavy_air = 0.05
+				cat_strategic_destruction = 0.05
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_industrial_destruction_spirit } }
+					set_country_flag = has_research_idea_industrial_destruction_spirit
+					add_to_variable = { research_modifier@heavy_air = 0.05 }
+					add_to_variable = { research_modifier@cat_strategic_destruction = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_industrial_destruction_spirit }
+					clr_country_flag = has_research_idea_industrial_destruction_spirit
+					subtract_from_variable = { research_modifier@heavy_air = 0.05 }
+					subtract_from_variable = { research_modifier@cat_strategic_destruction = 0.05 }
+				}
+			}
+		}
+		dive_bombing_spirit = {
+			allowed = { always = no }
+			research_bonus = {
+				cas_bomber = 0.05
+				cat_battlefield_support = 0.05
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_dive_bombing_spirit } }
+					set_country_flag = has_research_idea_dive_bombing_spirit
+					add_to_variable = { research_modifier@cas_bomber = 0.05 }
+					add_to_variable = { research_modifier@cat_battlefield_support = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_dive_bombing_spirit }
+					clr_country_flag = has_research_idea_dive_bombing_spirit
+					subtract_from_variable = { research_modifier@cas_bomber = 0.05 }
+					subtract_from_variable = { research_modifier@cat_battlefield_support = 0.05 }
+				}
+			}
+		}
+		material_destruction_spirit = {
+			allowed = { always = no }
+			research_bonus = {
+				tactical_bomber = 0.05
+				cat_operational_integrity = 0.05
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_material_destruction_spirit } }
+					set_country_flag = has_research_idea_material_destruction_spirit
+					add_to_variable = { research_modifier@tactical_bomber = 0.05 }
+					add_to_variable = { research_modifier@cat_operational_integrity = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_material_destruction_spirit }
+					clr_country_flag = has_research_idea_material_destruction_spirit
+					subtract_from_variable = { research_modifier@tactical_bomber = 0.05 }
+					subtract_from_variable = { research_modifier@cat_operational_integrity = 0.05 }
+				}
+			}
+		}
+		industry_liasons_spirit = {
+			allowed = { always = no }
+			research_bonus = {
+				air_equipment = 0.03
+			}
+			modifier = {
+				aircraft_manufacturer_cost_factor = -0.25
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_industry_liasons_spirit } }
+					set_country_flag = has_research_idea_industry_liasons_spirit
+					add_to_variable = { research_modifier@air_equipment = 0.03 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_industry_liasons_spirit }
+					clr_country_flag = has_research_idea_industry_liasons_spirit
+					subtract_from_variable = { research_modifier@air_equipment = 0.03 }
+				}
+			}
+		}
+		effective_training_programs_spirit = {
+			allowed = { always = no }
+			modifier = {
+				air_training_xp_gain_factor = 0.25
+			}
+		}
+		#branch_independence_spirit = {
+		#	modifier = {
+		#		experience_gain_air = 0.1
+		#		airforce_intel_to_others = -5
+		#	}
+		#}
+		air_crew_surveys_spirit = {
+			allowed = { always = no }
+			modifier = {
+				air_equipment_upgrade_xp_cost = -0.05
+				air_accidents_factor = -0.2
+			}
+		}
+	}
+
+	hidden_ideas = {
+		battlefield_air_interdiction_spirit = {
+			allowed = { always = no }
+			modifier = {
+				ground_attack_factor = 0.05
+				air_escort_efficiency = 0.05
+			}
+		}
+		cag_night_fighting_spirit = {
+			allowed = { always = no }
+			modifier = {
+				air_carrier_night_penalty_reduction_factor = 0.15
+			}
+		}
+		veteran_air_instructors_spirit = {
+			allowed = { always = no }
+			modifier = {
+				air_wing_xp_loss_when_killed_factor = -0.2
+			}
+		}
+		centralized_control_spirit = {
+			allowed = { always = no }
+			modifier = {
+				air_superiority_detect_factor = 0.05
+				air_interception_detect_factor = 0.05
+				air_superiority_efficiency = 0.05
+				air_intercept_efficiency = 0.05
+			}
+		}
+		steel_wings_steel_hearts_spirit = {
+			allowed = { always = no }
+			modifier = {
+				air_untrained_pilots_penalty_factor = -0.5 #this is pretty strong, but communist only. SOV Planes suck
+			}
+		}
+		home_defence_spirit = {
+			allowed = { always = no }
+			modifier = {
+				ace_effectiveness_factor = 0.15
+			}
+		}
+		air_power_projection_spirit = {
+			allowed = { always = no }
+			modifier = {
+				air_power_projection_factor = 0.04
+				air_range_factor = 0.02
+				air_escort_efficiency = 0.04
+			}
+		}
+		massed_strike_spirit = {
+			allowed = { always = no }
+			modifier = {
+				army_bonus_air_superiority_factor = 0.05
+				air_nav_efficiency = 0.02
+			}
+		}
+		continuous_strike_spirit = {
+			allowed = { always = no }
+			modifier = {
+				air_cas_efficiency = 0.1
+				air_cas_present_factor = 0.05
+			}
+		}
+		strategic_strike_spirit = {
+			allowed = { always = no } 
+			modifier = {
+				air_strategic_bomber_bombing_factor = 0.1
+				air_bombing_targetting = 0.05
+			}
+		}
+	}
+}

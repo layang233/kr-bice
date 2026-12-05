@@ -1,0 +1,122 @@
+instant_effect = {
+	create_equipment_variant = {
+		name = "PCH Class" #WW1 submarines
+		type = ship_hull_submarine_1
+		name_group = UKR_SS_HISTORICAL
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_1
+			fixed_ship_engine_slot = sub_ship_engine_1
+			rear_1_custom_slot = empty
+		}
+	}
+
+	### Destroyers ###
+	create_equipment_variant = {
+		name = "Fidonisy Class" #WW1 destroyers
+		type = ship_hull_light_1
+		name_group = UKR_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = empty
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = light_ship_engine_1
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			mid_1_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = empty
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {
+		name = "Berestia Class" #equivalent to OTL Zerstorer 1934
+		type = ship_hull_light_2
+		name_group = UKR_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = light_ship_engine_2
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			mid_1_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_mine_layer_1
+		}
+	}
+
+	### Light Cruisers ###
+	create_equipment_variant = {
+		name = "Admiral Nakhimov Class" #WW1 cruisers
+		type = ship_hull_cruiser_1
+		name_group = UKR_CL_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_medium_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = cruiser_ship_engine_1
+			mid_1_custom_slot = ship_light_medium_battery_1
+			mid_2_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_mine_layer_1
+		}
+	}
+}
+
+units = {
+	fleet = {
+		name = "Ukrainskyi Flot"
+		naval_base = 3686 #Sevastopol
+		task_force = {
+			name = "Ukrainskyi Flot"
+			location = 3686 #Sevastopol
+			ship = { name = "Volia" pride_of_the_fleet = yes definition = battleship equipment = { nrm_ship_hull_capital_2 = { amount = 1 owner = RUS } } }
+			ship = { name = "Hetman Bohdan Khmelnytskyi" definition = light_cruiser equipment = { nrm_ship_hull_cruiser_2 = { amount = 1 owner = UKR } } }
+			ship = { name = "Hetman Petro Doroshenko" definition = light_cruiser equipment = { nrm_ship_hull_cruiser_2 = { amount = 1 owner = UKR } } }
+			ship = { name = "Fidonisy" definition = destroyer equipment = { nrm_ship_hull_destroyer_2 = { amount = 1 owner = UKR } } }
+			ship = { name = "Khadzhybei" definition = destroyer equipment = { nrm_ship_hull_destroyer_2 = { amount = 1 owner = UKR } } }
+			ship = { name = "Kaliakria" definition = destroyer equipment = { nrm_ship_hull_destroyer_2 = { amount = 1 owner = UKR } } }
+			ship = { name = "Kerch" definition = destroyer equipment = { nrm_ship_hull_destroyer_2 = { amount = 1 owner = UKR } } }
+			ship = { name = "Korfu" definition = destroyer equipment = { nrm_ship_hull_destroyer_2 = { amount = 1 owner = UKR } } }
+			ship = { name = "Levkas" definition = destroyer equipment = { nrm_ship_hull_destroyer_2 = { amount = 1 owner = UKR } } }
+			ship = { name = "Tserigo" definition = destroyer equipment = { nrm_ship_hull_destroyer_2 = { amount = 1 owner = UKR } } }
+			ship = { name = "Zante" definition = destroyer equipment = { nrm_ship_hull_destroyer_2 = { amount = 1 owner = UKR } } }
+			ship = { name = "Berestia" definition = destroyer equipment = { nrm_ship_hull_destroyer_3 = { amount = 1 owner = UKR } } }
+			ship = { name = "Kobryn" definition = destroyer equipment = { nrm_ship_hull_destroyer_3 = { amount = 1 owner = UKR } } }
+			ship = { name = "Rivne" definition = destroyer equipment = { nrm_ship_hull_destroyer_3 = { amount = 1 owner = UKR } } }
+			ship = { name = "Proskuriv" definition = destroyer equipment = { nrm_ship_hull_destroyer_3 = { amount = 1 owner = UKR } } }
+		}
+		task_force = {
+			name = "1. Pidvodnyi Flot"
+			location = 3686 #Sevastopol
+			ship = { name = "PCH-111" definition = submarine equipment = { nrm_ship_hull_submarine_2 = { amount = 1 owner = UKR } } }
+			ship = { name = "PCH-112" definition = submarine equipment = { nrm_ship_hull_submarine_2 = { amount = 1 owner = UKR } } }
+			ship = { name = "PCH-113" definition = submarine equipment = { nrm_ship_hull_submarine_2 = { amount = 1 owner = UKR } } }
+			ship = { name = "PCH-114" definition = submarine equipment = { nrm_ship_hull_submarine_2 = { amount = 1 owner = UKR } } }
+		}
+	}
+}
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = ship_hull_light_2
+			creator = "UKR"
+			version_name = "Berestia Class"
+		}
+		industrial_manufacturer = mio:UKR_chsz_organisation
+		progress = 0.70
+		amount = 1
+	}
+	add_equipment_production = {
+		equipment = {
+			type = ship_hull_submarine_1
+			creator = "UKR"
+			version_name = "PCH Class"
+		}
+		industrial_manufacturer = mio:UKR_chsz_organisation
+		progress = 0.80
+		amount = 1
+	}
+}

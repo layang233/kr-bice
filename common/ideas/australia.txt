@@ -1,0 +1,1531 @@
+ideas = {
+	hidden_ideas = {
+		ANZAC_Command = {
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				max_command_power = 15
+				mobilization_speed = 0.05				
+			}
+		}
+		ANZAC_ant = {
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				civilian_factory_use = 5				
+			}
+		}
+		ANZAC_ppl = {
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				monthly_population = 0.04				
+			}
+		}
+	}
+	country = {
+		ANZAC_sea_patrol = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_coastal_navy
+			
+			
+			modifier = {
+				spotting_chance = 0.08
+				convoy_escort_efficiency = 0.15
+			}
+		}
+		AST_domestic_cars = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = ford_motor_company
+			
+			
+			modifier = {
+				engine_production_capacity = -4
+			}
+		}	
+		AST_domestic_cars2 = {
+			name = AST_domestic_cars
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = ford_motor_company
+			
+			
+			modifier = {
+				engine_production_capacity = -2
+			}
+		}			
+		ANZAC_antartic_base = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = solvay
+			
+			
+			modifier = {
+				winter_attrition_factor = -0.02
+				acclimatization_cold_climate_gain_factor = 0.05
+				research_speed_factor = 0.04
+			}
+		}		
+		ANZAC_art = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = TIB_monasteries_elated
+			
+			
+			modifier = {
+				stability_weekly = 0.001
+				autonomy_gain = 0.1 
+			}
+		}
+		
+		AST_the_coastwatchers_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_coastal_navy
+				
+			modifier = {
+				spotting_chance = 0.1
+				navy_intel_factor = 0.2
+			}
+		}
+		
+		AST_cut_defence_spending = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = ENG_the_war_to_end_all_wars
+			
+			modifier = {
+				industrial_capacity_factory = -0.2
+				industrial_capacity_dockyard = -0.2
+				mobilization_laws_cost_factor = 2
+				max_army_experience_factor = -0.50
+				max_air_experience_factor = -0.50
+				max_navy_experience_factor = -0.50
+			}
+			
+			research_bonus = {
+				land_doctrine = -0.25
+				air_doctrine = -0.25
+				naval_doctrine = -0.25
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_AST_cut_defence_spending } }
+					set_country_flag = has_research_idea_AST_cut_defence_spending
+					add_to_variable = { research_modifier@land_doctrine = -0.25 }
+					add_to_variable = { research_modifier@air_doctrine = -0.25 }
+					add_to_variable = { research_modifier@naval_doctrine = -0.25 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_AST_cut_defence_spending }
+					clr_country_flag = has_research_idea_AST_cut_defence_spending
+					subtract_from_variable = { research_modifier@land_doctrine = -0.25 }
+					subtract_from_variable = { research_modifier@air_doctrine = -0.25 }
+					subtract_from_variable = { research_modifier@naval_doctrine = -0.25 }
+				}
+			}
+		}
+		AST_emu_war = {
+			removal_cost = -1
+			picture = emu
+			modifier = {
+				experience_gain_army = 0.1
+				war_support_weekly = -0.002
+				experience_gain_army_factor = 0.25
+			}
+		}		
+		AST_militia_forces_1 = {
+			removal_cost = -1
+			picture = chi_army_corruption
+			modifier = {
+				army_org_factor	= -0.25
+				army_core_attack_factor = 0.05
+				army_core_defence_factor = 0.05
+				training_time_army_factor = 0.1
+				special_forces_cap = -0.025
+				army_attack_factor = -0.05
+				army_defence_factor = -0.05
+				conscription_factor = 0.02
+			}
+		}
+		
+		AST_militia_forces_2 = {
+			removal_cost = -1
+			picture = chi_army_corruption2
+			modifier = {
+				army_org_factor	= -0.12
+				army_core_attack_factor = 0.025
+				army_core_defence_factor = 0.025
+				training_time_army_factor = 0.05
+				special_forces_cap = -0.0125
+				army_attack_factor = -0.025
+				army_defence_factor = -0.025
+				conscription_factor = 0.01
+			}
+		}
+
+		AST_invest_in_victory = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+			
+			modifier = {
+				consumer_goods_expected_value = -0.02
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				war_support_factor = 0.05
+			}
+		}			
+		AST_victory_gardens_idea  = {
+			allowed = {
+				always = no
+			}
+			
+			picture = generic_agrarian_reform
+			
+			modifier = {
+				food_gain_factor = 0.10
+				min_food_export = 0.05
+			}
+			removal_cost = -1
+		}
+		AST_classify_aliens = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = ast_classify_aliens
+
+			modifier = {
+				drift_defence_factor = 0.25
+				foreign_subversive_activites = -0.25
+				stability_factor = -0.03
+				civilian_intel_to_others = -5
+			}
+		}
+		AST_poor_tracks = {
+			allowed = {
+				always = no
+			}
+			
+			picture = CAN_bankrupt_railway
+			
+			modifier = {
+				production_speed_rail_way_factor = -0.1
+			}
+			equipment_bonus = {
+				train_equipment = {
+					build_cost_ic = 1.5 instant = yes
+				}
+			}
+			removal_cost = -1
+		}
+		AST_aussie_wool_3 = {
+			name = AST_aussie_wool
+			allowed = {
+				always = no
+			}	
+			allowed_civil_war = {
+				always = yes
+			}			
+			removal_cost = -1
+			picture = generic_agrarian_reform
+			modifier = {
+				consumer_goods_expected_value = 0.08
+				min_food_export = -0.20
+			}
+		}		
+		AST_aussie_wool_2 = {
+			name = AST_aussie_wool
+			allowed = {
+				always = no
+			}	
+			allowed_civil_war = {
+				always = yes
+			}			
+			removal_cost = -1
+			picture = generic_agrarian_reform
+			modifier = {
+				consumer_goods_expected_value = 0.06
+				min_food_export = -0.20
+			}
+		}	
+		AST_aussie_wool_1 = {
+			name = AST_aussie_wool
+			allowed = {
+				always = no
+			}	
+			allowed_civil_war = {
+				always = yes
+			}			
+			removal_cost = -1
+			picture = generic_agrarian_reform
+			modifier = {
+				consumer_goods_expected_value = 0.05
+				min_food_export = -0.10
+			}
+		}
+		AST_aussie_wool = {
+			allowed = {
+				always = no
+			}	
+			allowed_civil_war = {
+				always = yes
+			}			
+			removal_cost = -1
+			picture = generic_agrarian_reform
+			modifier = {
+				consumer_goods_expected_value = 0.05
+			}
+		}
+		AST_grain_export_focus = {
+			allowed = {
+				always = no
+			}	
+			allowed_civil_war = {
+				always = yes
+			}			
+			removal_cost = -1
+			picture = generic_agrarian_reform
+			modifier = {
+				min_food_export = 0.25
+			}
+		}
+		AST_falling_quid = {
+			allowed = {
+				always = no
+			}	
+			allowed_civil_war = {
+				always = yes
+			}			
+			removal_cost = -1
+			picture = gre_debt_to_the_ifc
+			modifier = {
+				trade_opinion_factor = 0.15 
+				political_power_cost = 0.05
+				autonomy_gain_trade_factor = -0.5
+				min_ore_export = 0.05
+				min_food_export = 0.05
+				stability_weekly = -0.001
+				min_consumer_goods_factor = 0.02
+			}
+		}
+		AST_debt_default = {
+			allowed = {
+				always = no
+			}	
+			allowed_civil_war = {
+				always = yes
+			}			
+			removal_cost = -1
+			picture = gre_debt_to_the_ifc
+			modifier = {
+				trade_opinion_factor = -0.20 
+				political_power_cost = 0.6
+			}
+		}
+		AST_debt_default_improved = {
+			name = AST_debt_default
+			allowed = {
+				always = no
+			}	
+			allowed_civil_war = {
+				always = yes
+			}			
+			removal_cost = -1
+			picture = gre_debt_to_the_ifc
+			modifier = {
+				trade_opinion_factor = -0.20 
+				political_power_cost = 0.5
+			}
+		}
+		AST_debt_default_improved_2 = {
+			name = AST_debt_default
+			allowed = {
+				always = no
+			}	
+			allowed_civil_war = {
+				always = yes
+			}			
+			removal_cost = -1
+			picture = gre_debt_to_the_ifc
+			modifier = {
+				trade_opinion_factor = -0.20 
+				political_power_cost = 0.4
+			}
+		}
+		
+		AST_raised_stakes_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = ast_all_in
+			
+			modifier = {				
+				industrial_capacity_factory = 0.1
+				industrial_capacity_dockyard = 0.1
+				stability_weekly = -0.001
+			}
+		}
+		
+		AST_advance_australia_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = ast_all_in
+			
+			modifier = {				
+				army_attack_factor = 0.05
+				army_org_regain = 0.05
+				army_morale_factor = 0.05
+			}
+		}
+		
+		AST_war_rationing= {
+			allowed = {
+				always = no
+			}
+			cancel = {
+				has_war = no
+			}
+
+			modifier = {
+				consumer_goods_expected_value = -0.025
+				industrial_capacity_factory = 0.025
+				industrial_capacity_dockyard = 0.025
+				opposition_party_drift = 0.01
+			}
+			removal_cost = -1
+		}
+		
+		AST_war_rationing_2 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+			
+			modifier = {
+				consumer_goods_expected_value = -0.04
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				opposition_party_drift = 0.01
+			}
+		}
+		
+		AST_war_rationing_3 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+			
+			modifier = {
+				consumer_goods_expected_value = -0.05
+				industrial_capacity_factory = 0.075
+				industrial_capacity_dockyard = 0.075
+				stability_weekly= -0.0020
+				resources_factor = 0.03
+			}
+		}
+		
+		AST_subs_ditched_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = ast_naval_auxiliary_patrol
+			
+			modifier = {
+				max_subyard = -3
+			}
+			equipment_bonus = {
+				submarine = {
+					build_cost_ic = 1 instant = yes
+				}
+			}
+		}
+		
+		
+		AST_corvettes_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = ast_naval_auxiliary_patrol
+			
+			equipment_bonus = {
+				nrm_ship_hull_destroyer_escort = {
+					build_cost_ic = -0.02
+				}
+				nrm_ship_hull_light = {
+					build_cost_ic = -0.04 instant = yes
+				}
+			}
+		}
+		
+		
+		AST_the_jellicoe_plan_idea = {
+		
+		   picture = generic_coastal_defense_ships2
+		
+			modifier = {
+				industrial_capacity_dockyard = 0.10
+				industrial_capacity_factory = -0.05
+				air_production_capacity = -2
+				tank_production_capacity = -1
+				political_power_cost = 0.05
+		    }			
+	    }
+		
+		AST_ship_penalty_idea = {
+		
+		   picture = generic_navy_bonus
+			
+			equipment_bonus = {
+				nrm_ship_hull_capital = {
+					build_cost_ic = 0.4 instant = yes
+				}
+			}
+	    }
+		
+		AST_citizens_air_force_idea	= {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_air_bonus
+
+			modifier = {
+				air_ace_generation_chance_factor = 0.05
+				air_wing_xp_loss_when_killed_factor = -0.05
+			}
+		}
+		
+		
+		AST_aif_organisation_idea = {
+			picture = generic_manpower_bonus
+			removal_cost = -1
+			
+			allowed = { always = no}
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				training_time_army_factor = -0.15
+			}
+		}
+		AST_department_of_munitions_idea = {
+			picture = generic_manpower_bonus
+			removal_cost = -1
+			
+			allowed = { always = no}
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				no_supply_grace = 24
+				supply_combat_penalties_on_core_factor = -0.15
+				supply_node_range = 0.05
+			}
+		}
+		AST_department_of_supply_idea = {
+			picture = generic_production_bonus
+			removal_cost = -1
+			
+			allowed = { always = no}
+			allowed_civil_war = { always = yes }
+
+			modifier = {		
+				resources_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.02
+				production_factory_max_efficiency_factor = 0.02
+				conscription_factor = -0.02
+			}
+		}
+		AST_department_of_supply_idea_2 = {
+			name = AST_department_of_supply_idea
+			picture = generic_production_bonus
+			removal_cost = -1
+			
+			allowed = { always = no}
+			allowed_civil_war = { always = yes }
+
+			modifier = {		
+				resources_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.02
+				production_factory_max_efficiency_factor = 0.02
+				conscription_factor = -0.02
+			}
+			equipment_bonus = {
+				convoy = { build_cost_ic = -0.05 instant = yes }
+			}
+		}
+		AST_allied_works_council_idea = {
+			picture = generic_reserve_divisions
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_air_base_factor = 0.1
+				production_speed_arms_factory_factor = 0.10
+				production_speed_naval_base_factor = 0.10
+				production_speed_tank_assembly_factor = 0.10
+				production_speed_engine_assembly_factor = 0.10
+				production_speed_artillery_assembly_factor = 0.10
+				production_speed_air_assembly_factor = 0.10
+				production_speed_anti_air_building_factor = 0.10
+				production_speed_radar_station_factor = 0.10
+			}
+		}
+		AST_cac_production_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = generic_production_bonus
+			removal_cost = -1
+		
+			equipment_bonus = {
+				fighter_equipment = { build_cost_ic = -0.025 instant = yes }
+				mr_fighter_equipment = { build_cost_ic = -0.025 instant = yes}
+			}
+		}
+		
+		AST_gov_air_factories_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = generic_production_bonus
+			removal_cost = -1
+		
+			equipment_bonus = {
+				fighter_equipment = { build_cost_ic = -0.05 instant = yes }
+				mr_fighter_equipment = { build_cost_ic = -0.05 instant = yes}
+				heavy_fighter_equipment = { build_cost_ic = -0.05 instant = yes }
+				CAS_equipment = { build_cost_ic = -0.025 instant = yes}
+				twin_cas_equipment = { build_cost_ic = -0.025 instant = yes }		
+			}
+		}
+		
+		AST_licensed_planes_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = generic_production_bonus
+			removal_cost = -1
+		
+			modifier = {
+				license_production_speed = 0.25
+				license_air_purchase_cost = -0.5
+			}
+		}
+		AST_dissent_muzzled_idea = {
+			picture = generic_manpower_bonus
+			allowed = {
+				always = no
+			}
+			
+			allowed_civil_war = {
+				democratic_govt = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				war_support_weekly = 0.001
+				research_speed_factor = -0.02
+				root_out_resistance_effectiveness_factor = 0.1
+			}
+		}
+		AST_national_security_act_idea = {
+			picture = generic_manpower_bonus
+			allowed = {
+				always = no
+			}
+			
+			allowed_civil_war = {
+				democratic_govt = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				war_support_weekly = 0.004
+			}
+		}
+		AST_the_propaganda_machine_idea = {
+			picture = generic_manpower_bonus
+			allowed = {
+				always = no
+			}
+			
+			allowed_civil_war = {
+				democratic_govt = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				war_support_weekly = 0.002
+				stability_weekly = 0.002
+				political_power_cost = 0.2
+			}
+		}
+		
+		AST_womens_military_presence_1 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+			
+			modifier = {
+				conscription_factor = 0.01
+			}
+		}
+		AST_womens_military_presence_2 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+			
+			modifier = {
+				conscription_factor = 0.02
+			}
+		}
+		AST_womens_military_presence_3 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+			
+			modifier = {
+				conscription_factor = 0.03
+			}
+		}
+		AST_womens_military_presence_4 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+			
+			modifier = {
+				conscription_factor = 0.04
+			}
+		}
+		AST_womens_military_presence_5 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+			
+			modifier = {
+				conscription_factor = 0.05
+				stability_weekly = -0.001
+			}
+		}
+		
+		AST_together_for_victory_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+			
+			modifier = {
+				stability_weekly = 0.0020
+			}
+		}
+	}
+	# TECHNOLOGY
+	tank_manufacturer = {
+		designer = yes
+		
+		usa_chrysler_manufacturer = {
+			picture = chrysler
+			
+			#available = { always = no }
+			available = {
+				USA = {
+					exists = yes
+					has_capitulated = no
+					NOT = {
+						has_war_with = ROOT
+					}
+					OR = {
+						has_opinion = { target = ROOT value > 74 }
+						is_in_faction_with = ROOT
+					}
+				}
+			}
+			
+			allowed = {
+				tag = AST
+			}			research_bonus = {
+				armor_tech = 0.10
+			}
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.02 reliability = 0.01
+				}
+			}
+			
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_medium }		
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_usa_chrysler_manufacturer } }
+					set_country_flag = has_research_idea_usa_chrysler_manufacturer
+					add_to_variable = { research_modifier@armor_tech = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_usa_chrysler_manufacturer }
+					clr_country_flag = has_research_idea_usa_chrysler_manufacturer
+					subtract_from_variable = { research_modifier@armor_tech = 0.10 }
+				}
+			}
+		}
+
+		new_south_wales_rc = {
+			picture = generic_tank_manufacturer_1
+
+			allowed = {
+				original_TAG = AST
+			}
+
+			research_bonus = {
+				armor_tech = 0.10
+			}
+			
+			traits = { tank_manufacturer_discount_medium tank_manufacturer_discount_cavalry tank_manufacturer_discount_infantry }
+			
+			modifier = {
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_new_south_wales_rc } }
+					set_country_flag = has_research_idea_new_south_wales_rc
+					add_to_variable = { research_modifier@armor_tech = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_new_south_wales_rc }
+					clr_country_flag = has_research_idea_new_south_wales_rc
+					subtract_from_variable = { research_modifier@armor_tech = 0.10 }
+				}
+			}
+		}
+	}
+	
+	naval_manufacturer = {
+		designer = yes
+	
+		cockatoo_naval_manufacturer = {
+			picture = yarra
+			
+			#available = { always = no }
+			
+			allowed = {
+				tag = AST
+			}
+			
+			cost = 150
+			removal_cost = 10
+			
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+			traits = { atlantic_fleet_naval_manufacturer  naval_manufacturers_trait }		
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_cockatoo_naval_manufacturer } }
+					set_country_flag = has_research_idea_cockatoo_naval_manufacturer
+					add_to_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_cockatoo_naval_manufacturer }
+					clr_country_flag = has_research_idea_cockatoo_naval_manufacturer
+					subtract_from_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+		}
+		williamstown_naval_manufacturer = {
+			picture = maizuru_naval_arsenal
+			
+			#available = { always = no }
+
+			allowed = {
+				tag = AST
+			}
+			
+			cost = 150
+			removal_cost = 10
+			
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+		
+			traits = { raiding_fleet_naval_manufacturer  naval_manufacturers_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_williamstown_naval_manufacturer } }
+					set_country_flag = has_research_idea_williamstown_naval_manufacturer
+					add_to_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_williamstown_naval_manufacturer }
+					clr_country_flag = has_research_idea_williamstown_naval_manufacturer
+					subtract_from_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+		}
+		Cockatoo_doe = {
+			picture = generic_naval_manufacturer_2
+
+			allowed = {
+				original_TAG = AST
+			}
+		
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+			
+			traits = { convoy_escort_naval_manufacturer  naval_manufacturers_trait }
+
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_Cockatoo_doe } }
+					set_country_flag = has_research_idea_Cockatoo_doe
+					add_to_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_Cockatoo_doe }
+					clr_country_flag = has_research_idea_Cockatoo_doe
+					subtract_from_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+		}
+		evans_deakin_co = {
+			picture = generic_naval_manufacturer_1
+
+			allowed = {
+				original_TAG = AST
+			}
+
+			research_bonus = {
+				naval_equipment = 0.10
+			}
+			
+			traits = { pacific_fleet_naval_manufacturer  naval_manufacturers_trait }
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_evans_deakin_co } }
+					set_country_flag = has_research_idea_evans_deakin_co
+					add_to_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_evans_deakin_co }
+					clr_country_flag = has_research_idea_evans_deakin_co
+					subtract_from_variable = { research_modifier@naval_equipment = 0.10 }
+				}
+			}
+		}
+	}
+	
+	aircraft_manufacturer = {
+		designer = yes
+	
+		cac_aircraft_manufacturer = {
+			
+			picture = air_support_focus
+			
+			#available = { always = no }
+			
+			allowed = {
+				always = no
+			}
+			
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			traits = { light_aircraft_manufacturer  aircraft_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_cac_aircraft_manufacturer } }
+					set_country_flag = has_research_idea_cac_aircraft_manufacturer
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_cac_aircraft_manufacturer }
+					clr_country_flag = has_research_idea_cac_aircraft_manufacturer
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+		AST_commonwealth_aircraft_corporation = {
+			picture = generic_air_bonus
+
+
+			allowed = {
+				original_tag = AST
+			}
+
+			available = {
+				always = no
+				is_subject_of = ENG
+			}			
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			
+			traits = { light_aircraft_manufacturer aircraft_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_AST_commonwealth_aircraft_corporation } }
+					set_country_flag = has_research_idea_AST_commonwealth_aircraft_corporation
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_AST_commonwealth_aircraft_corporation }
+					clr_country_flag = has_research_idea_AST_commonwealth_aircraft_corporation
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+	}
+	
+	materiel_manufacturer = {
+		designer = yes
+	
+		rover_motorized_equipment_manufacturer = {
+			#available = { always = no }
+			
+			picture = rover
+
+			allowed = {
+				tag = AST
+			}
+			
+			cost = 150
+			removal_cost = 10
+			
+			research_bonus = {
+				motorized_equipment = 0.10
+			}
+			traits = { motorized_equipment_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_rover_motorized_equipment_manufacturer } }
+					set_country_flag = has_research_idea_rover_motorized_equipment_manufacturer
+					add_to_variable = { research_modifier@motorized_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_rover_motorized_equipment_manufacturer }
+					clr_country_flag = has_research_idea_rover_motorized_equipment_manufacturer
+					subtract_from_variable = { research_modifier@motorized_equipment = 0.10 }
+				}
+			}
+		}
+		lithgow_saf = {
+			#available = { always = no }
+			
+			picture = generic_infantry_equipment_manufacturer_3
+
+			allowed = {
+				tag = AST
+			}
+			
+			cost = 150
+			removal_cost = 10
+			
+			research_bonus = {
+				infantry_weapons = 0.10
+			}
+			traits = { infantry_equipment_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_lithgow_saf } }
+					set_country_flag = has_research_idea_lithgow_saf
+					add_to_variable = { research_modifier@infantry_weapons = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_lithgow_saf }
+					clr_country_flag = has_research_idea_lithgow_saf
+					subtract_from_variable = { research_modifier@infantry_weapons = 0.10 }
+				}
+			}
+		}
+		lysaghts_works = {
+			picture = generic_infantry_equipment_manufacturer_2
+
+			allowed = {
+				original_TAG = AST
+			}
+
+			research_bonus = {
+				support_tech = 0.10
+			}
+			traits = { support_equipment_manufacturer  materiel_manufacturer_trait }
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_lysaghts_works } }
+					set_country_flag = has_research_idea_lysaghts_works
+					add_to_variable = { research_modifier@support_tech = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_lysaghts_works }
+					clr_country_flag = has_research_idea_lysaghts_works
+					subtract_from_variable = { research_modifier@support_tech = 0.10 }
+				}
+			}
+		}
+		maribyrnong_artillery_manufacturer = {
+			picture = generic_artillery_manufacturer_1
+			
+			#available = { has_completed_focus = AST_artillery_focus }
+
+			allowed = {
+				tag = AST
+			}
+			
+			cost = 150
+			removal_cost = 10
+			
+			research_bonus = {
+				artillery = 0.10
+			}
+			
+			traits = { artillery_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_maribyrnong_artillery_manufacturer } }
+					set_country_flag = has_research_idea_maribyrnong_artillery_manufacturer
+					add_to_variable = { research_modifier@artillery = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_maribyrnong_artillery_manufacturer }
+					clr_country_flag = has_research_idea_maribyrnong_artillery_manufacturer
+					subtract_from_variable = { research_modifier@artillery = 0.10 }
+				}
+			}
+		}
+	}
+	
+	industrial_concern = {
+		ccc_industrial_concern = {
+			picture = ccc
+
+			allowed = {
+				tag = AST
+			}
+			
+			cost = 150
+			removal_cost = 10
+			
+			research_bonus = {
+				construction_tech = 0.12
+			}
+			
+			traits = { 
+				construction_company			
+				industrial_concern_trait
+			}
+			
+			modifier = {
+				production_speed_industrial_complex_factor = 0.05
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_ccc_industrial_concern } }
+					set_country_flag = has_research_idea_ccc_industrial_concern
+					add_to_variable = { research_modifier@construction_tech = 0.12 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_ccc_industrial_concern }
+					clr_country_flag = has_research_idea_ccc_industrial_concern
+					subtract_from_variable = { research_modifier@construction_tech = 0.12 }
+				}
+			}
+		}
+		AST_broken_hill = {
+			picture = generic_industrial_concern_1
+
+			allowed = {
+				tag = AST
+			}
+			
+			cost = 150
+			
+			research_bonus = {
+				industry = 0.10
+			}
+			
+			traits = { 
+				industrial_concern			
+				industrial_concern_trait
+			}
+			
+			modifier = {
+				production_speed_steel_refinery_factor = 0.03
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_AST_broken_hill } }
+					set_country_flag = has_research_idea_AST_broken_hill
+					add_to_variable = { research_modifier@industry = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_AST_broken_hill }
+					clr_country_flag = has_research_idea_AST_broken_hill
+					subtract_from_variable = { research_modifier@industry = 0.10 }
+				}
+			}
+		}
+		bhp_steel = {
+			picture = generic_industrial_concern_1
+			
+			allowed = {
+				original_TAG = AST
+			}
+
+			research_bonus = {
+				tool_tech = 0.15
+			}
+			
+			traits = { tool_concern  industrial_concern_trait }
+			
+			modifier = {
+				production_speed_steel_refinery_factor = 0.02
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_bhp_steel } }
+					set_country_flag = has_research_idea_bhp_steel
+					add_to_variable = { research_modifier@tool_tech = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_bhp_steel }
+					clr_country_flag = has_research_idea_bhp_steel
+					subtract_from_variable = { research_modifier@tool_tech = 0.15 }
+				}
+			}
+		}
+		AST_university_melbourne = {		
+			picture = medical_concern
+			cost = 75
+			allowed = {
+				original_TAG = AST
+			}
+			available = {
+				always = no
+			}
+			research_bonus = {
+				medical_tech = 0.14
+			}
+			
+			traits = { health_concern  industrial_concern_trait }
+			
+			modifier = {
+				research_speed_factor = 0.01
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_AST_university_melbourne } }
+					set_country_flag = has_research_idea_AST_university_melbourne
+					add_to_variable = { research_modifier@medical_tech = 0.14 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_AST_university_melbourne }
+					clr_country_flag = has_research_idea_AST_university_melbourne
+					subtract_from_variable = { research_modifier@medical_tech = 0.14 }
+				}
+			}
+		}		
+
+	}
+	electrical_concern = {
+		AST_jack_piddington = {
+			picture = generic_political_advisor_europe_2
+				
+			allowed = {
+				original_tag = AST
+			}
+			
+			research_bonus = {
+				electronics = 0.075
+			}
+			cost = 75
+			
+			traits = { 
+				electronics_developer
+				liberal
+				electrical_concern_trait
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_AST_jack_piddington } }
+					set_country_flag = has_research_idea_AST_jack_piddington
+					add_to_variable = { research_modifier@electronics = 0.075 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_AST_jack_piddington }
+					clr_country_flag = has_research_idea_AST_jack_piddington
+					subtract_from_variable = { research_modifier@electronics = 0.075 }
+				}
+			}
+		}
+		AST_radio = {
+			picture = radar_concern
+				
+			allowed = {
+				original_tag = AST
+			}
+			
+			research_bonus = {
+				radar_tech = 0.15
+			}
+
+			cost = 150
+			
+			traits = { 
+				radar_concern
+				electrical_concern_trait
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_AST_radio } }
+					set_country_flag = has_research_idea_AST_radio
+					add_to_variable = { research_modifier@radar_tech = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_AST_radio }
+					clr_country_flag = has_research_idea_AST_radio
+					subtract_from_variable = { research_modifier@radar_tech = 0.15 }
+				}
+			}
+		}
+		awa_electronics_concern = {
+			picture = awa
+			
+			allowed = {
+				tag = AST
+			}
+			
+			cost = 150
+			removal_cost = 10
+			
+			research_bonus = {
+				electronics = 0.10
+			}
+			
+			traits = { electronics_concern  electrical_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_awa_electronics_concern } }
+					set_country_flag = has_research_idea_awa_electronics_concern
+					add_to_variable = { research_modifier@electronics = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_awa_electronics_concern }
+					clr_country_flag = has_research_idea_awa_electronics_concern
+					subtract_from_variable = { research_modifier@electronics = 0.10 }
+				}
+			}
+		}
+	}
+}
+### EOF ###

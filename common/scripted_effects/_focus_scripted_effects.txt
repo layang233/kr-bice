@@ -1,0 +1,1282 @@
+
+# use set_temp_variable = { add = 2 } before these to set the amount to add *in a single state*, if not set it defaults to 1
+
+#focus_add_industrial_complex_prioritize_owned
+#focus_add_industrial_complex_prioritize_home_area
+#focus_add_arms_factory_prioritize_owned
+#focus_add_arms_factory_prioritize_home_area
+#focus_add_dockyard_prioritize_owned
+#focus_add_dockyard_prioritize_home_area
+#focus_add_infrastructure_prioritize_owned
+#focus_add_infrastructure_prioritize_home_area
+
+
+# use set_temp_variable = { building = token:power_plant } before these to assign them a building type. only use buildings which use building slots
+
+#focus_add_building_prioritize_owned
+#focus_add_building_prioritize_home_area
+
+on_focus_complete = {
+	if = {
+		limit = {
+			is_in_array = { focus_queued = focus }
+		}
+		remove_from_array = { focus_queued = focus }
+	}
+	if = {
+		limit = {
+			is_in_array = { focus_tree = focus }
+		}
+		remove_from_array = { focus_tree = focus }
+		clear_variable = focus_x@var:focus
+		clear_variable = focus_y@var:focus
+	}
+	if = {
+		limit = {
+			is_in_array = { focus_queued_priority = focus }
+		}
+		remove_from_array = { focus_queued_priority = focus }
+	}
+	
+	# queue_next_focus
+	
+	set_country_flag = focus_completed
+	hidden_effect = { 
+		country_event = { id = BI_on_action.484 hours = 1 }
+	}
+}
+
+on_focus_bypass = {
+	if = {
+		limit = {
+			is_in_array = { focus_queued = focus }
+		}
+		remove_from_array = { focus_queued = focus }
+	}
+	if = {
+		limit = {
+			is_in_array = { focus_tree = focus }
+		}
+		remove_from_array = { focus_tree = focus }
+		clear_variable = focus_x@var:focus
+		clear_variable = focus_y@var:focus
+	}
+	if = {
+		limit = {
+			is_in_array = { focus_queued_priority = focus }
+		}
+		remove_from_array = { focus_queued_priority = focus }
+	}
+}
+
+queue_next_focus = { #firing after a focus is complete
+	clr_country_flag = focus_completed
+	if = {
+		limit = { #safety check, never override current selection
+			NOT = { has_country_flag = disable_focus_queue }
+			check_variable = { modifier@is_doing_focus = 0 }
+			check_variable = { focus_queued^num > 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = focus_skip_unavailable
+			}
+			for_each_loop = {
+				array = focus_queued
+				
+				if = {
+					limit = {
+						check_variable = { break = 0 }
+						meta_trigger = {
+							text = {
+								f_[X] = yes
+							}
+							X = "[?v.GetTokenKey]"
+						}
+						clear_temp_array = prerequisite
+					}
+					if = {
+						limit = {
+							NOT = { #unlocked via unlock_national_focus
+								meta_trigger = {
+									text = { has_completed_focus = "[X]" }
+									X = "[?v.GetTokenKey]"
+								}
+							}
+						}
+						set_temp_variable = { break = 1 }
+						meta_effect = {
+							text = {
+								load_oob = z_[X]
+							}
+							X = "[?v.GetTokenKey]"
+						}
+						if = {
+							limit = {
+								is_in_array = { global.focus_no_cancel = v }
+								NOT = {
+									meta_trigger = {
+										text = { has_country_flag = s_[X] }
+										X = "[?v.GetTokenKey]"
+									}
+								}
+							}
+							meta_effect = {
+								text = {
+									set_country_flag = s_[X]
+									s_[X] = yes
+								}
+								X = "[?v.GetTokenKey]"
+							}
+						}
+					}
+					else = {
+						add_to_temp_array = { remove_focus = v }
+					}
+				}
+			}
+		}
+		else = {
+			set_temp_variable = { target_focus = focus_queued^0 }
+			if = {
+				limit = {
+					meta_trigger = {
+						text = {
+							f_[X] = yes
+						}
+						X = "[?target_focus.GetTokenKey]"
+					}
+					clear_temp_array = prerequisite
+				}
+				if = {
+					limit = {
+						NOT = { #unlocked via unlock_national_focus
+							meta_trigger = {
+								text = { has_completed_focus = "[X]" }
+								X = "[?target_focus.GetTokenKey]"
+							}
+						}
+					}
+					meta_effect = {
+						text = {
+							load_oob = z_[X]
+						}
+						X = "[?target_focus.GetTokenKey]"
+					}
+					if = {
+						limit = {
+							is_in_array = { global.focus_no_cancel = target_focus }
+							NOT = {
+								meta_trigger = {
+									text = { has_country_flag = s_[X] }
+									X = "[?target_focus.GetTokenKey]"
+								}
+							}
+						}
+						meta_effect = {
+							text = {
+								set_country_flag = s_[X]
+								s_[X] = yes
+							}
+							X = "[?target_focus.GetTokenKey]"
+						}
+					}
+				}
+				else = {
+					add_to_temp_array = { remove_focus = target_focus }
+				}
+			}
+		}
+	}
+	
+	for_each_loop = {
+		array = remove_focus
+		
+		clear_variable = focus_x@var:v
+		clear_variable = focus_y@var:v
+		if = { limit = { is_in_array = { focus_tree = v } } remove_from_array = { focus_tree = v } }
+		if = { limit = { is_in_array = { focus_queued = v } } remove_from_array = { focus_queued = v } }
+		if = { limit = { is_in_array = { focus_queued_priority = v } } remove_from_array = { focus_queued_priority = v } }
+	}
+	
+	add_to_variable = { ui_focus_queue = 1 }
+}
+
+ui_queue_focus = { #when clicking ui button
+	if = {
+		limit = {
+			meta_trigger = {
+				text = { has_completed_focus = "[X]" }
+				X = "[?v.GetTokenKey]"
+			}
+		}
+		clear_variable = focus_x@var:v
+		clear_variable = focus_y@var:v
+		if = { limit = { is_in_array = { focus_tree = v } } remove_from_array = { focus_tree = v } }
+		if = { limit = { is_in_array = { focus_queued = v } } remove_from_array = { focus_queued = v } }
+	}
+	else = {
+			
+		hidden_effect = { 
+			country_event = { id = BI_on_action.484 hours = 1 }
+		}
+		
+		remove_from_array = { focus_tree = v }
+		
+		if = {
+			limit = {
+				check_variable = { shift = 1 }
+			}
+			add_to_array = { array = focus_queued value = v index = 0 }
+		}
+		else = {
+			add_to_array = { focus_queued = v }
+		}
+	}
+}
+
+ui_queue_focus_and_prerequisites = {
+	# queue v as well as all prerequisite until hitting an OR / XOR
+	add_to_temp_array = { final = v }
+	if = {
+		limit = {
+			meta_trigger = {
+				text = { f_[X] = yes }
+				X = "[?v.GetTokenKey]"
+			}
+		}
+	}
+	for_each_loop = {
+		array = prerequisite
+		
+		add_to_temp_array = { newest_prerequisite = v }
+		add_to_temp_array = { final = v }
+	}
+	for_loop_effect = {
+		end = 20
+		clear_temp_array = prerequisite
+		if = {
+			limit = {
+				all_of = {
+					array = newest_prerequisite
+					if = {
+						limit = {
+							meta_trigger = {
+								text = { f_[X] = yes }
+								X = "[?v.GetTokenKey]"
+							}
+						}
+					}
+				}
+			}
+		}
+		for_each_loop = {
+			array = prerequisite
+			
+			if = { 
+				limit = { 
+					NOT = { is_in_array = { final = v } }
+				}
+				add_to_temp_array = { newest_prerequisite = v }
+			}
+			if = { 
+				limit = { 
+					NOT = { is_in_array = { final = v } }
+				}
+				add_to_temp_array = { final = v }
+			}
+		}
+	}
+	for_each_loop = {
+		array = final
+		
+		if = {
+			limit = {
+				meta_trigger = {
+					text = { has_completed_focus = "[X]" }
+					X = "[?v.GetTokenKey]"
+				}
+			}
+			clear_variable = focus_x@var:v
+			clear_variable = focus_y@var:v
+			if = { limit = { is_in_array = { focus_tree = v } } remove_from_array = { focus_tree = v } }
+			if = { limit = { is_in_array = { focus_queued = v } } remove_from_array = { focus_queued = v } }
+		}
+		else = {
+			if = {
+				limit = {
+					is_in_array = { focus_tree = v }
+				}
+				remove_from_array = { focus_tree = v }
+			}
+			
+			if = {
+				limit = {
+					NOT = { is_in_array = { focus_queued = v } }
+				}
+				add_to_array = { focus_queued = v }
+			}
+		}
+	}
+			
+}
+
+ui_remove_focus_from_queue = {
+	remove_from_array = { focus_queued = v }
+	add_to_array = { focus_tree = v }
+	if = {
+		limit = {
+			is_in_array = { focus_queued_priority = v }
+		}
+		remove_from_array = { focus_queued_priority = v }
+	}
+}
+
+update_focus_queue = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = disable_focus_queue }
+		}
+		if = {
+			limit = {
+				check_variable = { focus_queued_priority^num > 0 }
+				any_of = {
+					array = focus_queued
+					
+					is_in_array = { focus_queued_priority = v }
+					meta_trigger = {
+						text = { f_[X] = yes }
+						X = "[?v.GetTokenKey]"
+					}
+					set_temp_variable = { prio_focus = v }
+				}
+				NOT = {
+					any_of = {
+						array = focus_queued_priority
+						
+						meta_trigger = {
+							text = { has_shine_effect_on_focus = [X] }
+							X = "[?v.GetTokenKey]"
+						}
+					}
+					any_of = {
+						array = global.focus_no_cancel
+						
+						meta_trigger = {
+							text = { has_shine_effect_on_focus = [X] }
+							X = "[?v.GetTokenKey]"
+						}
+					}
+				}
+			}
+			load_oob = z_focus_progress_reset
+			meta_effect = {
+				text = {
+					load_oob = z_[X]
+				}
+				X = "[?prio_focus.GetTokenKey]"
+			}
+			if = {
+				limit = {
+					is_in_array = { global.focus_no_cancel = prio_focus }
+					NOT = {
+						meta_trigger = {
+							text = { has_country_flag = s_[X] }
+							X = "[?prio_focus.GetTokenKey]"
+						}
+					}
+				}
+				meta_effect = {
+					text = {
+						set_country_flag = s_[X]
+						s_[X] = yes
+					}
+					X = "[?prio_focus.GetTokenKey]"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = focus_completed }
+			}
+			queue_next_focus = yes
+		}
+		
+	}
+	
+	if = {
+		limit = {
+			has_country_flag = show_focus_queue
+		}
+		add_to_variable = { ui_focus_queue = 1 }
+	}
+}
+
+clear_focus_tree = {
+	for_each_loop = {
+		array = focus_tree
+		
+		clear_variable = focus_x@var:v
+		clear_variable = focus_y@var:v
+	}
+	clear_array = focus_tree
+}
+
+update_loaded_focus_tree = { #fired after load_focus_tree
+	clr_country_flag = show_focus_queue
+	clear_focus_tree = yes
+	clear_array = focus_queued
+	clear_array = focus_queued_priority
+	update_dynamic_focus_position = yes
+}
+
+update_focus_tree = {
+	mark_focus_tree_layout_dirty = yes
+	update_dynamic_focus_position = yes
+}
+
+update_dynamic_focus_position = {
+	if = {
+		limit = {
+			has_country_flag = has_dynamic_position
+		}
+		for_each_loop = {
+			array = global.focus_trees
+			if = {
+				limit = {
+					meta_trigger = {
+						text = {
+							has_focus_tree = [Y]
+						}
+						Y = "[?v.GetTokenKey]"
+					}
+				}
+				meta_effect = {
+					text = {
+						[Y]_dynamic_position = yes
+					}
+					Y = "[?v.GetTokenKey]"
+				}
+			}
+		}
+	}
+	update_focus_removal = yes
+}
+
+update_focus_removal = {
+	for_each_loop = {
+		array = focus_tree
+		
+		if = {
+			limit = {
+				meta_trigger = {
+					text = { has_completed_focus = [X] }
+					X = "[?v.GetTokenKey]"
+				}
+			}
+			add_to_temp_array = { remove_focus = v }
+		}
+	}
+	
+	for_each_loop = {
+		array = remove_focus
+		
+		clear_variable = focus_x@var:v
+		clear_variable = focus_y@var:v
+		if = { limit = { is_in_array = { focus_tree = v } } remove_from_array = { focus_tree = v } }
+		if = { limit = { is_in_array = { focus_queued = v } } remove_from_array = { focus_queued = v } }
+		if = { limit = { is_in_array = { focus_queued_priority = v } } remove_from_array = { focus_queued_priority = v } }
+	}
+}
+
+focus_add_building_prioritize_owned = {
+	set_temp_variable = { building_placed = 0 }
+	
+	if = {
+		limit = {
+			check_variable = { add = 0 }
+		}
+		set_temp_variable = { add = 1 }
+	}
+	
+	if = {
+		limit = {
+			OR = {
+				check_variable = { building = token:shipyard }
+				check_variable = { building = token:subyard }
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				is_coastal = yes
+				check_variable = { modifier@local_building_slots > 4 } #no islands
+			}
+			set_temp_variable = { building_placed = 1 }
+			add_extra_state_shared_building_slots = var:add
+			meta_effect = {
+				text = {
+					add_building_construction = {
+						type = [X]
+						level = var:add
+						instant_build = yes
+					}
+				}
+				X = "[?building.GetTokenKey]"
+			}
+		}
+		
+		if = { #FALLBACK to controlled state
+			limit = {
+				check_variable = { building_placed = 0 }
+			}
+			random_controlled_state = {
+				limit = {
+					is_coastal = yes
+				}
+				set_temp_variable = { building_placed = 1 }
+				add_extra_state_shared_building_slots = var:add
+				meta_effect = {
+					text = {
+						add_building_construction = {
+							type = [X]
+							level = var:add
+							instant_build = yes
+						}
+					}
+					X = "[?building.GetTokenKey]"
+				}
+			}
+			
+			if = {
+				limit = {
+					check_variable = { building_placed = 0 }
+				}
+				custom_effect_tooltip = FOCUS_BUILDING_COASTAL_NEEDED
+			}
+			
+		}
+	}
+	else = {
+		random_owned_controlled_state = {
+			limit = {
+				check_variable = { modifier@local_building_slots > 4 } #no islands
+			}
+			set_temp_variable = { building_placed = 1 }
+			add_extra_state_shared_building_slots = var:add
+			meta_effect = {
+				text = {
+					add_building_construction = {
+						type = [X]
+						level = var:add
+						instant_build = yes
+					}
+				}
+				X = "[?building.GetTokenKey]"
+			}
+		}
+		
+		if = { #FALLBACK to controlled state
+			limit = {
+				check_variable = { building_placed = 0 }
+			}
+			random_controlled_state = {
+				set_temp_variable = { building_placed = 1 }
+				add_extra_state_shared_building_slots = var:add
+				meta_effect = {
+					text = {
+						add_building_construction = {
+							type = [X]
+							level = var:add
+							instant_build = yes
+						}
+					}
+					X = "[?building.GetTokenKey]"
+				}
+			}
+			
+			if = {
+				limit = {
+					check_variable = { building_placed = 0 }
+				}
+				custom_effect_tooltip = FOCUS_BUILDING_STATE_NEEDED
+			}
+			
+		}
+	}
+	
+	set_temp_variable = { add = 0 }
+}
+
+focus_add_building_prioritize_home_area = {
+	set_temp_variable = { building_placed = 0 }
+
+	if = {
+		limit = {
+			check_variable = { add = 0 }
+		}
+		set_temp_variable = { add = 1 }
+	}
+	
+	if = {
+		limit = {
+			OR = {
+				check_variable = { building = token:shipyard }
+				check_variable = { building = token:subyard }
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				is_coastal = yes
+				is_in_home_area = yes
+			}
+			set_temp_variable = { building_placed = 1 }
+			add_extra_state_shared_building_slots = var:add
+			meta_effect = {
+				text = {
+					add_building_construction = {
+						type = [X]
+						level = var:add
+						instant_build = yes
+					}
+				}
+				X = "[?building.GetTokenKey]"
+			}
+		}
+		
+		if = { #FALLBACK to owned state
+			limit = {
+				check_variable = { building_placed = 0 }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					check_variable = { modifier@local_building_slots > 4 } #no islands
+				}
+				set_temp_variable = { building_placed = 1 }
+				add_extra_state_shared_building_slots = var:add
+				meta_effect = {
+					text = {
+						add_building_construction = {
+							type = [X]
+							level = var:add
+							instant_build = yes
+						}
+					}
+					X = "[?building.GetTokenKey]"
+				}
+				custom_effect_tooltip = FOCUS_HOME_AREA_NEEDED
+			}
+			
+			if = { #FALLBACK to controlled state
+				limit = {
+					check_variable = { building_placed = 0 }
+				}
+				random_controlled_state = {
+					limit = {
+						is_coastal = yes
+					}
+					set_temp_variable = { building_placed = 1 }
+					add_extra_state_shared_building_slots = var:add
+					meta_effect = {
+						text = {
+							add_building_construction = {
+								type = [X]
+								level = var:add
+								instant_build = yes
+							}
+						}
+						X = "[?building.GetTokenKey]"
+					}
+					custom_effect_tooltip = FOCUS_OWNED_NEEDED
+				}
+				
+				if = {
+					limit = {
+						check_variable = { building_placed = 0 }
+					}
+					custom_effect_tooltip = FOCUS_BUILDING_COASTAL_NEEDED
+				}
+			}
+			
+		}
+	}
+	else = {
+		random_owned_controlled_state = {
+			limit = {
+				is_in_home_area = yes
+				check_variable = { modifier@local_building_slots > 4 } #no islands
+			}
+			set_temp_variable = { building_placed = 1 }
+			add_extra_state_shared_building_slots = var:add
+			meta_effect = {
+				text = {
+					add_building_construction = {
+						type = [X]
+						level = var:add
+						instant_build = yes
+					}
+				}
+				X = "[?building.GetTokenKey]"
+			}
+		}
+		
+		if = { #FALLBACK to owned state
+			limit = {
+				check_variable = { building_placed = 0 }
+			}
+			random_owned_controlled_state = {
+				set_temp_variable = { building_placed = 1 }
+				add_extra_state_shared_building_slots = var:add
+				meta_effect = {
+					text = {
+						add_building_construction = {
+							type = [X]
+							level = var:add
+							instant_build = yes
+						}
+					}
+					X = "[?building.GetTokenKey]"
+				}
+				custom_effect_tooltip = FOCUS_HOME_AREA_NEEDED
+			}
+				
+			if = { #FALLBACK to controlled state
+				limit = {
+					check_variable = { building_placed = 0 }
+				}
+				random_controlled_state = {
+					set_temp_variable = { building_placed = 1 }
+					add_extra_state_shared_building_slots = var:add
+					meta_effect = {
+						text = {
+							add_building_construction = {
+								type = [X]
+								level = var:add
+								instant_build = yes
+							}
+						}
+						X = "[?building.GetTokenKey]"
+					}
+					custom_effect_tooltip = FOCUS_OWNED_NEEDED
+				}
+				
+				if = {
+					limit = {
+						check_variable = { building_placed = 0 }
+					}
+					custom_effect_tooltip = FOCUS_BUILDING_STATE_NEEDED
+				}
+			}
+		}
+	}
+	
+	set_temp_variable = { add = 0 }
+}
+
+focus_add_infrastructure_prioritize_owned = {
+	set_temp_variable = { building_placed = 0 }
+	
+	if = {
+		limit = {
+			check_variable = { add = 0 }
+		}
+		set_temp_variable = { add = 1 }
+	}
+	
+	random_owned_controlled_state = {
+		limit = {
+			check_variable = { modifier@local_building_slots > 4 } #no islands
+			
+			set_temp_variable = { l = infrastructure_level }
+			add_to_temp_variable = { l = add }
+			NOT = { check_variable = { l > 10 } }
+		}
+		set_temp_variable = { building_placed = 1 }
+		add_building_construction = {
+			type = infrastructure
+			level = var:add
+			instant_build = yes
+		}
+	}
+	
+	if = { #FALLBACK to controlled state
+		limit = {
+			check_variable = { building_placed = 0 }
+		}
+		random_controlled_state = {
+			limit = {
+				set_temp_variable = { l = infrastructure_level }
+				add_to_temp_variable = { l = add }
+				NOT = { check_variable = { l > 10 } }
+			}
+			set_temp_variable = { building_placed = 1 }
+			add_building_construction = {
+				type = infrastructure
+				level = var:add
+				instant_build = yes
+			}
+			custom_effect_tooltip = FOCUS_OWNED_NEEDED
+		}
+		
+		if = {
+			limit = {
+				check_variable = { building_placed = 0 }
+			}
+			#custom_effect_tooltip = FOCUS_INFRASTRUCTURE_STATE_NEEDED
+		}
+		
+	}
+	
+	set_temp_variable = { add = 0 }
+}
+
+focus_add_infrastructure_prioritize_home_area = {
+	set_temp_variable = { building_placed = 0 }
+	
+	if = {
+		limit = {
+			check_variable = { add = 0 }
+		}
+		set_temp_variable = { add = 1 }
+	}
+	
+	random_owned_controlled_state = {
+		limit = {
+			is_in_home_area = yes
+			check_variable = { modifier@local_building_slots > 4 } #no islands
+		
+			set_temp_variable = { l = infrastructure_level }
+			add_to_temp_variable = { l = add }
+			NOT = { check_variable = { l > 10 } }
+		}
+		set_temp_variable = { building_placed = 1 }
+		add_building_construction = {
+			type = infrastructure
+			level = var:add
+			instant_build = yes
+		}
+	}
+	
+	if = { #FALLBACK to owned state
+		limit = {
+			check_variable = { building_placed = 0 }
+		}
+		random_owned_controlled_state = {
+			limit = {
+				check_variable = { modifier@local_building_slots > 4 } #no islands
+				
+				set_temp_variable = { l = infrastructure_level }
+				add_to_temp_variable = { l = add }
+				NOT = { check_variable = { l > 10 } }
+			}
+			set_temp_variable = { building_placed = 1 }
+			add_building_construction = {
+				type = infrastructure
+				level = var:add
+				instant_build = yes
+			}
+			custom_effect_tooltip = FOCUS_HOME_AREA_NEEDED
+		}
+		
+		if = { #FALLBACK to controlled state
+			limit = {
+				check_variable = { building_placed = 0 }
+			}
+			random_controlled_state = {
+				limit = {
+					set_temp_variable = { l = infrastructure_level }
+					add_to_temp_variable = { l = add }
+					NOT = { check_variable = { l > 10 } }
+				}
+				set_temp_variable = { building_placed = 1 }
+				add_extra_state_shared_building_slots = var:add
+				add_building_construction = {
+					type = infrastructure
+					level = var:add
+					instant_build = yes
+				}
+				custom_effect_tooltip = FOCUS_OWNED_NEEDED
+			}
+			
+			if = {
+				limit = {
+					check_variable = { building_placed = 0 }
+				}
+				custom_effect_tooltip = FOCUS_INFRASTRUCTURE_STATE_NEEDED
+			}
+			
+		}
+	}
+	set_temp_variable = { add = 0 }
+}
+
+focus_add_industrial_complex_prioritize_owned = {
+	set_temp_variable = { building_placed = 0 }
+	
+	if = {
+		limit = {
+			check_variable = { add = 0 }
+		}
+		set_temp_variable = { add = 1 }
+	}
+	
+	random_owned_controlled_state = {
+		limit = {
+			check_variable = { modifier@local_building_slots > 4 } #no islands
+		}
+		set_temp_variable = { building_placed = 1 }
+		add_extra_state_shared_building_slots = var:add
+		add_building_construction = {
+			type = industrial_complex
+			level = var:add
+			instant_build = yes
+		}
+	}
+	
+	if = { #FALLBACK to controlled state
+		limit = {
+			check_variable = { building_placed = 0 }
+		}
+		random_controlled_state = {
+			set_temp_variable = { building_placed = 1 }
+			add_extra_state_shared_building_slots = var:add
+			add_building_construction = {
+				type = industrial_complex
+				level = var:add
+				instant_build = yes
+			}
+			custom_effect_tooltip = FOCUS_OWNED_NEEDED
+		}
+		
+		if = {
+			limit = {
+				check_variable = { building_placed = 0 }
+			}
+			custom_effect_tooltip = FOCUS_INDUSTRIAL_COMPLEX_STATE_NEEDED
+		}
+		
+	}
+	
+	set_temp_variable = { add = 0 }
+}
+
+focus_add_industrial_complex_prioritize_home_area = {
+	set_temp_variable = { building_placed = 0 }
+	
+	if = {
+		limit = {
+			check_variable = { add = 0 }
+		}
+		set_temp_variable = { add = 1 }
+	}
+	
+	random_owned_controlled_state = {
+		limit = {
+			is_in_home_area = yes
+			check_variable = { modifier@local_building_slots > 4 } #no islands
+		}
+		set_temp_variable = { building_placed = 1 }
+		add_extra_state_shared_building_slots = var:add
+		add_building_construction = {
+			type = industrial_complex
+			level = var:add
+			instant_build = yes
+		}
+	}
+	
+	if = { #FALLBACK to owned state
+		limit = {
+			check_variable = { building_placed = 0 }
+		}
+		random_owned_controlled_state = {
+			limit = {
+				check_variable = { modifier@local_building_slots > 4 } #no islands
+			}
+			set_temp_variable = { building_placed = 1 }
+			add_extra_state_shared_building_slots = var:add
+			add_building_construction = {
+				type = industrial_complex
+				level = var:add
+				instant_build = yes
+			}
+			custom_effect_tooltip = FOCUS_HOME_AREA_NEEDED
+		}
+		
+		if = { #FALLBACK to controlled state
+			limit = {
+				check_variable = { building_placed = 0 }
+			}
+			random_controlled_state = {
+				set_temp_variable = { building_placed = 1 }
+				add_extra_state_shared_building_slots = var:add
+				add_building_construction = {
+					type = industrial_complex
+					level = var:add
+					instant_build = yes
+				}
+				custom_effect_tooltip = FOCUS_OWNED_NEEDED
+			}
+			
+			if = {
+				limit = {
+					check_variable = { building_placed = 0 }
+				}
+				custom_effect_tooltip = FOCUS_INDUSTRIAL_COMPLEX_STATE_NEEDED
+			}
+			
+		}
+	}
+	set_temp_variable = { add = 0 }
+}
+
+
+focus_add_arms_factory_prioritize_owned = {
+	set_temp_variable = { building_placed = 0 }
+	
+	if = {
+		limit = {
+			check_variable = { add = 0 }
+		}
+		set_temp_variable = { add = 1 }
+	}
+	
+	random_owned_controlled_state = {
+		limit = {
+			check_variable = { modifier@local_building_slots > 4 } #no islands
+		}
+		set_temp_variable = { building_placed = 1 }
+		add_extra_state_shared_building_slots = var:add
+		add_building_construction = {
+			type = arms_factory
+			level = var:add
+			instant_build = yes
+		}
+	}
+	
+	if = { #FALLBACK to controlled state
+		limit = {
+			check_variable = { building_placed = 0 }
+		}
+		random_controlled_state = {
+			set_temp_variable = { building_placed = 1 }
+			add_extra_state_shared_building_slots = var:add
+			add_building_construction = {
+				type = arms_factory
+				level = var:add
+				instant_build = yes
+			}
+			custom_effect_tooltip = FOCUS_OWNED_NEEDED
+		}
+		
+		if = {
+			limit = {
+				check_variable = { building_placed = 0 }
+			}
+			custom_effect_tooltip = FOCUS_ARMS_FACTORY_STATE_NEEDED
+		}
+		
+	}
+	set_temp_variable = { add = 0 }
+}
+
+focus_add_arms_factory_prioritize_home_area = {
+	set_temp_variable = { building_placed = 0 }
+	
+	if = {
+		limit = {
+			check_variable = { add = 0 }
+		}
+		set_temp_variable = { add = 1 }
+	}
+	
+	random_owned_controlled_state = {
+		limit = {
+			is_in_home_area = yes
+			check_variable = { modifier@local_building_slots > 4 } #no islands
+		}
+		set_temp_variable = { building_placed = 1 }
+		add_extra_state_shared_building_slots = var:add
+		add_building_construction = {
+			type = arms_factory
+			level = var:add
+			instant_build = yes
+		}
+	}
+	
+	if = { #FALLBACK to owned state
+		limit = {
+			check_variable = { building_placed = 0 }
+		}
+		random_owned_controlled_state = {
+			limit = {
+				check_variable = { modifier@local_building_slots > 4 } #no islands
+			}
+			set_temp_variable = { building_placed = 1 }
+			add_extra_state_shared_building_slots = var:add
+			add_building_construction = {
+				type = arms_factory
+				level = var:add
+				instant_build = yes
+			}
+			custom_effect_tooltip = FOCUS_HOME_AREA_NEEDED
+		}
+		
+		if = { #FALLBACK to controlled state
+			limit = {
+				check_variable = { building_placed = 0 }
+			}
+			random_controlled_state = {
+				set_temp_variable = { building_placed = 1 }
+				add_extra_state_shared_building_slots = var:add
+				add_building_construction = {
+					type = arms_factory
+					level = var:add
+					instant_build = yes
+				}
+				custom_effect_tooltip = FOCUS_OWNED_NEEDED
+			}
+			
+			if = {
+				limit = {
+					check_variable = { building_placed = 0 }
+				}
+				custom_effect_tooltip = FOCUS_ARMS_FACTORY_STATE_NEEDED
+			}
+			
+		}
+	}
+	set_temp_variable = { add = 0 }
+}
+
+focus_add_dockyard_prioritize_owned = {
+	set_temp_variable = { building_placed = 0 }
+	
+	if = {
+		limit = {
+			check_variable = { add = 0 }
+		}
+		set_temp_variable = { add = 1 }
+	}
+	
+	random_owned_controlled_state = {
+		limit = {
+			is_coastal = yes
+			check_variable = { modifier@local_building_slots > 4 } #no islands
+		}
+		set_temp_variable = { building_placed = 1 }
+		add_extra_state_shared_building_slots = var:add
+		add_building_construction = {
+			type = dockyard
+			level = var:add
+			instant_build = yes
+		}
+	}
+	
+	if = { #FALLBACK to controlled state
+		limit = {
+			check_variable = { building_placed = 0 }
+		}
+		random_controlled_state = {
+			limit = {
+				is_coastal = yes
+			}
+			set_temp_variable = { building_placed = 1 }
+			add_extra_state_shared_building_slots = var:add
+			add_building_construction = {
+				type = dockyard
+				level = var:add
+				instant_build = yes
+			}
+			custom_effect_tooltip = FOCUS_OWNED_NEEDED
+		}
+			
+		if = {
+			limit = {
+				check_variable = { building_placed = 0 }
+			}
+			custom_effect_tooltip = FOCUS_DOCKYARD_COASTAL_NEEDED
+		}
+	}
+	set_temp_variable = { add = 0 }
+
+}
+focus_add_dockyard_prioritize_home_area = {
+	set_temp_variable = { building_placed = 0 }
+	
+	if = {
+		limit = {
+			check_variable = { add = 0 }
+		}
+		set_temp_variable = { add = 1 }
+	}
+	
+	random_owned_controlled_state = {
+		limit = {
+			is_coastal = yes
+			is_in_home_area = yes
+		}
+		set_temp_variable = { building_placed = 1 }
+		add_extra_state_shared_building_slots = var:add
+		add_building_construction = {
+			type = dockyard
+			level = var:add
+			instant_build = yes
+		}
+	}
+	
+	if = { #FALLBACK to owned state
+		limit = {
+			check_variable = { building_placed = 0 }
+		}
+		random_owned_controlled_state = {
+			limit = {
+				is_coastal = yes
+				check_variable = { modifier@local_building_slots > 4 } #no islands
+			}
+			set_temp_variable = { building_placed = 1 }
+			add_extra_state_shared_building_slots = var:add
+			add_building_construction = {
+				type = dockyard
+				level = var:add
+				instant_build = yes
+			}
+			custom_effect_tooltip = FOCUS_HOME_AREA_NEEDED
+		}
+		if = { #FALLBACK to controlled state
+			limit = {
+				check_variable = { building_placed = 0 }
+			}
+			random_controlled_state = {
+				limit = {
+					is_coastal = yes
+				}
+				set_temp_variable = { building_placed = 1 }
+				add_extra_state_shared_building_slots = var:add
+				add_building_construction = {
+					type = dockyard
+					level = var:add
+					instant_build = yes
+				}
+				custom_effect_tooltip = FOCUS_OWNED_NEEDED
+			}
+				
+			if = {
+				limit = {
+					check_variable = { building_placed = 0 }
+				}
+				custom_effect_tooltip = FOCUS_DOCKYARD_COASTAL_NEEDED
+			}
+		}
+	}
+	set_temp_variable = { add = 0 }
+
+}
+
+d_print_ai_focus_list = {
+	log = "=========== AI FOCUS LIST ==========="
+	for_each_loop = {
+		array = focus_queued
+		
+		log = "[?v.GetTokenKey] "
+	}
+}

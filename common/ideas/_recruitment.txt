@@ -1,0 +1,118 @@
+ideas = {
+	hidden_ideas = {
+		GER_foreign_SS_unit_recruitment = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:recruitment_laws
+			}
+			modifier = {
+				autonomy_manpower_share_from_subjects = 0.1
+				subjects_autonomy_gain = 0.05
+				training_time_army_factor = 0.03
+				non_core_manpower = 0.01
+			}
+		}
+		foreign_none = {
+			allowed = { always = no }	
+			allowed_civil_war = {
+				has_variable = law_level@token:recruitment_laws
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:recruitment_laws 
+					}
+					remove_ideas = var:global.law@token:recruitment_laws^law_level@token:recruitment_laws 
+				}
+				set_variable = { law_level@token:recruitment_laws = 0 }
+				foreign_none_data=yes
+			}
+		}
+		foreign_volunteers = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:recruitment_laws
+			}
+			modifier = {
+				autonomy_manpower_share_from_subjects = 0.02
+				subjects_autonomy_gain = 0.01
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:recruitment_laws 
+					}
+					remove_ideas = var:global.law@token:recruitment_laws^law_level@token:recruitment_laws 
+				}
+				set_variable = { law_level@token:recruitment_laws = 1 }
+				foreign_volunteers_data=yes
+			}
+		}
+		foreign_encouraged = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:recruitment_laws
+			}
+			modifier = {
+				autonomy_manpower_share_from_subjects = 0.05
+				subjects_autonomy_gain = 0.01
+				non_core_manpower = 0.01
+				consumer_goods_expected_value = 0.02
+				civilian_factory_use = 1
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:recruitment_laws 
+					}
+					remove_ideas = var:global.law@token:recruitment_laws^law_level@token:recruitment_laws 
+				}
+				set_variable = { law_level@token:recruitment_laws = 2 }
+				foreign_encouraged_data=yes
+			}
+		}
+		foreign_legion = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:recruitment_laws
+			}
+			modifier = {
+				autonomy_manpower_share_from_subjects = 0.10
+				subjects_autonomy_gain = 0.02
+				training_time_army_factor = 0.02
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:recruitment_laws 
+					}
+					remove_ideas = var:global.law@token:recruitment_laws^law_level@token:recruitment_laws 
+				}
+				set_variable = { law_level@token:recruitment_laws = 3 }
+				foreign_legion_data=yes
+			}
+		}
+		foreign_conscript = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:recruitment_laws
+			}
+			modifier = {
+				autonomy_manpower_share_from_subjects = 0.15
+				subjects_autonomy_gain = 0.04
+				training_time_army_factor = 0.05
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:recruitment_laws 
+					}
+					remove_ideas = var:global.law@token:recruitment_laws^law_level@token:recruitment_laws 
+				}
+				set_variable = { law_level@token:recruitment_laws = 4 }
+				foreign_conscript_data=yes
+			}
+		}
+	}
+}
+### EOF ###

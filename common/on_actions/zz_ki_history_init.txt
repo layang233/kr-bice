@@ -1,0 +1,22 @@
+on_actions = {
+	# KI: BICE country history calls this to unlock the per-country tank trees.
+	on_startup = {
+		effect = {
+			every_country = {
+				history_initialisation = yes
+			}
+		}
+	}
+	# old saves never run on_startup -> do it once per country on the first day
+	on_daily = {
+		effect = {
+			every_country = {
+				if = {
+					limit = { NOT = { has_country_flag = ki_history_init_done } }
+					set_country_flag = ki_history_init_done
+					history_initialisation = yes
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,542 @@
+#technologies = {
+#	#Vertical position
+#	
+#	@1936 = 0
+#	@1937 = 2
+#	@1938 = 4
+#	@1939 = 6
+#	@1940 = 8
+#	@1941 = 10
+#	@1942 = 12
+#	@1943 = 14
+#	@1944 = 16
+#	@1945 = 18
+#	#Horizontal position
+#	@GUN_COL0 = 0
+#	@GUN_COL1 = 1
+#	@GUN_COL2 = 2
+#	
+#	@AMMO_COL1 = 4
+#	
+#	@CHASSIS_TANKETTE1 = 5
+#	@CHASSIS_TANKETTE2 = 6
+#	@CHASSIS_TANKETTE3 = 7
+#	
+#	@CHASSIS_LIGHT1 = 8
+#	@CHASSIS_LIGHT2 = 9
+#	@CHASSIS_LIGHT3 = 10
+#		
+#	@CHASSIS_MEDIUM1 = 11
+#	@CHASSIS_MEDIUM2 = 12
+#	@CHASSIS_MEDIUM3 = 13
+#	
+#	@PRIORITY_4 = 10000
+#	
+#	tech_trm_gen_armour = {
+#
+#		enable_equipments = {
+#			trm_tankette_tank_chassis_gen_1936_1
+#		}
+#
+#		enable_equipment_modules = {
+#			trm_transmission_brake_front
+#			trm_transmission_brake_rear
+#			trm_transmission_twin_drive_front
+#			trm_transmission_twin_drive_rear
+#
+#			trm_suspension_spring_leaf
+#			trm_suspension_spring_coil
+#
+#			trm_armour_design_light_partial_sloped
+#
+#			trm_armour_construction_welded
+#			trm_turret_construction_opentop_welded
+#			trm_turret_construction_enclosed_welded
+#
+#			trm_ergonomics_light_standard
+#			
+#			trm_ergonomics_standard
+#			
+#			trm_ergonomics_heavy_standard
+#
+#			trm_gearbox_simple
+#
+#			trm_tank_construction_standard
+#			
+#			trm_tankette_tank_gen_1936_casemate_1
+#
+#			trm_weapon_mg_gen_lmg
+#			trm_weapon_coax_mg_gen_lmg
+#			trm_weapon_hull_mg_gen_lmg
+#		}
+#		
+#		show_equipment_icon = yes
+#
+#		path = {
+#			leads_to_tech = tech_trm_tankette_tank_chassis_gen_1939_1
+#			research_cost_coeff = 1
+#		}
+#		path = {
+#			leads_to_tech = tech_trm_light_tank_chassis_gen_1941_1
+#			research_cost_coeff = 1
+#		}
+#		path = {
+#			leads_to_tech = tech_trm_weapon_mg_gen_heavy
+#			research_cost_coeff = 1
+#		}
+#		path = {
+#			leads_to_tech = tech_trm_weapon_c_gen_20
+#			research_cost_coeff = 1
+#		}
+#		path = {
+#			leads_to_tech = tech_trm_weapon_c_gen_37
+#			research_cost_coeff = 1
+#		}
+#		
+#		
+#		research_cost = 2.0
+#		start_year = 1936
+#		folder = {
+#			name = trm_armour_minor_generic_folder
+#			position = { x = @CHASSIS_TANKETTE2 y = @1936 }
+#		}
+#		special_project_specialization = { specialization_land }
+#		ai_will_do = {
+#			factor = 0
+#		}
+#		on_research_complete = {
+#			set_temp_variable = { tech = token:tech_trm_gen_armour }
+#			on_tank_tech_research_complete = yes
+#		}
+#
+#		categories = {
+#			armor_tech
+#			armor_chassis
+#			cat_light_armor
+#		}
+#	}
+#	
+#	## CHASSIS/TURRETS
+#	
+#	tech_trm_tankette_tank_chassis_gen_1939_1 = { 
+#		
+#		enable_equipments = {
+#			trm_tankette_tank_chassis_gen_1939_1
+#		}
+#		
+#		enable_equipment_modules = {
+#			trm_tankette_tank_gen_1939_turret_1
+#		}
+#		
+#		show_equipment_icon = yes
+#		
+#		research_cost = 1.2
+#		start_year = 1939
+#		folder = {
+#			name = trm_armour_minor_generic_folder
+#			position = { x = @CHASSIS_TANKETTE2 y = @1939 }
+#		}
+#		special_project_specialization = { specialization_land }
+#		ai_will_do = {
+#			factor = 0
+#		}
+#		on_research_complete = {
+#			set_temp_variable = { tech = token:tech_trm_tankette_tank_chassis_gen_1939_1 }
+#			on_tank_tech_research_complete = yes
+#			custom_effect_tooltip = tech_category_tt
+#			custom_effect_tooltip = armor_tech_tt
+#			custom_effect_tooltip = armor_chassis_tt
+#			custom_effect_tooltip = cat_light_armor_tt
+#		}
+#		
+#		categories = {
+#			armor_tech
+#			armor_chassis
+#			cat_light_armor
+#		}
+#	}
+#	
+#	tech_trm_light_tank_chassis_gen_1941_1 = { 
+#		
+#		enable_equipments = {
+#			trm_light_tank_chassis_gen_1941_1
+#		}
+#		
+#		enable_equipment_modules = {
+#			trm_light_tank_gen_1941_turret_1
+#		}
+#		
+#		show_equipment_icon = yes
+#		
+#		path = {
+#			leads_to_tech = tech_trm_medium_tank_chassis_gen_1943_1
+#			research_cost_coeff = 1
+#		}
+#		
+#		research_cost = 2.0
+#		start_year = 1941
+#		folder = {
+#			name = trm_armour_minor_generic_folder
+#			position = { x = @CHASSIS_LIGHT2 y = @1941 }
+#		}
+#		special_project_specialization = { specialization_land }
+#		ai_will_do = {
+#			factor = 0
+#		}
+#		on_research_complete = {
+#			set_temp_variable = { tech = token:tech_trm_light_tank_chassis_gen_1941_1 }
+#			on_tank_tech_research_complete = yes
+#			custom_effect_tooltip = tech_category_tt
+#			custom_effect_tooltip = armor_tech_tt
+#			custom_effect_tooltip = armor_chassis_tt
+#			custom_effect_tooltip = cat_light_armor_tt
+#		}
+#		
+#		categories = {
+#			armor_tech
+#			armor_chassis
+#			cat_light_armor
+#		}
+#	}
+#	
+#	tech_trm_medium_tank_chassis_gen_1943_1 = { 
+#		
+#		enable_equipments = {
+#			trm_medium_tank_chassis_gen_1943_1
+#		}
+#		
+#		enable_equipment_modules = {
+#			trm_medium_tank_gen_1943_turret_1
+#		}
+#		
+#		show_equipment_icon = yes
+#		
+#		research_cost = 2.5
+#		start_year = 1943
+#		folder = {
+#			name = trm_armour_minor_generic_folder
+#			position = { x = @CHASSIS_MEDIUM2 y = @1943 }
+#		}
+#		special_project_specialization = { specialization_land }
+#		ai_will_do = {
+#			factor = 0
+#		}
+#		on_research_complete = {
+#			set_temp_variable = { tech = token:tech_trm_medium_tank_chassis_gen_1943_1 }
+#			on_tank_tech_research_complete = yes
+#			custom_effect_tooltip = tech_category_tt
+#			custom_effect_tooltip = armor_tech_tt #TODO
+#			custom_effect_tooltip = armor_chassis_tt
+#			custom_effect_tooltip = cat_light_armor_tt
+#			custom_effect_tooltip = cat_medium_armor_tt
+#		}
+#		
+#		categories = {
+#			armor_tech
+#			armor_chassis
+#			cat_medium_armor
+#		}
+#	}
+#		
+#	# Modules
+#	
+#	tech_trm_weapon_mg_gen_heavy = {
+#
+#		enable_equipment_modules = {
+#			trm_weapon_mg_gen_hmg
+#		}
+#
+#		show_equipment_icon = yes
+#
+#		path = {
+#			leads_to_tech = tech_trm_weapon_ac_gen_20
+#			research_cost_coeff = 1
+#		}
+#
+#		research_cost = 0.4
+#		start_year = 1938
+#		folder = {
+#			name = trm_armour_minor_generic_folder
+#			position = { x = @GUN_COL2 y = @1938 }
+#		}
+#		special_project_specialization = { specialization_land }
+#		ai_will_do = {
+#			factor = 0
+#		}
+#		on_research_complete = {
+#			set_temp_variable = { tech = token:tech_trm_weapon_mg_gen_heavy }
+#			on_tank_tech_research_complete = yes
+#			custom_effect_tooltip = tech_category_tt
+#			custom_effect_tooltip = armor_tech_tt
+#			custom_effect_tooltip = armor_tech_component_tt
+#			custom_effect_tooltip = armor_tech_gun_tt
+#		}
+#
+#		categories = {
+#			armor_tech
+#			armor_tech_component
+#			armor_tech_gun
+#		}
+#	}
+#
+#	tech_trm_weapon_c_gen_20 = {
+#
+#		enable_equipment_modules = {
+#			trm_weapon_c_gen_20_atr
+#		}
+#
+#		show_equipment_icon = yes
+#
+#		research_cost = 0.8
+#		start_year = 1936
+#		folder = {
+#			name = trm_armour_minor_generic_folder
+#			position = { x = @GUN_COL0 y = @1936 }
+#		}
+#		special_project_specialization = { specialization_land }
+#		ai_will_do = {
+#			factor = 0
+#		}
+#		on_research_complete = {
+#			set_temp_variable = { tech = token:tech_trm_weapon_c_gen_20 }
+#			on_tank_tech_research_complete = yes
+#			custom_effect_tooltip = tech_category_tt
+#			custom_effect_tooltip = armor_tech_tt
+#			custom_effect_tooltip = armor_tech_component_tt
+#			custom_effect_tooltip = armor_tech_gun_tt
+#		}
+#
+#		categories = {
+#			armor_tech
+#			armor_tech_component
+#			armor_tech_gun
+#		}
+#	}
+#
+#	tech_trm_weapon_ac_gen_20 = {
+#
+#		enable_equipment_modules = {
+#			trm_weapon_ac_gen_20_autocannon
+#		}
+#
+#		show_equipment_icon = yes
+#
+#		research_cost = 0.8
+#		start_year = 1940
+#		folder = {
+#			name = trm_armour_minor_generic_folder
+#			position = { x = @GUN_COL2 y = @1940 }
+#		}
+#		special_project_specialization = { specialization_land }
+#		ai_will_do = {
+#			factor = 0
+#		}
+#		on_research_complete = {
+#			set_temp_variable = { tech = token:tech_trm_weapon_ac_gen_20 }
+#			on_tank_tech_research_complete = yes
+#			custom_effect_tooltip = tech_category_tt
+#			custom_effect_tooltip = armor_tech_tt
+#			custom_effect_tooltip = armor_tech_component_tt
+#			custom_effect_tooltip = armor_tech_gun_tt
+#		}
+#
+#		categories = {
+#			armor_tech
+#			armor_tech_component
+#			armor_tech_gun
+#		}
+#	}
+#
+#	tech_trm_weapon_c_gen_37 = {
+#
+#		enable_equipment_modules = {
+#			trm_weapon_c_gen_37_cannon
+#		}
+#
+#		show_equipment_icon = yes
+#
+#		path = {
+#			leads_to_tech = tech_trm_weapon_c_gen_47
+#			research_cost_coeff = 1
+#		}
+#		path = {
+#			leads_to_tech = tech_trm_weapon_c_gen_75
+#			research_cost_coeff = 1
+#		}
+#
+#		research_cost = 0.8
+#		start_year = 1939
+#		folder = {
+#			name = trm_armour_minor_generic_folder
+#			position = { x = @GUN_COL0 y = @1939 }
+#		}
+#		special_project_specialization = { specialization_land }
+#		ai_will_do = {
+#			factor = 0
+#		}
+#		on_research_complete = {
+#			set_temp_variable = { tech = token:tech_trm_weapon_c_gen_37 }
+#			on_tank_tech_research_complete = yes
+#			custom_effect_tooltip = tech_category_tt
+#			custom_effect_tooltip = armor_tech_tt
+#			custom_effect_tooltip = armor_tech_component_tt
+#			custom_effect_tooltip = armor_tech_gun_tt
+#		}
+#
+#		categories = {
+#			armor_tech
+#			armor_tech_component
+#			armor_tech_gun
+#		}
+#	}
+#
+#	tech_trm_weapon_c_gen_47 = {
+#
+#		enable_equipment_modules = {
+#			trm_weapon_c_gen_47_cannon
+#		}
+#
+#		show_equipment_icon = yes
+#
+#		research_cost = 0.8
+#		start_year = 1941
+#		folder = {
+#			name = trm_armour_minor_generic_folder
+#			position = { x = @GUN_COL0 y = @1941 }
+#		}
+#		special_project_specialization = { specialization_land }
+#		ai_will_do = {
+#			factor = 0
+#		}
+#		on_research_complete = {
+#			set_temp_variable = { tech = token:tech_trm_weapon_c_gen_47 }
+#			on_tank_tech_research_complete = yes
+#			custom_effect_tooltip = tech_category_tt
+#			custom_effect_tooltip = armor_tech_tt
+#			custom_effect_tooltip = armor_tech_component_tt
+#			custom_effect_tooltip = armor_tech_gun_tt
+#		}
+#
+#		categories = {
+#			armor_tech
+#			armor_tech_component
+#			armor_tech_gun
+#		}
+#	}
+#
+#	tech_trm_weapon_c_gen_75 = {
+#
+#		enable_equipment_modules = {
+#			trm_weapon_c_gen_75_cannon
+#		}
+#
+#		show_equipment_icon = yes
+#
+#		research_cost = 0.8
+#		start_year = 1943
+#		folder = {
+#			name = trm_armour_minor_generic_folder
+#			position = { x = @GUN_COL1 y = @1943 }
+#		}
+#		special_project_specialization = { specialization_land }
+#		ai_will_do = {
+#			factor = 0
+#		}
+#		on_research_complete = {
+#			set_temp_variable = { tech = token:tech_trm_weapon_c_gen_75 }
+#			on_tank_tech_research_complete = yes
+#			custom_effect_tooltip = tech_category_tt
+#			custom_effect_tooltip = armor_tech_tt
+#			custom_effect_tooltip = armor_tech_component_tt
+#			custom_effect_tooltip = armor_tech_gun_tt
+#		}
+#
+#		categories = {
+#			armor_tech
+#			armor_tech_component
+#			armor_tech_gun
+#		}
+#	}
+#
+#	#APCR Ammunition (20mm / 37mm / 47mm)
+#	tech_trm_ammo_gen_apcr = {
+#
+#		enable_equipment_modules = {
+#			trm_ammo_ac_gen_20_autocannon
+#			trm_ammo_c_gen_37_cannon
+#			trm_ammo_c_gen_47_cannon
+#		}
+#
+#		show_equipment_icon = yes
+#
+#		dependencies = {
+#			advanced_machine_tools = 1
+#		}
+#
+#		research_cost = 0.8
+#		start_year = 1940
+#		folder = {
+#			name = trm_armour_minor_generic_folder
+#			position = { x = @AMMO_COL1 y = @1940 }
+#		}
+#		special_project_specialization = { specialization_land }
+#		ai_will_do = {
+#			factor = 0
+#		}
+#		on_research_complete = {
+#			set_temp_variable = { tech = token:tech_trm_ammo_gen_apcr }
+#			on_tank_tech_research_complete = yes
+#			custom_effect_tooltip = tech_category_tt
+#			custom_effect_tooltip = armor_tech_tt
+#			custom_effect_tooltip = armor_tech_component_tt
+#			custom_effect_tooltip = armor_tech_ammo_tt
+#		}
+#
+#		categories = {
+#			armor_tech
+#			armor_tech_component
+#			armor_tech_ammo
+#		}
+#	}
+#
+#	#HEAT Ammunition (75mm)
+#	tech_trm_ammo_gen_heat = {
+#
+#		enable_equipment_modules = {
+#			trm_ammo_c_gen_75_cannon
+#		}
+#
+#		show_equipment_icon = yes
+#
+#		dependencies = {
+#			chemical_industry_i = 1
+#		}
+#
+#		research_cost = 0.8
+#		start_year = 1943
+#		folder = {
+#			name = trm_armour_minor_generic_folder
+#			position = { x = @AMMO_COL1 y = @1943 }
+#		}
+#		special_project_specialization = { specialization_land }
+#		ai_will_do = {
+#			factor = 0
+#		}
+#		on_research_complete = {
+#			set_temp_variable = { tech = token:tech_trm_ammo_gen_heat }
+#			on_tank_tech_research_complete = yes
+#			custom_effect_tooltip = tech_category_tt
+#			custom_effect_tooltip = armor_tech_tt
+#			custom_effect_tooltip = armor_tech_component_tt
+#			custom_effect_tooltip = armor_tech_ammo_tt
+#		}
+#
+#		categories = {
+#			armor_tech
+#			armor_tech_component
+#			armor_tech_ammo
+#		}
+#	}
+#
+#}
+### EOF ###

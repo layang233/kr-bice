@@ -1,0 +1,823 @@
+##### Landbased Night Fighter #####
+equipments = {
+	# ARCHTYPE #
+	night_fighter_equipment = {
+		year = 1930
+
+		is_archetype = yes
+		is_convertable = yes
+		picture = archetype_strat_bomber_equipment			
+		is_buildable = no
+		type = { fighter interceptor }
+		group_by = archetype
+		sprite = light_plane
+		air_map_icon_frame = 7
+		
+		interface_category = interface_category_air
+		
+		# Heavy fighter
+		interface_overview_category_index = 3
+		
+		upgrades = {
+			plane_gun_upgrade
+			plane_range_upgrade
+			plane_engine_upgrade
+			plane_reliability_upgrade
+			plane_airframe_upgrade
+			plane_radar_upgrade
+			
+			plane_drop_tank_upgrade
+			plane_light_cannons_upgrade
+			plane_anti_air_rocket_upgrade
+		}
+		
+		allow_mission_type = {
+			air_superiority
+			interception
+			training
+		}
+
+		air_superiority = 0.7
+		reliability = 0.67
+		night_penalty = -0.25
+		
+		# Air vs Navy - low damage / high hit chance / easy to hurt
+		naval_strike_attack = 0.5
+		naval_strike_targetting = 5
+		
+		surface_detection = 15 # For airwing of 100 planes (Destroyer I: 20 surface detection)
+		sub_detection = 2.5 # For airwing of 100 planes (Destroyer I: 5 sub detection )
+		
+		#Space taken in convoy
+		lend_lease_cost = 2.0
+		
+		supply_consumption = 0.1
+		fuel_consumption = 0.1
+		
+		build_cost_ic = 20
+		resources = {		
+			air_production = 4
+			aluminium = 4
+			rubber = 1
+		}
+		
+		manpower = 20
+	}
+	
+	# GEN night_fighter_equipment #
+	# Prewar Night Fighter
+	pre_war_night_fighter_equipment_1 = {
+		archetype = night_fighter_equipment
+		year = 1930
+		priority = 10003
+		is_buildable = no
+		
+		reliability = 0.61
+		air_superiority = 0.87
+		
+		air_range = 515
+		maximum_speed = 360
+		air_agility = 32.5
+		air_attack = 18.8
+		air_defence = 28
+		
+		
+		naval_strike_attack = 1.7
+		naval_strike_targetting = 7.7
+		
+		supply_consumption = 0.112
+		fuel_consumption = 0.093
+		manpower = 32
+		
+		build_cost_ic = 34
+		
+		resources = {
+			air_production = 5
+			engine_production = 2
+			aluminium = 4
+			steel = 2
+			rubber = 1
+		}
+	}
+
+
+	# GER night_fighter_equipment #
+	# Dornier 17 Z NF
+	do_17_night_fighter_equipment_1 = {
+		archetype = night_fighter_equipment
+		parent = pre_war_night_fighter_equipment_1
+		year = 1940
+		priority = 10005
+		can_convert_from = { do_17_z_bomber_equipment_1 }
+		
+		reliability = 0.67
+		air_superiority = 1.79
+		
+		air_range = 920
+		maximum_speed = 434
+		air_agility = 45
+		air_attack = 21.9
+		air_defence = 31
+		
+		
+		naval_strike_attack = 1.7
+		naval_strike_targetting = 8.7
+		
+		supply_consumption = 0.112
+		fuel_consumption = 0.181
+		manpower = 32
+		
+		build_cost_ic = 36.6
+		
+		resources = {
+			air_production = 6
+			engine_production = 3
+			aluminium = 5
+			steel = 2
+			rubber = 1
+		}
+	}
+
+	# Junkers Ju 88 C
+	ju_88_c6b_night_fighter_equipment_1 = {
+		archetype = night_fighter_equipment
+		parent = do_17_night_fighter_equipment_1
+		year = 1941
+		priority = 10006
+		can_convert_from = { ju_88_bomber_equipment_1 }
+		
+		reliability = 0.67
+		air_superiority = 2.04
+		
+		air_range = 1330
+		maximum_speed = 469
+		air_agility = 38
+		air_attack = 23.1
+		air_defence = 39
+		
+		
+		naval_strike_attack = 2.7
+		naval_strike_targetting = 8.6
+		
+		supply_consumption = 0.127
+		fuel_consumption = 0.264
+		manpower = 47
+		
+		build_cost_ic = 43.5
+		
+		resources = {
+			air_production = 7
+			engine_production = 4
+			aluminium = 6
+			steel = 2
+			rubber = 1
+		}
+	}
+
+	# Dornier 217 J
+	do_217_night_fighter_equipment_1 = {
+		archetype = night_fighter_equipment
+		parent = ju_88_c6b_night_fighter_equipment_1
+		year = 1942
+		priority = 10007
+		can_convert_from = { do_217_bomber_equipment_1 do_217_bomber_equipment_2 }
+		
+		reliability = 0.67
+		air_superiority = 2.13
+		
+		air_range = 1270
+		maximum_speed = 500
+		air_agility = 35.5
+		air_attack = 25
+		air_defence = 38
+		
+		
+		naval_strike_attack = 2.6
+		naval_strike_targetting = 8.6
+		
+		supply_consumption = 0.126
+		fuel_consumption = 0.278
+		manpower = 46
+		
+		build_cost_ic = 43.3
+		
+		resources = {
+			air_production = 7
+			engine_production = 4
+			aluminium = 6
+			steel = 2
+			rubber = 1
+		}
+	}
+
+	# Heinkel 219
+	he_219_night_fighter_equipment_1 = {
+		archetype = night_fighter_equipment
+		parent = do_217_night_fighter_equipment_1
+		year = 1943
+		priority = 10008
+		
+		reliability = 0.67
+		air_superiority = 2.74
+		
+		air_range = 965
+		maximum_speed = 610
+		air_agility = 30
+		air_attack = 28.7
+		air_defence = 41
+		
+		
+		naval_strike_attack = 3.1
+		naval_strike_targetting = 9
+		
+		supply_consumption = 0.134
+		fuel_consumption = 0.266
+		manpower = 54
+		
+		build_cost_ic = 46.9
+		
+		resources = {
+			air_production = 6
+			engine_production = 4
+			aluminium = 5
+			steel = 2
+			rubber = 1
+		}
+	}
+
+	# Focke Wulf Ta 154
+	ta_154_night_fighter_equipment_1 = {
+		archetype = night_fighter_equipment
+		parent = he_219_night_fighter_equipment_1
+		year = 1944
+		priority = 10009
+		
+		reliability = 0.67
+		air_superiority = 3.98
+		
+		air_range = 1120
+		maximum_speed = 650
+		air_agility = 44
+		air_attack = 32.3
+		air_defence = 35.5
+		
+		
+		naval_strike_attack = 2.1
+		naval_strike_targetting = 9.9
+		
+		supply_consumption = 0.118
+		fuel_consumption = 0.238
+		manpower = 38
+		
+		build_cost_ic = 38.1
+		
+		resources = {
+			air_production = 7
+			engine_production = 4
+			aluminium = 6
+			steel = 2
+			rubber = 1
+		}
+	}
+
+	# Focke Wulf Ta 254
+	ta_254_night_fighter_equipment_1 = {
+		archetype = night_fighter_equipment
+		parent = ta_154_night_fighter_equipment_1
+		year = 1945
+		priority = 10010
+		
+		reliability = 0.67
+		air_superiority = 5.01
+		
+		air_range = 1245
+		maximum_speed = 736
+		air_agility = 48
+		air_attack = 37.4
+		air_defence = 38
+		
+		
+		naval_strike_attack = 2.4
+		naval_strike_targetting = 10.6
+		
+		supply_consumption = 0.125
+		fuel_consumption = 0.304
+		manpower = 45
+		
+		build_cost_ic = 41.9
+		
+		resources = {
+			air_production = 7
+			engine_production = 4
+			aluminium = 6
+			steel = 2
+			rubber = 1
+		}
+	}
+
+
+	# ITA night_fighter_equipment #
+	# Caproni Ca.331 CN
+	ca331_night_fighter_equipment_1 = {
+		archetype = night_fighter_equipment
+		parent = pre_war_night_fighter_equipment_1
+		year = 1942
+		priority = 10012
+		
+		reliability = 0.71
+		air_superiority = 2.31
+		
+		air_range = 995
+		maximum_speed = 505
+		air_agility = 44.5
+		air_attack = 22.8
+		air_defence = 28.5
+		
+		
+		naval_strike_attack = 1.6
+		naval_strike_targetting = 9.1
+		
+		supply_consumption = 0.11
+		fuel_consumption = 0.165
+		manpower = 30
+		
+		build_cost_ic = 32.4
+		
+		resources = {
+			air_production = 6
+			engine_production = 3
+			aluminium = 5
+			steel = 2
+			rubber = 1
+		}
+	}
+
+	# CANT Z.1018
+	z1018_night_fighter_equipment_1 = {
+		archetype = night_fighter_equipment
+		parent = ca331_night_fighter_equipment_1
+		year = 1943
+		priority = 10013
+		can_convert_from = { z1018_bomber_equipment_1 }
+		
+		reliability = 0.77
+		air_superiority = 2.48
+		
+		air_range = 870
+		maximum_speed = 497
+		air_agility = 39
+		air_attack = 28.9
+		air_defence = 36
+		
+		
+		naval_strike_attack = 2.6
+		naval_strike_targetting = 8.8
+		
+		supply_consumption = 0.124
+		fuel_consumption = 0.222
+		manpower = 44
+		
+		build_cost_ic = 42.3
+		
+		resources = {
+			air_production = 6
+			engine_production = 4
+			aluminium = 5
+			steel = 2
+			rubber = 1
+		}
+	}
+
+	# CANT BZ.303
+	bz303_night_fighter_equipment_1 = {
+		archetype = night_fighter_equipment
+		parent = z1018_night_fighter_equipment_1
+		year = 1944
+		priority = 10014
+		can_convert_from = { z1018_night_fighter_equipment_1 z1018_bomber_equipment_1 }
+		
+		reliability = 0.77
+		air_superiority = 2.98
+		
+		air_range = 870
+		maximum_speed = 524
+		air_agility = 43.5
+		air_attack = 34.1
+		air_defence = 34.5
+		
+		
+		naval_strike_attack = 2.4
+		naval_strike_targetting = 9.2
+		
+		supply_consumption = 0.123
+		fuel_consumption = 0.234
+		manpower = 43
+		
+		build_cost_ic = 41.1
+		
+		resources = {
+			air_production = 6
+			engine_production = 4
+			aluminium = 5
+			steel = 2
+			rubber = 1
+		}
+	}
+
+
+	# JAP night_fighter_equipment #
+	# Nakajima J1N
+	nakajima_j1n_equipment_1 = {
+		archetype = night_fighter_equipment
+		parent = pre_war_night_fighter_equipment_1
+		year = 1942
+		priority = 10016
+		
+		reliability = 0.71
+		air_superiority = 2.89
+		
+		air_range = 1770
+		maximum_speed = 507
+		air_agility = 51
+		air_attack = 22.8
+		air_defence = 28
+		
+		
+		naval_strike_attack = 1.5
+		naval_strike_targetting = 9.4
+		
+		supply_consumption = 0.111
+		fuel_consumption = 0.249
+		manpower = 31
+		
+		build_cost_ic = 33.1
+		
+		resources = {
+			air_production = 6
+			engine_production = 3
+			aluminium = 5
+			steel = 2
+			rubber = 1
+		}
+	}
+
+	# Nakajima J5N
+	nakajima_j5n_equipment_1 = {
+		archetype = night_fighter_equipment
+		parent = nakajima_j1n_equipment_1
+		year = 1944
+		priority = 10017
+		
+		reliability = 0.67
+		air_superiority = 4.17
+		
+		air_range = 1375
+		maximum_speed = 596
+		air_agility = 57
+		air_attack = 32.7
+		air_defence = 30
+		
+		
+		naval_strike_attack = 1.6
+		naval_strike_targetting = 10.3
+		
+		supply_consumption = 0.116
+		fuel_consumption = 0.346
+		manpower = 36
+		
+		build_cost_ic = 36
+		
+		resources = {
+			air_production = 6
+			engine_production = 4
+			aluminium = 5
+			steel = 2
+			rubber = 1
+		}
+	}
+
+	# Aichi S1A
+	aichi_s1a_equipment_1 = {
+		archetype = night_fighter_equipment
+		parent = nakajima_j5n_equipment_1
+		year = 1945
+		priority = 10018
+		
+		reliability = 0.67
+		air_superiority = 4.12
+		
+		air_range = 1260
+		maximum_speed = 590
+		air_agility = 56
+		air_attack = 35.2
+		air_defence = 35
+		
+		
+		naval_strike_attack = 2.2
+		naval_strike_targetting = 10.2
+		
+		supply_consumption = 0.124
+		fuel_consumption = 0.337
+		manpower = 44
+		
+		build_cost_ic = 41.2
+		
+		resources = {
+			air_production = 6
+			engine_production = 4
+			aluminium = 5
+			steel = 2
+			rubber = 1
+		}
+	}
+
+
+	# USA night_fighter_equipment #
+	# Douglas P-70
+	douglas_p70_equipment_1 = {
+		archetype = night_fighter_equipment
+		parent = pre_war_night_fighter_equipment_1
+		year = 1942
+		priority = 10020
+		can_convert_from = { douglas_a20_equipment_1 douglas_a20_equipment_2 }
+		
+		reliability = 0.67
+		air_superiority = 2.86
+		
+		air_range = 1185
+		maximum_speed = 554
+		air_agility = 44.5
+		air_attack = 26.2
+		air_defence = 34.5
+		
+		
+		naval_strike_attack = 2.2
+		naval_strike_targetting = 9.4
+		
+		supply_consumption = 0.121
+		fuel_consumption = 0.28
+		manpower = 41
+		
+		build_cost_ic = 37.7
+		
+		resources = {
+			air_production = 6
+			engine_production = 4
+			aluminium = 5
+			steel = 2
+			rubber = 1
+		}
+	}
+
+	# Northrop P-61
+	northrop_p61_equipment_1 = {
+		archetype = night_fighter_equipment
+		parent = douglas_p70_equipment_1
+		year = 1944
+		priority = 10021
+		
+		reliability = 0.67
+		air_superiority = 3.58
+		
+		air_range = 1470
+		maximum_speed = 589
+		air_agility = 42.5
+		air_attack = 32.9
+		air_defence = 40.5
+		
+		
+		naval_strike_attack = 2.9
+		naval_strike_targetting = 9.5
+		
+		supply_consumption = 0.134
+		fuel_consumption = 0.355
+		manpower = 54
+		
+		build_cost_ic = 44.5
+		
+		resources = {
+			air_production = 7
+			engine_production = 4
+			aluminium = 6
+			steel = 2
+			rubber = 1
+		}
+	}
+
+	# Grumman F7F-1
+	grumman_f7f_equipment_1 = {
+		archetype = night_fighter_equipment
+		parent = northrop_p61_equipment_1
+		year = 1945
+		priority = 10022
+		
+		reliability = 0.61
+		air_superiority = 5.19
+		
+		air_range = 1310
+		maximum_speed = 687
+		air_agility = 55
+		air_attack = 35.7
+		air_defence = 38.5
+		
+		
+		naval_strike_attack = 2.2
+		naval_strike_targetting = 10.7
+		
+		supply_consumption = 0.125
+		fuel_consumption = 0.354
+		manpower = 45
+		
+		build_cost_ic = 41.6
+		
+		resources = {
+			air_production = 7
+			engine_production = 4
+			aluminium = 6
+			steel = 2
+			rubber = 1
+		}
+	}
+
+	# Grumman F7F-3
+	grumman_f7f_equipment_2 = {
+		archetype = night_fighter_equipment
+		parent = grumman_f7f_equipment_1
+		year = 1946
+		priority = 10023
+		can_convert_from = { grumman_f7f_equipment_1 }
+		
+		reliability = 0.67
+		air_superiority = 5.95
+		
+		air_range = 1405
+		maximum_speed = 725
+		air_agility = 56
+		air_attack = 36
+		air_defence = 38.5
+		
+		
+		naval_strike_attack = 2.3
+		naval_strike_targetting = 10.9
+		
+		supply_consumption = 0.127
+		fuel_consumption = 0.401
+		manpower = 47
+		
+		build_cost_ic = 42.4
+		
+		resources = {
+			air_production = 7
+			engine_production = 5
+			aluminium = 6
+			steel = 2
+			rubber = 1
+		}
+	}
+
+
+	# ENG night_fighter_equipment #
+	# Bristol Blenheim IF
+	bristol_blenheim_f_equipment_1 = {
+		archetype = night_fighter_equipment
+		parent = pre_war_night_fighter_equipment_1
+		year = 1938
+		priority = 10025
+		can_convert_from = { bristol_blenheim_equipment_1 }
+		
+		reliability = 0.71
+		air_superiority = 1.71
+		
+		air_range = 1170
+		maximum_speed = 426
+		air_agility = 47.5
+		air_attack = 16.8
+		air_defence = 29.5
+		
+		
+		naval_strike_attack = 1.5
+		naval_strike_targetting = 8.8
+		
+		supply_consumption = 0.109
+		fuel_consumption = 0.175
+		manpower = 29
+		
+		build_cost_ic = 31.9
+		
+		resources = {
+			air_production = 6
+			engine_production = 3
+			aluminium = 5
+			steel = 2
+			rubber = 1
+		}
+	}
+
+	# Bristol Blenheim IVF
+	bristol_blenheim_f_equipment_2 = {
+		archetype = night_fighter_equipment
+		parent = bristol_blenheim_f_equipment_1
+		year = 1939
+		priority = 10026
+		can_convert_from = { bristol_blenheim_f_equipment_1 bristol_blenheim_equipment_1 bristol_blenheim_equipment_2 }
+		
+		reliability = 0.71
+		air_superiority = 2.05
+		
+		air_range = 1720
+		maximum_speed = 428
+		air_agility = 49
+		air_attack = 17
+		air_defence = 29.5
+		
+		
+		naval_strike_attack = 1.5
+		naval_strike_targetting = 8.9
+		
+		supply_consumption = 0.11
+		fuel_consumption = 0.212
+		manpower = 30
+		
+		build_cost_ic = 32.4
+		
+		resources = {
+			air_production = 6
+			engine_production = 3
+			aluminium = 5
+			steel = 2
+			rubber = 1
+		}
+	}
+
+	# DeHavilland Mosquito NF. II
+	mosquito_nf_equipment_1 = {
+		archetype = night_fighter_equipment
+		parent = bristol_blenheim_f_equipment_2
+		year = 1942
+		priority = 10027
+		
+		reliability = 0.67
+		air_superiority = 3.65
+		
+		air_range = 1445
+		maximum_speed = 587
+		air_agility = 53.5
+		air_attack = 32.3
+		air_defence = 31
+		
+		
+		naval_strike_attack = 1.9
+		naval_strike_targetting = 10
+		
+		supply_consumption = 0.117
+		fuel_consumption = 0.28
+		manpower = 37
+		
+		build_cost_ic = 37.3
+		
+		resources = {
+			air_production = 6
+			engine_production = 4
+			aluminium = 2
+			steel = 2
+			rubber = 1
+		}
+	}
+
+	# DeHavilland Mosquito NF.30
+	mosquito_nf_equipment_2 = {
+		archetype = night_fighter_equipment
+		parent = mosquito_nf_equipment_1
+		year = 1944
+		priority = 10028
+		can_convert_from = { mosquito_nf_equipment_1 }
+		
+		reliability = 0.67
+		air_superiority = 4.77
+		
+		air_range = 1725
+		maximum_speed = 663
+		air_agility = 57.5
+		air_attack = 31.8
+		air_defence = 32.5
+		
+		
+		naval_strike_attack = 1.9
+		naval_strike_targetting = 10.7
+		
+		supply_consumption = 0.118
+		fuel_consumption = 0.334
+		manpower = 38
+		
+		build_cost_ic = 38
+		
+		resources = {
+			air_production = 6
+			engine_production = 4
+			aluminium = 2
+			steel = 2
+			rubber = 1
+		}
+	}
+}
+### EOF ###

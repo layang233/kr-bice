@@ -1,0 +1,649 @@
+ideas = {
+	hidden_ideas = {
+		academy_spirit = { allowed = { always = no  } }
+		division_command_spirit = { allowed = { always = no  } }
+		naval_academy_spirit = { allowed = { always = no  } }
+		naval_command_spirit = { allowed = { always = no  } }
+		air_force_spirit = { allowed = { always = no  } }
+		air_force_command_spirit = { allowed = { always = no  } }
+		navy_spirit = { allowed = { always = no  } }
+		
+		bold_attack_spirit = {
+			allowed = { always = no }
+			modifier = {
+				army_attack_skill_chance = 0.5
+				trait_offensive_doctrine_CC_xp_gain_factor = 0.25
+			}
+		}
+		tenacious_defense_spirit = {
+			allowed = { always = no }
+			modifier = {
+				army_defense_skill_chance = 0.5
+				trait_defensive_doctrine_CC_xp_gain_factor = 0.25
+			}
+		}
+		meticulous_preparation_spirit = {
+			allowed = { always = no }
+			modifier = {
+				logistics_skill_chance = 0.5
+				trait_logistics_wizard_CC_xp_gain_factor = 0.25
+			}
+		}
+		best_of_the_best_spirit = {
+			allowed = { always = no }
+			modifier = {
+				army_leader_start_level = 2
+				army_intel_to_others = -5.0
+				custom_modifier_tooltip = best_of_the_best_spirit_tt
+			}
+		}
+		academy_scholarships_spirit = {
+			allowed = { always = no }
+			modifier = {
+				army_leader_start_level = 1
+				army_leader_cost_factor = -0.3 
+				#unit_leader_as_advisor_cp_cost_factor = -0.75
+				custom_modifier_tooltip = academy_scholarships_spirit_tt
+			}
+		}
+		mass_assault_academy_spirit = {
+			allowed = { always = no }
+			modifier = {
+				custom_modifier_tooltip = mass_assault_academy_spirit_tt
+				trait_infantry_leader_xp_gain_factor = 0.2
+			}
+		}
+		political_loyalty_spirit = {
+			allowed = { always = no }
+			modifier = {
+				military_leader_cost_factor = -0.5
+				party_popularity_stability_factor = 0.05
+				custom_modifier_tooltip = political_loyalty_spirit_tt
+			}
+		}
+		mobile_warfare_academy_spirit = {
+			allowed = { always = no }
+			modifier = {
+				custom_modifier_tooltip = mobile_warfare_academy_spirit_tt
+				trait_panzer_leader_xp_gain_factor = 0.2
+			}
+		}
+		superior_firepower_academy_spirit = {
+			allowed = { always = no }
+			modifier = {
+				custom_modifier_tooltip = superior_firepower_academy_spirit_tt
+				trait_engineer_xp_gain_factor = 0.2
+			}
+		}
+		inventive_leadership_spirit = {
+			allowed = { always = no }
+			modifier = {
+				custom_modifier_tooltip = inventive_leadership_spirit_tt
+				trait_naval_invader_xp_gain_factor = 0.2
+				trait_commando_trait_xp_gain_factor = 0.2
+				trait_trickster_CC_xp_gain_factor = 0.2
+			}
+		}
+		theatre_training_spirit = {
+			allowed = { always = no }
+			modifier = {
+				custom_modifier_tooltip = theatre_training_academy_spirit_tt
+				terrain_trait_xp_gain_factor = 0.2
+			}
+		}
+		officer_academy = {
+			allowed = { always = no }
+			modifier = {
+				#army_org_factor	= 0.05
+				#max_command_power = 10
+				#command_power_gain_mult = 0.08
+				
+				army_leader_skill_chance = 0.5
+				high_command_cost_factor = -0.1		
+			}
+			on_add = {
+				if = {
+					limit = {
+						has_dynamic_modifier = {
+							modifier = officers_purged
+						}	
+					}
+					random_list = {
+						20 = {
+							custom_effect_tooltip = officer_purge_change_TT
+							add_to_variable = { officers_purged_train = -0.01 tooltip = officers_purged_train_TT }
+						}
+						10 = {
+							custom_effect_tooltip = officer_purge_change_TT
+							add_to_variable = { officers_purged_mobilization = 0.02 tooltip = officers_purged_mobilization_TT }
+						}
+						50 = {
+							custom_effect_tooltip = officer_purge_change_TT
+							add_to_variable = { officers_purged_command = 0.04 tooltip = officers_purged_command_TT }
+						}
+						25 = {
+							custom_effect_tooltip = officer_purge_change_TT
+							add_to_variable = { officers_purged_experience = 0.01 tooltip = officers_purged_experience_TT }
+						}
+						25 = {
+							custom_effect_tooltip = officer_purge_change_TT
+							add_to_variable = { officers_purged_experience_cap = 2 tooltip = officers_purged_experience_cap_TT }
+						}
+					}
+				}
+			}
+		}		
+		plans_academy = {
+			allowed = { always = no }
+			modifier = {
+				#planning_speed = 0.15		
+				#army_morale_factor = -0.05
+				#recon_factor = -0.05
+				#encryption_factor = 0.1
+				#production_speed_supply_node_factor = 0.1
+				#planning_skill_chance = 0.5
+				
+				planning_skill_chance = 0.5
+				trait_skilled_staffer_xp_gain_factor = 0.25
+			}
+		}	
+		
+		
+		### country specific
+		
+		Per_academy = {
+			allowed = { always = no }
+			modifier = {
+				monarchism_drift = 0.01
+				special_forces_attack_factor = 0.05
+				special_forces_defence_factor = 0.08
+				air_ace_generation_chance_factor = 0.05
+				heat_attrition_factor = -0.20
+				special_forces_min = -3
+			}
+		}
+		NZL_academy = {
+			allowed = { always = no }
+			modifier = {
+				planning_speed = 0.15		
+				army_morale_factor = -0.05
+				recon_factor = -0.09
+				encryption_factor = 0.1
+				production_speed_supply_node_factor = 0.1
+			}
+		}
+		AST_duntroon = {
+			allowed = { always = no }	
+			modifier = {
+				army_org_factor	= 0.1
+				max_command_power = 15
+				command_power_gain_mult = 0.08
+				high_command_cost_factor = -0.1		
+			}
+		}
+		AST_kapooka = {
+			allowed = { always = no }
+			modifier = {
+				mobilization_speed = 0.15
+				training_time_factor = -0.05
+			}
+		}
+		arab_academy = {
+			allowed = { always = no }
+			modifier = {		
+				monarchism_drift = 0.01
+				special_forces_attack_factor = 0.05
+				special_forces_defence_factor = 0.05
+				air_ace_generation_chance_factor = 0.05
+				heat_attrition_factor = -0.20
+				special_forces_min = -3
+			}
+		}
+	}
+
+	hidden_ideas = {
+		professional_officer_corps_spirit = {
+			allowed = { always = no }
+			research_bonus = {
+				ww1_doctrine = 0.05
+				land_doctrine = 0.05
+			}
+			modifier = {
+				experience_gain_army = 0.05
+				experience_gain_army_factor = 0.01
+				command_power_gain = 0.02
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_professional_officer_corps_spirit } }
+					set_country_flag = has_research_idea_professional_officer_corps_spirit
+					add_to_variable = { research_modifier@ww1_doctrine = 0.05 }
+					add_to_variable = { research_modifier@land_doctrine = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_professional_officer_corps_spirit }
+					clr_country_flag = has_research_idea_professional_officer_corps_spirit
+					subtract_from_variable = { research_modifier@ww1_doctrine = 0.05 }
+					subtract_from_variable = { research_modifier@land_doctrine = 0.05 }
+				}
+			}
+		}
+
+		elevated_engineering_corps_spirit = {
+			allowed = { always = no }
+			modifier = {
+				trait_engineer_xp_gain_factor = 0.25
+				hidden_modifier = {
+					unit_engineer_design_cost_factor = -0.6
+					unit_engineer_mot_design_cost_factor = -0.6
+					unit_engineer_mech_design_cost_factor = -0.6
+					unit_engineer_arm_design_cost_factor = -0.6
+					unit_combat_engineer_design_cost_factor = -0.6
+					unit_combat_engineer_mot_design_cost_factor = -0.6
+					unit_combat_engineer_mech_design_cost_factor = -0.6
+					unit_combat_engineer_arm_design_cost_factor = -0.6
+					unit_airborne_engineer_design_cost_factor = -0.6
+				}
+				dig_in_speed_factor = 0.1
+				railway_gun_bombardment_factor = 0.05
+			}
+			on_add = {
+				set_temp_variable = { design_cost = -0.6 }
+				custom_effect_tooltip = unit_design_cost_spirit_start_tt
+				
+				custom_effect_tooltip = engineer
+				custom_effect_tooltip = engineer_mot
+				custom_effect_tooltip = engineer_mech
+				custom_effect_tooltip = engineer_arm
+				custom_effect_tooltip = combat_engineer
+				custom_effect_tooltip = combat_engineer_mot
+				custom_effect_tooltip = combat_engineer_mech
+				custom_effect_tooltip = combat_engineer_arm
+				custom_effect_tooltip = airborne_engineer
+				  
+				custom_effect_tooltip = spirit_effect_end_tt
+			}
+		}
+
+		proper_heritage_spirit = {
+			allowed = { always = no }
+			modifier = {
+				hidden_modifier = {
+					unit_cavalry_design_cost_factor = -0.8
+					unit_camelry_design_cost_factor = -0.8
+					unit_recon_cav_design_cost_factor = -0.8
+				}
+				cavalry_attack_factor = 0.05
+				supply_combat_penalties_on_core_factor = -0.1
+			}
+			on_add = {
+				set_temp_variable = { design_cost = -0.8 }
+				custom_effect_tooltip = unit_design_cost_spirit_start_tt
+				
+				custom_effect_tooltip = cavalry
+				custom_effect_tooltip = camelry
+				custom_effect_tooltip = recon_cav
+				  
+				custom_effect_tooltip = spirit_effect_end_tt
+			}
+		}
+
+		quick_improvisation_spirit = {
+			allowed = { always = no }
+			modifier = {
+				command_abilities_cost_factor = -0.2
+				command_power_gain = 0.05
+				planning_speed = 0.1
+			}
+		}
+
+		relief_of_command_spirit = {
+			allowed = { always = no }
+			modifier = {
+				army_advisor_cost_factor = -0.5
+			}
+		}
+
+		ideological_loyalty_spirit = {
+			allowed = { always = no }
+			modifier = {
+				pocket_penalty = -0.1
+				conscription_factor = 0.01
+				weekly_manpower = 200
+			}
+		}
+
+		state_serves_the_military_spirit = {
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = 0.07
+				mobilization_laws_cost_factor = -0.25
+			}
+		}
+
+		mobile_warfare_army_spirit = {
+			allowed = { always = no }
+			modifier = {
+				experience_gain_semi_motorized_combat_factor = 0.1
+				experience_gain_semi_motorized_assault_combat_factor = 0.1
+				experience_gain_motorized_combat_factor = 0.1
+				experience_gain_motorized_assault_combat_factor = 0.1
+				experience_gain_mechanized_combat_factor = 0.1
+				experience_gain_mechanized_assault_combat_factor = 0.1
+				hidden_modifier = {
+					unit_motorcycle_infantry_design_cost_factor = -0.6
+					unit_semi_motorized_design_cost_factor = -0.6
+					unit_semi_motorized_assault_design_cost_factor = -0.6
+					unit_motorized_design_cost_factor = -0.6
+					unit_motorized_assault_design_cost_factor = -0.6
+					unit_mechanized_design_cost_factor = -0.6
+					unit_mechanized_assault_design_cost_factor = -0.6
+				}
+			}
+			
+			on_add = {
+				set_temp_variable = { design_cost = -0.6 }
+				custom_effect_tooltip = unit_design_cost_spirit_start_tt
+				
+				custom_effect_tooltip = motorcycle_infantry
+				custom_effect_tooltip = semi_motorized
+				custom_effect_tooltip = semi_motorized_assault
+				custom_effect_tooltip = motorized
+				custom_effect_tooltip = motorized_assault
+				custom_effect_tooltip = mechanized
+				custom_effect_tooltip = mechanized_assault
+				  
+				custom_effect_tooltip = spirit_effect_end_tt
+			}
+		}
+
+		superior_firepower_army_spirit = {
+			allowed = { always = no }
+			modifier = {
+				experience_gain_artillery_brigade_combat_factor = 0.1
+				experience_gain_artillery_brigade_med_combat_factor = 0.1
+				experience_gain_artillery_brigade_mot_combat_factor = 0.1
+				experience_gain_artillery_brigade_mot_med_combat_factor = 0.1
+				experience_gain_artillery_heavy_combat_factor = 0.1
+				experience_gain_artillery_heavy_mot_combat_factor = 0.1
+				experience_gain_mountain_artillery_brigade_combat_factor = 0.1
+				experience_gain_mountain_artillery_brigade_mot_combat_factor = 0.1
+				experience_gain_airborne_artillery_brigade_combat_factor = 0.1
+				experience_gain_rocket_artillery_brigade_combat_factor = 0.1
+				experience_gain_motorized_rocket_brigade_combat_factor = 0.1
+				experience_gain_rocket_artillery_combat_factor = 0.1
+				hidden_modifier = {
+					unit_artillery_brigade_design_cost_factor = -0.6
+					unit_artillery_brigade_med_design_cost_factor = -0.6
+					unit_artillery_brigade_mot_design_cost_factor = -0.6
+					unit_artillery_brigade_mot_med_design_cost_factor = -0.6
+					unit_artillery_heavy_design_cost_factor = -0.6
+					unit_artillery_heavy_mot_design_cost_factor = -0.6
+					unit_mountain_artillery_brigade_design_cost_factor = -0.6
+					unit_mountain_artillery_brigade_mot_design_cost_factor = -0.6
+					unit_airborne_artillery_brigade_design_cost_factor = -0.6
+					unit_rocket_artillery_brigade_design_cost_factor = -0.6
+					unit_motorized_rocket_brigade_design_cost_factor = -0.6
+					unit_rocket_artillery_design_cost_factor = -0.6
+				} 
+			}
+			
+			on_add = {
+				set_temp_variable = { design_cost = -0.6 }
+				custom_effect_tooltip = unit_design_cost_spirit_start_tt
+				
+				custom_effect_tooltip = artillery_brigade
+				custom_effect_tooltip = artillery_brigade_med
+				custom_effect_tooltip = artillery_brigade_mot
+				custom_effect_tooltip = artillery_brigade_mot_med
+				custom_effect_tooltip = artillery_heavy
+				custom_effect_tooltip = artillery_heavy_mot
+				custom_effect_tooltip = mountain_artillery_brigade
+				custom_effect_tooltip = mountain_artillery_brigade_mot
+				custom_effect_tooltip = airborne_artillery_brigade
+				custom_effect_tooltip = rocket_artillery_brigade
+				custom_effect_tooltip = motorized_rocket_brigade
+				custom_effect_tooltip = rocket_artillery
+				  
+				custom_effect_tooltip = spirit_effect_end_tt
+			}
+		}
+
+		grand_battleplan_army_spirit = {
+			allowed = { always = no }
+			modifier = {
+				hidden_modifier = {
+				unit_mountaineers_design_cost_factor = -0.6
+				unit_gurkha_design_cost_factor = -0.6
+				unit_paratrooper_design_cost_factor = -0.6
+				unit_commando_design_cost_factor = -0.6
+				unit_marine_design_cost_factor = -0.6
+				unit_marine_assault_design_cost_factor = -0.6
+				unit_amphibious_mechanized_design_cost_factor = -0.6
+				unit_amphibious_mechanized_assault_design_cost_factor = -0.6
+				unit_american_amph_lv_design_cost_factor = -0.6
+				unit_american_amph_lv_assault_design_cost_factor = -0.6
+				}
+				special_forces_cap = 0.01
+				special_forces_no_supply_grace = 48
+				naval_invasion_planning_bonus_speed = 0.1
+			}
+			
+			on_add = {
+				set_temp_variable = { design_cost = -0.6 }
+				custom_effect_tooltip = unit_design_cost_spirit_start_tt
+				
+				custom_effect_tooltip = mountaineers
+				custom_effect_tooltip = gurkha
+				custom_effect_tooltip = paratrooper
+				custom_effect_tooltip = commando
+				custom_effect_tooltip = marine
+				custom_effect_tooltip = marine_assault
+				custom_effect_tooltip = amphibious_mechanized
+				custom_effect_tooltip = amphibious_mechanized_assault
+				custom_effect_tooltip = american_amph_lv
+				custom_effect_tooltip = american_amph_lv_assault
+				  
+				custom_effect_tooltip = spirit_effect_end_tt
+			}
+		}
+
+		mass_assault_army_spirit = {
+			allowed = { always = no }
+			modifier = {
+				experience_gain_infantry_combat_factor = 0.1
+				experience_gain_infantry_assault_combat_factor = 0.1
+				experience_gain_light_infantry_combat_factor = 0.1
+				experience_gain_militia_combat_factor = 0.1
+				experience_gain_irregulars_unit_combat_factor = 0.1
+				hidden_modifier = {
+					unit_infantry_design_cost_factor = -0.6
+					unit_infantry_assault_design_cost_factor = -0.6
+					unit_light_infantry_design_cost_factor = -0.6
+					unit_militia_design_cost_factor = -0.6
+					unit_irregulars_unit_design_cost_factor = -0.6
+				}
+			}
+			on_add = {
+				set_temp_variable = { design_cost = -0.6 }
+				custom_effect_tooltip = unit_design_cost_spirit_start_tt
+				
+				custom_effect_tooltip = infantry
+				custom_effect_tooltip = infantry_assault
+				custom_effect_tooltip = light_infantry
+				custom_effect_tooltip = militia
+				custom_effect_tooltip = irregulars_unit
+				  
+				custom_effect_tooltip = spirit_effect_end_tt
+			}
+		}
+		heritage_of_accomplishment = {
+			allowed = { always = no }
+			modifier = {
+				grant_medal_cost_factor = -0.5
+				field_officer_promotion_penalty = -1.0
+			}
+		}
+		living_off_the_land_army_spirit = {
+			allowed = { always = no }
+			modifier = {
+				out_of_supply_factor = -0.10
+				attrition = -0.10
+			}
+		}
+		spirit_of_defiance_army_spirit = {
+			allowed = { always = no }
+			modifier = {
+				resistance_target_on_our_occupied_states = 0.1
+				resistance_growth_on_our_occupied_states = 0.1			    		  			    			    			 			    			 				
+			}
+		}
+		proxy_wars_army_spirit = {
+			allowed = { always = no }
+			modifier = {
+				army_experience_from_volunteers = 0.4    		  			    			    			 			    			 				
+			}
+		}	
+		cult_of_heroism_army_spirit = {
+			allowed = { always = no }
+			modifier = {
+				automatic_grant_medal_chance = 0.50
+				unit_medal_effectiveness = -0.25    		  			    			    			 			    			 				
+			}
+		}
+		
+		## BICE
+		
+		boot_academy = {
+			allowed = { always = no }
+			modifier = {
+				mobilization_speed = 0.3
+				law_mobilization_switch_speed_factor = 0.3
+				training_time_factor = -0.05
+			}
+		}
+		research_academy = {
+			allowed = { always = no }
+			modifier = {
+				#consumer_goods_expected_value = 0.01
+				research_speed_factor = 0.04
+				air_accidents_factor = -0.05
+				equipment_conversion_speed = 0.1
+			}
+		}
+		aux_academy = {
+			allowed = { always = no }
+			modifier = {
+				#out_of_supply_factor = -0.05
+				#consumer_goods_expected_value = 0.01
+				industry_free_repair_factor = 0.1
+				production_cost_coastal_bunker_factor = -0.07
+				production_cost_bunker_factor = -0.07
+				production_cost_pillbox_factor = -0.15
+				production_cost_rail_way_factor = -0.05
+			}
+		}
+		logistics_academy = {
+			allowed = { always = no }
+			modifier = {
+				#no_supply_grace = 48
+				out_of_supply_factor = -0.05
+				supply_node_range = 0.05
+				production_cost_naval_base_factor = -0.05
+				production_cost_supply_node_factor = -0.05
+				#planning_speed = -0.05
+				#consumer_goods_expected_value = 0.01
+				#logistics_skill_chance = 0.2
+				#floating_harbor_supply = 0.1
+			}
+		}
+	}
+
+	hidden_ideas = {
+		static_warfare_spirit = {
+			allowed = { always = no }
+			modifier = {
+				#tactic_overwhelming_fire_preferred_weight_factor = 1
+				max_dig_in_factor = 0.1
+				dig_in_speed_factor = 0.1
+			}
+		}
+
+		flexible_organization_spirit = {
+			allowed = { always = no }
+			modifier = {
+				#tactic_elastic_defense_preferred_weight_factor = 1
+				org_loss_when_moving = -0.05
+				initiative_factor = 0.07
+				#choose_preferred_tactics_cost = -15
+			}
+		}
+
+		aggressive_reconnaisance_spirit = {
+			allowed = { always = no }
+			modifier = {
+				#tactic_infantry_charge_preferred_weight_factor = 1
+				intel_from_combat_factor = 0.1
+				recon_factor = 0.1
+				#org_loss_when_moving = -0.1
+			}
+		}
+
+		reserve_officers_spirit = {
+			allowed = { always = no }
+			modifier = {
+				#tactic_delay_preferred_weight_factor = 1
+				training_time_army_factor = -0.15
+				experience_gain_army_unit_factor = 0.15
+				#army_morale = 0.02
+			}
+		}
+
+		victory_or_death_spirit = {
+			allowed = { always = no }
+			modifier = {
+				#tactic_human_wave_tactics_preferred_weight_factor = 1
+				org_loss_at_low_org_factor = -0.15
+			}
+		}
+
+		maneuver_warfare_spirit = {
+			allowed = { always = no }
+			modifier = {
+				#tactic_unexpected_thrust_preferred_weight_factor = 1
+				army_attack_speed_factor = 0.05
+				coordination_bonus = 0.03
+			}
+		}
+
+		smoke_and_fire_spirit = {
+			allowed = { always = no }
+			modifier = {
+				#tactic_barrage_preferred_weight_factor = 1
+				breakthrough_factor = 0.04
+				army_artillery_attack_factor = 0.05
+			}
+		}
+
+		logistical_focus_spirit = {
+			allowed = { always = no }
+			modifier = {
+				#tactic_planned_attack_preferred_weight_factor = 1
+				supply_consumption_factor = -0.04
+				air_fuel_consumption_factor = -0.10
+				navy_fuel_consumption_factor = -0.10
+			}
+		}
+
+		operational_reserve_spirit = {
+			allowed = { always = no }
+			modifier = {
+				#tactic_relentless_assault_preferred_weight_factor = 1
+				experience_loss_factor = -0.05
+				army_strength_factor = 0.08
+			}
+		}
+	}
+}

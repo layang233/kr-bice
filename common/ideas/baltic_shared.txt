@@ -1,0 +1,401 @@
+ideas = {
+
+	country = {
+		LIT_agrarian_society = {
+
+			picture = generic_agrarian_society
+
+			allowed = {
+				original_tag = LIT
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.03
+				conscription_factor = -0.5
+				industrial_capacity_factory	= -0.2
+			}
+		}
+
+		LIT_invested_in_farms = {
+			
+			picture = LIT_invested_in_farms
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_expected_value = -0.01
+				conscription_factor = -0.25
+				industrial_capacity_factory	= -0.05
+			}
+		}
+		LIT_invested_in_farms_1 = {
+			
+			picture = LIT_invested_in_farms
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_expected_value = -0.03
+			}
+		}
+		BALTIC_allied_investments_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = eng_guided_by_britain
+			
+			modifier = {
+				consumer_goods_expected_value = -0.03
+			}
+		}
+		
+		BALTIC_axis_investments_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = german_advisors
+			
+			modifier = {
+				industrial_capacity_factory = 0.06
+			}
+		}
+		
+		BALTIC_axis_investments_idea_1 = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = german_advisors
+			
+			targeted_modifier = { 
+				tag = GER
+				attack_bonus_against = -0.15
+				defense_bonus_against = -0.15
+			}
+			
+			modifier = {
+				industrial_capacity_factory = 0.06
+				consumer_goods_expected_value = -0.01
+			}
+		}
+		
+		BALTIC_defending_the_nation = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = FRA_fortification_focus
+			
+			modifier = {
+				production_speed_arms_factory_factor = 0.1
+				production_speed_industrial_complex_factor = 0.1
+				production_speed_bunker_factor = 0.1
+				production_speed_coastal_bunker_factor = 0.1
+			}
+		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	}
+
+	materiel_manufacturer = {
+		
+		designer = yes
+
+		BALTIC_ford = {
+			
+			picture = ford_motor_company
+
+			cost = 75
+
+			allowed = {
+				OR = {
+					original_TAG = LAT
+					original_TAG = LIT
+					original_TAG = EST
+				}
+				has_dlc = "No Step Back"
+			}
+			
+
+			available = {
+				always = no
+			}
+			
+			research_bonus = {
+				motorized_equipment = 0.15
+			}
+			
+			traits = { motorized_equipment_manufacturer }
+
+			equipment_bonus = {
+				motorized_equipment = {
+					build_cost_ic = -0.15 instant = yes
+				}
+				mechanized_equipment = {
+					build_cost_ic = -0.15 instant = yes
+				}
+			}
+
+			modifier = {
+				consumer_goods_expected_value = 0.02
+			}
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_BALTIC_ford } }
+					set_country_flag = has_research_idea_BALTIC_ford
+					add_to_variable = { research_modifier@motorized_equipment = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_BALTIC_ford }
+					clr_country_flag = has_research_idea_BALTIC_ford
+					subtract_from_variable = { research_modifier@motorized_equipment = 0.15 }
+				}
+			}
+		}
+		BALTIC_RSAF_enfield = {
+			
+			picture = rsaf_enfield
+
+			cost = 75
+			
+			allowed = {
+				OR = {
+					original_TAG = LAT
+					original_TAG = LIT
+					original_TAG = EST
+				}
+				has_dlc = "No Step Back"
+			}
+			
+			available = {
+				always = no
+			}
+			
+			research_bonus = {
+				infantry_weapons = 0.15
+			}
+			
+			traits = { infantry_equipment_manufacturer }
+			
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				support_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+			}
+			
+			modifier = {
+				consumer_goods_expected_value = 0.01
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_BALTIC_RSAF_enfield } }
+					set_country_flag = has_research_idea_BALTIC_RSAF_enfield
+					add_to_variable = { research_modifier@infantry_weapons = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_BALTIC_RSAF_enfield }
+					clr_country_flag = has_research_idea_BALTIC_RSAF_enfield
+					subtract_from_variable = { research_modifier@infantry_weapons = 0.15 }
+				}
+			}
+		}
+		BALTIC_royal_arsenal = {
+			
+			picture = royal_arsenal
+
+			cost = 75
+			
+			allowed = {
+				OR = {
+					original_TAG = LAT
+					original_TAG = LIT
+					original_TAG = EST
+				}
+				has_dlc = "No Step Back"				
+			}
+			
+			available = {
+				always = no
+			}
+			
+			research_bonus = {
+				artillery = 0.15
+			}
+			
+			traits = { artillery_manufacturer }
+			
+			equipment_bonus = {
+				artillery_equipment = {
+					build_cost_ic = -0.1 instant = yes
+				}
+			}
+			
+			modifier = {
+				consumer_goods_expected_value = 0.01
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_BALTIC_royal_arsenal } }
+					set_country_flag = has_research_idea_BALTIC_royal_arsenal
+					add_to_variable = { research_modifier@artillery = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_BALTIC_royal_arsenal }
+					clr_country_flag = has_research_idea_BALTIC_royal_arsenal
+					subtract_from_variable = { research_modifier@artillery = 0.15 }
+				}
+			}
+		}
+	}
+	aircraft_manufacturer = {
+			
+		designer = yes
+		
+		BALTIC_RAF = {
+			
+			allowed = {
+				OR = {
+					original_TAG = LAT
+					original_TAG = LIT
+					original_TAG = EST
+				}
+				has_dlc = "No Step Back"
+			}
+			picture = generic_air_manufacturer_2
+			available = {
+				always = no
+			}
+			
+
+			
+			research_bonus = {
+				air_equipment = 0.15
+			}
+			
+			traits = { medium_aircraft_manufacturer }
+			
+			equipment_bonus = {
+				fighter_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				fighter_alt_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				interceptor_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				mr_fighter_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				heavy_fighter_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				night_fighter_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				CAS_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				twin_cas_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+			}
+			
+			modifier = {
+				consumer_goods_expected_value = 0.01
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_BALTIC_RAF } }
+					set_country_flag = has_research_idea_BALTIC_RAF
+					add_to_variable = { research_modifier@air_equipment = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_BALTIC_RAF }
+					clr_country_flag = has_research_idea_BALTIC_RAF
+					subtract_from_variable = { research_modifier@air_equipment = 0.15 }
+				}
+			}
+		}
+	}
+}

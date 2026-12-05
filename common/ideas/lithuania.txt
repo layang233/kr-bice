@@ -1,0 +1,41 @@
+ideas = {
+	#Designers
+	#Aircraft
+	aircraft_manufacturer = {
+		designer = yes
+		
+		anbo = {
+			picture = generic_air_manufacturer_3
+			
+			allowed = {
+				original_tag = LIT
+			}
+			
+			research_bonus = {
+				air_equipment = 0.05
+			}
+			
+			traits = { light_aircraft_manufacturer  aircraft_manufacturer_trait }
+			
+			equipment_bonus = {
+				# made very few training planes, bombers
+			}
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_anbo } }
+					set_country_flag = has_research_idea_anbo
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_anbo }
+					clr_country_flag = has_research_idea_anbo
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+	}
+}
+### EOF ###

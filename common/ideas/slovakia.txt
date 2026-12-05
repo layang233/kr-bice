@@ -1,0 +1,214 @@
+ideas = {
+	country = {	
+		SLO_nationalism = {
+			
+			allowed = {
+				has_government = national_populist
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+
+			picture = generic_fascism_drift_bonus
+
+			
+			modifier = {
+				fascism_drift = 0.03
+			}
+		}
+		SLO_fascist_repression = {
+			
+			picture = generic_secret_police
+			
+			allowed = {
+				has_government = national_populist
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				#enemy_##partisan_effect = -0.1
+				foreign_subversive_activites = -0.4
+			}
+		}		
+		SLO_planning_expertise = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+
+			}
+
+			removal_cost = -1
+
+			picture = CZE_planning_bonus
+			
+			modifier = {
+				max_planning = 0.07
+				planning_speed = 0.10
+			}
+		}
+		SLO_military_production = {
+		
+			picture = ast_volunteer_defence_corps
+
+			allowed = {
+				original_tag = SLO
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+                production_factory_max_efficiency_factor = 0.1
+			}
+		}
+		SLO_civilian_production = {
+		
+			picture = ast_all_in
+
+			allowed = {
+				original_tag = SLO
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+                production_speed_buildings_factor = 0.1
+				industry_repair_factor = 0.1  
+				production_factory_max_efficiency_factor = -0.05
+			}
+		}	
+		SLO_agrarian_reform = {
+		
+			picture = generic_agrarian_reform
+
+			allowed = {
+				original_tag = SLO
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+				conscription_factor = 0.05				
+			}
+		}
+		SLO_militarism_focus = {
+			
+			
+			allowed = {
+				has_government = national_populist
+			}
+
+			allowed_civil_war = {
+				has_government = national_populist
+			}
+			
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+	
+			modifier = {
+				conscription = 0.02
+				#enemy_##partisan_effect = -0.1
+			}
+		}
+		SLO_rapid_deployment = {
+			
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+			}
+			
+			removal_cost = -1
+
+			picture = generic_morale_bonus
+	
+			modifier = {
+				army_morale_factor = 0.1
+			}
+		}
+		SLO_integrated_overlord_army = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+			}
+			
+			removal_cost = -1
+
+			picture = generic_morale_bonus
+	
+			modifier = {
+				max_command_power = 10
+				army_leader_start_planning_level = 1
+			}
+		}
+	}
+
+	industrial_concern = {
+	
+		apollo = {
+			
+			allowed = { 
+				OR = {
+					original_tag = SLO
+					original_tag = CZE
+					}
+				}
+			available = {
+				70 = { is_owned_by = ROOT }				
+			}			
+			research_bonus = {
+				industry = 0.05
+				synth_resources = 0.1
+			}
+			
+			traits = { refinery_concern industrial_concern_trait }
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_apollo } }
+					set_country_flag = has_research_idea_apollo
+					add_to_variable = { research_modifier@industry = 0.05 }
+					add_to_variable = { research_modifier@synth_resources = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_apollo }
+					clr_country_flag = has_research_idea_apollo
+					subtract_from_variable = { research_modifier@industry = 0.05 }
+					subtract_from_variable = { research_modifier@synth_resources = 0.1 }
+				}
+			}
+		}		
+	}
+}
+### EOF ###

@@ -1,0 +1,3844 @@
+ideas = {
+	hidden_ideas = {
+		JAP_AI_support_RGR = {
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+	
+			targeted_modifier = {
+				tag = RGR
+				mic_to_target_factor = 0.1
+			}
+		}
+		JAP_border_bonus = {
+			allowed = {
+				always = no
+			}
+			cancel = {
+				has_war_with = SOV
+			}			
+			removal_cost = -1
+	
+			targeted_modifier = {
+				tag = SOV
+				attack_bonus_against = 0.45
+			}
+		}
+	
+	}
+	country = {
+		
+		JAP_public_awareness_of_war_ns = {
+			allowed = {
+				always = no
+			}
+
+			picture = FRA_scw_intervention_republicans_focus
+
+			allowed_civil_war = {
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				war_support_factor = -0.05
+				political_power_factor = -0.05
+			}
+		}
+
+		JAP_public_awareness_of_war_worse_ns = {
+			name = JAP_public_awareness_of_war_ns
+			allowed = {
+				always = no
+			}
+
+			picture = FRA_scw_intervention_republicans_focus
+
+			allowed_civil_war = {
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				war_support_factor = -0.1
+				political_power_factor = -0.05
+			}
+		}
+
+		JAP_public_awareness_of_war_worst_ns = {
+			name = JAP_public_awareness_of_war_ns
+			allowed = {
+				always = no
+			}
+
+			picture = FRA_scw_intervention_republicans_focus
+
+			allowed_civil_war = {
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				war_support_factor = -0.1
+				political_power_factor = -0.1
+			}
+		}
+	
+		JAP_test_soviets = {
+
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				NOT = {
+					has_war_with = SOV
+				}
+			}
+			cancel_if_invalid = yes
+			
+			removal_cost = -1
+
+			picture = anti_soviet_pact_white
+			
+			targeted_modifier = {
+				tag = SOV
+				attack_bonus_against = 0.10
+				defense_bonus_against = 0.10
+			}
+		}
+		JAP_resource_war_none = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = jap_supremacy_of_technology	
+		}
+		
+		JAP_resource_war_1 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = generic_exploit_mines
+			
+			modifier = {
+				production_speed_synthetic_refinery_factor = -0.1	
+				production_speed_synthetic_rubber_refinery_factor = -0.1				
+			}
+			
+		}
+
+		JAP_resource_war_2 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = generic_exploit_mines
+			
+			modifier = {
+				production_speed_synthetic_refinery_factor = -0.15
+				production_speed_synthetic_rubber_refinery_factor = -0.15
+				resources_factor = -0.05
+								
+			}
+			research_bonus = {
+				synth_resources = -0.1
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_JAP_resource_war_2 } }
+					set_country_flag = has_research_idea_JAP_resource_war_2
+					add_to_variable = { research_modifier@synth_resources = -0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_JAP_resource_war_2 }
+					clr_country_flag = has_research_idea_JAP_resource_war_2
+					subtract_from_variable = { research_modifier@synth_resources = -0.1 }
+				}
+			}
+		}
+		
+		JAP_resource_war_3 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = generic_exploit_mines
+			
+			modifier = {
+				production_speed_synthetic_refinery_factor = -0.20	
+				production_speed_synthetic_rubber_refinery_factor = -0.20
+				resources_factor = -0.1
+				consumer_goods_expected_value = 0.02								
+			}
+			research_bonus = {
+				synth_resources = -0.2
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_JAP_resource_war_3 } }
+					set_country_flag = has_research_idea_JAP_resource_war_3
+					add_to_variable = { research_modifier@synth_resources = -0.2 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_JAP_resource_war_3 }
+					clr_country_flag = has_research_idea_JAP_resource_war_3
+					subtract_from_variable = { research_modifier@synth_resources = -0.2 }
+				}
+			}
+		}
+		
+		JAP_resource_war_4 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = generic_exploit_mines
+			
+			modifier = {
+				production_speed_synthetic_refinery_factor = -0.25	
+				production_speed_synthetic_rubber_refinery_factor = -0.25
+				resources_factor = -0.1
+				consumer_goods_expected_value = 0.04							
+			}
+			research_bonus = {
+				synth_resources = -0.3
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_JAP_resource_war_4 } }
+					set_country_flag = has_research_idea_JAP_resource_war_4
+					add_to_variable = { research_modifier@synth_resources = -0.3 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_JAP_resource_war_4 }
+					clr_country_flag = has_research_idea_JAP_resource_war_4
+					subtract_from_variable = { research_modifier@synth_resources = -0.3 }
+				}
+			}
+		}
+		JAP_lord_pacific_idea = {
+			
+			allowed = {
+				original_tag = JAP
+			}
+			
+			picture = generic_army_war_college
+			
+			removal_cost = -1 
+			
+			modifier = {
+				political_power_gain = 1
+			    special_forces_cap = 0.01
+				naval_invasion_division_cap = 2				
+				stability_factor = 0.10
+		
+			}
+		}
+		JAP_kodo_idea = {			
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = jap_supremacy_of_will
+			
+			modifier = {
+				consumer_goods_expected_value = -0.04
+				conscription = 0.004
+				political_power_factor = 0.01
+				stability_weekly = 0.002
+				stability_factor = 0.1
+			}
+		}
+		JAP_the_soil_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = office_of_strategic_services
+			
+			modifier = {
+				army_org_factor = 0.1
+			}
+
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.05 instant = yes	
+				}							
+			}
+		}
+		JAP_tenno_heika_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				democratic_govt = no
+			}
+			
+			picture = generic_research_bonus			
+			
+			modifier = {
+				production_speed_buildings_factor = 0.05
+			}			
+		}
+		JAP_the_waves_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = jap_supremacy_of_will
+			
+			modifier = {
+				navy_org_factor = 0.05
+			}
+			equipment_bonus = {
+					convoy = {
+					build_cost_ic = -0.10 instant = yes					
+				}							
+			}
+		}	
+		state_shintoism = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					democratic_govt = yes
+				}
+			}
+			
+			removal_cost = -1
+	
+			modifier = {
+				industry_air_damage_factor = -0.05
+				army_morale_factor = 0.1
+				political_power_factor = 0.05
+				offensive_war_stability_factor = 0.05
+				defensive_war_stability_factor = 0.05		
+			}
+		}
+		JAP_usa_commercial_treaty = {	
+			picture = HUN_treaty_of_triannon
+		
+			modifier = {
+				consumer_goods_expected_value = -0.01
+				industrial_capacity_factory = 0.02
+				country_resource_iron = 80
+			}	
+			
+			targeted_modifier = {
+				tag = USA
+				trade_cost_for_target_factor = -0.2
+			}	
+			
+			cancel = {
+				OR = {
+					USA = { always = no }
+					has_war_with = USA 
+				}
+			}
+		}
+		JAP_Coup = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					always = no
+				}
+			}
+			
+			picture = generic_fascism_drift_bonus
+			
+			removal_cost = -1
+			
+			modifier = {
+				stability_weekly = -0.005
+				political_power_gain = -0.5
+			}
+		}
+		Zaibatsu_Idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					democratic_govt = yes
+				}
+			}
+			
+			picture = jap_zaibatsu
+			
+			modifier = {
+				research_speed_factor = 0.05
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+		# POLITICAL
+		imperial_austerity_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+			
+			modifier = {
+				consumer_goods_expected_value = -0.04
+			}
+		}
+		spiritual_mobilization_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+			
+			modifier = {
+				conscription = 0.004
+			}
+		}
+		the_long_lance = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+			
+			modifier = {
+				naval_torpedo_screen_penetration_factor = 0.2
+				naval_torpedo_hit_chance_factor = 0.05
+			}
+			
+			equipment_bonus = {
+				nrm_ship_hull_capital = {
+					torpedo_attack = 0.1 instant = yes
+				}
+				nrm_ship_hull_large_cruiser = {
+					torpedo_attack = 0.1 instant = yes
+				}
+				nrm_ship_hull_cruiser = {
+					torpedo_attack = 0.1 instant = yes
+				}
+				nrm_ship_hull_destroyer = {
+					torpedo_attack = 0.1 instant = yes
+				}
+				nrm_ship_hull_destroyer_escort = {
+					torpedo_attack = 0.1 instant = yes
+				}
+				nrm_ship_hull_torpedo_boat = {
+					torpedo_attack = 0.1 instant = yes
+				}
+				nrm_ship_hull_submarine = {
+					torpedo_attack = 0.1 instant = yes
+				}
+			}
+		}
+		imperial_glory_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_democratic_govt = no
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				political_power_gain = 0.1
+				stability_factor = 0.1
+				war_support_factor = 0.05
+			}
+		}
+		warrior_traditions_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				war_support_factor = 0.15
+				army_morale_factor = 0.1
+				army_attack_factor = 0.1
+			}			
+		}
+		for_the_emperor_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_democratic_govt = no
+			}
+			
+			removal_cost = -1
+
+			picture = generic_morale_bonus
+			
+			modifier = {
+				political_power_gain = 0.9
+				army_org_factor = 0.02
+				army_morale_factor = 0.05
+			}
+		}
+		for_the_emperor_idea_sov = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_democratic_govt = no
+			}
+			
+			removal_cost = -1
+
+			picture = generic_morale_bonus
+			
+			modifier = {
+				political_power_gain = 0.5
+				army_org_factor = 0.02
+				army_morale_factor = 0.05
+			}
+		}
+		JAP_first_air_fleet = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = generic_navy_carrier_bonus
+			
+			modifier = {
+				sortie_efficiency = 0.05
+				navy_carrier_air_agility_factor = 0.05
+				navy_carrier_air_attack_factor = 0.05
+				navy_carrier_air_targetting_factor = 0.05
+			}
+		}
+		JAP_battleship_focus_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_navy_bonus
+
+			equipment_bonus = {
+				nrm_ship_hull_capital = {
+					build_cost_ic = -0.02 instant = yes
+				}
+				nrm_ship_hull_large_cruiser = {
+					build_cost_ic = -0.02 instant = yes
+				}
+			}
+		}
+		JAP_carrier_focus_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_navy_carrier_bonus
+
+			equipment_bonus = {
+				nrm_ship_hull_carrier = {
+					build_cost_ic = -0.02 instant = yes
+				}
+			}
+		}
+		JAP_light_carrier_focus_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_navy_bonus
+
+			equipment_bonus = {
+				nrm_ship_hull_carrier_light = {
+					build_cost_ic = -0.04 instant = yes
+				}
+				nrm_ship_hull_carrier_escort = {
+					build_cost_ic = -0.04 instant = yes
+				}
+			}
+		}
+		JAP_naval_aa_penalty_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = FRA_factory_strikes
+
+			modifier = {
+				navy_anti_air_attack_factor = -0.2
+			}
+
+			research_bonus = {
+				naval_antiair = -0.6
+				naval_battery_dp = -0.3
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_JAP_naval_aa_penalty_idea } }
+					set_country_flag = has_research_idea_JAP_naval_aa_penalty_idea
+					add_to_variable = { research_modifier@naval_antiair = -0.6 }
+					add_to_variable = { research_modifier@naval_battery_dp = -0.3 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_JAP_naval_aa_penalty_idea }
+					clr_country_flag = has_research_idea_JAP_naval_aa_penalty_idea
+					subtract_from_variable = { research_modifier@naval_antiair = -0.6 }
+					subtract_from_variable = { research_modifier@naval_battery_dp = -0.3 }
+				}
+			}
+		}
+		
+		JAP_naval_aa_penalty_idea_reduced = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = FRA_factory_strikes
+			name = JAP_naval_aa_penalty_idea
+
+			modifier = {
+				navy_anti_air_attack_factor = -0.1
+			}
+
+			research_bonus = {
+				naval_antiair = -0.3
+				naval_battery_dp = -0.1
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_JAP_naval_aa_penalty_idea_reduced } }
+					set_country_flag = has_research_idea_JAP_naval_aa_penalty_idea_reduced
+					add_to_variable = { research_modifier@naval_antiair = -0.3 }
+					add_to_variable = { research_modifier@naval_battery_dp = -0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_JAP_naval_aa_penalty_idea_reduced }
+					clr_country_flag = has_research_idea_JAP_naval_aa_penalty_idea_reduced
+					subtract_from_variable = { research_modifier@naval_antiair = -0.3 }
+					subtract_from_variable = { research_modifier@naval_battery_dp = -0.1 }
+				}
+			}
+		}
+		JAP_zaibatsus = { #was Zaibatsu_Idea
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = jap_zaibatsu
+			
+			modifier = {
+				political_power_cost = 0.15
+				military_industrial_organization_funds_gain = -0.1
+				production_speed_industrial_complex_factor = 0.10
+			}
+		}
+		JAP_Zaibatsu_Idea_Bonus = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			picture = jap_zaibatsu_control
+			
+			modifier = {
+				research_speed_factor = 0.05
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+		JAP_guide_the_zaibatsus = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = jap_zaibatsu_ally
+			
+			modifier = {
+				trade_laws_cost_factor = 0.25
+				economy_cost_factor = 0.25
+				production_speed_industrial_complex_factor = 0.05
+				production_speed_arms_factory_factor = 0.05
+				production_speed_air_assembly_factor = 0.05
+				production_speed_dockyard_factor = 0.05
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				consumer_goods_expected_value = 0.04
+			}
+		}
+		JAP_zaibatsus_challenged = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+			
+			picture = jap_zaibatsu_control
+			
+			modifier = {
+				stability_factor = -0.1
+				political_power_cost = 0.20
+				research_speed_factor = 0.05
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+		JAP_duplicate_research_efforts = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = jap_duplicate_research
+			
+			research_bonus = { 
+				air_equipment = -0.10
+				air_engine = -0.10
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_JAP_duplicate_research_efforts } }
+					set_country_flag = has_research_idea_JAP_duplicate_research_efforts
+					add_to_variable = { research_modifier@air_equipment = -0.10 }
+					add_to_variable = { research_modifier@air_engine = -0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_JAP_duplicate_research_efforts }
+					clr_country_flag = has_research_idea_JAP_duplicate_research_efforts
+					subtract_from_variable = { research_modifier@air_equipment = -0.10 }
+					subtract_from_variable = { research_modifier@air_engine = -0.10 }
+				}
+			}
+		}
+		JAP_militarism = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = warrior_traditions_idea
+			
+			modifier = {
+				war_support_factor = 0.1
+				war_support_weekly = 0.001
+				mobilization_laws_cost_factor = -0.25
+				justify_war_goal_time = -0.2
+				research_speed_factor = -0.05
+				production_speed_air_assembly_factor = 0.05
+				production_speed_tank_assembly_factor = 0.05
+				production_speed_industrial_complex_factor = -0.05
+			}
+		}	
+		unyielding_spirit = {
+			picture = imperial_glory_idea
+			allowed = {
+				always = no
+			}
+			
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+			
+			cancel = { 
+				OR = {
+					has_government = totalist
+					democratic_govt = yes
+				}
+			}
+			
+			modifier = {
+				land_reinforce_rate = 0.01
+				army_morale_factor = 0.15
+				out_of_supply_factor = -0.2
+				no_supply_grace = 120
+				conscription_factor = 0.05
+				army_org_factor = 0.1
+			}
+		}
+		
+		JAP_kodoha_idea = {
+			picture = generic_manpower_bonus
+			allowed = {
+				always = no
+			}
+			
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			cancel = {
+				NOT = { has_government = paternal_autocrat }
+			}
+			
+			removal_cost = -1
+			
+			modifier = {
+				training_time_army_factor = -0.1
+				production_speed_arms_factory_factor = 0.1
+				army_org_factor = -0.05
+				monarchism_drift = 0.02
+				drift_defence_factor = 0.75
+				communism_acceptance = -100
+			}
+		}
+		
+		JAP_toseiha_idea = {
+			picture = generic_infantry_bonus
+			allowed = {
+				always = no
+			}
+			
+			cancel = {
+				NOT = { has_democratic_govt = no }
+			}
+			
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+			
+			modifier = {
+				land_reinforce_rate = 0.01
+				army_morale_factor = 0.05
+				army_org_factor = 0.05
+				consumer_goods_expected_value = -0.02
+				fascism_drift = 0.01
+				political_power_factor = 0.01
+				justify_war_goal_time = -0.3
+			}
+		}
+		JAP_learn_from_the_gaijin_idea = {
+			
+			allowed = {
+				original_tag = JAP
+			}
+			
+			picture = generic_army_war_college
+			
+			removal_cost = -1 
+			
+			modifier = {
+			 research_speed_factor = 0.05										
+			}
+		}
+		JAP_pilot_academy_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = air_support_focus
+			
+			modifier = {
+				air_superiority_efficiency = 0.05
+				air_ace_generation_chance_factor = 0.15				
+			}
+		}
+		JAP_expand_mansyu = {
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				civilian_factory_use = 25
+			}
+			
+			cancel = {
+				
+			}
+		}
+		JAP_cheap_labour_idea = {
+			
+			allowed = {
+				original_tag = JAP
+			}
+			
+			picture = generic_army_war_college
+			
+			removal_cost = -1 
+			
+			modifier = {
+			  	industrial_capacity_factory = 0.1									
+			}
+		}
+		JAP_juggernaut_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = jap_militarism_showa
+			
+			modifier = {
+				navy_capital_ship_attack_factor = 0.05
+				navy_screen_attack_factor = 0.05
+				critical_receive_chance = 0.05
+			}
+		}
+		JAP_gekokujo_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = generic_army_chief_asian_2d
+			
+			modifier = {
+				army_org_factor = -0.2	
+				political_power_factor = -0.04
+			}
+			research_bonus = {
+				land_doctrine = -0.2
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_JAP_gekokujo_idea } }
+					set_country_flag = has_research_idea_JAP_gekokujo_idea
+					add_to_variable = { research_modifier@land_doctrine = -0.2 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_JAP_gekokujo_idea }
+					clr_country_flag = has_research_idea_JAP_gekokujo_idea
+					subtract_from_variable = { research_modifier@land_doctrine = -0.2 }
+				}
+			}
+		}
+		JAP_gekokujo_idea_2 = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = generic_army_chief_asian_2d
+			
+			modifier = {
+				army_org_factor = -0.1			
+				political_power_factor = -0.02
+			}
+			research_bonus = {
+				land_doctrine = -0.1
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_JAP_gekokujo_idea_2 } }
+					set_country_flag = has_research_idea_JAP_gekokujo_idea_2
+					add_to_variable = { research_modifier@land_doctrine = -0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_JAP_gekokujo_idea_2 }
+					clr_country_flag = has_research_idea_JAP_gekokujo_idea_2
+					subtract_from_variable = { research_modifier@land_doctrine = -0.1 }
+				}
+			}
+		}	
+
+		JAP_island_hopping1 = {
+			allowed = {
+				always = no
+			}
+			picture = jap_island_hopping
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = -0.40
+				war_support_factor = -0.40
+				stability_factor = -0.40
+				command_power_gain_mult = -0.5
+				
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = -0.1
+			}
+		}
+		JAP_island_hopping2 = {
+			allowed = {
+				always = no
+			}
+			picture = jap_island_hopping
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = -0.32
+				war_support_factor = -0.32
+				stability_factor = -0.32
+				command_power_gain_mult = -0.4
+				
+				industrial_capacity_factory = 0.04
+				industrial_capacity_dockyard = -0.08
+			}
+		}
+		JAP_island_hopping3 = {
+			allowed = {
+				always = no
+			}
+			picture = jap_island_hopping
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = -0.25
+				war_support_factor = -0.25
+				stability_factor = -0.25
+				command_power_gain_mult = -0.3
+				
+				industrial_capacity_factory = 0.03
+				industrial_capacity_dockyard = -0.06
+			}
+		}
+		JAP_island_hopping4 = {
+			allowed = {
+				always = no
+			}
+			picture = jap_island_hopping
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = -0.20
+				war_support_factor = -0.18
+				stability_factor = -0.18 
+				command_power_gain_mult = -0.2
+				
+				industrial_capacity_factory = 0.02
+				industrial_capacity_dockyard = -0.04
+			}
+		}
+		JAP_island_hopping5 = {
+			allowed = {
+				always = no
+			}
+			picture = jap_island_hopping
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = -0.15
+				war_support_factor = -0.12
+				stability_factor = -0.12 
+				command_power_gain_mult = -0.1
+				
+				industrial_capacity_factory = 0.01
+				industrial_capacity_dockyard = -0.02
+			}
+		}
+		JAP_island_hopping6 = {
+			allowed = {
+				always = no
+			}
+			picture = jap_island_hopping
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = -0.1
+				war_support_factor = -0.07
+				stability_factor = -0.07
+				command_power_gain_mult = -0.05
+			}
+		}
+		JAP_island_hopping7 = {
+			allowed = {
+				always = no
+			}
+			picture = jap_island_hopping
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = -0.05
+				war_support_factor = -0.03
+				stability_factor = -0.03 
+			}
+		}
+		JAP_island_hopping8 = {
+			allowed = {
+				always = no
+			}
+			picture = jap_island_hopping
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0
+				war_support_factor = 0
+				stability_factor = 0 
+			}
+		}
+		JAP_island_hopping9 = {
+			allowed = {
+				always = no
+			}
+			picture = jap_island_hopping
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.05
+				war_support_factor = 0.03
+				stability_factor = 0.03
+				max_command_power_mult = 0.03
+			}
+		}
+		JAP_island_hopping10 = {
+			allowed = {
+				always = no
+			}
+			picture = jap_island_hopping
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.10
+				war_support_factor = 0.06
+				stability_factor = 0.06
+				max_command_power_mult = 0.06
+				convoy_escort_efficiency = 0.01
+			}
+		}
+		JAP_island_hopping11 = {
+			allowed = {
+				always = no
+			}
+			picture = jap_island_hopping
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.15
+				war_support_factor = 0.09
+				stability_factor = 0.09
+				max_command_power_mult = 0.09
+				convoy_escort_efficiency = 0.02
+				
+				industrial_capacity_factory = -0.01
+				industrial_capacity_dockyard = 0.01
+			}
+		}
+		JAP_island_hopping12 = {
+			allowed = {
+				always = no
+			}
+			picture = jap_island_hopping
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.20
+				war_support_factor = 0.12
+				stability_factor = 0.12
+				max_command_power_mult = 0.12
+				convoy_escort_efficiency = 0.04
+				
+				industrial_capacity_factory = -0.02
+				industrial_capacity_dockyard = 0.02
+			}
+		}
+		JAP_island_hopping13 = {
+			allowed = {
+				always = no
+			}
+			picture = jap_island_hopping
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.25
+				war_support_factor = 0.15
+				stability_factor = 0.15
+				max_command_power_mult = 0.15
+				convoy_escort_efficiency = 0.06
+				
+				industrial_capacity_factory = -0.03
+				industrial_capacity_dockyard = 0.03
+			}
+		}
+		JAP_island_hopping14 = {
+			allowed = {
+				always = no
+			}
+			picture = jap_island_hopping
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.30
+				war_support_factor = 0.18
+				stability_factor = 0.18
+				max_command_power_mult = 0.18
+				convoy_escort_efficiency = 0.08
+				
+				industrial_capacity_factory = -0.04
+				industrial_capacity_dockyard = 0.04
+			}
+		}
+		JAP_island_hopping15 = {
+			allowed = {
+				always = no
+			}
+			picture = jap_island_hopping
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.35
+				war_support_factor = 0.20
+				stability_factor = 0.20
+				max_command_power_mult = 0.2
+				convoy_escort_efficiency = 0.10
+				
+				industrial_capacity_factory = -0.05
+				industrial_capacity_dockyard = 0.05
+				
+			}
+		}
+		# Ten tiers; JAP_china_step_up_war_effort removes one
+		JAP_intervene_in_china_1 = {
+			
+			name = JAP_intervene_in_china
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			#cancel_if_invalid = yes
+			
+
+			picture = jap_intervene_in_china
+			
+			
+			targeted_modifier = {
+				tag = CHI
+				attack_bonus_against = -0.03
+				defense_bonus_against = -0.03
+				breakthrough_bonus_against = -0.03
+			}
+
+			targeted_modifier = {
+				tag = PRC
+				attack_bonus_against = -0.03
+				defense_bonus_against = -0.03
+				breakthrough_bonus_against = -0.03
+			}
+
+			targeted_modifier = {
+				tag = GXC
+				attack_bonus_against = -0.03
+				defense_bonus_against = -0.03
+				breakthrough_bonus_against = -0.03
+			}
+
+			targeted_modifier = {
+				tag = YUN
+				attack_bonus_against = -0.03
+				defense_bonus_against = -0.03
+				breakthrough_bonus_against = -0.03
+			}
+
+			targeted_modifier = {
+				tag = SHX
+				attack_bonus_against = -0.03
+				defense_bonus_against = -0.03
+				breakthrough_bonus_against = -0.03
+			}
+
+			targeted_modifier = {
+				tag = XSM
+				attack_bonus_against = -0.03
+				defense_bonus_against = -0.03
+				breakthrough_bonus_against = -0.03
+			}
+
+			targeted_modifier = {
+				tag = YUT
+				attack_bonus_against = -0.03
+				defense_bonus_against = -0.03
+				breakthrough_bonus_against = -0.03
+			}
+			
+			targeted_modifier = {
+				tag = XIA
+				attack_bonus_against = -0.03
+				defense_bonus_against = -0.03
+				breakthrough_bonus_against = -0.03
+			}
+			
+			targeted_modifier = {
+				tag = SCC
+				attack_bonus_against = -0.03
+				defense_bonus_against = -0.03
+				breakthrough_bonus_against = -0.03
+			}
+			
+			targeted_modifier = {
+				tag = ZXL
+				attack_bonus_against = -0.03
+				defense_bonus_against = -0.03
+				breakthrough_bonus_against = -0.03
+			}
+			
+			targeted_modifier = {
+				tag = SDC
+				attack_bonus_against = -0.03
+				defense_bonus_against = -0.03
+				breakthrough_bonus_against = -0.03
+			}
+
+			targeted_modifier = {
+				tag = SKC
+				attack_bonus_against = -0.03
+				defense_bonus_against = -0.03
+				breakthrough_bonus_against = -0.03
+			}
+			
+			targeted_modifier = {
+				tag = PGR
+				attack_bonus_against = -0.03
+				defense_bonus_against = -0.03
+				breakthrough_bonus_against = -0.03
+			}
+		}
+
+		JAP_intervene_in_china_2 = {
+			
+			name = JAP_intervene_in_china
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			#cancel_if_invalid = yes
+			
+
+			picture = jap_intervene_in_china
+			
+			
+			targeted_modifier = {
+				tag = CHI
+				attack_bonus_against = -0.06
+				defense_bonus_against = -0.06
+				breakthrough_bonus_against = -0.06
+			}
+
+			targeted_modifier = {
+				tag = PRC
+				attack_bonus_against = -0.06
+				defense_bonus_against = -0.06
+				breakthrough_bonus_against = -0.06
+			}
+
+			targeted_modifier = {
+				tag = GXC
+				attack_bonus_against = -0.06
+				defense_bonus_against = -0.06
+				breakthrough_bonus_against = -0.06
+			}
+
+			targeted_modifier = {
+				tag = YUN
+				attack_bonus_against = -0.06
+				defense_bonus_against = -0.06
+				breakthrough_bonus_against = -0.06
+			}
+
+			targeted_modifier = {
+				tag = SHX
+				attack_bonus_against = -0.06
+				defense_bonus_against = -0.06
+				breakthrough_bonus_against = -0.06
+			}
+
+			targeted_modifier = {
+				tag = XSM
+				attack_bonus_against = -0.06
+				defense_bonus_against = -0.06
+				breakthrough_bonus_against = -0.06
+			}
+
+			targeted_modifier = {
+				tag = YUT
+				attack_bonus_against = -0.06
+				defense_bonus_against = -0.06
+				breakthrough_bonus_against = -0.06
+			}
+			
+			targeted_modifier = {
+				tag = XIA
+				attack_bonus_against = -0.06
+				defense_bonus_against = -0.06
+				breakthrough_bonus_against = -0.06
+			}
+			
+			targeted_modifier = {
+				tag = SCC
+				attack_bonus_against = -0.06
+				defense_bonus_against = -0.06
+				breakthrough_bonus_against = -0.06
+			}
+			
+			targeted_modifier = {
+				tag = ZXL
+				attack_bonus_against = -0.06
+				defense_bonus_against = -0.06
+				breakthrough_bonus_against = -0.06
+			}
+			
+			targeted_modifier = {
+				tag = SDC
+				attack_bonus_against = -0.06
+				defense_bonus_against = -0.06
+				breakthrough_bonus_against = -0.06
+			}
+
+			targeted_modifier = {
+				tag = SKC
+				attack_bonus_against = -0.06
+				defense_bonus_against = -0.06
+				breakthrough_bonus_against = -0.06
+			}
+			
+			targeted_modifier = {
+				tag = PGR
+				attack_bonus_against = -0.06
+				defense_bonus_against = -0.06
+				breakthrough_bonus_against = -0.06
+			}
+		}
+
+		JAP_intervene_in_china_3 = {
+			
+			name = JAP_intervene_in_china
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			#cancel_if_invalid = yes
+			
+
+			picture = jap_intervene_in_china
+			
+			
+			targeted_modifier = {
+				tag = CHI
+				attack_bonus_against = -0.09
+				defense_bonus_against = -0.09
+				breakthrough_bonus_against = -0.09
+			}
+
+			targeted_modifier = {
+				tag = PRC
+				attack_bonus_against = -0.09
+				defense_bonus_against = -0.09
+				breakthrough_bonus_against = -0.09
+			}
+
+			targeted_modifier = {
+				tag = GXC
+				attack_bonus_against = -0.09
+				defense_bonus_against = -0.09
+				breakthrough_bonus_against = -0.09
+			}
+
+			targeted_modifier = {
+				tag = YUN
+				attack_bonus_against = -0.09
+				defense_bonus_against = -0.09
+				breakthrough_bonus_against = -0.09
+			}
+
+			targeted_modifier = {
+				tag = SHX
+				attack_bonus_against = -0.09
+				defense_bonus_against = -0.09
+				breakthrough_bonus_against = -0.09
+			}
+
+			targeted_modifier = {
+				tag = XSM
+				attack_bonus_against = -0.09
+				defense_bonus_against = -0.09
+				breakthrough_bonus_against = -0.09
+			}
+
+			targeted_modifier = {
+				tag = YUT
+				attack_bonus_against = -0.09
+				defense_bonus_against = -0.09
+				breakthrough_bonus_against = -0.09
+			}
+			
+			targeted_modifier = {
+				tag = XIA
+				attack_bonus_against = -0.09
+				defense_bonus_against = -0.09
+				breakthrough_bonus_against = -0.09
+			}
+			
+			targeted_modifier = {
+				tag = SCC
+				attack_bonus_against = -0.09
+				defense_bonus_against = -0.09
+				breakthrough_bonus_against = -0.09
+			}
+			
+			targeted_modifier = {
+				tag = ZXL
+				attack_bonus_against = -0.09
+				defense_bonus_against = -0.09
+				breakthrough_bonus_against = -0.09
+			}
+			
+			targeted_modifier = {
+				tag = SDC
+				attack_bonus_against = -0.09
+				defense_bonus_against = -0.09
+				breakthrough_bonus_against = -0.09
+			}
+
+			targeted_modifier = {
+				tag = SKC
+				attack_bonus_against = -0.09
+				defense_bonus_against = -0.09
+				breakthrough_bonus_against = -0.09
+			}
+			
+			targeted_modifier = {
+				tag = PGR
+				attack_bonus_against = -0.09
+				defense_bonus_against = -0.09
+				breakthrough_bonus_against = -0.09
+			}
+		}
+
+		JAP_intervene_in_china_4 = {
+			
+			name = JAP_intervene_in_china
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			#cancel_if_invalid = yes
+			
+
+			picture = jap_intervene_in_china
+			
+			
+			targeted_modifier = {
+				tag = CHI
+				attack_bonus_against = -0.12
+				defense_bonus_against = -0.12
+				breakthrough_bonus_against = -0.12
+			}
+
+			targeted_modifier = {
+				tag = PRC
+				attack_bonus_against = -0.12
+				defense_bonus_against = -0.12
+				breakthrough_bonus_against = -0.12
+			}
+
+			targeted_modifier = {
+				tag = GXC
+				attack_bonus_against = -0.12
+				defense_bonus_against = -0.12
+				breakthrough_bonus_against = -0.12
+			}
+
+			targeted_modifier = {
+				tag = YUN
+				attack_bonus_against = -0.12
+				defense_bonus_against = -0.12
+				breakthrough_bonus_against = -0.12
+			}
+
+			targeted_modifier = {
+				tag = SHX
+				attack_bonus_against = -0.12
+				defense_bonus_against = -0.12
+				breakthrough_bonus_against = -0.12
+			}
+
+			targeted_modifier = {
+				tag = XSM
+				attack_bonus_against = -0.12
+				defense_bonus_against = -0.12
+				breakthrough_bonus_against = -0.12
+			}
+
+			targeted_modifier = {
+				tag = YUT
+				attack_bonus_against = -0.12
+				defense_bonus_against = -0.12
+				breakthrough_bonus_against = -0.12
+			}
+			
+			targeted_modifier = {
+				tag = XIA
+				attack_bonus_against = -0.12
+				defense_bonus_against = -0.12
+				breakthrough_bonus_against = -0.12
+			}
+			
+			targeted_modifier = {
+				tag = SCC
+				attack_bonus_against = -0.12
+				defense_bonus_against = -0.12
+				breakthrough_bonus_against = -0.12
+			}
+			
+			targeted_modifier = {
+				tag = ZXL
+				attack_bonus_against = -0.12
+				defense_bonus_against = -0.12
+				breakthrough_bonus_against = -0.12
+			}
+			
+			targeted_modifier = {
+				tag = SDC
+				attack_bonus_against = -0.12
+				defense_bonus_against = -0.12
+				breakthrough_bonus_against = -0.12
+			}
+
+			targeted_modifier = {
+				tag = SKC
+				attack_bonus_against = -0.12
+				defense_bonus_against = -0.12
+				breakthrough_bonus_against = -0.12
+			}
+			
+			targeted_modifier = {
+				tag = PGR
+				attack_bonus_against = -0.12
+				defense_bonus_against = -0.12
+				breakthrough_bonus_against = -0.12
+			}
+		}
+
+		JAP_intervene_in_china_5 = {
+			
+			name = JAP_intervene_in_china
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			#cancel_if_invalid = yes
+			
+
+			picture = jap_intervene_in_china
+			
+			
+			targeted_modifier = {
+				tag = CHI
+				attack_bonus_against = -0.15
+				defense_bonus_against = -0.15
+				breakthrough_bonus_against = -0.15
+			}
+
+			targeted_modifier = {
+				tag = PRC
+				attack_bonus_against = -0.15
+				defense_bonus_against = -0.15
+				breakthrough_bonus_against = -0.15
+			}
+
+			targeted_modifier = {
+				tag = GXC
+				attack_bonus_against = -0.15
+				defense_bonus_against = -0.15
+				breakthrough_bonus_against = -0.15
+			}
+
+			targeted_modifier = {
+				tag = YUN
+				attack_bonus_against = -0.15
+				defense_bonus_against = -0.15
+				breakthrough_bonus_against = -0.15
+			}
+
+			targeted_modifier = {
+				tag = SHX
+				attack_bonus_against = -0.15
+				defense_bonus_against = -0.15
+				breakthrough_bonus_against = -0.15
+			}
+
+			targeted_modifier = {
+				tag = XSM
+				attack_bonus_against = -0.15
+				defense_bonus_against = -0.15
+				breakthrough_bonus_against = -0.15
+			}
+
+			targeted_modifier = {
+				tag = YUT
+				attack_bonus_against = -0.15
+				defense_bonus_against = -0.15
+				breakthrough_bonus_against = -0.15
+			}
+			
+			targeted_modifier = {
+				tag = XIA
+				attack_bonus_against = -0.15
+				defense_bonus_against = -0.15
+				breakthrough_bonus_against = -0.15
+			}
+			
+			targeted_modifier = {
+				tag = SCC
+				attack_bonus_against = -0.15
+				defense_bonus_against = -0.15
+				breakthrough_bonus_against = -0.15
+			}
+			
+			targeted_modifier = {
+				tag = ZXL
+				attack_bonus_against = -0.15
+				defense_bonus_against = -0.15
+				breakthrough_bonus_against = -0.15
+			}
+			
+			targeted_modifier = {
+				tag = SDC
+				attack_bonus_against = -0.15
+				defense_bonus_against = -0.15
+				breakthrough_bonus_against = -0.15
+			}
+
+			targeted_modifier = {
+				tag = SKC
+				attack_bonus_against = -0.15
+				defense_bonus_against = -0.15
+				breakthrough_bonus_against = -0.15
+			}
+			
+			targeted_modifier = {
+				tag = PGR
+				attack_bonus_against = -0.15
+				defense_bonus_against = -0.15
+				breakthrough_bonus_against = -0.15
+			}
+		}
+
+		JAP_intervene_in_china_6 = {
+			
+			name = JAP_intervene_in_china
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			#cancel_if_invalid = yes
+			
+
+			picture = jap_intervene_in_china
+			
+			
+			targeted_modifier = {
+				tag = CHI
+				attack_bonus_against = -0.18
+				defense_bonus_against = -0.18
+				breakthrough_bonus_against = -0.18
+			}
+
+			targeted_modifier = {
+				tag = PRC
+				attack_bonus_against = -0.18
+				defense_bonus_against = -0.18
+				breakthrough_bonus_against = -0.18
+			}
+
+			targeted_modifier = {
+				tag = GXC
+				attack_bonus_against = -0.18
+				defense_bonus_against = -0.18
+				breakthrough_bonus_against = -0.18
+			}
+
+			targeted_modifier = {
+				tag = YUN
+				attack_bonus_against = -0.18
+				defense_bonus_against = -0.18
+				breakthrough_bonus_against = -0.18
+			}
+
+			targeted_modifier = {
+				tag = SHX
+				attack_bonus_against = -0.18
+				defense_bonus_against = -0.18
+				breakthrough_bonus_against = -0.18
+			}
+
+			targeted_modifier = {
+				tag = XSM
+				attack_bonus_against = -0.18
+				defense_bonus_against = -0.18
+				breakthrough_bonus_against = -0.18
+			}
+
+			targeted_modifier = {
+				tag = YUT
+				attack_bonus_against = -0.18
+				defense_bonus_against = -0.18
+				breakthrough_bonus_against = -0.18
+			}
+			
+			targeted_modifier = {
+				tag = XIA
+				attack_bonus_against = -0.18
+				defense_bonus_against = -0.18
+				breakthrough_bonus_against = -0.18
+			}
+			
+			targeted_modifier = {
+				tag = SCC
+				attack_bonus_against = -0.18
+				defense_bonus_against = -0.18
+				breakthrough_bonus_against = -0.18
+			}
+			
+			targeted_modifier = {
+				tag = ZXL
+				attack_bonus_against = -0.18
+				defense_bonus_against = -0.18
+				breakthrough_bonus_against = -0.18
+			}
+			
+			targeted_modifier = {
+				tag = SDC
+				attack_bonus_against = -0.18
+				defense_bonus_against = -0.18
+				breakthrough_bonus_against = -0.18
+			}
+
+			targeted_modifier = {
+				tag = SKC
+				attack_bonus_against = -0.18
+				defense_bonus_against = -0.18
+				breakthrough_bonus_against = -0.18
+			}
+			
+			targeted_modifier = {
+				tag = PGR
+				attack_bonus_against = -0.18
+				defense_bonus_against = -0.18
+				breakthrough_bonus_against = -0.18
+			}
+		}
+
+		JAP_intervene_in_china_7 = {
+			
+			name = JAP_intervene_in_china
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			#cancel_if_invalid = yes
+			
+
+			picture = jap_intervene_in_china
+			
+			
+			targeted_modifier = {
+				tag = CHI
+				attack_bonus_against = -0.21
+				defense_bonus_against = -0.21
+				breakthrough_bonus_against = -0.21
+			}
+
+			targeted_modifier = {
+				tag = PRC
+				attack_bonus_against = -0.21
+				defense_bonus_against = -0.21
+				breakthrough_bonus_against = -0.21
+			}
+
+			targeted_modifier = {
+				tag = GXC
+				attack_bonus_against = -0.21
+				defense_bonus_against = -0.21
+				breakthrough_bonus_against = -0.21
+			}
+
+			targeted_modifier = {
+				tag = YUN
+				attack_bonus_against = -0.21
+				defense_bonus_against = -0.21
+				breakthrough_bonus_against = -0.21
+			}
+
+			targeted_modifier = {
+				tag = SHX
+				attack_bonus_against = -0.21
+				defense_bonus_against = -0.21
+				breakthrough_bonus_against = -0.21
+			}
+
+			targeted_modifier = {
+				tag = XSM
+				attack_bonus_against = -0.21
+				defense_bonus_against = -0.21
+				breakthrough_bonus_against = -0.21
+			}
+
+			targeted_modifier = {
+				tag = YUT
+				attack_bonus_against = -0.21
+				defense_bonus_against = -0.21
+				breakthrough_bonus_against = -0.21
+			}
+			
+			targeted_modifier = {
+				tag = XIA
+				attack_bonus_against = -0.21
+				defense_bonus_against = -0.21
+				breakthrough_bonus_against = -0.21
+			}
+			
+			targeted_modifier = {
+				tag = SCC
+				attack_bonus_against = -0.21
+				defense_bonus_against = -0.21
+				breakthrough_bonus_against = -0.21
+			}
+			
+			targeted_modifier = {
+				tag = ZXL
+				attack_bonus_against = -0.21
+				defense_bonus_against = -0.21
+				breakthrough_bonus_against = -0.21
+			}
+			
+			targeted_modifier = {
+				tag = SDC
+				attack_bonus_against = -0.21
+				defense_bonus_against = -0.21
+				breakthrough_bonus_against = -0.21
+			}
+
+			targeted_modifier = {
+				tag = SKC
+				attack_bonus_against = -0.21
+				defense_bonus_against = -0.21
+				breakthrough_bonus_against = -0.21
+			}
+			
+			targeted_modifier = {
+				tag = PGR
+				attack_bonus_against = -0.21
+				defense_bonus_against = -0.21
+				breakthrough_bonus_against = -0.21
+			}
+		}
+
+		JAP_intervene_in_china_8 = {
+			
+			name = JAP_intervene_in_china
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			#cancel_if_invalid = yes
+			
+
+			picture = jap_intervene_in_china
+			
+			
+			targeted_modifier = {
+				tag = CHI
+				attack_bonus_against = -0.24
+				defense_bonus_against = -0.24
+				breakthrough_bonus_against = -0.24
+			}
+
+			targeted_modifier = {
+				tag = PRC
+				attack_bonus_against = -0.24
+				defense_bonus_against = -0.24
+				breakthrough_bonus_against = -0.24
+			}
+
+			targeted_modifier = {
+				tag = GXC
+				attack_bonus_against = -0.24
+				defense_bonus_against = -0.24
+				breakthrough_bonus_against = -0.24
+			}
+
+			targeted_modifier = {
+				tag = YUN
+				attack_bonus_against = -0.24
+				defense_bonus_against = -0.24
+				breakthrough_bonus_against = -0.24
+			}
+
+			targeted_modifier = {
+				tag = SHX
+				attack_bonus_against = -0.24
+				defense_bonus_against = -0.24
+				breakthrough_bonus_against = -0.24
+			}
+
+			targeted_modifier = {
+				tag = XSM
+				attack_bonus_against = -0.24
+				defense_bonus_against = -0.24
+				breakthrough_bonus_against = -0.24
+			}
+
+			targeted_modifier = {
+				tag = YUT
+				attack_bonus_against = -0.24
+				defense_bonus_against = -0.24
+				breakthrough_bonus_against = -0.24
+			}
+			
+			targeted_modifier = {
+				tag = XIA
+				attack_bonus_against = -0.24
+				defense_bonus_against = -0.24
+				breakthrough_bonus_against = -0.24
+			}
+			
+			targeted_modifier = {
+				tag = SCC
+				attack_bonus_against = -0.24
+				defense_bonus_against = -0.24
+				breakthrough_bonus_against = -0.24
+			}
+			
+			targeted_modifier = {
+				tag = ZXL
+				attack_bonus_against = -0.24
+				defense_bonus_against = -0.24
+				breakthrough_bonus_against = -0.24
+			}
+			
+			targeted_modifier = {
+				tag = SDC
+				attack_bonus_against = -0.24
+				defense_bonus_against = -0.24
+				breakthrough_bonus_against = -0.24
+			}
+
+			targeted_modifier = {
+				tag = SKC
+				attack_bonus_against = -0.24
+				defense_bonus_against = -0.24
+				breakthrough_bonus_against = -0.24
+			}
+			
+			targeted_modifier = {
+				tag = PGR
+				attack_bonus_against = -0.24
+				defense_bonus_against = -0.24
+				breakthrough_bonus_against = -0.24
+			}
+		}
+
+		JAP_intervene_in_china_9 = {
+			
+			name = JAP_intervene_in_china
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			#cancel_if_invalid = yes
+			
+
+			picture = jap_intervene_in_china
+			
+			
+			targeted_modifier = {
+				tag = CHI
+				attack_bonus_against = -0.27
+				defense_bonus_against = -0.27
+				breakthrough_bonus_against = -0.27
+			}
+
+			targeted_modifier = {
+				tag = PRC
+				attack_bonus_against = -0.27
+				defense_bonus_against = -0.27
+				breakthrough_bonus_against = -0.27
+			}
+
+			targeted_modifier = {
+				tag = GXC
+				attack_bonus_against = -0.27
+				defense_bonus_against = -0.27
+				breakthrough_bonus_against = -0.27
+			}
+
+			targeted_modifier = {
+				tag = YUN
+				attack_bonus_against = -0.27
+				defense_bonus_against = -0.27
+				breakthrough_bonus_against = -0.27
+			}
+
+			targeted_modifier = {
+				tag = SHX
+				attack_bonus_against = -0.27
+				defense_bonus_against = -0.27
+				breakthrough_bonus_against = -0.27
+			}
+
+			targeted_modifier = {
+				tag = XSM
+				attack_bonus_against = -0.27
+				defense_bonus_against = -0.27
+				breakthrough_bonus_against = -0.27
+			}
+
+			targeted_modifier = {
+				tag = YUT
+				attack_bonus_against = -0.27
+				defense_bonus_against = -0.27
+				breakthrough_bonus_against = -0.27
+			}
+			
+			targeted_modifier = {
+				tag = XIA
+				attack_bonus_against = -0.27
+				defense_bonus_against = -0.27
+				breakthrough_bonus_against = -0.27
+			}
+			
+			targeted_modifier = {
+				tag = SCC
+				attack_bonus_against = -0.27
+				defense_bonus_against = -0.27
+				breakthrough_bonus_against = -0.27
+			}
+			
+			targeted_modifier = {
+				tag = ZXL
+				attack_bonus_against = -0.27
+				defense_bonus_against = -0.27
+				breakthrough_bonus_against = -0.27
+			}
+			
+			targeted_modifier = {
+				tag = SDC
+				attack_bonus_against = -0.27
+				defense_bonus_against = -0.27
+				breakthrough_bonus_against = -0.27
+			}
+
+			targeted_modifier = {
+				tag = SKC
+				attack_bonus_against = -0.27
+				defense_bonus_against = -0.27
+				breakthrough_bonus_against = -0.27
+			}
+			
+			targeted_modifier = {
+				tag = PGR
+				attack_bonus_against = -0.27
+				defense_bonus_against = -0.27
+				breakthrough_bonus_against = -0.27
+			}
+		}
+
+		JAP_intervene_in_china_10 = {
+			
+			name = JAP_intervene_in_china
+
+			allowed = {
+				original_tag = JAP
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			#cancel_if_invalid = yes
+			
+
+			picture = jap_intervene_in_china
+			
+			
+			targeted_modifier = {
+				tag = CHI
+				attack_bonus_against = -0.3
+				defense_bonus_against = -0.3
+				breakthrough_bonus_against = -0.3
+			}
+
+			targeted_modifier = {
+				tag = PRC
+				attack_bonus_against = -0.3
+				defense_bonus_against = -0.3
+				breakthrough_bonus_against = -0.3
+			}
+
+			targeted_modifier = {
+				tag = GXC
+				attack_bonus_against = -0.3
+				defense_bonus_against = -0.3
+				breakthrough_bonus_against = -0.3
+			}
+
+			targeted_modifier = {
+				tag = YUN
+				attack_bonus_against = -0.3
+				defense_bonus_against = -0.3
+				breakthrough_bonus_against = -0.3
+			}
+
+			targeted_modifier = {
+				tag = SHX
+				attack_bonus_against = -0.3
+				defense_bonus_against = -0.3
+				breakthrough_bonus_against = -0.3
+			}
+
+			targeted_modifier = {
+				tag = XSM
+				attack_bonus_against = -0.3
+				defense_bonus_against = -0.3
+				breakthrough_bonus_against = -0.3
+			}
+
+			targeted_modifier = {
+				tag = YUT
+				attack_bonus_against = -0.3
+				defense_bonus_against = -0.3
+				breakthrough_bonus_against = -0.3
+			}
+			
+			targeted_modifier = {
+				tag = XIA
+				attack_bonus_against = -0.3
+				defense_bonus_against = -0.3
+				breakthrough_bonus_against = -0.3
+			}
+			
+			targeted_modifier = {
+				tag = SCC
+				attack_bonus_against = -0.3
+				defense_bonus_against = -0.3
+				breakthrough_bonus_against = -0.3
+			}
+			
+			targeted_modifier = {
+				tag = ZXL
+				attack_bonus_against = -0.3
+				defense_bonus_against = -0.3
+				breakthrough_bonus_against = -0.3
+			}
+			
+			targeted_modifier = {
+				tag = SDC
+				attack_bonus_against = -0.3
+				defense_bonus_against = -0.3
+				breakthrough_bonus_against = -0.3
+			}
+
+			targeted_modifier = {
+				tag = SKC
+				attack_bonus_against = -0.3
+				defense_bonus_against = -0.3
+				breakthrough_bonus_against = -0.3
+			}
+			
+			targeted_modifier = {
+				tag = PGR
+				attack_bonus_against = -0.3
+				defense_bonus_against = -0.3
+				breakthrough_bonus_against = -0.3
+			}
+		}
+		JAP_expand_the_snlf = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = generic_naval_manufacturer_1
+			
+			modifier = {
+				special_forces_cap = 0.01
+				naval_invasion_plan_cap = 1
+			}
+		}
+		JAP_ichi_go = {		
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = jap_ichi_go
+			
+			targeted_modifier = {
+				tag = CHI
+				attack_bonus_against = 0.2
+			}
+			targeted_modifier = {
+				tag = PRC
+				attack_bonus_against = 0.2
+			}
+		}
+		JAP_tora_tora_tora_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = generic_navy_carrier_bonus
+			
+			modifier = {
+				naval_strike_attack_factor = 0.05
+				naval_strike_targetting_factor = 0.05
+				naval_strike_agility_factor = 0.05
+				navy_capital_ship_attack_factor = 0.05
+				navy_screen_attack_factor = 0.05
+				naval_invasion_division_cap = 2
+				naval_invasion_plan_cap = 2
+				invasion_preparation = -0.25
+				naval_invasion_penalty = -0.25
+			}
+		}
+		JAP_prioritize_army_aircraft_construction = {
+			picture = generic_air_research
+			
+			allowed = {
+				always = no # Added via focus
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			equipment_bonus = {
+				fighter_alt_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				fighter_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				interceptor_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				CAS_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				twin_cas_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				light_bomber_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				fast_bomber_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+			}
+		}
+		JAP_prioritize_naval_aircraft_construction = {
+			picture = generic_air_research
+			
+			allowed = {
+				always = no # Added via focus
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			equipment_bonus = {
+				fighter_navy_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				interceptor_navy_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				night_fighter_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				cv_fighter_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				cv_mr_fighter_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				cv_CAS_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				cv_nav_bomber_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				tac_bomber_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+				flying_boat_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+			}
+		}
+		japanese_liscense_cost_int_one = {
+			picture = generic_production_bonus
+			
+			allowed = {
+				always = no
+			}
+
+			equipment_bonus = {
+				cv_fighter_equipment = {
+					build_cost_ic = 0.01 instant = yes
+				}	
+				#jap_ijn_land_fighter = {
+				#	build_cost_ic = 0.05 instant = yes
+				#}	
+			}
+		}
+		japanese_liscense_cost_int_two = {
+			picture = generic_production_bonus
+			allowed = {
+				always = no
+			}
+
+			equipment_bonus = {
+				cv_fighter_equipment = {
+					build_cost_ic = 0.02 instant = yes
+				}	
+				#jap_ijn_land_fighter = {
+				#	build_cost_ic = 0.1 instant = yes
+				#}	
+			}
+		}
+		daitoakyoeiken = {
+			allowed = {
+				always = no # Added via focus
+			}
+			
+			picture = generic_intel_bonus
+
+			removal_cost = -1	
+			
+			modifier = {
+				join_faction_tension = 1.00
+				ai_get_ally_desire_factor = -100
+			}			
+		}
+		JAP_Kaigun_shinko_doctrine = {
+			
+			allowed = {
+				original_tag = JAP
+			}
+			
+			picture = generic_army_war_college
+			
+			removal_cost = -1 
+			
+			modifier = {
+			    special_forces_cap = 0.01
+				naval_invasion_division_cap = 1
+				invasion_preparation = -0.1
+				transport_capacity = -0.05
+			}
+		}
+		JAP_BUR_train = {
+			picture = war_taxes
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+			
+			modifier = {
+				command_power_gain = -0.1
+				training_time_factor = 0.01
+				experience_gain_army = 0.01
+			}
+		}
+		JAP_strike = {
+			picture = war_taxes
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+			targeted_modifier = {
+				tag = JAP
+				attack_bonus_against = -0.2
+				defense_bonus_against = -0.5
+			}
+			targeted_modifier = {
+				tag = MAN
+				attack_bonus_against = -0.2
+				defense_bonus_against = -0.5
+			}
+			targeted_modifier = {
+				tag = MEN
+				attack_bonus_against = -0.2
+				defense_bonus_against = -0.5
+			}
+			targeted_modifier = {
+				tag = EHA
+				attack_bonus_against = -0.2
+				defense_bonus_against = -0.5
+			}
+		}
+	}
+	# TECHNOLOGY
+	naval_manufacturer = {
+		designer = yes
+
+		yokosuka_naval_arsenal = {
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				always = no
+			}		
+			research_bonus = {
+				cv_tech = 0.10
+				dd_tech = 0.05
+				cl_tech = 0.05
+			}
+
+			traits = { carrier_battlegroup_naval_manufacturer  naval_manufacturers_trait }
+
+			modifier = {
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_yokosuka_naval_arsenal } }
+					set_country_flag = has_research_idea_yokosuka_naval_arsenal
+					add_to_variable = { research_modifier@cv_tech = 0.10 }
+					add_to_variable = { research_modifier@dd_tech = 0.05 }
+					add_to_variable = { research_modifier@cl_tech = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_yokosuka_naval_arsenal }
+					clr_country_flag = has_research_idea_yokosuka_naval_arsenal
+					subtract_from_variable = { research_modifier@cv_tech = 0.10 }
+					subtract_from_variable = { research_modifier@dd_tech = 0.05 }
+					subtract_from_variable = { research_modifier@cl_tech = 0.05 }
+				}
+			}
+		}
+		kawasaki_heavy_industries = {
+			allowed = {
+				original_tag = JAP
+			}
+			research_bonus = {
+				cv_tech = 0.10
+				dd_tech = 0.05
+				cl_tech = 0.05
+			}
+
+			traits = { armored_carrier_battlegroup_naval_manufacturer  naval_manufacturers_trait }
+
+			available = {
+				always = no
+				if = {
+					limit = {
+						is_ai = no
+					}
+					531 = { dockyard > 6 }
+				}
+			}
+			
+			modifier = {
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_kawasaki_heavy_industries } }
+					set_country_flag = has_research_idea_kawasaki_heavy_industries
+					add_to_variable = { research_modifier@cv_tech = 0.10 }
+					add_to_variable = { research_modifier@dd_tech = 0.05 }
+					add_to_variable = { research_modifier@cl_tech = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_kawasaki_heavy_industries }
+					clr_country_flag = has_research_idea_kawasaki_heavy_industries
+					subtract_from_variable = { research_modifier@cv_tech = 0.10 }
+					subtract_from_variable = { research_modifier@dd_tech = 0.05 }
+					subtract_from_variable = { research_modifier@cl_tech = 0.05 }
+				}
+			}
+		}
+		mitsubishi_heavy_industries = {
+			allowed = {
+				original_tag = JAP
+			}
+			
+			research_bonus = {
+				cv_tech = 0.10
+				dd_tech = 0.05
+				cl_tech = 0.05
+			}
+
+			traits = { support_carrier_naval_manufacturer  naval_manufacturers_trait }
+
+			available = {
+				always = no
+				528 = { dockyard > 6 }
+			}
+			
+			modifier = {
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_mitsubishi_heavy_industries } }
+					set_country_flag = has_research_idea_mitsubishi_heavy_industries
+					add_to_variable = { research_modifier@cv_tech = 0.10 }
+					add_to_variable = { research_modifier@dd_tech = 0.05 }
+					add_to_variable = { research_modifier@cl_tech = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_mitsubishi_heavy_industries }
+					clr_country_flag = has_research_idea_mitsubishi_heavy_industries
+					subtract_from_variable = { research_modifier@cv_tech = 0.10 }
+					subtract_from_variable = { research_modifier@dd_tech = 0.05 }
+					subtract_from_variable = { research_modifier@cl_tech = 0.05 }
+				}
+			}
+		}
+		kure_naval_arsenal = {
+			allowed = {
+				original_tag = JAP
+			}
+			
+			research_bonus = {
+				ca_tech = 0.10
+				bc_tech = 0.10
+				bb_tech = 0.10
+			}
+			traits = { grand_battlefleet_naval_manufacturer  naval_manufacturers_trait }
+
+			available = {
+				always = no
+				529 = { dockyard > 6 }
+			}
+			
+			modifier = {
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_kure_naval_arsenal } }
+					set_country_flag = has_research_idea_kure_naval_arsenal
+					add_to_variable = { research_modifier@ca_tech = 0.10 }
+					add_to_variable = { research_modifier@bc_tech = 0.10 }
+					add_to_variable = { research_modifier@bb_tech = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_kure_naval_arsenal }
+					clr_country_flag = has_research_idea_kure_naval_arsenal
+					subtract_from_variable = { research_modifier@ca_tech = 0.10 }
+					subtract_from_variable = { research_modifier@bc_tech = 0.10 }
+					subtract_from_variable = { research_modifier@bb_tech = 0.10 }
+				}
+			}
+		}
+		maizuru_naval_arsenal = {
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				always = no
+			}				
+			research_bonus = {
+				dd_tech = 0.10
+				cl_tech = 0.10
+			}
+
+			traits = { fleet_escort_naval_manufacturer  naval_manufacturers_trait }
+
+			modifier = {
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_maizuru_naval_arsenal } }
+					set_country_flag = has_research_idea_maizuru_naval_arsenal
+					add_to_variable = { research_modifier@dd_tech = 0.10 }
+					add_to_variable = { research_modifier@cl_tech = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_maizuru_naval_arsenal }
+					clr_country_flag = has_research_idea_maizuru_naval_arsenal
+					subtract_from_variable = { research_modifier@dd_tech = 0.10 }
+					subtract_from_variable = { research_modifier@cl_tech = 0.10 }
+				}
+			}
+		}
+		sasebo_naval_arsenal = {
+			allowed = {
+				original_tag = JAP
+			}
+
+			research_bonus = {
+				dd_tech = 0.10
+				cl_tech = 0.10
+			}
+
+			traits = { convoy_escort_naval_manufacturer  naval_manufacturers_trait }
+
+			modifier = {
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_sasebo_naval_arsenal } }
+					set_country_flag = has_research_idea_sasebo_naval_arsenal
+					add_to_variable = { research_modifier@dd_tech = 0.10 }
+					add_to_variable = { research_modifier@cl_tech = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_sasebo_naval_arsenal }
+					clr_country_flag = has_research_idea_sasebo_naval_arsenal
+					subtract_from_variable = { research_modifier@dd_tech = 0.10 }
+					subtract_from_variable = { research_modifier@cl_tech = 0.10 }
+				}
+			}
+		}
+	}
+	
+	aircraft_manufacturer = {
+		designer = yes
+		
+		aichi = {
+			allowed = {
+				original_tag = JAP
+			}
+			
+			available = {
+				always = no
+			}
+			
+			research_bonus = {
+				aichi_air = 0.05
+				air_equipment = 0.05
+			}
+			
+			traits = { 
+				#aichi_manufacturer  
+				aircraft_manufacturer_trait 
+			}
+			
+			equipment_bonus = {
+				cv_CAS_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				cv_nav_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				night_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+			}
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_aichi } }
+					set_country_flag = has_research_idea_aichi
+					add_to_variable = { research_modifier@aichi_air = 0.05 }
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_aichi }
+					clr_country_flag = has_research_idea_aichi
+					subtract_from_variable = { research_modifier@aichi_air = 0.05 }
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+		kawasakiair = { 
+			allowed = {
+				original_tag = JAP
+			}
+			
+			available = {
+				always = no
+			}
+			
+			research_bonus = {
+				kawasaki_air = 0.05
+				air_equipment = 0.05
+			}
+			
+			equipment_bonus = {
+				fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				fighter_alt_equipment = {
+					build_cost_ic = -0.025 reliability = 0.05
+				}
+				heavy_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				light_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				twin_cas_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				quad_engine_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+			}
+
+			traits = { 
+				#kawasaki_manufacturer 
+				aircraft_manufacturer_trait 
+			}
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_kawasakiair } }
+					set_country_flag = has_research_idea_kawasakiair
+					add_to_variable = { research_modifier@kawasaki_air = 0.05 }
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_kawasakiair }
+					clr_country_flag = has_research_idea_kawasakiair
+					subtract_from_variable = { research_modifier@kawasaki_air = 0.05 }
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+		hitachi = {
+			allowed = {
+				original_tag = JAP
+			}
+			
+			available = {
+				has_country_flag = heinkel_liscense_done
+			}
+			
+			research_bonus = {
+				air_equipment = 0.07
+			}
+			
+			equipment_bonus = {
+				fighter_navy_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				interceptor_navy_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+			}
+			
+			traits = { 
+				#heinkel_manufacturer  
+				aircraft_manufacturer_trait 
+			}
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_hitachi } }
+					set_country_flag = has_research_idea_hitachi
+					add_to_variable = { research_modifier@air_equipment = 0.07 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_hitachi }
+					clr_country_flag = has_research_idea_hitachi
+					subtract_from_variable = { research_modifier@air_equipment = 0.07 }
+				}
+			}
+		}
+		mitsubishi = {
+			picture = GFX_idea_mitsubishi
+			allowed = {
+				original_tag = JAP
+			}
+			
+			available = {
+				always = no
+			}
+			
+			research_bonus = {
+				mitsubishi_air = 0.05
+				air_equipment = 0.05
+			}
+			
+			equipment_bonus = {
+				heavy_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				interceptor_navy_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				cv_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				tac_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}				
+				nav_bomber_gb_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				fast_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				light_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				CAS_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				rocket_interceptor_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+
+			}
+			traits = { 
+				#mitsubishi_manufacturer  
+				aircraft_manufacturer_trait 
+			}
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_mitsubishi } }
+					set_country_flag = has_research_idea_mitsubishi
+					add_to_variable = { research_modifier@mitsubishi_air = 0.05 }
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_mitsubishi }
+					clr_country_flag = has_research_idea_mitsubishi
+					subtract_from_variable = { research_modifier@mitsubishi_air = 0.05 }
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}	
+		nakajima = {
+			allowed = {
+				original_tag = JAP
+			}
+			
+			research_bonus = {
+				nakajima_air = 0.05
+				air_equipment = 0.05
+			}
+			
+			equipment_bonus = {
+				quad_engine_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				fighter_equipment = {
+					build_cost_ic = -0.025 reliability = 0.05
+				}
+				fighter_alt_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				night_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				fast_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				cv_nav_bomber_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				jet_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				jet_mr_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+			}
+			
+			traits = { 
+				#nakajima_manufacturer  
+				aircraft_manufacturer_trait 
+			}
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_nakajima } }
+					set_country_flag = has_research_idea_nakajima
+					add_to_variable = { research_modifier@nakajima_air = 0.05 }
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_nakajima }
+					clr_country_flag = has_research_idea_nakajima
+					subtract_from_variable = { research_modifier@nakajima_air = 0.05 }
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}	
+		tachikawa = {
+			allowed = {
+				original_tag = JAP
+			}
+			
+			research_bonus = {
+				tachikawa_air = 0.05
+				air_equipment = 0.05
+			}
+			
+			equipment_bonus = {
+				interceptor_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				CAS_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+			}
+			
+			traits = { 
+				#tachikawa_manufacturer  
+				aircraft_manufacturer_trait
+			}
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_tachikawa } }
+					set_country_flag = has_research_idea_tachikawa
+					add_to_variable = { research_modifier@tachikawa_air = 0.05 }
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_tachikawa }
+					clr_country_flag = has_research_idea_tachikawa
+					subtract_from_variable = { research_modifier@tachikawa_air = 0.05 }
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}	
+		yokosuka = {
+			allowed = {
+				original_tag = JAP
+			}
+			
+			available = {
+				always = no
+			}
+			
+			research_bonus = {
+				yokosuka_air = 0.05
+				air_equipment = 0.05
+			}
+			
+			equipment_bonus = {
+				cv_CAS_equipment = {  #yokosuka_d4y_equipment
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				cv_nav_bomber_equipment = {  #yokosuka_b4y
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+				tac_bomber_equipment = {  #yokosuka_p1y1
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				nav_bomber_gb_equipment = {
+					build_cost_ic = -0.05 reliability = 0.05
+				}
+			}
+			
+			traits = { 
+				#yokosuka_manufacturer  
+				aircraft_manufacturer_trait 
+			}
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_yokosuka } }
+					set_country_flag = has_research_idea_yokosuka
+					add_to_variable = { research_modifier@yokosuka_air = 0.05 }
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_yokosuka }
+					clr_country_flag = has_research_idea_yokosuka
+					subtract_from_variable = { research_modifier@yokosuka_air = 0.05 }
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}	
+	}
+	aircraft_manufacturer = {
+		designer = yes
+	
+		kyushu = {
+			allowed = {
+				original_tag = JAP
+			}
+			
+			available = {
+				always = no
+			}
+			
+			research_bonus = {
+				kyushu_air = 0.05
+				air_equipment = 0.07
+			}
+			
+			equipment_bonus = {
+				interceptor_navy_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+			}
+			traits = { 
+				#kyushu_manufacturer  
+				aircraft_manufacturer_trait 
+			}
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_kyushu } }
+					set_country_flag = has_research_idea_kyushu
+					add_to_variable = { research_modifier@kyushu_air = 0.05 }
+					add_to_variable = { research_modifier@air_equipment = 0.07 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_kyushu }
+					clr_country_flag = has_research_idea_kyushu
+					subtract_from_variable = { research_modifier@kyushu_air = 0.05 }
+					subtract_from_variable = { research_modifier@air_equipment = 0.07 }
+				}
+			}
+		}	
+		rikugun = {
+			allowed = {
+				original_tag = JAP
+			}
+			
+			available = {
+				always = no
+			}
+			
+			research_bonus = {
+				rikugun_air = 0.05
+				air_equipment = 0.07
+			}
+			
+			equipment_bonus = {
+				twin_cas_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+			}
+			traits = { 
+				aircraft_manufacturer_trait 
+			}			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_rikugun } }
+					set_country_flag = has_research_idea_rikugun
+					add_to_variable = { research_modifier@rikugun_air = 0.05 }
+					add_to_variable = { research_modifier@air_equipment = 0.07 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_rikugun }
+					clr_country_flag = has_research_idea_rikugun
+					subtract_from_variable = { research_modifier@rikugun_air = 0.05 }
+					subtract_from_variable = { research_modifier@air_equipment = 0.07 }
+				}
+			}
+		}	
+		kawanishi = { 
+			allowed = {
+				original_tag = JAP
+			}
+			
+			available = {
+				always = no
+			}
+			
+			research_bonus = {
+				kawanishi_air = 0.05
+				air_equipment = 0.05
+			}
+			
+			traits = { 
+				#kawanishi_manufacturer  
+				aircraft_manufacturer_trait
+			}
+			
+			equipment_bonus = {
+				fighter_navy_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				cv_mr_fighter_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+				flying_boat_equipment = {
+					build_cost_ic = -0.05 reliability = 0.1
+				}
+			}
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_kawanishi } }
+					set_country_flag = has_research_idea_kawanishi
+					add_to_variable = { research_modifier@kawanishi_air = 0.05 }
+					add_to_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_kawanishi }
+					clr_country_flag = has_research_idea_kawanishi
+					subtract_from_variable = { research_modifier@kawanishi_air = 0.05 }
+					subtract_from_variable = { research_modifier@air_equipment = 0.05 }
+				}
+			}
+		}
+	}
+	
+	industrial_concern = {
+		kawasaki = {
+			picture = GFX_idea_kawasaki
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				always = no
+			}		
+			research_bonus = {
+				industry = 0.10
+			}
+			
+			traits = { industrial_concern  industrial_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_kawasaki } }
+					set_country_flag = has_research_idea_kawasaki
+					add_to_variable = { research_modifier@industry = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_kawasaki }
+					clr_country_flag = has_research_idea_kawasaki
+					subtract_from_variable = { research_modifier@industry = 0.10 }
+				}
+			}
+		}
+
+		JAP_idemitsu_kosan = {
+			picture = generic_industrial_concern_2
+			
+			allowed = {
+				original_tag = JAP
+			}
+			
+			available = {
+				always = no
+			}
+			
+			research_bonus = {
+				industry = 0.05
+				synth_resources = 0.1
+			}
+			traits = { refinery_concern  industrial_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_JAP_idemitsu_kosan } }
+					set_country_flag = has_research_idea_JAP_idemitsu_kosan
+					add_to_variable = { research_modifier@industry = 0.05 }
+					add_to_variable = { research_modifier@synth_resources = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_JAP_idemitsu_kosan }
+					clr_country_flag = has_research_idea_JAP_idemitsu_kosan
+					subtract_from_variable = { research_modifier@industry = 0.05 }
+					subtract_from_variable = { research_modifier@synth_resources = 0.1 }
+				}
+			}
+		}
+		JAP_obayashi = {
+			picture = man_five_year_plan_industry
+			allowed = {
+				original_tag = JAP
+			}	
+			research_bonus = {
+				construction_tech = 0.15
+			}
+			traits = { construction_company  industrial_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_JAP_obayashi } }
+					set_country_flag = has_research_idea_JAP_obayashi
+					add_to_variable = { research_modifier@construction_tech = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_JAP_obayashi }
+					clr_country_flag = has_research_idea_JAP_obayashi
+					subtract_from_variable = { research_modifier@construction_tech = 0.15 }
+				}
+			}
+		}		
+	}
+	electrical_concern = {
+		sumitomo = {
+			allowed = {
+				original_tag = JAP
+			}
+			
+			research_bonus = {
+				electronics = 0.10
+			}
+			
+			traits = { electronics_concern  electrical_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_sumitomo } }
+					set_country_flag = has_research_idea_sumitomo
+					add_to_variable = { research_modifier@electronics = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_sumitomo }
+					clr_country_flag = has_research_idea_sumitomo
+					subtract_from_variable = { research_modifier@electronics = 0.10 }
+				}
+			}
+		}
+		JAP_tama = {
+			picture = radar_concern
+			allowed = {
+				original_tag = JAP
+			}
+			
+			cost = 150
+			
+			available = {
+				always = no
+			}
+			
+			research_bonus = {				
+				radar_tech = 0.15
+			}
+			traits = { radar_concern  electrical_concern_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_JAP_tama } }
+					set_country_flag = has_research_idea_JAP_tama
+					add_to_variable = { research_modifier@radar_tech = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_JAP_tama }
+					clr_country_flag = has_research_idea_JAP_tama
+					subtract_from_variable = { research_modifier@radar_tech = 0.15 }
+				}
+			}
+		}
+		JAP_domei = {
+			picture = radio_concern
+			allowed = {
+				original_tag = JAP
+			}
+			
+			cost = 150
+			
+			available = {
+				always = no
+			}
+			
+			research_bonus = {
+				radio_tech = 0.14
+				encryption_tech = 0.01
+			}
+			traits = { radio_concern  electrical_concern_trait }		
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_JAP_domei } }
+					set_country_flag = has_research_idea_JAP_domei
+					add_to_variable = { research_modifier@radio_tech = 0.14 }
+					add_to_variable = { research_modifier@encryption_tech = 0.01 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_JAP_domei }
+					clr_country_flag = has_research_idea_JAP_domei
+					subtract_from_variable = { research_modifier@radio_tech = 0.14 }
+					subtract_from_variable = { research_modifier@encryption_tech = 0.01 }
+				}
+			}
+		}	
+	}
+	
+	materiel_manufacturer = {
+		designer = yes
+		
+		tokyo_arsenal = {
+			allowed = {
+				original_tag = JAP
+			}
+			
+			research_bonus = {
+				infantry_weapons = 0.10
+			}
+			
+			traits = { infantry_equipment_manufacturer  materiel_manufacturer_trait }
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_tokyo_arsenal } }
+					set_country_flag = has_research_idea_tokyo_arsenal
+					add_to_variable = { research_modifier@infantry_weapons = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_tokyo_arsenal }
+					clr_country_flag = has_research_idea_tokyo_arsenal
+					subtract_from_variable = { research_modifier@infantry_weapons = 0.10 }
+				}
+			}
+		}
+		osaka_army_arsenal_artillery = {
+			
+			allowed = {
+				original_tag = JAP
+			}
+			
+			research_bonus = {
+				artillery = 0.10
+			}
+
+			traits = { artillery_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_osaka_army_arsenal_artillery } }
+					set_country_flag = has_research_idea_osaka_army_arsenal_artillery
+					add_to_variable = { research_modifier@artillery = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_osaka_army_arsenal_artillery }
+					clr_country_flag = has_research_idea_osaka_army_arsenal_artillery
+					subtract_from_variable = { research_modifier@artillery = 0.10 }
+				}
+			}
+		}
+		nissan = {
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				always = no
+			}			
+			research_bonus = {
+				motorized_equipment = 0.10
+			}
+			equipment_bonus = {
+				motorized_AC_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+			}
+			traits = { motorized_equipment_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_nissan } }
+					set_country_flag = has_research_idea_nissan
+					add_to_variable = { research_modifier@motorized_equipment = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_nissan }
+					clr_country_flag = has_research_idea_nissan
+					subtract_from_variable = { research_modifier@motorized_equipment = 0.10 }
+				}
+			}
+		}
+		toyota_manu = {
+						
+			allowed = {
+				original_tag = JAP
+			}
+			picture = generic_tank_manufacturer_1
+			
+			available = {
+				always = no
+			}
+			research_bonus = {
+				motorized_equipment = 0.15
+			}
+			equipment_bonus = {
+				motorized_lia_equipment = {
+					build_cost_ic = -0.05 instant = yes
+				}
+			}
+			traits = { motorized_equipment_manufacturer  materiel_manufacturer_trait }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_toyota_manu } }
+					set_country_flag = has_research_idea_toyota_manu
+					add_to_variable = { research_modifier@motorized_equipment = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_toyota_manu }
+					clr_country_flag = has_research_idea_toyota_manu
+					subtract_from_variable = { research_modifier@motorized_equipment = 0.15 }
+				}
+			}
+		}
+	}
+	
+	tank_manufacturer = {
+		designer = yes
+	
+		osaka_army_arsenal = {
+			
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				always = no
+			}
+			
+			research_bonus = {
+				armor_tech = 0.10
+			}
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.02 reliability = 0.01 armor_value = 0.02
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_light tank_manufacturer_discount_medium tank_manufacturer_discount_medium_advanced }
+
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_osaka_army_arsenal } }
+					set_country_flag = has_research_idea_osaka_army_arsenal
+					add_to_variable = { research_modifier@armor_tech = 0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_osaka_army_arsenal }
+					clr_country_flag = has_research_idea_osaka_army_arsenal
+					subtract_from_variable = { research_modifier@armor_tech = 0.10 }
+				}
+			}
+		}
+		JAP_tank_manu = {
+			
+			allowed = {
+				original_tag = JAP
+			}
+			
+			picture = generic_tank_manufacturer_2
+			
+			research_bonus = {
+				armor_tech = 0.05
+			}
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.02
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_tankette tank_manufacturer_discount_light tank_manufacturer_discount_medium }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_JAP_tank_manu } }
+					set_country_flag = has_research_idea_JAP_tank_manu
+					add_to_variable = { research_modifier@armor_tech = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_JAP_tank_manu }
+					clr_country_flag = has_research_idea_JAP_tank_manu
+					subtract_from_variable = { research_modifier@armor_tech = 0.05 }
+				}
+			}
+		}	
+		mitsubishi_tanks = {
+			
+			allowed = {
+				original_tag = JAP
+			}
+			
+			picture = generic_tank_manufacturer_3
+			
+			available = {
+				always = no
+			}	
+			
+			research_bonus = {
+				armor_tech = 0.07
+			}
+			equipment_bonus = {
+				armor = {
+					reliability = 0.01 soft_attack = 0.01 hard_attack = 0.01
+				}
+			}
+			traits = { tank_manufacturer_trait tank_manufacturer_discount_tankette tank_manufacturer_discount_light tank_manufacturer_discount_medium tank_manufacturer_discount_medium_advanced }
+			
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_mitsubishi_tanks } }
+					set_country_flag = has_research_idea_mitsubishi_tanks
+					add_to_variable = { research_modifier@armor_tech = 0.07 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_mitsubishi_tanks }
+					clr_country_flag = has_research_idea_mitsubishi_tanks
+					subtract_from_variable = { research_modifier@armor_tech = 0.07 }
+				}
+			}
+		}		
+	}	
+}
+### EOF ###

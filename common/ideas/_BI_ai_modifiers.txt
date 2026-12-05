@@ -1,0 +1,1314 @@
+
+
+
+ideas = {
+	hidden_ideas = {
+		ai_useless_country = {
+			name = "AI | Irrelevant Country"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				#supply_node_range = -1.5
+				production_factory_max_efficiency_factor = -0.05
+				#industrial_capacity_factory = -0.80
+				political_power_factor = -0.5
+				
+				#civilian_factory_use = 25
+			}
+		}
+		ai_SOV_dont_build_supply_for_invader = {
+			name = "AI | SOV: Do not upgrade rail for invader"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				production_speed_rail_way_factor = -2
+			}
+			
+			cancel = {
+				has_war = yes
+			}
+		}
+		ai_ITA_ethiopia_war = {
+			name = "AI | Boost ITA during Ethiopia war"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				army_speed_factor = 0.2
+				army_attack_speed_factor = 0.2
+			}
+		}	
+		ai_GER_french_war = {
+			name = "AI | Boost GER during French war"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				army_speed_factor = 0.25
+				armor_factor = 0.25
+			}
+		}	
+		ai_GER_soviet_war = {
+			name = "AI | Boost GER during Barbarssa"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				army_attack_speed_factor = 0.30
+				org_damage_multiplier = -0.6
+				str_damage_multiplier = -0.7
+			}
+			
+			targeted_modifier = {
+				tag = SOV
+				attack_bonus_against = 0.4
+				breakthrough_bonus_against = 0.4
+			}
+		}	
+		ai_GER_norway_war = {
+			name = "AI | Boost GER against Norway"
+			
+			allowed = { always = no }
+			
+			targeted_modifier = {
+				tag = NOR
+				attack_bonus_against = 0.25
+				defense_bonus_against = 0.25
+			}
+		}
+		ai_FRA_base_construction = {
+			name = "AI | Nerf FRA buildup before war"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				production_speed_buildings_factor = -0.3
+			}
+			
+		}	
+		ai_FRA_ramp_construction = {
+			name = "AI | Boost FRA buildup during war"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				production_speed_buildings_factor = 1.25
+			}
+			
+			cancel = { has_capitulated = yes }
+		}
+		ai_FRA_phoney_air = {
+			name = "AI | Boost FRA airforce on its territory during phoney"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				air_superiority_efficiency = 0.1
+				air_home_defence_factor = 1.5
+			}
+			
+			cancel = { 
+				OR = {
+					GER = {
+						has_war_with = BEL
+					}
+					has_capitulated = yes
+				}
+			}
+		}
+		ai_finish_naval/nrm_ship_hull_capital = {
+			allowed = { always = no }
+			
+			equipment_bonus = {
+				nrm_ship_hull_capital = {
+					build_cost_ic = -2
+					instant = yes
+				}
+			}
+		}
+		ai_finish_naval/nrm_ship_hull_cruiser = {
+			allowed = { always = no }
+			
+			equipment_bonus = {
+				nrm_ship_hull_cruiser = {
+					build_cost_ic = -2
+					instant = yes
+				}
+			}
+		}
+		ai_disable_supply = {
+			name = "AI | Disable Supply"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				supply_node_range = -100
+				out_of_supply_factor = -1.5
+				supply_consumption_factor = -1.5
+			}
+		}
+		
+		ai_dont_join_faction = {
+			name = "No desire to join faction"
+			allowed = { always = no }
+			
+			modifier = {
+				ai_get_ally_desire_factor = -1000
+			}
+		}
+		
+		ai_dont_join_ally = {
+			allowed = { always = no }
+			
+			modifier = {
+				ai_join_ally_desire_factor = -1000
+			}
+		}
+		
+		ai_dont_call_ally = {
+			allowed = { always = no }
+			
+			modifier = {
+				ai_call_ally_desire_factor = -1000
+			}
+		}
+		
+		ai_front_defense_1 = {
+			name = "AI | Front Defence 1"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				ai_focus_defense_factor = 0.05
+			}
+		}
+		ai_front_defense_2 = {
+			name = "AI | Front Defence 2"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				ai_focus_defense_factor = 0.1
+			}
+		}
+		ai_front_defense_3 = {
+			name = "AI | Front Defence 3"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				ai_focus_defense_factor = 0.15
+			}
+		}
+		ai_front_defense_4 = {
+			name = "AI | Front Defence 4"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				ai_focus_defense_factor = 0.2
+			}
+		}
+		ai_front_defense_5 = {
+			name = "AI | Front Defence 5"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				ai_focus_defense_factor = 0.25
+			}
+		}
+		ai_front_attack_1 = {
+			name = "AI | Front Attack 1"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				ai_focus_aggressive_factor = 0.05
+			}
+		}
+		ai_front_attack_2 = {
+			name = "AI | Front Attack 2"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				ai_focus_aggressive_factor = 0.1
+			}
+		}
+		ai_front_attack_3 = {
+			name = "AI | Front Attack 3"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				ai_focus_aggressive_factor = 0.15
+			}
+		}
+		ai_front_attack_4 = {
+			name = "AI | Front Attack 4"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				ai_focus_aggressive_factor = 0.2
+			}
+		}
+		ai_front_attack_5 = {
+			name = "AI | Front Attack 5"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				ai_focus_aggressive_factor = 0.25
+			}
+		}
+		
+		ai_force_update_steel_imports = {
+			allowed = { always = no }
+			name = "Force Update Steel Import"
+			
+			modifier = {
+				country_resource_cost_steel = -2000
+			}
+		}
+		ai_force_update_aluminium_imports = {
+			allowed = { always = no }
+			name = "Force Update Aluminium Import"
+			
+			modifier = {
+				country_resource_cost_aluminium = -2000
+			}
+		}
+		
+		BI_difficulty_ai_modifier/static = {
+			name = "AI | Static Modifier"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				
+				equipment_capture_factor = -1
+				embargo_cost_factor = 20
+				embargo_threshold_factor = 20
+				military_leader_cost_factor = -0.80
+				promote_cost_factor = -0.8
+				ai_desired_divisions_factor = -1
+				country_resource_cost_shipyard_capital = -8000
+				country_resource_cost_air_production = -8000
+				country_resource_cost_tank_production = -8000
+				country_resource_cost_artillery_production = -8000
+				country_resource_cost_engine_production = -8000				
+				law_economy_switch_speed_factor = 7
+				law_mobilization_switch_speed_factor = 7
+				law_cadet_training_switch_speed_factor = 7
+				law_officer_training_switch_speed_factor = 7
+				
+				air_accidents_factor = -0.40
+				air_manpower_requirement_factor = -0.5
+				air_untrained_pilots_penalty_factor = -1
+				
+				naval_supply_consumption_factor = -0.95
+				navy_fuel_consumption_factor = -0.6
+				repair_speed_factor = 1
+				
+				production_factory_efficiency_gain_factor = 1
+			
+				attrition = -0.4
+				heat_attrition_factor = -0.4
+				winter_attrition_factor = -0.4
+				
+				training_time_army_factor = -0.5
+				
+				special_forces_cap_flat = 1000
+			
+			}
+		}
+		
+		BI_difficulty_ai_modifier/0 = {
+			name = "AI | Very Easy Difficulty"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_gain_factor = 0.1
+			
+			}
+		}
+		BI_difficulty_ai_modifier/1 = {
+			name = "AI | Easy Difficulty"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_gain_factor = 0.2
+			
+			}
+		}
+		BI_difficulty_ai_modifier/2 = {
+			allowed = { always = no }
+			name = "AI | Normal Difficulty"
+			modifier = {
+				fuel_gain_factor = 0.3
+				production_lack_of_resource_penalty_factor = -0.1
+				
+				air_mission_efficiency = 0.05
+			}
+		}
+		BI_difficulty_ai_modifier/3 = {
+			name = "AI | Hard Difficulty"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_gain_factor = 0.4
+				production_lack_of_resource_penalty_factor = -0.2
+				
+				air_mission_efficiency = 0.1
+				
+				ai_desired_units = 0.125
+				ai_desired_planes = 0.125
+				air_production_capacity = 1
+				#tank_production_capacity = 1
+				
+				custom_modifier_tooltip = ai_difficulty_3_tooltip
+			}
+		}
+		BI_difficulty_ai_modifier/4 = {
+			name = "AI | Very Hard Difficulty"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_gain_factor = 0.5
+				production_lack_of_resource_penalty_factor = -0.3
+				
+				air_mission_efficiency = 0.15
+				
+				ai_desired_units = 0.25
+				ai_desired_planes = 0.25
+				air_production_capacity = 2
+				#tank_production_capacity = 2
+				
+				custom_modifier_tooltip = ai_difficulty_4_tooltip
+			}
+		}
+		#AT WAR WITH PLAYER
+		BI_difficulty_ai_modifier/enemy_player/0 = {
+			name = "AI | Player Enemy | Very Easy Difficulty"
+			
+			allowed = { always = no }
+			
+			modifier = {
+			}
+		}
+		BI_difficulty_ai_modifier/enemy_player/1 = {
+			name = "AI | Player Enemy | Easy Difficulty"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				hidden_modifier = {
+					experience_gain_army_unit = 1
+					experience_gain_army_unit_factor = 0.25
+					
+					experience_gain_navy_unit = 1
+					experience_gain_navy_unit_factor = 0.25
+					
+					air_wing_xp_loss_when_killed_factor = -0.25
+					air_mission_xp_gain_factor = 0.25
+					air_training_xp_gain_factor = 0.25
+					
+					army_speed_factor = 0.2
+					army_attack_speed_factor = -0.2
+				}
+				custom_modifier_tooltip = ai_difficulty_experience_25
+				custom_modifier_tooltip = ai_difficulty_speed_20
+				army_strength_factor = 0.05
+			}
+		}
+		BI_difficulty_ai_modifier/enemy_player/2 = {
+			allowed = { always = no }
+			name = "AI | Player Enemy | Normal Difficulty"
+			
+			modifier = {
+				hidden_modifier = {
+					experience_gain_army_unit = 2
+					experience_gain_army_unit_factor = 0.5
+					
+					experience_gain_navy_unit = 2
+					experience_gain_navy_unit_factor = 0.5
+					
+					air_wing_xp_loss_when_killed_factor = -0.5
+					air_mission_xp_gain_factor = 0.5
+					air_training_xp_gain_factor = 0.5
+					
+					army_speed_factor = 0.33
+					army_attack_speed_factor = -0.33
+				}
+				custom_modifier_tooltip = ai_difficulty_experience_50
+				custom_modifier_tooltip = ai_difficulty_speed_33
+				
+				army_strength_factor = 0.1
+				
+				out_of_supply_factor = -0.1
+			}
+		}	
+		BI_difficulty_ai_modifier/enemy_player/3 = {
+			name = "AI | Player Enemy | Hard Difficulty"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				hidden_modifier = {
+					experience_gain_army_unit = 3
+					experience_gain_army_unit_factor = 1
+					
+					experience_gain_navy_unit = 3
+					experience_gain_navy_unit_factor = 1
+					
+					air_wing_xp_loss_when_killed_factor = -0.75
+					air_mission_xp_gain_factor = 1
+					air_training_xp_gain_factor = 1
+					
+					army_speed_factor = 0.5
+					army_attack_speed_factor = -0.5
+				}
+				custom_modifier_tooltip = ai_difficulty_experience_100
+				custom_modifier_tooltip = ai_difficulty_speed_50
+				
+				army_strength_factor = 0.15
+				armor_factor = 0.1
+				
+				out_of_supply_factor = -0.15
+			}
+		}
+		BI_difficulty_ai_modifier/enemy_player/4 = {
+			name = "AI | Player Enemy | Very Hard Difficulty"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				hidden_modifier = {
+					experience_gain_army_unit = 3
+					experience_gain_army_unit_factor = 2
+					
+					experience_gain_navy_unit = 3
+					experience_gain_navy_unit_factor = 2
+					
+					air_wing_xp_loss_when_killed_factor = -1
+					air_mission_xp_gain_factor = 2
+					air_training_xp_gain_factor = 2
+					
+					army_speed_factor = 0.75
+					army_attack_speed_factor = -0.75
+				}
+				custom_modifier_tooltip = ai_difficulty_experience_200
+				custom_modifier_tooltip = ai_difficulty_speed_75
+				army_strength_factor = 0.2
+				armor_factor = 0.2
+				
+				out_of_supply_factor = -0.25
+			}
+		}
+		#ORIGINAL MAJORS 
+		BI_difficulty_ai_modifier/majors/0 = {
+			name = "AI | Major | Very Easy Difficulty"
+			
+			allowed = { always = no }
+			
+			modifier = {
+			
+			}
+		}
+		BI_difficulty_ai_modifier/majors/1 = {
+			name = "AI | Major | Easy Difficulty"
+			
+			allowed = { always = no }
+			
+			modifier = {
+			
+			}
+		}
+		BI_difficulty_ai_modifier/majors/2 = {
+			allowed = { always = no }
+			name = "AI | Major | Normal Difficulty"
+			modifier = {
+			
+				#industry_repair_factor = 2
+				
+			}
+		}
+		
+		
+		BI_difficulty_ai_modifier/majors/3 = {
+			name = "AI | Major | Hard Difficulty"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				#industry_repair_factor = 15
+			
+			}
+		}
+		BI_difficulty_ai_modifier/majors/4 = {
+			name = "AI | Major | Very Hard Difficulty"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				#industry_repair_factor = 30
+			
+			}
+		}
+		
+		#############################################
+		### AI CIV FUEL
+		
+		ai_civ_fuel_1 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 4
+			}
+		}
+		ai_civ_fuel_2 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 8
+			}
+		}
+		ai_civ_fuel_3 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 12
+			}
+		}
+		ai_civ_fuel_4 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 16
+			}
+		}
+		ai_civ_fuel_5 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 20
+			}
+		}
+		ai_civ_fuel_6 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 24
+			}
+		}
+		ai_civ_fuel_7 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 28
+			}
+		}
+		ai_civ_fuel_8 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 32
+			}
+		}
+		ai_civ_fuel_9 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 36
+			}
+		}
+		ai_civ_fuel_10 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 40
+			}
+		}
+		ai_civ_fuel_11 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 44
+			}
+		}
+		ai_civ_fuel_12 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 48
+			}
+		}
+		ai_civ_fuel_13 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 52
+			}
+		}
+		ai_civ_fuel_14 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 56
+			}
+		}
+		ai_civ_fuel_15 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 60
+			}
+		}
+		ai_civ_fuel_16 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 64
+			}
+		}
+		ai_civ_fuel_17 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 68
+			}
+		}
+		ai_civ_fuel_18 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 72
+			}
+		}
+		ai_civ_fuel_19 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 76
+			}
+		}
+		ai_civ_fuel_20 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 80
+			}
+		}
+		ai_civ_fuel_21 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 84
+			}
+		}
+		ai_civ_fuel_22 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 88
+			}
+		}
+		ai_civ_fuel_23 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 92
+			}
+		}
+		ai_civ_fuel_24 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 96
+			}
+		}
+		ai_civ_fuel_25 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 100
+			}
+		}
+		ai_civ_fuel_26 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 104
+			}
+		}
+		ai_civ_fuel_27 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 108
+			}
+		}
+		ai_civ_fuel_28 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 112
+			}
+		}
+		ai_civ_fuel_29 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 116
+			}
+		}
+		ai_civ_fuel_30 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 120
+			}
+		}
+		ai_civ_fuel_31 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 124
+			}
+		}
+		ai_civ_fuel_32 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 128
+			}
+		}
+		ai_civ_fuel_33 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 132
+			}
+		}
+		ai_civ_fuel_34 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 136
+			}
+		}
+		ai_civ_fuel_35 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 140
+			}
+		}
+		ai_civ_fuel_36 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 144
+			}
+		}
+		ai_civ_fuel_37 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 148
+			}
+		}
+		ai_civ_fuel_38 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 152
+			}
+		}
+		ai_civ_fuel_39 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 156
+			}
+		}
+		ai_civ_fuel_40 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 160
+			}
+		}
+		ai_civ_fuel_41 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 164
+			}
+		}
+		ai_civ_fuel_42 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 168
+			}
+		}
+		ai_civ_fuel_43 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 172
+			}
+		}
+		ai_civ_fuel_44 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 176
+			}
+		}
+		ai_civ_fuel_45 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 180
+			}
+		}
+		ai_civ_fuel_46 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 184
+			}
+		}
+		ai_civ_fuel_47 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 188
+			}
+		}
+		ai_civ_fuel_48 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 192
+			}
+		}
+		ai_civ_fuel_49 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 196
+			}
+		}
+		ai_civ_fuel_50 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 200
+			}
+		}
+		ai_civ_fuel_51 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 204
+			}
+		}
+		ai_civ_fuel_52 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 208
+			}
+		}
+		ai_civ_fuel_53 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 212
+			}
+		}
+		ai_civ_fuel_54 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 216
+			}
+		}
+		ai_civ_fuel_55 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 220
+			}
+		}
+		ai_civ_fuel_56 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 224
+			}
+		}
+		ai_civ_fuel_57 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 228
+			}
+		}
+		ai_civ_fuel_58 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 232
+			}
+		}
+		ai_civ_fuel_59 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 236
+			}
+		}
+		ai_civ_fuel_60 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 240
+			}
+		}
+		ai_civ_fuel_61 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 244
+			}
+		}
+		ai_civ_fuel_62 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 248
+			}
+		}
+		ai_civ_fuel_63 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 252
+			}
+		}
+		ai_civ_fuel_64 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 256
+			}
+		}
+		ai_civ_fuel_65 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 260
+			}
+		}
+		ai_civ_fuel_66 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 264
+			}
+		}
+		ai_civ_fuel_67 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 268
+			}
+		}
+		ai_civ_fuel_68 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 272
+			}
+		}
+		ai_civ_fuel_69 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 276
+			}
+		}
+		ai_civ_fuel_70 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 280
+			}
+		}
+		ai_civ_fuel_71 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 284
+			}
+		}
+		ai_civ_fuel_72 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 288
+			}
+		}
+		ai_civ_fuel_73 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 292
+			}
+		}
+		ai_civ_fuel_74 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 296
+			}
+		}
+		ai_civ_fuel_75 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 300
+			}
+		}
+		ai_civ_fuel_76 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 304
+			}
+		}
+		ai_civ_fuel_77 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 308
+			}
+		}
+		ai_civ_fuel_78 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 312
+			}
+		}
+		ai_civ_fuel_79 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 316
+			}
+		}
+		ai_civ_fuel_80 = {
+			name = "AI | Civilian Fuel"
+			
+			allowed = { always = no }
+			
+			modifier = {
+				fuel_cost = 320
+			}
+		}
+		
+		ai_ic_5 = {
+			allowed = { always = no }
+			
+			modifier = {
+				civilian_factory_use = 12
+			}
+		}
+		ai_ic_10 = {
+			allowed = { always = no }
+			
+			modifier = {
+				civilian_factory_use = 25
+			}
+		}
+		ai_ic_15 = {
+			allowed = { always = no }
+			
+			modifier = {
+				civilian_factory_use = 37
+			}
+		}
+		
+	}
+}

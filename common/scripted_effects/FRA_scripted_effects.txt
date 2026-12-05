@@ -1,0 +1,700 @@
+remove_occupation_cost_effect = {
+	if = {
+		limit = { has_idea = FRA_occupation_costs_1 }
+		remove_ideas = FRA_occupation_costs_1
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_occupation_costs_2
+		}
+		remove_ideas = FRA_occupation_costs_2
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_occupation_costs_3
+		}
+		remove_ideas = FRA_occupation_costs_3
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_occupation_costs_4
+		}
+		remove_ideas = FRA_occupation_costs_4
+	}
+}
+
+reduce_occupation_cost_effect = {
+	if = {
+		limit = { has_idea = FRA_occupation_costs_1 }
+		remove_ideas = FRA_occupation_costs_1
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_occupation_costs_2
+		}
+		swap_ideas = {
+			remove_idea = FRA_occupation_costs_2
+			add_idea = FRA_occupation_costs_1
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_occupation_costs_3
+		}
+		swap_ideas = {
+			remove_idea = FRA_occupation_costs_3
+			add_idea = FRA_occupation_costs_2
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_occupation_costs_4
+		}
+		swap_ideas = {
+			remove_idea = FRA_occupation_costs_4
+			add_idea = FRA_occupation_costs_3
+		}
+	}
+}
+
+increase_occupation_cost_effect = {
+	if = {
+		limit = {
+			has_idea = FRA_occupation_costs_3
+		}
+		swap_ideas = {
+			remove_idea = FRA_occupation_costs_3
+			add_idea = FRA_occupation_costs_4
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_occupation_costs_2
+		}
+		swap_ideas = {
+			remove_idea = FRA_occupation_costs_2
+			add_idea = FRA_occupation_costs_3
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_occupation_costs_1
+		}
+		swap_ideas = {
+			remove_idea = FRA_occupation_costs_1
+			add_idea = FRA_occupation_costs_2
+		}
+	}
+	else_if = {
+		limit = { 
+			NOT = { 
+				has_idea = FRA_occupation_costs_1
+				has_idea = FRA_occupation_costs_2
+				has_idea = FRA_occupation_costs_3
+				has_idea = FRA_occupation_costs_4 
+			}
+		}
+		add_ideas = FRA_occupation_costs_1
+	}
+}
+decrease_stagnant_economy = {
+	if = {
+		limit = {
+			has_idea = FRA_stagnant_econ_1
+		}
+		remove_ideas = FRA_stagnant_econ_1
+		set_country_flag = no_stagnant_econ
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_stagnant_econ_2
+		}
+		swap_ideas = {
+			remove_idea = FRA_stagnant_econ_2
+			add_idea = FRA_stagnant_econ_1
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_stagnant_econ_3
+		}
+		swap_ideas = {
+			remove_idea = FRA_stagnant_econ_3
+			add_idea = FRA_stagnant_econ_2
+		}
+	}
+	else_if= {
+		limit = {
+			has_idea = FRA_stagnant_econ_4
+		}
+		swap_ideas = {
+			remove_idea = FRA_stagnant_econ_4
+			add_idea = FRA_stagnant_econ_3
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_stagnant_econ_5
+		}
+		swap_ideas = {
+			remove_idea = FRA_stagnant_econ_5
+			add_idea = FRA_stagnant_econ_4
+		}
+	}
+	else = {
+		custom_effect_tooltip = no_stagnant_econ
+	}
+}
+
+increase_stagnant_economy = {
+	if = {
+		limit = {
+			has_idea = FRA_stagnant_econ_4
+		}
+		swap_ideas = {
+			remove_idea = FRA_stagnant_econ_4
+			add_idea = FRA_stagnant_econ_5
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_stagnant_econ_3
+		}
+		swap_ideas = {
+			remove_idea = FRA_stagnant_econ_3
+			add_idea = FRA_stagnant_econ_4
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_stagnant_econ_2
+		}
+		swap_ideas = {
+			remove_idea = FRA_stagnant_econ_2
+			add_idea = FRA_stagnant_econ_3
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_stagnant_econ_1
+		}
+		swap_ideas = {
+			remove_idea = FRA_stagnant_econ_1
+			add_idea = FRA_stagnant_econ_2
+		}
+	}
+	else_if = {
+		limit = {
+			not = {
+				has_idea = FRA_stagnant_econ_5
+			}
+		}
+		add_ideas = FRA_stagnant_econ_1
+	}
+}
+
+improve_inflation = {
+	if = {
+		limit = {
+			has_idea = FRA_inflation1
+		}
+		remove_ideas = FRA_inflation1
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_inflation2
+		}
+		swap_ideas = {
+			remove_idea = FRA_inflation2
+			add_idea = FRA_inflation1
+		}
+	}
+	else_if= {
+		limit = {
+			has_idea = FRA_inflation3
+		}
+		swap_ideas = {
+			remove_idea = FRA_inflation3
+			add_idea = FRA_inflation2
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_inflation4
+		}
+		swap_ideas = {
+			remove_idea = FRA_inflation4
+			add_idea = FRA_inflation3
+		}
+	}
+}
+FRA_improve_air_industry = {
+	if = {
+		limit = {
+			has_idea = FRA_air_power_5
+		}
+		remove_ideas = FRA_air_power_5
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_air_power_4
+		}
+		swap_ideas = {
+			remove_idea = FRA_air_power_4
+			add_idea = FRA_air_power_5
+		}
+	}
+	else_if= {
+		limit = {
+			has_idea = FRA_air_power_3
+		}
+		swap_ideas = {
+			remove_idea = FRA_air_power_3
+			add_idea = FRA_air_power_4
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_air_power_2
+		}
+		swap_ideas = {
+			remove_idea = FRA_air_power_2
+			add_idea = FRA_air_power_3
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_air_power_1
+		}
+		swap_ideas = {
+			remove_idea = FRA_air_power_1
+			add_idea = FRA_air_power_2
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_air_power
+		}
+		swap_ideas = {
+			remove_idea = FRA_air_power
+			add_idea = FRA_air_power_1
+		}
+	}
+}
+
+VIC_level_up_navy = {
+	if = {
+		limit = {
+			has_idea = vichy_case_anton
+		}
+		swap_ideas = {
+			remove_idea = vichy_case_anton
+			add_idea = vichy_case_anton_1
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = vichy_case_anton_1
+		}
+		swap_ideas = {
+			remove_idea = vichy_case_anton_1
+			add_idea = vichy_case_anton_2
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = vichy_case_anton_2
+		}
+		swap_ideas = {
+			remove_idea = vichy_case_anton_2
+			add_idea = vichy_case_anton_3
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = vichy_case_anton_3
+		}
+		swap_ideas = {
+			remove_idea = vichy_case_anton_3
+			add_idea = vichy_case_anton_4
+		}
+	}
+	else = {
+		remove_ideas = vichy_case_anton_4
+	}
+	
+}
+set_vichy_mios = {
+	FRA = {
+		mio:FRA_renault_organization = {
+			set_temp_variable = { t = size }
+			#subtract_from_temp_variable = { t = 1 }
+		}
+		NFA = {
+			mio:FRA_renault_organization = {
+				add_mio_size = t
+			}
+		}
+
+		mio:FRA_hotchkiss_organization_tank = {
+			set_temp_variable = { t = size }
+			#subtract_from_temp_variable = { t = 1 }
+		}
+		NFA = {
+			mio:FRA_hotchkiss_organization_tank = {
+				add_mio_size = t
+			}
+		}
+
+		mio:FRA_apx_organization = {
+			set_temp_variable = { t = size }
+			#subtract_from_temp_variable = { t = 1 }
+		}
+		NFA = {
+			mio:FRA_apx_organization = {
+				add_mio_size = t
+			}
+		}
+
+		mio:FRA_fcm_organization = {
+			set_temp_variable = { t = size }
+			#subtract_from_temp_variable = { t = 1 }
+		}
+		NFA = {
+			mio:FRA_fcm_organization = {
+				add_mio_size = t
+			}
+		}
+
+		mio:FRA_aeb_organization = {
+			set_temp_variable = { t = size }
+			#subtract_from_temp_variable = { t = 1 }
+		}
+		NFA = {
+			mio:FRA_aeb_organization = {
+				add_mio_size = t
+			}
+		}
+
+		mio:FRA_acl_organization = {
+			set_temp_variable = { t = size }
+			#subtract_from_temp_variable = { t = 1 }
+		}
+		NFA = {
+			mio:FRA_acl_organization = {
+				add_mio_size = t
+			}
+		}
+
+		mio:FRA_acf_organization = {
+			set_temp_variable = { t = size }
+			#subtract_from_temp_variable = { t = 1 }
+		}
+		NFA = {
+			mio:FRA_acf_organization = {
+				add_mio_size = t
+			}
+		}
+
+		mio:FRA_morane_saulnier_organization = {
+			set_temp_variable = { t = size }
+			#subtract_from_temp_variable = { t = 1 }
+		}
+		NFA = {
+			mio:FRA_morane_saulnier_organization = {
+				add_mio_size = t
+			}
+		}
+
+		mio:FRA_bloch_organization = {
+			set_temp_variable = { t = size }
+			#subtract_from_temp_variable = { t = 1 }
+		}
+		NFA = {
+			mio:FRA_bloch_organization = {
+				add_mio_size = t
+			}
+		}
+
+		mio:FRA_amiot_organization = {
+			set_temp_variable = { t = size }
+			#subtract_from_temp_variable = { t = 1 }
+		}
+		NFA = {
+			mio:FRA_amiot_organization = {
+				add_mio_size = t
+			}
+		}
+
+		mio:FRA_levasseur_organization = {
+			set_temp_variable = { t = size }
+			#subtract_from_temp_variable = { t = 1 }
+		}
+		NFA = {
+			mio:FRA_levasseur_organization = {
+				add_mio_size = t
+			}
+		}
+
+		mio:FRA_SNCAC_organization = {
+			set_temp_variable = { t = size }
+			#subtract_from_temp_variable = { t = 1 }
+		}
+		NFA = {
+			mio:FRA_SNCAC_organization = {
+				add_mio_size = t
+			}
+		}
+
+		mio:FRA_somua_organization = {
+			set_temp_variable = { t = size }
+			#subtract_from_temp_variable = { t = 1 }
+		}
+		NFA = {
+			mio:FRA_somua_organization = {
+				add_mio_size = t
+			}
+		}
+
+		mio:FRA_mas_organization = {
+			set_temp_variable = { t = size }
+			#subtract_from_temp_variable = { t = 1 }
+		}
+		NFA = {
+			mio:FRA_mas_organization = {
+				add_mio_size = t
+			}
+		}
+
+		mio:FRA_schneider_organization = {
+			set_temp_variable = { t = size }
+			#subtract_from_temp_variable = { t = 1 }
+		}
+		NFA = {
+			mio:FRA_schneider_organization = {
+				add_mio_size = t
+			}
+		}
+
+		mio:FRA_hotchkiss_organization = {
+			set_temp_variable = { t = size }
+			#subtract_from_temp_variable = { t = 1 }
+		}
+		NFA = {
+			mio:FRA_hotchkiss_organization = {
+				add_mio_size = t
+			}
+		}
+	}
+}
+
+set_vichy_intel_assets = {
+	NFA = {
+		every_other_country = {
+			limit = { has_intelligence_agency = yes }
+			
+			if = {
+				limit = {
+					check_variable = { decryption_progress@FRA > 0 }
+				}
+				add_decryption = {
+					target = VIC
+					ratio = decryption_progress@FRA
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { intel_civilian_asset_level@FRA > 0 }
+				}
+				set_variable = { intel_civilian_asset_level@VIC = intel_civilian_asset_level@FRA }
+				
+				add_operation_token = { tag = VIC token = token_civilian }
+				
+				set_temp_variable = { token_num = intel_civilian_asset_level@FRA }
+				clamp_temp_variable = { var = token_num max = 4 }
+				meta_effect = {
+					text = {
+						add_operation_token = { tag = VIC token = token_civilian_[X] }
+					}
+					X = "[?token_num]"
+				}
+			
+				if = {
+					limit = {
+						NOT = { is_in_array = { intel_networks = VIC } }
+					}
+					add_to_array = { intel_networks = VIC }
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { intel_army_asset_level@FRA > 0 }
+				}
+				set_variable = { intel_army_asset_level@VIC = intel_army_asset_level@FRA }
+				
+				add_operation_token = { tag = VIC token = token_army }
+				
+				set_temp_variable = { token_num = intel_army_asset_level@FRA }
+				clamp_temp_variable = { var = token_num max = 4 }
+				meta_effect = {
+					text = {
+						add_operation_token = { tag = VIC token = token_army_[X] }
+					}
+					X = "[?token_num]"
+				}
+			
+				if = {
+					limit = {
+						NOT = { is_in_array = { intel_networks = VIC } }
+					}
+					add_to_array = { intel_networks = VIC }
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { intel_air_asset_level@FRA > 0 }
+				}
+				set_variable = { intel_air_asset_level@VIC = intel_air_asset_level@FRA }
+				
+				add_operation_token = { tag = VIC token = token_airforce }
+				
+				set_temp_variable = { token_num = intel_air_asset_level@FRA }
+				clamp_temp_variable = { var = token_num max = 4 }
+				meta_effect = {
+					text = {
+						add_operation_token = { tag = VIC token = token_airforce_[X] }
+					}
+					X = "[?token_num]"
+				}
+			
+				if = {
+					limit = {
+						NOT = { is_in_array = { intel_networks = VIC } }
+					}
+					add_to_array = { intel_networks = VIC }
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { intel_navy_asset_level@FRA > 0 }
+				}
+				set_variable = { intel_navy_asset_level@VIC = intel_navy_asset_level@FRA }
+				
+				add_operation_token = { tag = VIC token = token_navy }
+				
+				set_temp_variable = { token_num = intel_navy_asset_level@FRA }
+				clamp_temp_variable = { var = token_num max = 4 }
+				meta_effect = {
+					text = {
+						add_operation_token = { tag = VIC token = token_navy_[X] }
+					}
+					X = "[?token_num]"
+				}
+			
+				if = {
+					limit = {
+						NOT = { is_in_array = { intel_networks = VIC } }
+					}
+					add_to_array = { intel_networks = VIC }
+				}
+			}
+		}
+	}
+}
+
+setup_vichy_colonies = {
+	add_to_war = {
+		targeted_alliance = GER
+		enemy = ENG
+	}
+	inherit_technology = VIC
+	set_country_flag = FRA_armor
+	set_country_flag = FRA_armor_techs
+	set_country_flag = FRA_air
+	if = {
+		limit = {
+			NFA = { has_idea = VIC_armed_neutrality }
+		}
+		add_ideas = VIC_armed_neutrality
+	}
+	if = {
+		limit = {
+			NFA = { has_idea = vichy_defence }
+		}
+		add_ideas = vichy_defence
+	}
+	if = {
+		limit = {
+			NFA = { always = no }
+		}
+		division_template = {
+			name = "Brigade Coloniale"			
+
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				militia = { x = 0 y = 1 }
+				militia = { x = 0 y = 2 }
+				
+				infantry = { x = 1 y = 0 }
+				militia = { x = 1 y = 1 }
+				militia = { x = 1 y = 2 }
+			}
+			support = {
+				DIV_HQ = { x = 0 y = 0 }
+				recon_cav = { x = 0 y = 1 }
+			}
+			
+			priority = 0
+		}	
+		division_template = {
+			name = "Division d'Infanterie Coloniale"		
+			
+			regiments = {
+				light_infantry = { x = 0 y = 0 }
+				light_infantry = { x = 0 y = 1 }
+				
+				light_infantry = { x = 1 y = 0 }
+				light_infantry = { x = 1 y = 1 }
+				
+				cavalry = { x = 2 y = 0 }
+				cavalry = { x = 2 y = 1 }
+			}
+			support = {
+				DIV_HQ = { x = 0 y = 0 }
+				recon_cav = { x = 0 y = 1 }
+			}
+		}
+	}
+	else = {
+		division_template = {
+			name = "Brigade Coloniale"			
+
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				militia = { x = 0 y = 1 }
+				militia = { x = 0 y = 2 }
+			}
+			support = {
+				DIV_HQ = { x = 0 y = 0 }
+				recon_cav = { x = 0 y = 1 }
+			}
+			
+			priority = 0
+		}	
+		division_template = {
+			name = "Division d'Infanterie Coloniale"		
+			
+			regiments = {
+				light_infantry = { x = 0 y = 0 }
+				light_infantry = { x = 0 y = 1 }
+				
+				cavalry = { x = 1 y = 0 }
+			}
+			support = {
+				DIV_HQ = { x = 0 y = 0 }
+				recon_cav = { x = 0 y = 1 }
+			}
+		}
+	}
+}
+	

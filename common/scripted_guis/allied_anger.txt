@@ -1,0 +1,274 @@
+scripted_gui = {
+
+	BI_political_party_container = {
+		context_type = player_context
+		    
+		window_name = "BI_political_party_container"
+		parent_window_name = political_party_hook
+		
+		dynamic_lists = {
+			party_list = {
+				array = global.ideology_groups
+				change_scope = yes
+				entry_container = "political_party_iteration"
+			}
+		}
+		
+		dirty = ui_selected_law
+		
+		properties = {
+			status = {
+				frame = status
+			}
+			status_opp = {
+				frame = status_opp
+			}
+		}
+		
+		triggers = { 
+			drift_visible = {
+				check_variable = { current_party_ideology_group = v }
+			}
+			drift_opp_visible = {
+				NOT = { check_variable = { current_party_ideology_group = v } }
+			}
+			status_visible = {
+				check_variable = { current_party_ideology_group = v }
+				NOT = { check_variable = { last_change@var:v = 0 }  }
+				
+				if = {
+					limit = {
+						check_variable = { last_change@var:v > 0 }
+					}
+					set_temp_variable = { status = 2 } #increase
+				}
+				else = { 
+					set_temp_variable = { status = 3 } #decrease
+				}
+			}
+			status_opp_visible = {
+				NOT = { 
+					check_variable = { current_party_ideology_group = v } 
+					check_variable = { last_change@var:v = 0 } 
+				}
+				
+				if = {
+					limit = {
+						check_variable = { last_change@var:v > 0 }
+					}
+					set_temp_variable = { status_opp = 4 } #increase red
+				}
+				else = {
+					set_temp_variable = { status_opp = 1 } #decrease green
+				}
+			}
+			banned_visible = {
+				meta_trigger = {
+					text = {
+						has_country_flag = party_banned@[X]
+					}
+					X = "[?v.GetTokenKey]"
+				}
+			}
+			ruling_visible = {
+				check_variable = { current_party_ideology_group = v }
+			}
+		}
+		
+		effects = { 
+			drift_click = {
+				log = "[KI-SPY] allied_anger.txt|BI_political_party_container|drift_click"
+				if = {
+					limit = {
+						NOT = { check_variable = { drift = 0 } }
+					}
+					custom_effect_tooltip = "party_drift_drift_tooltip"
+				}
+				if = {
+					limit = {
+						NOT = { check_variable = { ruling = 0 } }
+					}
+					custom_effect_tooltip = "party_drift_ruling_tooltip"
+				}
+				if = {
+					limit = {
+						NOT = { check_variable = { num_advisor@var:v = 0 } }
+					}
+					custom_effect_tooltip = "party_drift_advisor_tooltip"
+				}
+			}
+			drift_opp_click = {
+				log = "[KI-SPY] allied_anger.txt|BI_political_party_container|drift_opp_click"
+				if = {
+					limit = {
+						NOT = { check_variable = { drift = 0 } }
+					}
+					custom_effect_tooltip = "party_drift_drift_opposition_tooltip"
+				}
+				if = {
+					limit = {
+						NOT = { check_variable = { ruling = 0 } }
+					}
+					custom_effect_tooltip = "party_drift_ruling_opposition_tooltip"
+				}
+				if = {
+					limit = {
+						NOT = { check_variable = { num_advisor@var:v = 0 } }
+					}
+					custom_effect_tooltip = "party_drift_advisor_opposition_tooltip"
+				}
+				if = {
+					limit = {
+						NOT = { check_variable = { banned_drift@var:v = 0 } }
+					} 
+					custom_effect_tooltip = "party_banned_tooltip"
+				}
+				if = {
+					limit = {
+						is_in_array = { party_banned = v }
+					} 
+					custom_effect_tooltip = "party_banned_tooltip_text"
+				}
+			}
+		}
+	}
+        
+	BI_politics_tab = {
+		context_type = player_context
+		    
+		window_name = "BI_politics_tab"
+		parent_window_token = politics_tab
+        
+		#dirty = BI_politics_update
+		
+		properties = {
+			focus_toggle = { frame = focus_toggle }
+		}
+			
+		effects = {
+			focus_toggle_click = {
+				log = "[KI-SPY] allied_anger.txt|BI_politics_tab|focus_toggle_click"
+				if = {
+					limit = {
+						has_country_flag = disable_focus_queue
+					}
+					clr_country_flag = disable_focus_queue
+				}
+				else = {
+					set_country_flag = disable_focus_queue
+				}
+				add_to_variable = { ui_focus_queue = 1 }
+			}
+			civ_fuel_background_click = {
+				log = "[KI-SPY] allied_anger.txt|BI_politics_tab|civ_fuel_background_click"
+				MTT_get_civilian_fuel_use = yes
+			}
+			
+			allied_anger_test_click = {
+				log = "[KI-SPY] allied_anger.txt|BI_politics_tab|allied_anger_test_click" 
+				custom_effect_tooltip = allied_anger_TT_0				
+				custom_effect_tooltip = allied_anger_TT_1
+
+			} 
+		}
+		
+		triggers = {
+			focus_toggle_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = disable_focus_queue
+					}
+					set_temp_variable = { focus_toggle = 1 }
+				}
+				else = {
+					set_temp_variable = { focus_toggle = 2 }
+				}
+			}
+			no_faction_text_visible = {
+				is_in_faction = no 
+			}
+			civ_fuel_background_click_enabled = {
+				set_temp_variable = { daily_fuel = civilian_fuel_use }
+				multiply_temp_variable = { daily_fuel = 24 }
+			}
+			
+			allied_anger_bg_visible = {
+				has_country_flag = allied_anger_visible
+			}
+			allied_anger_visible = {
+				has_country_flag = allied_anger_visible
+			}
+			allied_anger_text_visible = {
+				has_country_flag = allied_anger_visible
+			}
+		}
+	}
+	
+	initialize_politics_tab = {
+		context_type = player_context
+		    
+		window_name = "politics_tab_overlay"
+		parent_window_token = politics_tab
+         
+		dirty = ui_overlay
+			
+		effects = {
+			button_click = {
+				log = "[KI-SPY] allied_anger.txt|initialize_politics_tab|button_click"
+				add_to_variable = { ui_selected_law = 1 }
+			
+				set_variable = { ui_overlay = global.date }
+			}
+		}
+		
+		triggers = {
+			button_visible = {
+				NOT = { check_variable = { ui_overlay = global.date } }
+				set_temp_variable = { t = ui_overlay }
+				add_to_temp_variable = { t = 0.001  }
+				NOT = { check_variable = { t = global.date } }
+			}
+			text_visible = {
+				NOT = { check_variable = { ui_overlay = global.date } }
+				set_temp_variable = { t = ui_overlay }
+				add_to_temp_variable = { t = 0.001  }
+				NOT = { check_variable = { t = global.date } }
+			}
+		}
+	}
+	
+	initialize_refinery_tab = {
+		context_type = player_context
+		    
+		window_name = "refinery_tab_overlay"
+		parent_scripted_gui = BI_resource_conversion_window
+         
+		dirty = ui_refinery_overlay
+			
+		effects = {
+			button_click = {
+				log = "[KI-SPY] allied_anger.txt|initialize_refinery_tab|button_click"
+			
+				set_variable = { ui_refinery_overlay = global.num_days }
+				add_to_variable = { ui_refinery = 1 }
+			}  
+		}
+		
+		triggers = {
+			button_visible = {
+				NOT = { check_variable = { ui_refinery_overlay = global.num_days } }
+				set_temp_variable = { t = ui_refinery_overlay }
+				#add_to_temp_variable = { t = 0.001  }
+				NOT = { check_variable = { t = global.num_days } }
+
+			}
+			text_visible = {
+				NOT = { check_variable = { ui_refinery_overlay = global.num_days } }
+				set_temp_variable = { t = ui_refinery_overlay }
+				#add_to_temp_variable = { t = 0.001  }
+				NOT = { check_variable = { t = global.num_days } }
+			}
+		}
+	}
+}
+### EOF ###

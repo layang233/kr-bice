@@ -1,0 +1,348 @@
+ideas = {
+	hidden_ideas = {
+		instilled_aggression_spirit = {
+			allowed = { always = no }
+			modifier = {
+				navy_attack_skill_chance = 0.5
+			}
+		}
+		calculated_restraint_spirit = {
+			allowed = { always = no }
+			modifier = {
+				navy_defense_skill_chance = 0.5
+			}
+		}
+		signals_training_spirit = {
+			allowed = { always = no }
+			modifier = {
+				maneuver_skill_chance = 0.3
+				coordination_skill_chance = 0.3
+			}
+		}
+		best_of_the_best_naval_academy_spirit = {
+			allowed = { always = no }
+			modifier = {
+				navy_leader_start_level = 2
+				#navy_leader_cost_factor = 0.5
+				navy_intel_to_others = -5.0
+				custom_modifier_tooltip = best_of_the_best_naval_academy_spirit_tt
+			}
+		}
+		naval_academy_scholarships_spirit = {
+			allowed = { always = no }
+			modifier = {
+				navy_leader_start_level = 1
+				navy_leader_cost_factor = -0.5
+				custom_modifier_tooltip = naval_academy_scholarships_spirit_tt
+			}
+		}
+		fleet_in_being_academy_spirit = {
+			allowed = { always = no }
+			modifier = {
+				custom_modifier_tooltip = fleet_in_being_academy_spirit_tt
+				trait_ironside_xp_gain_factor = 0.25
+				trait_superior_tactician_xp_gain_factor = 0.25
+			}
+		}
+		trade_interdiction_academy_spirit = {
+			allowed = { always = no }
+			modifier = {
+				custom_modifier_tooltip = trade_interdiction_academy_spirit_tt
+				trait_seawolf_xp_gain_factor = 0.25
+				trait_blockade_runner_xp_gain_factor = 0.25
+			}
+		}
+		base_strike_academy_spirit = {
+			allowed = { always = no }
+			modifier = {
+				custom_modifier_tooltip = base_strike_academy_spirit_tt
+				trait_air_controller_xp_gain_factor = 0.25
+				trait_fleet_protector_xp_gain_factor = 0.25
+			}
+		}
+	}
+
+	hidden_ideas = {
+		jeune_ecole_spirit = {
+			allowed = { always = no }
+			research_bonus = {
+				dd_tech = 0.1
+				naval_battery_light = 0.05
+			}
+			modifier = {
+				nrm_ship_hull_light_design_cost_factor = -0.25
+				nrm_ship_hull_destroyer_escort_design_cost_factor = -0.25
+				nrm_ship_hull_destroyer_design_cost_factor = -0.25
+				nrm_ship_hull_torpedo_boat_design_cost_factor = -0.25
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_jeune_ecole_spirit } }
+					set_country_flag = has_research_idea_jeune_ecole_spirit
+					add_to_variable = { research_modifier@dd_tech = 0.1 }
+					add_to_variable = { research_modifier@naval_battery_light = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_jeune_ecole_spirit }
+					clr_country_flag = has_research_idea_jeune_ecole_spirit
+					subtract_from_variable = { research_modifier@dd_tech = 0.1 }
+					subtract_from_variable = { research_modifier@naval_battery_light = 0.05 }
+				}
+			}
+		}
+		big_gun_club_spirit = {
+			allowed = { always = no }
+			research_bonus = {
+				bb_tech = 0.05
+				bc_tech = 0.05
+				naval_battery_heavy = 0.05
+			}
+			modifier = {
+				nrm_ship_hull_capital_design_cost_factor = -0.25
+				nrm_ship_hull_large_cruiser_design_cost_factor = -0.25
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_big_gun_club_spirit } }
+					set_country_flag = has_research_idea_big_gun_club_spirit
+					add_to_variable = { research_modifier@bb_tech = 0.05 }
+					add_to_variable = { research_modifier@bc_tech = 0.05 }
+					add_to_variable = { research_modifier@naval_battery_heavy = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_big_gun_club_spirit }
+					clr_country_flag = has_research_idea_big_gun_club_spirit
+					subtract_from_variable = { research_modifier@bb_tech = 0.05 }
+					subtract_from_variable = { research_modifier@bc_tech = 0.05 }
+					subtract_from_variable = { research_modifier@naval_battery_heavy = 0.05 }
+				}
+			}
+		}
+		aviation_enthusiasts_spirit = {
+			allowed = { always = no }
+			research_bonus = {
+				cv_tech = 0.1
+			}
+			modifier = {
+				nrm_ship_hull_carrier_escort_design_cost_factor = -0.25
+				nrm_ship_hull_carrier_light_design_cost_factor = -0.25
+				nrm_ship_hull_carrier_design_cost_factor = -0.25
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_aviation_enthusiasts_spirit } }
+					set_country_flag = has_research_idea_aviation_enthusiasts_spirit
+					add_to_variable = { research_modifier@cv_tech = 0.1 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_aviation_enthusiasts_spirit }
+					clr_country_flag = has_research_idea_aviation_enthusiasts_spirit
+					subtract_from_variable = { research_modifier@cv_tech = 0.1 }
+				}
+			}
+		}
+		cruiser_warfare_spirit = {
+			allowed = { always = no }
+			research_bonus = {
+				cl_tech = 0.05
+				ca_tech = 0.05
+				naval_battery_medium = 0.05
+			}
+			modifier = {
+				nrm_ship_hull_cruiser_design_cost_factor = -0.25
+				nrm_ship_hull_large_cruiser_design_cost_factor = -0.25
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_cruiser_warfare_spirit } }
+					set_country_flag = has_research_idea_cruiser_warfare_spirit
+					add_to_variable = { research_modifier@cl_tech = 0.05 }
+					add_to_variable = { research_modifier@ca_tech = 0.05 }
+					add_to_variable = { research_modifier@naval_battery_medium = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_cruiser_warfare_spirit }
+					clr_country_flag = has_research_idea_cruiser_warfare_spirit
+					subtract_from_variable = { research_modifier@cl_tech = 0.05 }
+					subtract_from_variable = { research_modifier@ca_tech = 0.05 }
+					subtract_from_variable = { research_modifier@naval_battery_medium = 0.05 }
+				}
+			}
+		}
+		wolfpacks_spirit = {
+			allowed = { always = no }
+			research_bonus = {
+				ss_tech = 0.1
+				naval_sub_equipment = 0.05
+			}
+			modifier = {
+				nrm_ship_hull_submarine_design_cost_factor = -0.25
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_wolfpacks_spirit } }
+					set_country_flag = has_research_idea_wolfpacks_spirit
+					add_to_variable = { research_modifier@ss_tech = 0.1 }
+					add_to_variable = { research_modifier@naval_sub_equipment = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_wolfpacks_spirit }
+					clr_country_flag = has_research_idea_wolfpacks_spirit
+					subtract_from_variable = { research_modifier@ss_tech = 0.1 }
+					subtract_from_variable = { research_modifier@naval_sub_equipment = 0.05 }
+				}
+			}
+		}
+		flexible_contracts_spirit = {
+			allowed = { always = no }
+			modifier = {
+				naval_manufacturer_cost_factor = -0.5
+			}
+		}
+		integrated_designers_spirit = {
+			allowed = { always = no }
+			research_bonus = {
+				naval_firecontrol = 0.05
+				naval_engine = 0.05
+				naval_antiair = 0.05
+				naval_battery_light = 0.05
+				naval_battery_medium = 0.05
+				naval_battery_heavy = 0.05
+				naval_shell_design = 0.05
+			}
+			modifier = {
+				industrial_capacity_dockyard = 0.03
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_integrated_designers_spirit } }
+					set_country_flag = has_research_idea_integrated_designers_spirit
+					add_to_variable = { research_modifier@naval_firecontrol = 0.05 }
+					add_to_variable = { research_modifier@naval_engine = 0.05 }
+					add_to_variable = { research_modifier@naval_antiair = 0.05 }
+					add_to_variable = { research_modifier@naval_battery_light = 0.05 }
+					add_to_variable = { research_modifier@naval_battery_medium = 0.05 }
+					add_to_variable = { research_modifier@naval_battery_heavy = 0.05 }
+					add_to_variable = { research_modifier@naval_shell_design = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_integrated_designers_spirit }
+					clr_country_flag = has_research_idea_integrated_designers_spirit
+					subtract_from_variable = { research_modifier@naval_firecontrol = 0.05 }
+					subtract_from_variable = { research_modifier@naval_engine = 0.05 }
+					subtract_from_variable = { research_modifier@naval_antiair = 0.05 }
+					subtract_from_variable = { research_modifier@naval_battery_light = 0.05 }
+					subtract_from_variable = { research_modifier@naval_battery_medium = 0.05 }
+					subtract_from_variable = { research_modifier@naval_battery_heavy = 0.05 }
+					subtract_from_variable = { research_modifier@naval_shell_design = 0.05 }
+				}
+			}
+		}
+		naval_reform_spirit = {
+			allowed = { always = no }
+			modifier = {
+				experience_gain_navy_factor = 0.15
+				navy_advisor_cost_factor = -0.25
+			}
+		}
+		naval_refit_yards_spirit = {
+			allowed = { always = no }
+			modifier = {
+				refit_speed = 0.05
+				repair_speed_factor = 0.1
+			}
+		}
+	}
+
+	hidden_ideas = {
+		close_combat_navy_spirit = {
+			allowed = { always = no }
+			modifier ={
+				navy_screen_attack_factor = 0.05
+				naval_torpedo_screen_penetration_factor = 0.05
+			}
+		}
+		night_fighting_spirit = {
+			allowed = { always = no }
+			modifier = {
+				night_spotting_chance = 0.1
+				naval_night_attack = 0.1
+			}
+		}
+		surprise_attacks_spirit = {
+			allowed = { always = no }
+			modifier = {
+				naval_retreat_speed_after_initial_combat = 0.1
+				naval_retreat_chance_after_initial_combat = 0.2
+			}
+		}
+		efficient_communications_spirit = {
+			allowed = { always = no }
+			modifier = {
+				positioning = 0.05
+				naval_coordination = 0.1
+			}
+		}
+		#discrete_valor_spirit = {
+		#	modifier = {
+		#		naval_retreat_chance = 0.1
+		#		naval_retreat_speed = 0.1
+		#	}
+		#}
+		surface_raiders_spirit = {
+			allowed = { always = no }
+			modifier = {
+				screening_without_screens = 0.2
+				naval_retreat_speed = 0.1
+				naval_retreat_chance = 0.1
+			}
+		}
+		decisive_battle_spirit = {
+			allowed = { always = no }
+			modifier = {
+				naval_retreat_chance = -0.1
+				naval_torpedo_hit_chance_factor = 0.05
+				naval_hit_chance = 0.05
+			}
+		}
+		fleet_in_being_navy_spirit = {
+			allowed = { always = no }
+			modifier = {
+				screening_efficiency = 0.05
+				convoy_escort_efficiency = 0.10
+			}
+		}
+		base_strike_navy_spirit = {
+			allowed = { always = no }
+			modifier = {
+				sortie_efficiency = 0.05
+				spotting_chance = 0.05
+			}
+		}
+		inclimate_weather_experience_spirit = {
+			allowed = { always = no }
+			modifier = {
+				navy_weather_penalty = -0.15
+			}
+		}
+		brave_commanders_spirit = {
+			allowed = { always = no }
+			modifier = {
+				naval_critical_score_chance_factor = 0.05
+				naval_retreat_chance = -0.05
+			}
+		}
+	}
+}

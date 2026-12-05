@@ -1,0 +1,35 @@
+# [ki] 每天把顶栏/政治页数值写进国家变量（见 common/scripted_effects/zz_ki_topbar_export.txt），
+# 并且给玩家国跑黑冰自己的每日经济效果（食物 / 能源 / 资源转化 / 储备）。
+#
+# 为什么需要后者：政治页右侧的「食物」格子读的是 GetFoodConsumedPop，
+# 它依赖 food_need_population / food_need_population_occupied 这两个变量；
+# 这两个变量由黑冰的 on_daily 里的 update_food_consumption 等效果每天清空重算。
+# 我们之前没有移植 _BI_on_actions 的这段 on_daily，所以这些变量一直是 0。
+#
+# 只对玩家国（is_ai = no）执行经济效果，避免给两百多个 AI 每天跑一遍。
+
+on_actions = {
+	on_startup = {
+		effect = {
+			# on_startup 顶层不是国家作用域（error.log: ki_export_topbar_values:
+			# Invalid Scope），所以在这里进国家循环后再导出。
+			every_country = {
+				limit = { is_ai = no }
+				ki_export_topbar_values = yes
+			}
+		}
+	}
+	on_daily = {
+		effect = {
+			ki_export_topbar_values = yes
+
+			if = {
+				limit = { is_ai = no }
+				update_resource_conversion_daily = yes
+				update_energy_daily = yes
+				update_food_consumption = yes
+				update_resource_storage = yes
+			}
+		}
+	}
+}

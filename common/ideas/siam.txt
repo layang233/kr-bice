@@ -1,0 +1,684 @@
+ideas = {
+	hidden_ideas = {
+		naval_payments = {
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				civilian_factory_use = 4
+			}
+		}
+		ship_building = {
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				civilian_factory_use = 3
+			}
+		}
+		ship_building_ita = {
+			name = ship_building
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				civilian_factory_use = 2
+			}
+		}
+		SIA_neutrality_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = paternal_autocrat
+			}
+			
+			removal_cost = -1
+			
+			rule = {
+				can_join_factions = no
+			}
+	
+			modifier = {
+				#join_faction_tension = 1.00
+				ai_badass_factor = 0.01    # Will receive 1% of the threat from others
+				ai_get_ally_desire_factor = -1000
+				enemy_justify_war_goal_time = 0.5
+			}
+		}
+		SIA_rice_husk_power = {
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+		
+	
+			modifier = {
+				energy_production_factor = 0.1
+			}
+		}
+	}
+	country = {
+		SIA_stifled_trade = {
+			picture = RAJ_special_economic_zones
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = 0.15
+				min_export = -0.15
+			}	
+		}
+		SIA_monarchist_sentiment = {
+			picture = crowned_republic
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				monarchism_drift = 0.06
+			}
+		}
+		SIA_monarchy_controlled = {
+			picture = generic_king_handled
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				monarchism_drift = 0.05
+				ruling_party_drift = 0.01
+				stability_factor = 0.04
+			}
+		}
+		SIA_legacy = {
+			picture = AFG_parliament_building_damaged
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				stability_weekly = -0.003
+				opposition_party_drift = 0.02
+			}	
+			research_bonus = {
+				ww1_doctrine = 0.05
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_SIA_legacy } }
+					set_country_flag = has_research_idea_SIA_legacy
+					add_to_variable = { research_modifier@ww1_doctrine = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_SIA_legacy }
+					clr_country_flag = has_research_idea_SIA_legacy
+					subtract_from_variable = { research_modifier@ww1_doctrine = 0.05 }
+				}
+			}
+		}
+		SIA_political_reform = {
+			picture = BEL_traditional_family_values
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				stability_weekly = 0.001
+				political_power_factor = 0.05
+			}	
+		}
+		SIA_yellow_cover = {
+			picture = ARG_civilian_economy_boost
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				production_speed_infrastructure_factor = 0.05
+				production_speed_industrial_complex_factor = 0.05
+				production_speed_power_plant_factor = 0.05
+			}	
+		}
+		SIA_recovering_trade_1 = {
+			picture = RAJ_special_economic_zones
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = 0.1
+				min_export = -0.1
+			}	
+		}
+		SIA_recovering_trade_2 = {
+			name = SIA_recovering_trade_1
+			picture = RAJ_special_economic_zones
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = 0.05
+				min_export = -0.05
+			}	
+		}
+		SIA_encourage_elections = {
+			picture = strong_democrats
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				stability_weekly = 0.001
+				opposition_party_drift = 0.04
+			}	
+		}
+		SIA_crown_lands = {
+			picture = ETH_taxed_nobility
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = -0.02
+				monarchism_drift = -0.01
+			}	
+		}
+		SIA_crown_lands_scandal = {
+			picture = ROM_king_carol_emptied_accounts
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.1
+				stability_weekly = -0.002
+			}	
+		}
+		SIA_thesaban_administration = {
+			picture = generic_local_self_management
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				monthly_population = 0.1
+				stability_weekly = 0.001
+			}	
+		}
+		SIA_political_purge = {
+			picture = parliament_flames 
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = 0.1
+				fascism_drift = 0.02
+				fascism_acceptance = 40
+			}	
+		}
+		SIA_political_purge_1 = {
+			name = SIA_political_purge
+			picture = parliament_flames 
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = 0.1
+				fascism_drift = 0.02
+				fascism_acceptance = 40
+				command_abilities_cost_factor = -0.1
+			}	
+		}
+		SIA_unity = {
+			picture = unity_united_nation
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.05
+				stability_weekly = 0.001
+			}	
+		}
+		SIA_nationalism = {
+			picture = ARG_growing_nationalism_modifier
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				war_support_weekly = 0.001
+				recruitable_population_factor = 0.05
+				civilian_intel_to_others = -0.8
+			}	
+		}
+		SIA_autarky = {
+			picture = autarkic_economy
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				production_factory_max_efficiency_factor = 0.02
+				production_factory_efficiency_gain_factor = 0.05
+			}	
+		}
+		SIA_education = {
+			picture = AFG_placated_graduates
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				research_speed_factor = 0.04
+				consumer_goods_expected_value = 0.01
+			}	
+		}
+		SIA_state_media = {
+			picture = press_state
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				party_popularity_stability_factor = 0.05
+				intelligence_agency_defense = 0.3
+				
+			}	
+		}
+		SIA_propaganda_1 = {
+			name = SIA_state_media
+			picture = press_state
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				party_popularity_stability_factor = 0.05
+				war_stability_factor = 0.05
+				intelligence_agency_defense = 0.3			
+			}	
+		}
+		SIA_anti_china = {
+			picture = jap_intervene_in_china
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				stability_weekly = -0.001
+			}	
+		}
+		SIA_free_thai = {
+			picture = generic_monarchist_uprising
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				stability_weekly = -0.002
+				war_stability_factor = -0.10
+				weekly_manpower = -800
+			}	
+		}
+		SIA_free_thai_empowered = {
+			name = SIA_free_thai
+			picture = generic_monarchist_uprising
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				stability_weekly = -0.002
+				weekly_manpower = -800
+				autonomy_gain = 0.15
+			}	
+		}
+		SIA_fight_free_thai = {
+			picture = ARG_subdue_dissension
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				stability_weekly = -0.001
+				weekly_manpower = -400
+			}	
+		}
+		SIA_replace_royalist_traditions = {
+			picture = generic_king_handled
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				monarchism_drift = 0.02
+				fascism_drift = 0.02
+			}	
+		}
+		SIA_irridentism = {
+			picture = generic_fascist_workers
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				war_support_factor = 0.05
+				war_support_weekly = 0.003
+			}	
+		}
+		SIA_japanese_treaty_sia = {
+			picture = jap_militarism_showa
+		
+			allowed = {
+				always = no
+			}
+			
+			cancel = {
+				SIA = { is_puppet_of = JAP }
+			}
+			
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = JAP
+				trade_cost_for_target_factor = -0.4
+			}
+		}
+		SIA_japanese_treaty_jap = {
+			name = SIA_japanese_treaty_sia
+			picture = jap_militarism_showa
+		
+			allowed = {
+				always = no
+			}
+			
+			cancel = {
+				SIA = { is_puppet_of = JAP }
+			}
+			
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = SIA
+				trade_cost_for_target_factor = -0.4
+			}
+		}
+		SIA_war_triumph = {
+			picture = jap_militarism_showa
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = 0.1
+				stability_factor = 0.1
+			}	
+		}
+		SIA_advanced_education = {
+			picture = generic_research_bonus
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				research_speed_factor = 0.02
+				war_games_cost = -0.05
+			}	
+		}
+		SIA_increased_military_spending = {
+			picture = ARG_rapid_militarization
+		
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.02
+				production_speed_arms_factory_factor = 0.05
+				production_speed_dockyard_factor = 0.05
+			}	
+		}
+		SIA_yuwachon_taharn = {
+			picture = regional_army_units	
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.01
+				production_speed_arms_factory_factor = 0.05
+				production_speed_dockyard_factor = 0.05
+				war_games_cost = -0.15
+			}	
+		}
+		SIA_yuwachon_taharn_elephant = {
+			name = SIA_yuwachon_taharn
+			picture = regional_army_units	
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.01
+				production_speed_arms_factory_factor = 0.05
+				production_speed_dockyard_factor = 0.05
+				production_speed_rail_way_factor = 0.05
+				supply_node_range = 0.03
+				supply_combat_penalties_on_core_factor = -0.15
+				war_games_cost = -0.15
+			}	
+		}
+		SIA_yuwachon_taharn_land = {
+			name = SIA_yuwachon_taharn
+			picture = regional_army_units	
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.01
+				production_speed_arms_factory_factor = 0.05
+				production_speed_dockyard_factor = 0.05
+				production_speed_rail_way_factor = 0.05
+				supply_node_range = 0.03
+				supply_combat_penalties_on_core_factor = -0.15
+				war_games_cost = -0.15
+				naval_invasion_division_cap = 1
+			}	
+		}
+	}
+	industrial_concern = {
+
+		SIA_crown_property = {
+			name = SIA_crown_property_bureau
+			picture = constitutional_monarchy2		
+			
+			available = {
+				always = no
+			}
+
+			allowed = {
+				tag = SIA
+			}
+
+			cost = 100
+			
+			research_bonus = {
+				construction_tech = 0.15
+			}
+			modifier = {
+				global_building_slots_factor = -0.20
+				monarchism_drift = 0.01
+				industrial_capacity_factory = 0.02
+			}
+			traits = { construction_company }
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_SIA_crown_property } }
+					set_country_flag = has_research_idea_SIA_crown_property
+					add_to_variable = { research_modifier@construction_tech = 0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_SIA_crown_property }
+					clr_country_flag = has_research_idea_SIA_crown_property
+					subtract_from_variable = { research_modifier@construction_tech = 0.15 }
+				}
+			}
+		}
+		SIA_bank = { 
+
+			picture = ARG_banco_central_de_la_republica_argentina
+
+			allowed = {
+				original_tag = SIA
+			}
+
+			available = {
+				always = no
+			}
+
+
+			cost = 50
+
+			research_bonus = {
+				civilian_tech = 0.05
+			}
+		
+			traits = {  } 
+
+			modifier = {
+				consumer_goods_expected_value = -0.03
+			}
+			on_add = {
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_SIA_bank } }
+					set_country_flag = has_research_idea_SIA_bank
+					add_to_variable = { research_modifier@civilian_tech = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_SIA_bank }
+					clr_country_flag = has_research_idea_SIA_bank
+					subtract_from_variable = { research_modifier@civilian_tech = 0.05 }
+				}
+			}
+		}
+	}
+}
+### EOF ###

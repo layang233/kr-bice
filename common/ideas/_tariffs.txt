@@ -1,0 +1,202 @@
+ideas = {
+	hidden_ideas = { 
+		tariffs_none = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:tariffs
+			}
+			modifier = {
+				production_speed_dockyard_factor = -0.08
+				production_speed_arms_factory_factor = -0.08
+				production_speed_industrial_complex_factor = -0.04
+				consumer_goods_expected_value = -0.04
+				industrial_capacity_factory = -0.10				
+				license_purchase_cost = -0.20
+				license_production_speed = 0.10
+				cic_construction_boost_factor = 0.10
+				
+				opinion_gain_monthly = 0.25
+				improve_relations_maintain_cost_factor = -0.2
+				#resource_trade_cost_bonus_per_factory = 2
+			}
+			research_bonus = { 
+				industry = 0.05
+			} 
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:tariffs 
+					}
+					remove_ideas = var:global.law@token:tariffs^law_level@token:tariffs 
+				}
+				set_variable = { law_level@token:tariffs = 0 }
+				tariffs_none_data=yes
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_tariffs_none } }
+					set_country_flag = has_research_idea_tariffs_none
+					add_to_variable = { research_modifier@industry = 0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_tariffs_none }
+					clr_country_flag = has_research_idea_tariffs_none
+					subtract_from_variable = { research_modifier@industry = 0.05 }
+				}
+			}
+		}
+		tariffs_low = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:tariffs
+			}
+			modifier = {
+				production_speed_dockyard_factor = -0.04
+				production_speed_arms_factory_factor = -0.04
+				consumer_goods_expected_value = -0.02
+				industrial_capacity_factory = -0.05				
+				license_purchase_cost = -0.10
+				license_production_speed = 0.05
+				
+				opinion_gain_monthly_factor = 0.05
+				improve_relations_maintain_cost_factor = -0.05
+				#resource_trade_cost_bonus_per_factory = 1
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:tariffs 
+					}
+					remove_ideas = var:global.law@token:tariffs^law_level@token:tariffs 
+				}
+				set_variable = { law_level@token:tariffs = 1 }
+				tariffs_low_data=yes
+			}
+		}
+		tariffs_average = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:tariffs
+			}
+			modifier = {
+				production_speed_industrial_complex_factor = 0.02
+			}
+			research_bonus = { 
+				industry = -0.05
+			}
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:tariffs 
+					}
+					remove_ideas = var:global.law@token:tariffs^law_level@token:tariffs 
+				}
+				set_variable = { law_level@token:tariffs = 2 }
+				tariffs_average_data=yes
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_tariffs_average } }
+					set_country_flag = has_research_idea_tariffs_average
+					add_to_variable = { research_modifier@industry = -0.05 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_tariffs_average }
+					clr_country_flag = has_research_idea_tariffs_average
+					subtract_from_variable = { research_modifier@industry = -0.05 }
+				}
+			}
+		}
+		tariffs_high = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:tariffs
+			}
+			modifier = {
+				production_speed_dockyard_factor = 0.04
+				production_speed_arms_factory_factor = 0.04
+				production_speed_industrial_complex_factor = 0.06
+				production_speed_fuel_silo_factor = 0.05
+				consumer_goods_expected_value = 0.01
+				stability_weekly = -0.001
+				industrial_capacity_factory = 0.05				
+				license_purchase_cost = 0.10
+				license_production_speed = -0.05
+				
+				opinion_gain_monthly_factor = -0.05
+				improve_relations_maintain_cost_factor = 0.05
+			}
+			research_bonus = { 
+				industry = -0.10
+			} 
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:tariffs 
+					}
+					remove_ideas = var:global.law@token:tariffs^law_level@token:tariffs 
+				}
+				set_variable = { law_level@token:tariffs = 3 }
+				tariffs_high_data=yes
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_tariffs_high } }
+					set_country_flag = has_research_idea_tariffs_high
+					add_to_variable = { research_modifier@industry = -0.10 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_tariffs_high }
+					clr_country_flag = has_research_idea_tariffs_high
+					subtract_from_variable = { research_modifier@industry = -0.10 }
+				}
+			}
+		}
+		tariffs_extreme = {
+			allowed = { always = no }
+			allowed_civil_war = {
+				has_variable = law_level@token:tariffs
+			}
+			modifier = {
+				production_speed_dockyard_factor = 0.08
+				production_speed_arms_factory_factor = 0.08
+				production_speed_industrial_complex_factor = 0.08
+				production_speed_fuel_silo_factor = 0.10
+				consumer_goods_expected_value = 0.03
+				stability_weekly = -0.002
+				industrial_capacity_factory = 0.1				
+				license_purchase_cost = 0.20
+				license_production_speed = -0.1
+				
+				opinion_gain_monthly = -0.25
+				improve_relations_maintain_cost_factor = 0.20
+			}
+			research_bonus = { 
+				industry = -0.15
+			} 
+			on_add = {
+				if = { #remove previous law
+					limit = {
+						has_variable = law_level@token:tariffs 
+					}
+					remove_ideas = var:global.law@token:tariffs^law_level@token:tariffs 
+				}
+				set_variable = { law_level@token:tariffs = 4 }
+				tariffs_extreme_data=yes
+				if = {
+					limit = { NOT = { has_country_flag = has_research_idea_tariffs_extreme } }
+					set_country_flag = has_research_idea_tariffs_extreme
+					add_to_variable = { research_modifier@industry = -0.15 }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_country_flag = has_research_idea_tariffs_extreme }
+					clr_country_flag = has_research_idea_tariffs_extreme
+					subtract_from_variable = { research_modifier@industry = -0.15 }
+				}
+			}
+		}
+	}
+}
+### EOF ###
