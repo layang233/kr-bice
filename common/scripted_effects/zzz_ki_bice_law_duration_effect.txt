@@ -1,0 +1,57 @@
+### 415 法案切换：点击时现算 duration（BICE law_duration 的 effect 镜像）
+### 来源 common/scripted_triggers/laws_war_support.txt:2、258（BICE）
+### 触发器不能在效果上下文里调用，故按原公式逐行改写成 effect。
+### 数值锚点：
+###   @ECONOMY_SWITCH_PER_BUILDING = 0.22   @ECONOMY_SWITCH_BASE_DAYS = 10
+###   @MOBILIZATION_SWITCH_MAX_PROGRESS_BASE = 9
+###   @MOBILIZATION_SWITCH_DEPLOYMENT_MP_FOR_DIVISION = 12000
+###   @MOBILIZATION_SWITCH_MAX_PROGRESS_DIVISIONS_FACTOR = 0.275
+###   @MOBILIZATION_SWITCH_MAX_DURATION = 30
+###   @CADET_TRAINING_SWITCH_BASE_DAYS = 90  @CADET_TRAINING_SWITCH_DIVISIONS_FACTOR = 0.5
+
+ki_bice_law_duration_effect = {
+
+	# 一、经济：D = round(工厂数 * 0.22 + 10)   例：100 厂 -> 32
+	if = {
+		limit = { check_variable = { law_category = token:economy } }
+		set_temp_variable = { law_change_system = 1 }
+		set_temp_variable = { duration = num_of_factories }
+		multiply_temp_variable = { duration = 0.22 }
+		add_to_temp_variable = { duration = 10 }
+		round_temp_variable = duration
+	}
+
+	# 二、动员：D = clamp(round(9 + 兵员/12000 * 0.275), 9, 30)
+	else_if = {
+		limit = { check_variable = { law_category = token:mobilization_laws } }
+		set_temp_variable = { law_change_system = 1 }
+		set_temp_variable = { duration = amount_manpower_in_deployment_queue }
+		divide_temp_variable = { duration = 12000 }
+		multiply_temp_variable = { duration = 0.275 }
+		add_to_temp_variable = { duration = 9 }
+		round_temp_variable = duration
+		if = {
+			limit = { check_variable = { duration < 9 } }
+			set_temp_variable = { duration = 9 }
+		}
+		else_if = {
+			limit = { check_variable = { duration > 30 } }
+			set_temp_variable = { duration = 30 }
+		}
+	}
+
+	# 三、军校生 / 军官：D = 90 + round(师数 * 0.5)
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { law_category = token:cadet_training_standards }
+				check_variable = { law_category = token:officer_training_standards }
+			}
+		}
+		set_temp_variable = { law_change_system = 1 }
+		set_temp_variable = { duration = num_divisions }
+		multiply_temp_variable = { duration = 0.5 }
+		add_to_temp_variable = { duration = 90 }
+		round_temp_variable = duration
+	}
+}

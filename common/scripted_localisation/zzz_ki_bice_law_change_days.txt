@@ -1,0 +1,67 @@
+defined_text = { 
+    name = GetLawChangeDays
+
+    text = {
+        trigger = {
+			NOT = { check_variable = { law_change_num@var:law_category = 0 } } #is changing atm
+			check_variable = { law_change_target = selected_laws_index^i }
+			
+			#set_temp_variable = { remaining = law_change_days@var:law_category }
+			#subtract_from_temp_variable = { remaining = law_change_progress@var:law_category }
+			#
+			#set_temp_variable = { progress = 1 }
+			set_temp_variable = { mod_id = global.law_mod@var:law_category }
+			#add_to_temp_variable = { progress = modifier@var:mod_id }
+			
+			#divide_temp_variable = { remaining = progress }
+			
+			set_temp_variable = {
+				remaining = {
+					value = law_change_days@var:law_category
+					subtract = law_change_progress@var:law_category
+					divide = {
+						value = 1
+						add = modifier@var:mod_id
+					}
+				}
+			}
+			
+			NOT = { check_variable = { remaining = 0 } }
+		}
+		localization_key = SELECT_LAW_DAYS_TEXT_GOOD
+    }
+    text = {
+        trigger = {
+			#set_temp_variable = { num_step_changes = selected_laws_index^i }
+			#subtract_from_temp_variable = { num_step_changes = law_level@var:law_category }
+			
+			set_temp_variable = { mod_id = global.law_mod@var:law_category }
+			set_temp_variable = {
+				remaining = {
+					value = duration
+					multiply = {
+						value = selected_laws_index^i
+						subtract = law_level@var:law_category
+					}
+					divide = {
+						value = 1
+						add = modifier@var:mod_id
+					}
+					round = yes
+					#if = { limit = { value = remaining less_than = 0 }
+					#	multiply = -1
+					#}
+				}
+			}
+			#set_temp_variable = { remaining = duration }
+			#multiply_temp_variable = { remaining = num_step_changes }
+			#round_temp_variable = remaining
+			if = {
+				limit = { check_variable = { remaining < 0 } }
+				multiply_temp_variable = { remaining = -1 }
+			}
+			NOT = { check_variable = { remaining = 0 } }
+        }
+		localization_key = SELECT_LAW_DAYS_TEXT_NEUTRAL
+    }
+}

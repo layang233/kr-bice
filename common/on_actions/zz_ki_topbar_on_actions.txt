@@ -16,6 +16,16 @@ on_actions = {
 			every_country = {
 				limit = { is_ai = no }
 				ki_export_topbar_values = yes
+
+				# [ki 441] BICE 的玩家身份标记（_BI_on_startup.txt:461-463）
+				set_variable = { player = 1 }
+				set_country_flag = player
+				if = {
+					limit = {
+						NOT = { is_in_array = { global.players = THIS } }
+					}
+					add_to_array = { global.players = THIS }
+				}
 			}
 		}
 	}
@@ -25,10 +35,59 @@ on_actions = {
 
 			if = {
 				limit = { is_ai = no }
+				# BICE _BI_on_actions.txt:35-46，顺序不能变：
+				# 冶炼 → 电力 → 粮食 → 特种部队上限 → 法案 → 缺油 → 情报
+				# → 机构升级 → 经验上限 → 工业产出 → 最低消费品 → 储存
 				update_resource_conversion_daily = yes
 				update_energy_daily = yes
 				update_food_consumption = yes
+				set_special_forces_cap = yes
+				update_law_changes = yes
+				update_lack_of_fuel = yes
+				update_intel_networks = yes
+				update_current_agency_upgrades = yes
+				update_max_experience = yes
+				update_industrial_output_factor = yes
+				update_min_consumer_goods = yes
 				update_resource_storage = yes
+
+				# [ki 443] BICE _BI_on_actions.txt:13-30：征兵目标箭头基线 / manpower_gui_fix
+				if = {
+					limit = { conscription_ratio > 0.999 }
+					set_variable = {
+						previous_conscription_target = {
+							value = modifier@conscription
+							multiply = {
+								value = modifier@conscription_factor
+								add = 1
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = { NOT = { has_country_flag = manpower_gui_fix } }
+					add_manpower = 1
+					set_country_flag = { flag = manpower_gui_fix days = 90 value = 1 }
+				}
+
+				# [ki 441] BICE 每日 dirty 递增（_BI_on_actions.txt:53-79），否则顶栏不重建
+				add_to_variable = { ui_topbar_update = 1 }
+				add_to_variable = { BI_topbar_update = 1 }
+				add_to_variable = { ui_selected_law = 1 }
+				add_to_variable = { ui_energy_pie1 = 1 }
+				add_to_variable = { ui_energy_pie2 = 1 }
+				if = {
+					limit = { has_country_flag = show_HTD }
+					add_to_variable = { ui_HTD = 1 }
+				}
+				if = {
+					limit = { has_country_flag = ui_show_agency }
+					add_to_variable = { ui_agency = 1 }
+				}
+				if = {
+					limit = { has_country_flag = sidebar }
+					add_to_variable = { ui_sidebar_update = 1 }
+				}
 			}
 		}
 	}

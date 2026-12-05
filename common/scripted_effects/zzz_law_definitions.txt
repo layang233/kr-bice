@@ -592,6 +592,7 @@ law_change_on_add = {
 			check_variable = { category = token:economy }
 			check_variable = { law_level@var:category > 6 }
 		}
+		log = "[KI-LAWDONE] [?slot.GetTokenKey]"
 		set_variable = { law_change_complete = 1 }
 	}
 
@@ -669,12 +670,18 @@ law_change_on_add = {
 
 #requires "level" and "law_category" variables defined
 start_law_change = {
+	### 417 law_mod map (BICE _BI_array_generation.txt:3564)
+	set_variable = { global.law_mod@token:economy = token:law_economy_switch_speed_factor }
+	set_variable = { global.law_mod@token:mobilization_laws = token:law_mobilization_switch_speed_factor }
+	set_variable = { global.law_mod@token:cadet_training_standards = token:law_cadet_training_switch_speed_factor }
+	set_variable = { global.law_mod@token:officer_training_standards = token:law_officer_training_switch_speed_factor }
 	if = {
 		limit = {
-			check_variable = { law_change_days@var:v = 0 }
+			check_variable = { law_change_days@var:law_category = 0 }
 		}
 		if = {
-			limit = { check_variable = { law_change_system = 0 } law_duration = yes }
+			limit = { check_variable = { law_change_system = 0 } }
+			ki_bice_law_duration_effect = yes
 		}
 
 		set_temp_variable = { num_steps = level }
@@ -717,6 +724,13 @@ start_law_change = {
 		
 		set_variable = { law_change_idea@var:law_category = t }
 		set_variable = { law_change_days@var:law_category = duration }
+
+		if = {
+			limit = { check_variable = { law_change_days@var:law_category < 1 } }
+			set_variable = { law_change_days@var:law_category = 1 }
+		}
+
+		log = "[KI-LAWSTART] [?law_category.GetTokenKey] days=[?law_change_days@var:law_category] steps=[?num_steps] num=[?law_change_num@var:law_category]"
 		set_variable = { law_change_progress@var:law_category = 0 }
 		set_variable = { law_change_ratio@var:law_category = 0.2 }
 		
@@ -736,6 +750,8 @@ start_law_change = {
 		#log = "[?law_change_ratio@var:law_category] law_change_ratio@var:law_category"
 		#log = "[?law_change_num@var:law_category] law_change_num@var:law_category"
 	}
+
+	set_temp_variable = { law_change_system = 0 }
 }
 update_law_changes = {
 	
@@ -780,6 +796,7 @@ update_law_changes = {
 					remove_idea = var:global.law@var:slot^law_level@var:slot
 					add_idea = var:add_law
 				}
+				set_variable = { law_change_held@var:slot = add_law }
 					
 				if = { #leveling up
 					limit = {
@@ -827,6 +844,7 @@ update_law_changes = {
 					remove_idea = var:remove
 					add_idea = var:add_law
 				}
+				set_variable = { law_change_held@var:slot = add_law }
 			}
 			else = {
 				if = { #leveling up
@@ -834,7 +852,13 @@ update_law_changes = {
 						check_variable = { law_change_num@var:slot > 0 }
 					}
 					
-					set_temp_variable = { remove = global.law@var:slot^law_level@var:slot }
+					if = {
+						limit = { has_variable = law_change_held@var:slot }
+						set_temp_variable = { remove = law_change_held@var:slot }
+					}
+					else = {
+						set_temp_variable = { remove = global.law@var:slot^law_level@var:slot }
+					}
 					
 					set_temp_variable = { l = law_level@var:slot }
 					add_to_temp_variable = { l = 1 }
@@ -849,7 +873,13 @@ update_law_changes = {
 				}
 				else = {
 					
-					set_temp_variable = { remove = global.law@var:slot^law_level@var:slot }
+					if = {
+						limit = { has_variable = law_change_held@var:slot }
+						set_temp_variable = { remove = law_change_held@var:slot }
+					}
+					else = {
+						set_temp_variable = { remove = global.law@var:slot^law_level@var:slot }
+					}
 					
 					set_temp_variable = { l = law_level@var:slot }
 					add_to_temp_variable = { l = -1 }
@@ -875,6 +905,7 @@ update_law_changes = {
 					remove_idea = var:remove
 					add_idea = var:add_law
 				}
+				clear_variable = law_change_held@var:slot
 				
 				add_to_temp_array = { to_remove = slot }
 			}
@@ -894,6 +925,7 @@ update_law_changes = {
 		clear_variable = law_change_days@var:v
 		clear_variable = law_change_progress@var:v
 		clear_variable = law_change_ratio@var:v
+		clear_variable = law_change_held@var:v
 		
 		#log = "[?law_change_num@var:slot] law_change_num BEFORE"
 	

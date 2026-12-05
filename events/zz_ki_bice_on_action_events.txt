@@ -1,0 +1,589 @@
+﻿add_namespace = BI_on_action
+
+country_event = {
+	id = BI_on_action.484
+	hidden = yes  #timeout
+    timeout_days = 1
+
+	is_triggered_only = yes
+	
+	immediate = {
+		queue_next_focus = yes
+	}
+}
+
+country_event = {
+	id = BI_on_action.1
+	hidden = yes  #timeout
+    timeout_days = 1
+
+	is_triggered_only = yes
+	
+	immediate = {
+			
+		clear_temp_array = conversion_steel
+		clear_temp_array = conversion_aluminium
+		clear_temp_array = conversion_fuel
+		clear_temp_array = conversion_rubber
+		
+		clear_variable = num_refinery@aluminium
+		clear_variable = num_refinery@steel
+		set_temp_variable = { num_refinery_new@steel = 0 }
+		set_temp_variable = { num_refinery_new@aluminium = 0 }
+		
+		set_temp_variable = { num_farm = 0 }
+		set_temp_variable = { num_infra = 0 }
+		set_temp_variable = { num_food_storage = 0 }
+					
+		update_state_mechanics = yes
+		
+		if = {
+			limit = {
+				is_ai = yes
+			}
+			ai_update_resource_conversion = yes
+		}
+		else = {
+				
+			set_variable = { steel_alert = 2 }
+			set_variable = { aluminium_alert = 2 }
+			set_country_flag = refinery_max_steel
+			set_country_flag = refinery_max_aluminium
+			set_country_flag = refinery_max_fuel
+			set_country_flag = refinery_max_rubber
+			set_country_flag = allow_chromium_recipe
+			
+			set_variable = { num_refinery_assigned@steel = num_refinery@steel }
+			
+			set_variable = { num_refinery_assigned@aluminium = num_refinery@aluminium }
+			
+			update_resource_conversion_daily = yes
+			add_to_variable = { ui_refinery = 1 }
+		}
+		
+		set_variable = {
+			food = {
+				value = food_max
+				multiply = 0.5
+			}
+		}
+	}
+}
+
+#offensive/defensive debuff
+
+country_event = {
+	id = BI_on_action.5
+	hidden = yes  #timeout
+    timeout_days = 1
+
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+			clr_country_flag = improved_relation@ROOT
+		}
+	}
+}
+
+country_event = { #sent favour request and accept
+	id = BI_on_action.6
+	hidden = yes  #timeout
+    timeout_days = 1
+
+	is_triggered_only = yes
+	
+	immediate = {
+		set_temp_variable = { favour_v = FROM.sent_favour_request@ROOT }
+		set_temp_variable = { sender = FROM }
+		set_temp_variable = { receiver = ROOT }
+		accept_favour = yes
+
+		var:receiver = {
+			var:sender = { clear_variable = sent_favour_request@PREV }
+		}
+		
+		if = {
+			limit = {
+				FROM = { is_ai = no }
+			}
+			add_to_array = { FROM.notification = token:notif_favour_accepted }
+			add_to_array = { FROM.notification_sender = receiver }
+			add_to_array = { FROM.notification_target = favour_v }
+		}
+	}
+}
+
+country_event = { #sent favour request and decline
+	id = BI_on_action.7
+	hidden = yes  #timeout
+    timeout_days = 1
+
+	is_triggered_only = yes
+	
+	immediate = {
+		set_temp_variable = { favour_v = FROM.sent_favour_request@ROOT }
+		set_temp_variable = { sender = FROM }
+		set_temp_variable = { receiver = ROOT }
+		var:receiver = {
+			var:sender = { clear_variable = sent_favour_request@PREV }
+		}
+		if = {
+			limit = {
+				FROM = { is_ai = no }
+			}
+			add_to_array = { FROM.notification = token:notif_favour_declined }
+			add_to_array = { FROM.notification_sender = receiver }
+			add_to_array = { FROM.notification_target = favour_v }
+		}
+	}
+}
+
+country_event = {
+	id = BI_on_action.30
+	hidden = yes  #timeout
+    timeout_days = 1
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		set_popularities = {
+			paternal_autocrat = save_monarchism
+			national_populist = save_fascism
+			totalist = save_communism
+			radical_socialist = save_socialism
+			social_conservative = save_conservatism
+			market_liberal = save_liberalism
+		}	
+		if = {
+			limit = { has_country_flag = was_conservatism }
+			set_politics = {
+				ruling_party = social_conservative
+			}
+		}
+		else_if = {
+			limit = { has_country_flag = was_agrarianism }
+			set_politics = {
+				ruling_party = social_conservative
+			}
+		}
+		else_if = {
+			limit = { has_country_flag = was_liberalism }
+			set_politics = {
+				ruling_party = market_liberal
+			}
+		}
+		else_if = {
+			limit = { has_country_flag = was_socialism }
+			set_politics = {
+				ruling_party = radical_socialist
+			}
+		}
+		else_if = {
+			limit = { has_country_flag = was_monarchism }
+			set_politics = {
+				ruling_party = paternal_autocrat
+			}
+		}
+		else_if = {
+			limit = { has_country_flag = was_fascism }
+			set_politics = {
+				ruling_party = national_populist
+			}
+		}
+		else_if = {
+			limit = { has_country_flag = was_communism }
+			set_politics = {
+				ruling_party = totalist
+			}
+		}
+		else_if = {
+			limit = { has_country_flag = was_neutrality }
+			set_politics = {
+				ruling_party = authoritarian_democrat
+			}
+		}
+		
+		clear_variable = save_fascism
+		clear_variable = save_monarchism
+		clear_variable = save_socialism
+		clear_variable = save_liberalism
+		clear_variable = save_conservatism
+		clear_variable = save_agrarianism
+		clear_variable = save_neutrality
+		clear_variable = save_communism
+	}
+	
+	option = { }
+	
+}
+
+country_event = {
+	id = BI_on_action.104
+	hidden = yes  #timeout
+    timeout_days = 1
+
+	is_triggered_only = yes
+	
+	immediate = {
+		ai_update_improve_relation = yes
+	}
+}
+
+country_event = {
+	id = BI_on_action.140 
+	title = "[?setting_add_country.GetName] already part of group [?setting_holder.ai_GetDiffSettingNameEvent]"
+	desc = " "
+    timeout_days = 1
+
+	is_triggered_only = yes
+	
+	option = {
+		name = "Proceed"
+		
+		var:setting_holder = {
+			remove_from_array = { ai_difficulty_setting_targets = ROOT.setting_add_country }
+		}
+		var:setting_add_country = {
+			ui_ai_remove_country_from_settings = yes
+		}
+		
+		var:ROOT.selected_target = {
+			add_to_array = { ai_difficulty_setting_targets = ROOT.setting_add_country }
+									
+			clear_array = ROOT.ai_setting_target_countries
+			add_to_array = { ROOT.ai_setting_target_countries = THIS }
+			for_each_scope_loop = {
+				array = ai_difficulty_setting_targets
+				
+				add_to_array = { ROOT.ai_setting_target_countries = THIS }
+			}
+			
+			for_each_scope_loop = {
+				array = ROOT.ai_setting_target_countries
+				 
+				ui_ai_add_country_to_settings = yes
+			}
+		}
+		clear_variable = setting_add_country
+		clear_variable = setting_holder
+		
+		add_to_variable = { ROOT.ui_difficulty = 1 }
+	}
+	
+	option = {
+		name = "Abort"
+		
+		clear_variable = setting_add_country
+		clear_variable = setting_holder
+	}
+}
+
+country_event = {
+	id = BI_on_action.141
+	title = "[?setting_add_country.GetName] already part of group [?setting_holder.ai_GetDiffSettingNameEvent]"
+	desc = " "
+    timeout_days = 1
+
+	is_triggered_only = yes
+	
+	option = {
+		name = "Proceed"
+		
+		var:setting_holder = {
+			remove_from_array = { ai_difficulty_setting_targets = ROOT.setting_add_country }
+		}
+		var:setting_add_country = {
+			ui_ai_remove_country_from_settings = yes
+		}
+		
+		set_variable = { ROOT.selected_target = setting_add_country }
+		log = "[?selected_target] selected_target"
+		var:ROOT.selected_target = {
+			set_country_flag = ai_difficulty_setting_target
+			#add_to_array = { ai_difficulty_setting_targets = ROOT.setting_add_country }
+									
+			clear_array = ROOT.ai_setting_target_countries
+			add_to_array = { ROOT.ai_setting_target_countries = THIS }
+			
+			remove_from_array = { array = ROOT.ai_setting_target }
+			add_to_array = { ROOT.ai_setting_target = ROOT.selected_target }
+			add_to_array = { ROOT.ai_setting_target = 1 } 
+			
+								
+			for_each_scope_loop = {
+				array = ai_difficulty_setting_targets
+				
+				add_to_array = { ROOT.ai_setting_target_countries = THIS }
+			}
+			
+			for_each_scope_loop = {
+				array = ROOT.ai_setting_target_countries
+				 
+				ui_ai_add_country_to_settings = yes
+			}
+		}
+		clear_variable = setting_add_country
+		clear_variable = setting_holder
+	}
+	
+	option = {
+		name = "Abort"
+		
+		clear_variable = setting_add_country
+		clear_variable = setting_holder
+	}
+}
+
+country_event = {
+	id = BI_on_action.444
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		add_to_temp_array = { conversion_steel = token:steel }
+		update_resource_conversion = yes
+	}
+}
+
+country_event = {
+	id = BI_on_action.445
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		add_to_temp_array = { conversion_aluminium = token:aluminium }
+		update_resource_conversion = yes
+	}
+}
+
+country_event = {
+	id = BI_on_action.448
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		add_to_temp_array = { conversion_fuel = token:fuel }
+		update_resource_conversion = yes
+	}
+}
+
+country_event = {
+	id = BI_on_action.449
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		add_to_temp_array = { conversion_rubber = token:rubber }
+		update_resource_conversion = yes
+	}
+}
+
+country_event = {
+	id = BI_on_action.446
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		remove_from_array = { energy_priority = energy_priority^remove_energy_priority }
+		clear_variable = remove_energy_priority
+	}
+	
+}
+
+country_event = {
+	id = BI_on_action.447
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					check_variable = { selected_equipment = token:mortar_equipment }
+					check_variable = { selected_equipment = token:HMG_equipment }
+					check_variable = { selected_equipment = token:radio_equipment }
+					check_variable = { selected_equipment = token:handheld_at_equipment }
+					check_variable = { selected_equipment = token:infantrygun_equipment }
+					check_variable = { selected_equipment = token:command_tank_equipment }
+					check_variable = { selected_equipment = token:mechanized_hmg }
+					check_variable = { selected_equipment = token:mechanized_mortar }
+					check_variable = { selected_equipment = token:mechanized_at }
+					check_variable = { selected_equipment = token:mechanized_aa }
+				}
+				OR = {
+					check_variable = { introduce_unit_type = token:infantry_group }
+					check_variable = { introduce_unit_type = token:mobile_group }
+					check_variable = { introduce_unit_type = token:special_forces_group }
+					check_variable = { introduce_unit_type = token:support_group }
+				}
+			}	
+			meta_effect = {
+				text = {
+					set_country_flag = [EQUIP]_intro/[GROUP]
+					set_technology = { [EQUIP]_[GROUP]_tech = 1 popup = no }
+				}
+				EQUIP = "[?selected_equipment.GetTokenKey]"
+				GROUP = "[?introduce_unit_type.GetTokenKey]"
+			}
+			clear_variable = introduce_unit_type
+		}
+		else = {
+			add_to_array = { global.equipment_intro_bug_tag = ROOT }
+			add_to_array = { global.equipment_intro_bug_equipment = selected_equipment }
+			add_to_array = { global.equipment_intro_bug_type = introduce_unit_type }
+		}
+	}
+	
+}
+
+country_event = {
+	id = BI_on_action.451
+	hidden = yes
+	
+	is_triggered_only = yes 
+	
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_dynamic_modifier = war_support_weekly_tiered }
+			}
+			add_dynamic_modifier = {
+				modifier = war_support_weekly_tiered
+			}
+		}
+		update_war_support_weekly_tiered = yes
+	}
+	
+}
+
+country_event = {
+	id = BI_on_action.452
+	hidden = yes
+	
+	is_triggered_only = yes 
+	
+	immediate = {
+		update_resource_assembly = yes
+		update_resource_production = yes	
+	}
+	
+}
+
+country_event = {
+	id = BI_on_action.453
+	hidden = yes
+	
+	is_triggered_only = yes 
+	
+	immediate = {
+		if = {
+			limit = {
+				ui_fill_unit_leader_list = yes
+				ui_sort_unit_leaders = yes
+			}
+			
+			var:unit_leader_list^0 = {
+				#log = "[Root.GetTag] / [GetDate] / selected [This.GetName] for [?ROOT.ui_unit_leader_selection_type.GetTokenKey] and [?ROOT.ui_unit_leader_selection_target.GetTokenKey]"
+				ui_select_unit_leader = yes
+			}
+		}
+	}
+	
+}
+
+country_event = { #shift click 
+	id = BI_on_action.454
+	hidden = yes
+	
+	is_triggered_only = yes 
+	
+	immediate = {
+		add_to_array = {
+			array = industry_evacuation_order
+			value = save_v
+			index = 0
+		}
+		add_to_variable = { save_i = 1 }
+		remove_from_array = {
+			array = industry_evacuation_order
+			index = save_i
+		}
+	}
+	
+}
+
+country_event = { #click 
+	id = BI_on_action.455
+	hidden = yes
+	
+	is_triggered_only = yes 
+	
+	immediate = {
+		add_to_variable = { save_i = -1 }
+		set_temp_variable = { switch_with = industry_evacuation_order^save_i }
+		add_to_array = {
+			array = industry_evacuation_order
+			value = save_v
+			index = save_i
+		}
+		add_to_variable = { save_i = 1 }
+		remove_from_array = {
+			array = industry_evacuation_order
+			index = save_i
+		}
+		
+		add_to_array = {
+			array = industry_evacuation_order
+			value = switch_with
+			index = save_i
+		}
+		add_to_variable = { save_i = 1 }
+		remove_from_array = {
+			array = industry_evacuation_order
+			index = save_i
+		}
+	}
+	
+}
+
+country_event = { #right click 
+	id = BI_on_action.456
+	hidden = yes
+	
+	is_triggered_only = yes 
+	
+	immediate = {
+		add_to_variable = { save_i = 1 }
+		set_temp_variable = { switch_with = industry_evacuation_order^save_i }
+		add_to_array = {
+			array = industry_evacuation_order
+			value = save_v
+			index = save_i
+		}
+		add_to_variable = { save_i = -1 }
+		remove_from_array = {
+			array = industry_evacuation_order
+			index = save_i
+		}
+		
+		add_to_array = {
+			array = industry_evacuation_order
+			value = switch_with
+			index = save_i
+		}
+		add_to_variable = { save_i = 2 }
+		remove_from_array = {
+			array = industry_evacuation_order
+			index = save_i
+		}
+	}
+	
+}
+

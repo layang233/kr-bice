@@ -4581,132 +4581,119 @@ update_energy_daily = {
 		
 		###
 
-		set_temp_variable = {energy_cost@prio_3 = 0}
-		set_temp_variable = {energy_cost@prio_2 = 0}
-		set_temp_variable = {energy_cost@prio_1 = 0}
+		# 432: settle directly by category (BICE's prio_N indirection is a dead dynamic-token lookup)
+		# order = energy_priority init order: civilian -> military -> naval -> conversion
 
-		for_each_loop = {
-			array = global.energy_priority
-
-			meta_effect = {
-				text = {
-					set_temp_variable = {key = [X]}
-				}
-				X = "[?v.GetTokenKey]"
-			}
-			meta_effect = {
-				text = {
-					add_to_temp_variable = {energy_cost@prio_[Y] = energy_cost@[X]}
-				}
-				X = "[?v.GetTokenKey]"
-				Y = "[?key]"
-			}
-		}
-
-
-		#Energy Prio 3
-
+		# Energy Prio civilian
+		set_variable = { lack_of_energy@energy_civilian = 0 }
 		if = {
 			limit = {
-				check_variable = { energy_available > energy_cost@prio_3 }
+				check_variable = { energy_cost@energy_civilian > 0 }
 			}
-			subtract_from_temp_variable = { energy_available = energy_cost@prio_3 }
-			set_temp_variable = {lack_of_energy_prio_3 = 0}
-		}
-		else_if = {
-			limit = { 
-				check_variable = { energy_available > 0 }
+			if = {
+				limit = {
+					check_variable = { energy_available > energy_cost@energy_civilian }
+				}
+				subtract_from_temp_variable = { energy_available = energy_cost@energy_civilian }
 			}
-
-			set_temp_variable = { lack_of_energy = energy_available }
-			divide_temp_variable = { lack_of_energy = energy_cost@prio_3 }
-			
-			set_temp_variable = { energy_available = 0 }
-			set_temp_variable = { lack_of_energy_prio_3 = -1 }
-			add_to_temp_variable = { lack_of_energy_prio_3= lack_of_energy }
-			#log = "no energy for civilian [?lack_of_energy]"
+			else_if = {
+				limit = {
+					check_variable = { energy_available > 0 }
+				}
+				set_temp_variable = { lack_of_energy = energy_available }
+				divide_temp_variable = { lack_of_energy = energy_cost@energy_civilian }
+				set_temp_variable = { energy_available = 0 }
+				set_variable = { lack_of_energy@energy_civilian = -1 }
+				add_to_variable = { lack_of_energy@energy_civilian = lack_of_energy }
+			}
+			else = {
+				set_variable = { lack_of_energy@energy_civilian = -1 }
+			}
 		}
-		else = {
-			set_temp_variable = { lack_of_energy_prio_3 = -1 }
-		}
 
-
-		#Energy Prio 2
-
+		# Energy Prio military
+		set_variable = { lack_of_energy@energy_military = 0 }
 		if = {
 			limit = {
-				check_variable = { energy_available > energy_cost@prio_2 }
+				check_variable = { energy_cost@energy_military > 0 }
 			}
-			subtract_from_temp_variable = { energy_available = energy_cost@prio_2 }
-			set_temp_variable = {lack_of_energy_prio_2 = 0}
-		}
-		else_if = {
-			limit = { 
-				check_variable = { energy_available > 0 }
+			if = {
+				limit = {
+					check_variable = { energy_available > energy_cost@energy_military }
+				}
+				subtract_from_temp_variable = { energy_available = energy_cost@energy_military }
 			}
-
-			set_temp_variable = { lack_of_energy = energy_available }
-			divide_temp_variable = { lack_of_energy = energy_cost@prio_2 }
-			
-			set_temp_variable = { energy_available = 0 }
-			set_temp_variable = { lack_of_energy_prio_2 = -1 }
-			add_to_temp_variable = { lack_of_energy_prio_2= lack_of_energy }
-			
-			#log = "no energy for civilian [?lack_of_energy]"
+			else_if = {
+				limit = {
+					check_variable = { energy_available > 0 }
+				}
+				set_temp_variable = { lack_of_energy = energy_available }
+				divide_temp_variable = { lack_of_energy = energy_cost@energy_military }
+				set_temp_variable = { energy_available = 0 }
+				set_variable = { lack_of_energy@energy_military = -1 }
+				add_to_variable = { lack_of_energy@energy_military = lack_of_energy }
+			}
+			else = {
+				set_variable = { lack_of_energy@energy_military = -1 }
+			}
 		}
-		else = {
-			set_temp_variable = { lack_of_energy_prio_2 = -1 }
-		}
 
-
-		#Energy Prio 1
-
+		# Energy Prio naval
+		set_variable = { lack_of_energy@energy_naval = 0 }
 		if = {
 			limit = {
-				check_variable = { energy_available > energy_cost@prio_1 }
+				check_variable = { energy_cost@energy_naval > 0 }
 			}
-			subtract_from_temp_variable = { energy_available = energy_cost@prio_1 }
-			set_temp_variable = {lack_of_energy_prio_1 = 0}
-		}
-		else_if = {
-			limit = { 
-				check_variable = { energy_available > 0 }
-			}
-
-			set_temp_variable = { lack_of_energy = energy_available }
-			divide_temp_variable = { lack_of_energy = energy_cost@prio_1 }
-			
-			set_temp_variable = { energy_available = 0 }
-			set_temp_variable = { lack_of_energy_prio_1 = -1 }
-			add_to_temp_variable = { lack_of_energy_prio_1= lack_of_energy }
-			
-			#log = "no energy for civilian [?lack_of_energy]"
-		}
-		else = {
-			set_temp_variable = { lack_of_energy_prio_1 = -1 }
-		}
-
-		#log = "penalty [?lack_of_energy_prio_1]"
-
-		for_each_loop = {
-			array = global.energy_priority
-			
-			meta_effect = {
-				text = {
-					set_temp_variable = {key = [X]}
+			if = {
+				limit = {
+					check_variable = { energy_available > energy_cost@energy_naval }
 				}
-				X = "[?v.GetTokenKey]"
+				subtract_from_temp_variable = { energy_available = energy_cost@energy_naval }
 			}
-			meta_effect = {
-				text = {
-					set_variable = {lack_of_energy@[X] = lack_of_energy_prio_[Y]}
+			else_if = {
+				limit = {
+					check_variable = { energy_available > 0 }
 				}
-				X = "[?v.GetTokenKey]"
-				Y = "[?key]"
+				set_temp_variable = { lack_of_energy = energy_available }
+				divide_temp_variable = { lack_of_energy = energy_cost@energy_naval }
+				set_temp_variable = { energy_available = 0 }
+				set_variable = { lack_of_energy@energy_naval = -1 }
+				add_to_variable = { lack_of_energy@energy_naval = lack_of_energy }
+			}
+			else = {
+				set_variable = { lack_of_energy@energy_naval = -1 }
 			}
 		}
-		
+
+		# Energy Prio conversion
+		set_variable = { lack_of_energy@energy_conversion = 0 }
+		if = {
+			limit = {
+				check_variable = { energy_cost@energy_conversion > 0 }
+			}
+			if = {
+				limit = {
+					check_variable = { energy_available > energy_cost@energy_conversion }
+				}
+				subtract_from_temp_variable = { energy_available = energy_cost@energy_conversion }
+			}
+			else_if = {
+				limit = {
+					check_variable = { energy_available > 0 }
+				}
+				set_temp_variable = { lack_of_energy = energy_available }
+				divide_temp_variable = { lack_of_energy = energy_cost@energy_conversion }
+				set_temp_variable = { energy_available = 0 }
+				set_variable = { lack_of_energy@energy_conversion = -1 }
+				add_to_variable = { lack_of_energy@energy_conversion = lack_of_energy }
+			}
+			else = {
+				set_variable = { lack_of_energy@energy_conversion = -1 }
+			}
+		}
+
 		add_to_variable = { ui_energy_pie1 = 1 }
+
 	}
 	else_if = {
 		limit = {
@@ -5599,6 +5586,9 @@ update_food_consumption = {
 		set_temp_variable = {mitigation = 0.025}  #out of food mitigation
 		set_temp_variable = {decay_flat = mitigation }
 	}
+	else = {
+		set_temp_variable = {mitigation = 0.025}  # 446: 默认兜底，避免下游除以未定义变量
+	}
 
 	#log = "so [?decay] x [?food]"
 	multiply_temp_variable = { decay_flat = food }
@@ -5905,7 +5895,7 @@ lack_of_food_3 = {
 	
 	set_variable = { lof_ws = -0.003 tooltip = LACK_OF_FOOD_WAR_SUPPORT }
 	multiply_variable = { lof_ws = scale }
-	add_to_variable = { lof_drift = -0.003 }
+	add_to_variable = { lof_ws = -0.003 }
 
 	set_variable = { lof_crisis = 0.3 tooltip = LACK_OF_FOOD_CRISIS }
 	multiply_variable = { lof_crisis = scale }
