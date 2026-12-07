@@ -371,7 +371,7 @@ ui_steel_refinery_adjust_click = {
 		set_variable = { ROOT.num_refinery_target@steel = entry }
 	}
 	
-	clamp_variable = { var = ROOT.num_refinery_assigned@steel min = 0 max = ROOT.num_refinery@steel }
+	clamp_variable = { var = ROOT.num_refinery_assigned@steel min = 0 max = ROOT.num_refinery@steel?0 }
 	
 }
 ui_aluminium_refinery_adjust_click = {
@@ -401,7 +401,7 @@ ui_aluminium_refinery_adjust_click = {
 		set_variable = { ROOT.num_refinery_target@aluminium = entry }
 	}
 	
-	clamp_variable = { var = ROOT.num_refinery_assigned@aluminium min = 0 max = ROOT.num_refinery@aluminium }
+	clamp_variable = { var = ROOT.num_refinery_assigned@aluminium min = 0 max = ROOT.num_refinery@aluminium?0 }
 	
 }
 
@@ -432,7 +432,7 @@ ui_rubber_refinery_adjust_click = {
 		set_variable = { ROOT.num_refinery_target@rubber = entry }
 	}
 	
-	clamp_variable = { var = ROOT.num_refinery_assigned@rubber min = 0 max = ROOT.num_refinery@rubber }
+	clamp_variable = { var = ROOT.num_refinery_assigned@rubber min = 0 max = ROOT.num_refinery@rubber?0 }
 	
 }
 
@@ -463,7 +463,7 @@ ui_fuel_refinery_adjust_click = {
 		set_variable = { ROOT.num_refinery_target@fuel = entry }
 	}
 	
-	clamp_variable = { var = ROOT.num_refinery_assigned@fuel min = 0 max = ROOT.num_refinery@fuel }
+	clamp_variable = { var = ROOT.num_refinery_assigned@fuel min = 0 max = ROOT.num_refinery@fuel?0 }
 	
 }
 ui_assign_aluminium_refinery_tooltip_delayed = {
@@ -4447,6 +4447,10 @@ update_energy_daily = {
 		}
 	}
 	
+	# Net coal can be negative while earlier consumption is being settled.
+	# Neither the consumption cap nor the resulting supply ratio may be negative.
+	clamp_temp_variable = { var = max_input min = 0 }
+
 	set_variable = { energy_input_real@coal = target_input }
 	set_variable = { energy_input@coal = target_input }
 	clamp_variable = { var = energy_input@coal min = 0 max = max_input }

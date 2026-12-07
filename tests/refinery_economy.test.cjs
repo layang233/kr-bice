@@ -40,7 +40,13 @@ function parse(text) {
 const effects = parse(text);
 const helper = effects.find(e => e.key === 'ki_distribute_energy_by_priority').value;
 function run(entries, vars) {
-  const read = value => Number.isFinite(Number(value)) ? Number(value) : (vars[value] || 0);
+  const read = value => {
+    if (Number.isFinite(Number(value))) return Number(value);
+    const [key, fallback] = value.split('?');
+    if (Object.hasOwn(vars,key)) return vars[key];
+    if (fallback !== undefined) return Number(fallback);
+    throw Error('Undefined variable: ' + key);
+  };
   for (const e of entries) {
     const first = Array.isArray(e.value) ? e.value[0] : null;
     if (e.key === 'if') {
@@ -56,9 +62,9 @@ function run(entries, vars) {
     else if (e.key === 'divide_temp_variable') {
       assert.notEqual(read(first.value), 0, 'Division by zero');
       vars[first.key] = read(first.key) / read(first.value);
-    } else if (e.key === 'clamp_temp_variable') {
+    } else if ((e.key === 'clamp_temp_variable' || e.key === 'clamp_variable')) {
       const args = Object.fromEntries(e.value.map(v => [v.key, v.value]));
-      vars[args.var] = Math.min(read(args.max), Math.max(read(args.min), read(args.var)));
+      vars[args.var] = Math.min(args.max === undefined ? Infinity : read(args.max), Math.max(args.min === undefined ? -Infinity : read(args.min), read(args.var)));
     } else assert.fail('Unsupported effect: ' + e.key);
   }
 }
@@ -110,3 +116,35 @@ for (const k of ['steel','aluminium','fuel','rubber']) {
 }
 console.log('PASS: changed scripts parse, resource effects are unique, recipes reset safely.');
 console.log('PASS: actual priority script passed 5 boundary scenarios and 1000 conservation/fairness/priority cases.');
+
+// Undefined zero-capacity variables must be legal in all four UI clamps.
+for (const kind of ['steel','aluminium','fuel','rubber']) {
+  const effect = effects.find(e => e.key === 'ui_' + kind + '_refinery_adjust_click');
+  const clamps = effect.value.filter(e => e.key === 'clamp_variable');
+  assert.equal(clamps.length,1);
+  for (const capacity of [undefined,0,5]) {
+    for (const assigned of [-1,0,1,10]) {
+      const vars = { ['ROOT.num_refinery_assigned@'+kind]: assigned };
+      if (capacity !== undefined) vars['ROOT.num_refinery@'+kind] = capacity;
+      run(clamps,vars);
+      assert.equal(vars['ROOT.num_refinery_assigned@'+kind],Math.min(capacity || 0,Math.max(0,assigned)));
+    }
+  }
+}
+const energy = effects.find(e => e.key === 'update_energy_daily').value;
+const capIndex = energy.findIndex(e => e.key === 'clamp_temp_variable' && e.value.some(v => v.key === 'var' && v.value === 'max_input'));
+assert.ok(capIndex >= 0);
+const inputCap = energy.find(e => e.key === 'clamp_variable' && e.value.some(v => v.key === 'var' && v.value === 'energy_input@coal'));
+assert.ok(energy.indexOf(inputCap) > capIndex);
+for (const available of [-5,0,3,20]) {
+  const vars = {max_input:available,'energy_input@coal':10};
+  run([energy[capIndex],inputCap],vars);
+  assert.equal(vars.max_input,Math.max(0,available));
+  assert.equal(vars['energy_input@coal'],Math.min(10,Math.max(0,available)));
+}
+const traits = parse(fs.readFileSync(path.join(base,'common/country_leader/zz_ki_refinery_traits.txt'),'utf8'));
+const refinery = traits.find(e => e.key === 'leader_traits').value.find(e => e.key === 'refinery_concern');
+for (const key of ['production_speed_synthetic_refinery_factor','production_speed_synthetic_rubber_refinery_factor']) {
+  assert.equal(refinery.value.find(e => e.key === key).value,'0.05');
+}
+console.log('PASS: missing/zero refinery caps, negative coal availability and refinery trait regressions.');
