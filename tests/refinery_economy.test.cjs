@@ -42,13 +42,15 @@ const helper = effects.find(e => e.key === 'ki_distribute_energy_by_priority').v
 function run(entries, vars) {
   const read = value => {
     if (Number.isFinite(Number(value))) return Number(value);
-    const [key, fallback] = value.split('?');
+    const [rawKey, fallback] = value.split('?');
+    const key = rawKey.replace('@var:resource', '@' + vars.resource);
     if (Object.hasOwn(vars,key)) return vars[key];
     if (fallback !== undefined) return Number(fallback);
     throw Error('Undefined variable: ' + key);
   };
   for (const e of entries) {
     const first = Array.isArray(e.value) ? e.value[0] : null;
+    const keyOf = key => key.replace('@var:resource', '@' + vars.resource);
     if (e.key === 'if') {
       const limits = e.value.find(x => x.key === 'limit').value;
       if (limits.every(l => {
@@ -56,7 +58,9 @@ function run(entries, vars) {
         const c = l.value[0], a = read(c.key), b = read(c.value);
         return c.op === '=' ? a === b : c.op === '>' ? a > b : assert.fail(c.op);
       })) run(e.value.filter(x => x.key !== 'limit'), vars);
-    } else if (e.key === 'set_temp_variable' || e.key === 'set_variable') vars[first.key] = read(first.value);
+    } else if (e.key === 'clear_variable') vars[keyOf(e.value)] = 0;
+    else if (e.key === 'add_to_variable') vars[keyOf(first.key)] = read(first.key) + read(first.value);
+    else if (e.key === 'set_temp_variable' || e.key === 'set_variable') vars[keyOf(first.key)] = read(first.value);
     else if (e.key === 'add_to_temp_variable') vars[first.key] = read(first.key) + read(first.value);
     else if (e.key === 'subtract_from_temp_variable') vars[first.key] = read(first.key) - read(first.value);
     else if (e.key === 'divide_temp_variable') {
@@ -64,7 +68,7 @@ function run(entries, vars) {
       vars[first.key] = read(first.key) / read(first.value);
     } else if ((e.key === 'clamp_temp_variable' || e.key === 'clamp_variable')) {
       const args = Object.fromEntries(e.value.map(v => [v.key, v.value]));
-      vars[args.var] = Math.min(args.max === undefined ? Infinity : read(args.max), Math.max(args.min === undefined ? -Infinity : read(args.min), read(args.var)));
+      vars[keyOf(args.var)] = Math.min(args.max === undefined ? Infinity : read(args.max), Math.max(args.min === undefined ? -Infinity : read(args.min), read(args.var)));
     } else assert.fail('Unsupported effect: ' + e.key);
   }
 }
@@ -148,3 +152,35 @@ for (const key of ['production_speed_synthetic_refinery_factor','production_spee
   assert.equal(refinery.value.find(e => e.key === key).value,'0.05');
 }
 console.log('PASS: missing/zero refinery caps, negative coal availability and refinery trait regressions.');
+
+for (const kind of ['steel','aluminium','fuel','rubber']) {
+  const ui = effects.find(e => e.key === 'ui_assign_'+kind+'_refinery');
+  const clamps = ui.value.filter(e => e.key === 'clamp_variable');
+  for (const capacity of [undefined,0,5]) {
+    const vars = { ['ROOT.num_refinery_assigned@'+kind]:10 };
+    if (capacity !== undefined) vars['ROOT.num_refinery@'+kind]=capacity;
+    run(clamps,vars);
+    assert.equal(vars['ROOT.num_refinery_assigned@'+kind],capacity || 0);
+  }
+  const conversion=effects.find(e => e.key === 'update_'+kind+'_conversion');
+  const loop=conversion.value.find(e => e.key === 'for_each_loop').value;
+  const apply=loop.find(e => e.key === 'if');
+  const clamp=loop.find(e => e.key === 'clamp_variable');
+  assert.ok(loop.indexOf(clamp)<loop.findIndex(e => e.key === 'set_temp_variable'),'Assignment must precede capacity calculation');
+  const clear=loop.find(e => e.key === 'clear_variable' && e.value === 'energy_cost_@var:resource');
+  assert.ok(clear,'Zero-capacity path must clear old demand');
+  for (const [capacity,assigned,target,want] of [[10,0,10000,10],[4,9,0,4],[0,5,0,0]]) {
+    const vars={resource:kind,['num_refinery@'+kind]:capacity,['num_refinery_assigned@'+kind]:assigned,['num_refinery_target@'+kind]:target,['energy_cost_@'+kind]:50};
+    run([apply,clamp,clear],vars);
+    assert.equal(vars['num_refinery_assigned@'+kind],want);
+    assert.equal(vars['energy_cost_@'+kind],0);
+  }
+}
+const total=effects.find(e => e.key === 'ki_update_refinery_energy_total').value;
+for(const demand of [{}, {steel:10}, {steel:10,aluminium:20,fuel:30,rubber:40}]) {
+ const vars={'energy_cost@energy_conversion':999};
+ for(const [kind,cost] of Object.entries(demand))vars['energy_cost_@'+kind]=cost;
+ run(total,vars);
+ assert.equal(vars['energy_cost@energy_conversion'],Object.values(demand).reduce((a,b)=>a+b,0));
+}
+console.log('PASS: direct UI assignment, immediate auto assignment, capacity loss and stale energy totals.');

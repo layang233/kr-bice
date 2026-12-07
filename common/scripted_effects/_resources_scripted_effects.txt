@@ -683,7 +683,7 @@ ui_assign_aluminium_refinery = {
 		set_variable = { ROOT.num_refinery_target@aluminium = entry }
 	}
 	
-	clamp_variable = { var = ROOT.num_refinery_assigned@aluminium max = ROOT.num_refinery@aluminium }
+	clamp_variable = { var = ROOT.num_refinery_assigned@aluminium min = 0 max = ROOT.num_refinery@aluminium?0 }
 	
 	#log = "[?ROOT.num_refinery_assigned@aluminium] ROOT.num_refinery_assigned@aluminium"
 	#log = "[?ROOT.num_refinery@aluminium] ROOT.num_refinery@aluminium"
@@ -977,7 +977,7 @@ ui_assign_steel_refinery = {
 		set_variable = { ROOT.num_refinery_target@steel = entry }
 	}
 	
-	clamp_variable = { var = ROOT.num_refinery_assigned@steel max = ROOT.num_refinery@steel }
+	clamp_variable = { var = ROOT.num_refinery_assigned@steel min = 0 max = ROOT.num_refinery@steel?0 }
 	
 	#log = "[?ROOT.num_refinery_assigned@steel] ROOT.num_refinery_assigned@steel"
 	#log = "[?ROOT.num_refinery@steel] ROOT.num_refinery@steel"
@@ -1213,7 +1213,7 @@ ui_assign_rubber_refinery = {
 		set_variable = { ROOT.num_refinery_target@rubber = entry }
 	}
 	
-	clamp_variable = { var = ROOT.num_refinery_assigned@rubber max = ROOT.num_refinery@rubber }
+	clamp_variable = { var = ROOT.num_refinery_assigned@rubber min = 0 max = ROOT.num_refinery@rubber?0 }
 	
 	#log = "[?ROOT.num_refinery_assigned@rubber] ROOT.num_refinery_assigned@rubber"
 	#log = "[?ROOT.num_refinery@rubber] ROOT.num_refinery@rubber"
@@ -1426,7 +1426,7 @@ ui_assign_fuel_refinery = {
 		set_variable = { ROOT.num_refinery_target@fuel = entry }
 	}
 	
-	clamp_variable = { var = ROOT.num_refinery_assigned@fuel max = ROOT.num_refinery@fuel }
+	clamp_variable = { var = ROOT.num_refinery_assigned@fuel min = 0 max = ROOT.num_refinery@fuel?0 }
 	
 	#log = "[?ROOT.num_refinery_assigned@fuel] ROOT.num_refinery_assigned@fuel"
 	#log = "[?ROOT.num_refinery@fuel] ROOT.num_refinery@fuel"
@@ -2625,6 +2625,7 @@ update_resource_conversion = {
 	update_aluminium_conversion = yes
 	update_fuel_conversion = yes
 	update_rubber_conversion = yes
+	ki_update_refinery_energy_total = yes
 	
 	add_to_variable = { ui_refinery = 1 }
 }
@@ -2647,6 +2648,15 @@ update_steel_conversion = {
 	for_each_loop = {
 		array = conversion_steel
 		value = resource
+
+		# Apply automatic/queued assignments before limiting this cycle's output.
+		if = {
+			limit = { check_variable = { num_refinery_target@var:resource > num_refinery_assigned@var:resource } }
+			set_variable = { num_refinery_assigned@var:resource = num_refinery_target@var:resource }
+		}
+		clamp_variable = { var = num_refinery_assigned@var:resource min = 0 max = num_refinery@var:resource?0 }
+		# A zero-capacity branch must not retain the previous cycle's energy demand.
+		clear_variable = energy_cost_@var:resource
 		
 		# Calculate Max Possible Output from Refineries
 		#set_temp_variable = { damaged = num_refinery_damaged@var:resource }
@@ -2680,21 +2690,15 @@ update_steel_conversion = {
 			}
 			
 			set_temp_variable = { unused_refinery_output@var:resource = max_output }
-			clamp_temp_variable = { var = max_output max = num_refinery_assigned@var:resource }
+			clamp_temp_variable = { var = max_output min = 0 max = num_refinery_assigned@var:resource?0 }
 			subtract_from_temp_variable = { unused_refinery_output@var:resource = max_output }
 			
 			set_steel_recipe = yes
 				
-			if = {
-				limit = {
-					check_variable = { num_refinery_target@var:resource > num_refinery_assigned@var:resource }
-				}
-				set_variable = { num_refinery_assigned@var:resource = num_refinery_target@var:resource }
-				clamp_variable = { var = num_refinery_assigned@var:resource max = num_refinery@var:resource }
-			}
+
 			
 			clear_temp_array = conversion_available_resource
-			clear_variable = energy_cost@energy_conversion
+
 			
 			# Calculate Max Resources that can be used for Conversion
 			
@@ -2784,10 +2788,10 @@ update_steel_conversion = {
 			
 			#log = "[?energy_factor] energy_factor"
 			set_variable = { energy_cost_@var:resource = energy_needed }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@steel }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@aluminium }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@rubber }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@fuel }
+
+
+
+
 			subtract_from_temp_variable = { energy_needed = energy_deficit }
 			
 			if = {
@@ -3087,6 +3091,15 @@ update_aluminium_conversion = {
 	for_each_loop = {
 		array = conversion_aluminium
 		value = resource
+
+		# Apply automatic/queued assignments before limiting this cycle's output.
+		if = {
+			limit = { check_variable = { num_refinery_target@var:resource > num_refinery_assigned@var:resource } }
+			set_variable = { num_refinery_assigned@var:resource = num_refinery_target@var:resource }
+		}
+		clamp_variable = { var = num_refinery_assigned@var:resource min = 0 max = num_refinery@var:resource?0 }
+		# A zero-capacity branch must not retain the previous cycle's energy demand.
+		clear_variable = energy_cost_@var:resource
 		
 		# Calculate Max Possible Output from Refineries
 		#set_temp_variable = { damaged = num_refinery_damaged@var:resource }
@@ -3119,21 +3132,15 @@ update_aluminium_conversion = {
 				}
 			}
 			set_temp_variable = { unused_refinery_output@var:resource = max_output }
-			clamp_temp_variable = { var = max_output max = num_refinery_assigned@var:resource }
+			clamp_temp_variable = { var = max_output min = 0 max = num_refinery_assigned@var:resource?0 }
 			subtract_from_temp_variable = { unused_refinery_output@var:resource = max_output }
 			
 			set_aluminium_recipe = yes
 				
-			if = {
-				limit = {
-					check_variable = { num_refinery_target@var:resource > num_refinery_assigned@var:resource }
-				}
-				set_variable = { num_refinery_assigned@var:resource = num_refinery_target@var:resource }
-				clamp_variable = { var = num_refinery_assigned@var:resource max = num_refinery@var:resource }
-			}
+
 			
 			clear_temp_array = conversion_available_resource
-			clear_variable = energy_cost@energy_conversion
+
 			
 			# Calculate Max Resources that can be used for Conversion
 			
@@ -3224,10 +3231,10 @@ update_aluminium_conversion = {
 			
 			#log = "[?energy_factor] energy_factor"
 			set_variable = { energy_cost_@var:resource = energy_needed }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@steel }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@aluminium }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@rubber }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@fuel }
+
+
+
+
 			subtract_from_temp_variable = { energy_needed = energy_deficit }
 			
 			if = {
@@ -3507,6 +3514,15 @@ update_fuel_conversion = {
 	for_each_loop = {
 		array = conversion_fuel
 		value = resource
+
+		# Apply automatic/queued assignments before limiting this cycle's output.
+		if = {
+			limit = { check_variable = { num_refinery_target@var:resource > num_refinery_assigned@var:resource } }
+			set_variable = { num_refinery_assigned@var:resource = num_refinery_target@var:resource }
+		}
+		clamp_variable = { var = num_refinery_assigned@var:resource min = 0 max = num_refinery@var:resource?0 }
+		# A zero-capacity branch must not retain the previous cycle's energy demand.
+		clear_variable = energy_cost_@var:resource
 		
 		# Calculate Max Possible Output from Refineries
 		#set_temp_variable = { damaged = num_refinery_damaged@var:resource }
@@ -3538,20 +3554,14 @@ update_fuel_conversion = {
 					check_variable = { resource_output_@var:resource > 0 } #update when having any output
 				}
 			}
-			clamp_temp_variable = { var = max_output max = num_refinery_assigned@var:resource }
+			clamp_temp_variable = { var = max_output min = 0 max = num_refinery_assigned@var:resource?0 }
 				
 			set_fuel_recipe = yes
 			
-			if = {
-				limit = {
-					check_variable = { num_refinery_target@var:resource > num_refinery_assigned@var:resource }
-				}
-				set_variable = { num_refinery_assigned@var:resource = num_refinery_target@var:resource }
-				clamp_variable = { var = num_refinery_assigned@var:resource max = num_refinery@var:resource }
-			}
+
 			
 			clear_temp_array = conversion_available_resource
-			clear_variable = energy_cost@energy_conversion
+
 			
 			# Calculate Max Resources that can be used for Conversion
 			
@@ -3626,10 +3636,10 @@ update_fuel_conversion = {
 			
 			#log = "[?energy_factor] energy_factor"
 			set_variable = { energy_cost_@var:resource = energy_needed }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@steel }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@aluminium }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@rubber }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@fuel }
+
+
+
+
 			subtract_from_temp_variable = { energy_needed = energy_deficit }
 			
 			if = {
@@ -3750,6 +3760,15 @@ update_rubber_conversion = {
 	for_each_loop = {
 		array = conversion_rubber
 		value = resource
+
+		# Apply automatic/queued assignments before limiting this cycle's output.
+		if = {
+			limit = { check_variable = { num_refinery_target@var:resource > num_refinery_assigned@var:resource } }
+			set_variable = { num_refinery_assigned@var:resource = num_refinery_target@var:resource }
+		}
+		clamp_variable = { var = num_refinery_assigned@var:resource min = 0 max = num_refinery@var:resource?0 }
+		# A zero-capacity branch must not retain the previous cycle's energy demand.
+		clear_variable = energy_cost_@var:resource
 		
 		# Calculate Max Possible Output from Refineries
 		#set_temp_variable = { damaged = num_refinery_damaged@var:resource }
@@ -3781,21 +3800,15 @@ update_rubber_conversion = {
 					check_variable = { resource_output_@var:resource > 0 } #update when having any output
 				}
 			}
-			clamp_temp_variable = { var = max_output max = num_refinery_assigned@var:resource }
+			clamp_temp_variable = { var = max_output min = 0 max = num_refinery_assigned@var:resource?0 }
 			clamp_temp_variable = { var = max_output min = 0 }
 				
 			set_rubber_recipe = yes
 				
-			if = {
-				limit = {
-					check_variable = { num_refinery_target@var:resource > num_refinery_assigned@var:resource }
-				}
-				set_variable = { num_refinery_assigned@var:resource = num_refinery_target@var:resource }
-				clamp_variable = { var = num_refinery_assigned@var:resource max = num_refinery@var:resource }
-			}
+
 			
 			clear_temp_array = conversion_available_resource
-			clear_variable = energy_cost@energy_conversion
+
 			
 			# Calculate Max Resources that can be used for Conversion
 			
@@ -3827,10 +3840,10 @@ update_rubber_conversion = {
 			
 			#log = "[?energy_factor] energy_factor"
 			set_variable = { energy_cost_@var:resource = energy_needed }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@steel }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@aluminium }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@rubber }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@fuel }
+
+
+
+
 			subtract_from_temp_variable = { energy_needed = energy_deficit }
 			
 			if = {
@@ -7410,4 +7423,13 @@ ki_distribute_energy_by_priority = {
 			set_variable = { lack_of_energy@energy_conversion = ki_energy_tier_shortage }
 		}
 	}
+}
+
+# Recalculate once after all requested conversion categories have settled.
+ki_update_refinery_energy_total = {
+	clear_variable = energy_cost@energy_conversion
+	add_to_variable = { energy_cost@energy_conversion = energy_cost_@steel?0 }
+	add_to_variable = { energy_cost@energy_conversion = energy_cost_@aluminium?0 }
+	add_to_variable = { energy_cost@energy_conversion = energy_cost_@fuel?0 }
+	add_to_variable = { energy_cost@energy_conversion = energy_cost_@rubber?0 }
 }
