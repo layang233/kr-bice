@@ -1,0 +1,40 @@
+# Resource-only bootstrap; do not invoke the full BICE AI or reset food stocks.
+ki_initialize_refinery_economy = {
+	if = {
+		limit = { NOT = { has_country_flag = ki_refinery_economy_v2 } }
+		if = {
+			limit = { NOT = { has_country_flag = ki_resource_conversion_ready } }
+			initiate_resource_conversion = yes
+			set_country_flag = ki_resource_conversion_ready
+			set_country_flag = ui_show_main_menu
+			set_country_flag = ui_show_energy
+		}
+		update_state_mechanics = yes
+		set_country_flag = ki_state_mechanics_ready
+		if = {
+			limit = { is_ai = no }
+			# New campaigns receive BICE defaults. Existing saves retain manual
+			# assignments, targets and automatic-mode switches, including zero.
+			if = {
+				limit = { has_country_flag = ki_refinery_new_campaign }
+				set_country_flag = refinery_max_steel
+				set_variable = { num_refinery_assigned@steel = num_refinery@steel }
+				set_country_flag = refinery_max_aluminium
+				set_variable = { num_refinery_assigned@aluminium = num_refinery@aluminium }
+				set_country_flag = refinery_max_fuel
+				set_variable = { num_refinery_assigned@fuel = num_refinery@fuel }
+				set_country_flag = refinery_max_rubber
+				set_variable = { num_refinery_assigned@rubber = num_refinery@rubber }
+				set_country_flag = allow_chromium_recipe
+			}
+			update_resource_conversion_daily = yes
+		}
+		else = {
+			ai_update_resource_conversion = yes
+			set_country_flag = { flag = ki_refinery_ai_cooldown days = 2 }
+		}
+		update_energy_daily = yes
+		clr_country_flag = ki_refinery_new_campaign
+		set_country_flag = ki_refinery_economy_v2
+	}
+}

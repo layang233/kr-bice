@@ -8,6 +8,9 @@ set_resource_conversion_properties = {
 	set_fuel_recipe = yes
 } 
 set_steel_recipe = {
+	# Recipes can be evaluated more than once in the same effect chain.
+	clear_temp_array = conversion_@steel
+	clear_temp_array = conversion_weight_@steel
 	#---------------------------------------------------------------------------------------#
 	##-- IRON + COAL -> STEEL --------------------------------------------------------------#
 	
@@ -45,6 +48,9 @@ set_steel_recipe = {
 	}
 } 
 set_aluminium_recipe = {
+	# Recipes can be evaluated more than once in the same effect chain.
+	clear_temp_array = conversion_@aluminium
+	clear_temp_array = conversion_weight_@aluminium
 	#---------------------------------------------------------------------------------------#
 	##-- BAUXITE -> ALUMINIUM --------------------------------------------------------------#
 	
@@ -73,6 +79,9 @@ set_aluminium_recipe = {
 	}
 } 
 set_rubber_recipe = {
+	# Recipes can be evaluated more than once in the same effect chain.
+	clear_temp_array = conversion_@rubber
+	clear_temp_array = conversion_weight_@rubber
 	#---------------------------------------------------------------------------------------#
 	##-- RUBBER --------------------------------------------------------------#
 	
@@ -96,6 +105,9 @@ set_rubber_recipe = {
 }
 
 set_fuel_recipe = {
+	# Recipes can be evaluated more than once in the same effect chain.
+	clear_temp_array = conversion_@fuel
+	clear_temp_array = conversion_weight_@fuel
 	#---------------------------------------------------------------------------------------#
 	##-- COAL -> FUEL --------------------------------------------------------------#
 	
@@ -359,7 +371,7 @@ ui_steel_refinery_adjust_click = {
 		set_variable = { ROOT.num_refinery_target@steel = entry }
 	}
 	
-	clamp_variable = { var = ROOT.num_refinery_assigned@steel min = 0 max = ROOT.num_refinery@steel }
+	clamp_variable = { var = ROOT.num_refinery_assigned@steel min = 0 max = ROOT.num_refinery@steel?0 }
 	
 }
 ui_aluminium_refinery_adjust_click = {
@@ -389,7 +401,7 @@ ui_aluminium_refinery_adjust_click = {
 		set_variable = { ROOT.num_refinery_target@aluminium = entry }
 	}
 	
-	clamp_variable = { var = ROOT.num_refinery_assigned@aluminium min = 0 max = ROOT.num_refinery@aluminium }
+	clamp_variable = { var = ROOT.num_refinery_assigned@aluminium min = 0 max = ROOT.num_refinery@aluminium?0 }
 	
 }
 
@@ -420,7 +432,7 @@ ui_rubber_refinery_adjust_click = {
 		set_variable = { ROOT.num_refinery_target@rubber = entry }
 	}
 	
-	clamp_variable = { var = ROOT.num_refinery_assigned@rubber min = 0 max = ROOT.num_refinery@rubber }
+	clamp_variable = { var = ROOT.num_refinery_assigned@rubber min = 0 max = ROOT.num_refinery@rubber?0 }
 	
 }
 
@@ -451,7 +463,7 @@ ui_fuel_refinery_adjust_click = {
 		set_variable = { ROOT.num_refinery_target@fuel = entry }
 	}
 	
-	clamp_variable = { var = ROOT.num_refinery_assigned@fuel min = 0 max = ROOT.num_refinery@fuel }
+	clamp_variable = { var = ROOT.num_refinery_assigned@fuel min = 0 max = ROOT.num_refinery@fuel?0 }
 	
 }
 ui_assign_aluminium_refinery_tooltip_delayed = {
@@ -671,7 +683,7 @@ ui_assign_aluminium_refinery = {
 		set_variable = { ROOT.num_refinery_target@aluminium = entry }
 	}
 	
-	clamp_variable = { var = ROOT.num_refinery_assigned@aluminium max = ROOT.num_refinery@aluminium }
+	clamp_variable = { var = ROOT.num_refinery_assigned@aluminium min = 0 max = ROOT.num_refinery@aluminium?0 }
 	
 	#log = "[?ROOT.num_refinery_assigned@aluminium] ROOT.num_refinery_assigned@aluminium"
 	#log = "[?ROOT.num_refinery@aluminium] ROOT.num_refinery@aluminium"
@@ -965,7 +977,7 @@ ui_assign_steel_refinery = {
 		set_variable = { ROOT.num_refinery_target@steel = entry }
 	}
 	
-	clamp_variable = { var = ROOT.num_refinery_assigned@steel max = ROOT.num_refinery@steel }
+	clamp_variable = { var = ROOT.num_refinery_assigned@steel min = 0 max = ROOT.num_refinery@steel?0 }
 	
 	#log = "[?ROOT.num_refinery_assigned@steel] ROOT.num_refinery_assigned@steel"
 	#log = "[?ROOT.num_refinery@steel] ROOT.num_refinery@steel"
@@ -1201,7 +1213,7 @@ ui_assign_rubber_refinery = {
 		set_variable = { ROOT.num_refinery_target@rubber = entry }
 	}
 	
-	clamp_variable = { var = ROOT.num_refinery_assigned@rubber max = ROOT.num_refinery@rubber }
+	clamp_variable = { var = ROOT.num_refinery_assigned@rubber min = 0 max = ROOT.num_refinery@rubber?0 }
 	
 	#log = "[?ROOT.num_refinery_assigned@rubber] ROOT.num_refinery_assigned@rubber"
 	#log = "[?ROOT.num_refinery@rubber] ROOT.num_refinery@rubber"
@@ -1414,7 +1426,7 @@ ui_assign_fuel_refinery = {
 		set_variable = { ROOT.num_refinery_target@fuel = entry }
 	}
 	
-	clamp_variable = { var = ROOT.num_refinery_assigned@fuel max = ROOT.num_refinery@fuel }
+	clamp_variable = { var = ROOT.num_refinery_assigned@fuel min = 0 max = ROOT.num_refinery@fuel?0 }
 	
 	#log = "[?ROOT.num_refinery_assigned@fuel] ROOT.num_refinery_assigned@fuel"
 	#log = "[?ROOT.num_refinery@fuel] ROOT.num_refinery@fuel"
@@ -1482,6 +1494,15 @@ initiate_resource_conversion = {
 }
 		
 update_state_mechanics = {
+	# Startup and migration may refresh states in the same effect chain.
+	set_temp_variable = { num_refinery_new@steel = 0 }
+	clear_temp_array = refinery_states_new@steel
+	set_temp_variable = { num_refinery_new@aluminium = 0 }
+	clear_temp_array = refinery_states_new@aluminium
+	set_temp_variable = { num_refinery_new@fuel = 0 }
+	clear_temp_array = refinery_states_new@fuel
+	set_temp_variable = { num_refinery_new@rubber = 0 }
+	clear_temp_array = refinery_states_new@rubber
 	clear_variable = num_owned_civilian_factories
 	clear_variable = num_owned_military_factories
 	
@@ -2319,6 +2340,7 @@ update_state_mechanics = {
 	if = { limit = { check_variable = { num_civilian_factories_damaged = 0 } } clear_variable = num_civilian_factories_damaged }
 	if = { limit = { check_variable = { num_military_factories_damaged = 0 } } clear_variable = num_military_factories_damaged }
 	if = { limit = { check_variable = { num_naval_factories_damaged = 0 } } clear_variable = num_naval_factories_damaged }
+	log = "[KI_FOOD] usm states=[?num_controlled_core_states] pop=[?core_population_k] need=[?food_need_population] max=[?food_max] decay=[?decay_factor]"
 }
 
 state_update_food = { #occupied
@@ -2381,6 +2403,10 @@ state_update_on_end = { #runs in update_state_mechanics, in state scope, after a
 }
 
 update_resource_conversion_daily = {
+	clear_temp_array = conversion_steel
+	clear_temp_array = conversion_aluminium
+	clear_temp_array = conversion_fuel
+	clear_temp_array = conversion_rubber
 	update_train_coal_use = yes
 	
 	add_to_temp_array = { conversion_steel = token:steel }
@@ -2578,6 +2604,10 @@ ai_update_resource_conversion = {
 }
 
 ai_update_resource_conversion_event = {
+	clear_temp_array = conversion_steel
+	clear_temp_array = conversion_aluminium
+	clear_temp_array = conversion_fuel
+	clear_temp_array = conversion_rubber
 	add_to_temp_array = { conversion_steel = token:steel }
 	add_to_temp_array = { conversion_aluminium = token:aluminium }
 	add_to_temp_array = { conversion_fuel = token:fuel }
@@ -2595,6 +2625,7 @@ update_resource_conversion = {
 	update_aluminium_conversion = yes
 	update_fuel_conversion = yes
 	update_rubber_conversion = yes
+	ki_update_refinery_energy_total = yes
 	
 	add_to_variable = { ui_refinery = 1 }
 }
@@ -2617,6 +2648,15 @@ update_steel_conversion = {
 	for_each_loop = {
 		array = conversion_steel
 		value = resource
+
+		# Apply automatic/queued assignments before limiting this cycle's output.
+		if = {
+			limit = { check_variable = { num_refinery_target@var:resource > num_refinery_assigned@var:resource } }
+			set_variable = { num_refinery_assigned@var:resource = num_refinery_target@var:resource }
+		}
+		clamp_variable = { var = num_refinery_assigned@var:resource min = 0 max = num_refinery@var:resource?0 }
+		# A zero-capacity branch must not retain the previous cycle's energy demand.
+		clear_variable = energy_cost_@var:resource
 		
 		# Calculate Max Possible Output from Refineries
 		#set_temp_variable = { damaged = num_refinery_damaged@var:resource }
@@ -2650,21 +2690,15 @@ update_steel_conversion = {
 			}
 			
 			set_temp_variable = { unused_refinery_output@var:resource = max_output }
-			clamp_temp_variable = { var = max_output max = num_refinery_assigned@var:resource }
+			clamp_temp_variable = { var = max_output min = 0 max = num_refinery_assigned@var:resource?0 }
 			subtract_from_temp_variable = { unused_refinery_output@var:resource = max_output }
 			
 			set_steel_recipe = yes
 				
-			if = {
-				limit = {
-					check_variable = { num_refinery_target@var:resource > num_refinery_assigned@var:resource }
-				}
-				set_variable = { num_refinery_assigned@var:resource = num_refinery_target@var:resource }
-				clamp_variable = { var = num_refinery_assigned@var:resource max = num_refinery@var:resource }
-			}
+
 			
 			clear_temp_array = conversion_available_resource
-			clear_variable = energy_cost@energy_conversion
+
 			
 			# Calculate Max Resources that can be used for Conversion
 			
@@ -2754,10 +2788,10 @@ update_steel_conversion = {
 			
 			#log = "[?energy_factor] energy_factor"
 			set_variable = { energy_cost_@var:resource = energy_needed }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@steel }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@aluminium }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@rubber }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@fuel }
+
+
+
+
 			subtract_from_temp_variable = { energy_needed = energy_deficit }
 			
 			if = {
@@ -3057,6 +3091,15 @@ update_aluminium_conversion = {
 	for_each_loop = {
 		array = conversion_aluminium
 		value = resource
+
+		# Apply automatic/queued assignments before limiting this cycle's output.
+		if = {
+			limit = { check_variable = { num_refinery_target@var:resource > num_refinery_assigned@var:resource } }
+			set_variable = { num_refinery_assigned@var:resource = num_refinery_target@var:resource }
+		}
+		clamp_variable = { var = num_refinery_assigned@var:resource min = 0 max = num_refinery@var:resource?0 }
+		# A zero-capacity branch must not retain the previous cycle's energy demand.
+		clear_variable = energy_cost_@var:resource
 		
 		# Calculate Max Possible Output from Refineries
 		#set_temp_variable = { damaged = num_refinery_damaged@var:resource }
@@ -3089,21 +3132,15 @@ update_aluminium_conversion = {
 				}
 			}
 			set_temp_variable = { unused_refinery_output@var:resource = max_output }
-			clamp_temp_variable = { var = max_output max = num_refinery_assigned@var:resource }
+			clamp_temp_variable = { var = max_output min = 0 max = num_refinery_assigned@var:resource?0 }
 			subtract_from_temp_variable = { unused_refinery_output@var:resource = max_output }
 			
 			set_aluminium_recipe = yes
 				
-			if = {
-				limit = {
-					check_variable = { num_refinery_target@var:resource > num_refinery_assigned@var:resource }
-				}
-				set_variable = { num_refinery_assigned@var:resource = num_refinery_target@var:resource }
-				clamp_variable = { var = num_refinery_assigned@var:resource max = num_refinery@var:resource }
-			}
+
 			
 			clear_temp_array = conversion_available_resource
-			clear_variable = energy_cost@energy_conversion
+
 			
 			# Calculate Max Resources that can be used for Conversion
 			
@@ -3194,10 +3231,10 @@ update_aluminium_conversion = {
 			
 			#log = "[?energy_factor] energy_factor"
 			set_variable = { energy_cost_@var:resource = energy_needed }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@steel }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@aluminium }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@rubber }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@fuel }
+
+
+
+
 			subtract_from_temp_variable = { energy_needed = energy_deficit }
 			
 			if = {
@@ -3477,6 +3514,15 @@ update_fuel_conversion = {
 	for_each_loop = {
 		array = conversion_fuel
 		value = resource
+
+		# Apply automatic/queued assignments before limiting this cycle's output.
+		if = {
+			limit = { check_variable = { num_refinery_target@var:resource > num_refinery_assigned@var:resource } }
+			set_variable = { num_refinery_assigned@var:resource = num_refinery_target@var:resource }
+		}
+		clamp_variable = { var = num_refinery_assigned@var:resource min = 0 max = num_refinery@var:resource?0 }
+		# A zero-capacity branch must not retain the previous cycle's energy demand.
+		clear_variable = energy_cost_@var:resource
 		
 		# Calculate Max Possible Output from Refineries
 		#set_temp_variable = { damaged = num_refinery_damaged@var:resource }
@@ -3508,20 +3554,14 @@ update_fuel_conversion = {
 					check_variable = { resource_output_@var:resource > 0 } #update when having any output
 				}
 			}
-			clamp_temp_variable = { var = max_output max = num_refinery_assigned@var:resource }
+			clamp_temp_variable = { var = max_output min = 0 max = num_refinery_assigned@var:resource?0 }
 				
 			set_fuel_recipe = yes
 			
-			if = {
-				limit = {
-					check_variable = { num_refinery_target@var:resource > num_refinery_assigned@var:resource }
-				}
-				set_variable = { num_refinery_assigned@var:resource = num_refinery_target@var:resource }
-				clamp_variable = { var = num_refinery_assigned@var:resource max = num_refinery@var:resource }
-			}
+
 			
 			clear_temp_array = conversion_available_resource
-			clear_variable = energy_cost@energy_conversion
+
 			
 			# Calculate Max Resources that can be used for Conversion
 			
@@ -3596,10 +3636,10 @@ update_fuel_conversion = {
 			
 			#log = "[?energy_factor] energy_factor"
 			set_variable = { energy_cost_@var:resource = energy_needed }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@steel }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@aluminium }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@rubber }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@fuel }
+
+
+
+
 			subtract_from_temp_variable = { energy_needed = energy_deficit }
 			
 			if = {
@@ -3720,6 +3760,15 @@ update_rubber_conversion = {
 	for_each_loop = {
 		array = conversion_rubber
 		value = resource
+
+		# Apply automatic/queued assignments before limiting this cycle's output.
+		if = {
+			limit = { check_variable = { num_refinery_target@var:resource > num_refinery_assigned@var:resource } }
+			set_variable = { num_refinery_assigned@var:resource = num_refinery_target@var:resource }
+		}
+		clamp_variable = { var = num_refinery_assigned@var:resource min = 0 max = num_refinery@var:resource?0 }
+		# A zero-capacity branch must not retain the previous cycle's energy demand.
+		clear_variable = energy_cost_@var:resource
 		
 		# Calculate Max Possible Output from Refineries
 		#set_temp_variable = { damaged = num_refinery_damaged@var:resource }
@@ -3751,21 +3800,15 @@ update_rubber_conversion = {
 					check_variable = { resource_output_@var:resource > 0 } #update when having any output
 				}
 			}
-			clamp_temp_variable = { var = max_output max = num_refinery_assigned@var:resource }
+			clamp_temp_variable = { var = max_output min = 0 max = num_refinery_assigned@var:resource?0 }
 			clamp_temp_variable = { var = max_output min = 0 }
 				
 			set_rubber_recipe = yes
 				
-			if = {
-				limit = {
-					check_variable = { num_refinery_target@var:resource > num_refinery_assigned@var:resource }
-				}
-				set_variable = { num_refinery_assigned@var:resource = num_refinery_target@var:resource }
-				clamp_variable = { var = num_refinery_assigned@var:resource max = num_refinery@var:resource }
-			}
+
 			
 			clear_temp_array = conversion_available_resource
-			clear_variable = energy_cost@energy_conversion
+
 			
 			# Calculate Max Resources that can be used for Conversion
 			
@@ -3797,10 +3840,10 @@ update_rubber_conversion = {
 			
 			#log = "[?energy_factor] energy_factor"
 			set_variable = { energy_cost_@var:resource = energy_needed }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@steel }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@aluminium }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@rubber }
-			add_to_variable = { energy_cost@energy_conversion = energy_cost_@fuel }
+
+
+
+
 			subtract_from_temp_variable = { energy_needed = energy_deficit }
 			
 			if = {
@@ -4417,6 +4460,10 @@ update_energy_daily = {
 		}
 	}
 	
+	# Net coal can be negative while earlier consumption is being settled.
+	# Neither the consumption cap nor the resulting supply ratio may be negative.
+	clamp_temp_variable = { var = max_input min = 0 }
+
 	set_variable = { energy_input_real@coal = target_input }
 	set_variable = { energy_input@coal = target_input }
 	clamp_variable = { var = energy_input@coal min = 0 max = max_input }
@@ -4580,132 +4627,10 @@ update_energy_daily = {
 		
 		###
 
-		set_temp_variable = {energy_cost@prio_3 = 0}
-		set_temp_variable = {energy_cost@prio_2 = 0}
-		set_temp_variable = {energy_cost@prio_1 = 0}
+		ki_distribute_energy_by_priority = yes
 
-		for_each_loop = {
-			array = global.energy_priority
-
-			meta_effect = {
-				text = {
-					set_temp_variable = {key = [X]}
-				}
-				X = "[?v.GetTokenKey]"
-			}
-			meta_effect = {
-				text = {
-					add_to_temp_variable = {energy_cost@prio_[Y] = energy_cost@[X]}
-				}
-				X = "[?v.GetTokenKey]"
-				Y = "[?key]"
-			}
-		}
-
-
-		#Energy Prio 3
-
-		if = {
-			limit = {
-				check_variable = { energy_available > energy_cost@prio_3 }
-			}
-			subtract_from_temp_variable = { energy_available = energy_cost@prio_3 }
-			set_temp_variable = {lack_of_energy_prio_3 = 0}
-		}
-		else_if = {
-			limit = { 
-				check_variable = { energy_available > 0 }
-			}
-
-			set_temp_variable = { lack_of_energy = energy_available }
-			divide_temp_variable = { lack_of_energy = energy_cost@prio_3 }
-			
-			set_temp_variable = { energy_available = 0 }
-			set_temp_variable = { lack_of_energy_prio_3 = -1 }
-			add_to_temp_variable = { lack_of_energy_prio_3= lack_of_energy }
-			#log = "no energy for civilian [?lack_of_energy]"
-		}
-		else = {
-			set_temp_variable = { lack_of_energy_prio_3 = -1 }
-		}
-
-
-		#Energy Prio 2
-
-		if = {
-			limit = {
-				check_variable = { energy_available > energy_cost@prio_2 }
-			}
-			subtract_from_temp_variable = { energy_available = energy_cost@prio_2 }
-			set_temp_variable = {lack_of_energy_prio_2 = 0}
-		}
-		else_if = {
-			limit = { 
-				check_variable = { energy_available > 0 }
-			}
-
-			set_temp_variable = { lack_of_energy = energy_available }
-			divide_temp_variable = { lack_of_energy = energy_cost@prio_2 }
-			
-			set_temp_variable = { energy_available = 0 }
-			set_temp_variable = { lack_of_energy_prio_2 = -1 }
-			add_to_temp_variable = { lack_of_energy_prio_2= lack_of_energy }
-			
-			#log = "no energy for civilian [?lack_of_energy]"
-		}
-		else = {
-			set_temp_variable = { lack_of_energy_prio_2 = -1 }
-		}
-
-
-		#Energy Prio 1
-
-		if = {
-			limit = {
-				check_variable = { energy_available > energy_cost@prio_1 }
-			}
-			subtract_from_temp_variable = { energy_available = energy_cost@prio_1 }
-			set_temp_variable = {lack_of_energy_prio_1 = 0}
-		}
-		else_if = {
-			limit = { 
-				check_variable = { energy_available > 0 }
-			}
-
-			set_temp_variable = { lack_of_energy = energy_available }
-			divide_temp_variable = { lack_of_energy = energy_cost@prio_1 }
-			
-			set_temp_variable = { energy_available = 0 }
-			set_temp_variable = { lack_of_energy_prio_1 = -1 }
-			add_to_temp_variable = { lack_of_energy_prio_1= lack_of_energy }
-			
-			#log = "no energy for civilian [?lack_of_energy]"
-		}
-		else = {
-			set_temp_variable = { lack_of_energy_prio_1 = -1 }
-		}
-
-		#log = "penalty [?lack_of_energy_prio_1]"
-
-		for_each_loop = {
-			array = global.energy_priority
-			
-			meta_effect = {
-				text = {
-					set_temp_variable = {key = [X]}
-				}
-				X = "[?v.GetTokenKey]"
-			}
-			meta_effect = {
-				text = {
-					set_variable = {lack_of_energy@[X] = lack_of_energy_prio_[Y]}
-				}
-				X = "[?v.GetTokenKey]"
-				Y = "[?key]"
-			}
-		}
-		
 		add_to_variable = { ui_energy_pie1 = 1 }
+
 	}
 	else_if = {
 		limit = {
@@ -4726,9 +4651,7 @@ update_energy_daily = {
 				check_variable = { fuel_use > 0 }
 			}
 			NOT = {
-				has_dynamic_modifier = {
-					modifier = energy_production
-				}
+				has_dynamic_modifier = { modifier = energy_production }
 			}
 		}
 		add_dynamic_modifier = {
@@ -4739,9 +4662,7 @@ update_energy_daily = {
 		limit = {
 			check_variable = { energy_production = 0 }
 			check_variable = { fuel_use = 0 }
-			has_dynamic_modifier = {
-				modifier = energy_production
-			}
+			has_dynamic_modifier = { modifier = energy_production }
 		}
 		remove_dynamic_modifier = {
 			modifier = energy_production
@@ -4970,9 +4891,7 @@ update_resource_assembly = {
 		limit = {
 			check_variable = { ap > 0 }
 			NOT = {
-				has_dynamic_modifier = {
-					modifier = assembly_production
-				}
+				has_dynamic_modifier = { modifier = assembly_production }
 			}
 		}
 		add_dynamic_modifier = {
@@ -4982,9 +4901,7 @@ update_resource_assembly = {
 	else_if = {
 		limit = {
 			check_variable = { ap = 0 }
-			has_dynamic_modifier = {
-				modifier = assembly_production
-			}
+			has_dynamic_modifier = { modifier = assembly_production }
 		}
 		remove_dynamic_modifier = {
 			modifier = assembly_production
@@ -5341,9 +5258,7 @@ update_resource_production = {
 	if = { 
 		limit = {
 			check_variable = { total = 0 }
-			has_dynamic_modifier = {
-				modifier = resource_production
-			}
+			has_dynamic_modifier = { modifier = resource_production }
 		}
 		remove_dynamic_modifier = {
 			modifier = resource_production
@@ -5353,9 +5268,7 @@ update_resource_production = {
 		limit = {
 			NOT = {
 				check_variable = { total = 0 }
-				has_dynamic_modifier = {
-					modifier = resource_production
-				}
+				has_dynamic_modifier = { modifier = resource_production }
 			}
 		}
 		add_dynamic_modifier = {
@@ -5366,9 +5279,7 @@ update_resource_production = {
 	if = { 
 		limit = {
 			check_variable = { totale = 0 }
-			has_dynamic_modifier = {
-				modifier = export_offset
-			}
+			has_dynamic_modifier = { modifier = export_offset }
 		}
 		remove_dynamic_modifier = {
 			modifier = export_offset
@@ -5378,9 +5289,7 @@ update_resource_production = {
 		limit = {
 			NOT = {
 				check_variable = { totale = 0 }
-				has_dynamic_modifier = {
-					modifier = export_offset
-				}
+				has_dynamic_modifier = { modifier = export_offset }
 			}
 		}
 		add_dynamic_modifier = {
@@ -5614,6 +5523,9 @@ update_food_consumption = {
 		set_temp_variable = {mitigation = 0.025}  #out of food mitigation
 		set_temp_variable = {decay_flat = mitigation }
 	}
+	else = {
+		set_temp_variable = {mitigation = 0.025}  # 446: 默认兜底，避免下游除以未定义变量
+	}
 
 	#log = "so [?decay] x [?food]"
 	multiply_temp_variable = { decay_flat = food }
@@ -5655,6 +5567,7 @@ update_food_consumption = {
 	
 	# days - this should be calculated in the UI itself to update every tick
 
+	log = "[KI_FOOD] inc=[?income|0] need=[?food_need|0] usage=[?food_usage|0] food=[?food|0] max=[?food_max|0] decay=[?decay_factor|0] lof=[?lack_of_food|0.000]"	# KI-FOOD-PROBE
 	set_variable = { food_days = food }
 	divide_variable = { food_days = food_max }
 	
@@ -5814,6 +5727,7 @@ update_food_consumption = {
 		}
 	}
 	
+	log = "[KI_FOOD] cons food=[?food] need=[?food_needed] max=[?food_max] days=[?food_days] usepop=[?food_need_population]"
 }
 ui_lack_of_food = {
 	if = { limit = { NOT = { check_variable = { lof_stabf = 0 } } }
@@ -5918,7 +5832,7 @@ lack_of_food_3 = {
 	
 	set_variable = { lof_ws = -0.003 tooltip = LACK_OF_FOOD_WAR_SUPPORT }
 	multiply_variable = { lof_ws = scale }
-	add_to_variable = { lof_drift = -0.003 }
+	add_to_variable = { lof_ws = -0.003 }
 
 	set_variable = { lof_crisis = 0.3 tooltip = LACK_OF_FOOD_CRISIS }
 	multiply_variable = { lof_crisis = scale }
@@ -7334,3 +7248,188 @@ update_storage_building_output = {
 
 
 
+
+# Priority 3 is highest. Categories in the same tier share the same shortage.
+ki_distribute_energy_by_priority = {
+	set_variable = { lack_of_energy@energy_civilian = 0 }
+	set_variable = { lack_of_energy@energy_military = 0 }
+	set_variable = { lack_of_energy@energy_naval = 0 }
+	set_variable = { lack_of_energy@energy_conversion = 0 }
+
+	# Priority 3
+	set_temp_variable = { ki_energy_tier_cost = 0 }
+	if = {
+		limit = { check_variable = { energy_civilian = 3 } }
+		add_to_temp_variable = { ki_energy_tier_cost = energy_cost@energy_civilian }
+	}
+	if = {
+		limit = { check_variable = { energy_military = 3 } }
+		add_to_temp_variable = { ki_energy_tier_cost = energy_cost@energy_military }
+	}
+	if = {
+		limit = { check_variable = { energy_naval = 3 } }
+		add_to_temp_variable = { ki_energy_tier_cost = energy_cost@energy_naval }
+	}
+	if = {
+		limit = { check_variable = { energy_conversion = 3 } }
+		add_to_temp_variable = { ki_energy_tier_cost = energy_cost@energy_conversion }
+	}
+	if = {
+		limit = { check_variable = { ki_energy_tier_cost > 0 } }
+		set_temp_variable = { ki_energy_tier_supplied = energy_available }
+		clamp_temp_variable = { var = ki_energy_tier_supplied min = 0 max = ki_energy_tier_cost }
+		subtract_from_temp_variable = { energy_available = ki_energy_tier_supplied }
+		set_temp_variable = { ki_energy_tier_shortage = ki_energy_tier_supplied }
+		divide_temp_variable = { ki_energy_tier_shortage = ki_energy_tier_cost }
+		subtract_from_temp_variable = { ki_energy_tier_shortage = 1 }
+		if = {
+			limit = {
+				check_variable = { energy_civilian = 3 }
+				check_variable = { energy_cost@energy_civilian > 0 }
+			}
+			set_variable = { lack_of_energy@energy_civilian = ki_energy_tier_shortage }
+		}
+		if = {
+			limit = {
+				check_variable = { energy_military = 3 }
+				check_variable = { energy_cost@energy_military > 0 }
+			}
+			set_variable = { lack_of_energy@energy_military = ki_energy_tier_shortage }
+		}
+		if = {
+			limit = {
+				check_variable = { energy_naval = 3 }
+				check_variable = { energy_cost@energy_naval > 0 }
+			}
+			set_variable = { lack_of_energy@energy_naval = ki_energy_tier_shortage }
+		}
+		if = {
+			limit = {
+				check_variable = { energy_conversion = 3 }
+				check_variable = { energy_cost@energy_conversion > 0 }
+			}
+			set_variable = { lack_of_energy@energy_conversion = ki_energy_tier_shortage }
+		}
+	}
+
+	# Priority 2
+	set_temp_variable = { ki_energy_tier_cost = 0 }
+	if = {
+		limit = { check_variable = { energy_civilian = 2 } }
+		add_to_temp_variable = { ki_energy_tier_cost = energy_cost@energy_civilian }
+	}
+	if = {
+		limit = { check_variable = { energy_military = 2 } }
+		add_to_temp_variable = { ki_energy_tier_cost = energy_cost@energy_military }
+	}
+	if = {
+		limit = { check_variable = { energy_naval = 2 } }
+		add_to_temp_variable = { ki_energy_tier_cost = energy_cost@energy_naval }
+	}
+	if = {
+		limit = { check_variable = { energy_conversion = 2 } }
+		add_to_temp_variable = { ki_energy_tier_cost = energy_cost@energy_conversion }
+	}
+	if = {
+		limit = { check_variable = { ki_energy_tier_cost > 0 } }
+		set_temp_variable = { ki_energy_tier_supplied = energy_available }
+		clamp_temp_variable = { var = ki_energy_tier_supplied min = 0 max = ki_energy_tier_cost }
+		subtract_from_temp_variable = { energy_available = ki_energy_tier_supplied }
+		set_temp_variable = { ki_energy_tier_shortage = ki_energy_tier_supplied }
+		divide_temp_variable = { ki_energy_tier_shortage = ki_energy_tier_cost }
+		subtract_from_temp_variable = { ki_energy_tier_shortage = 1 }
+		if = {
+			limit = {
+				check_variable = { energy_civilian = 2 }
+				check_variable = { energy_cost@energy_civilian > 0 }
+			}
+			set_variable = { lack_of_energy@energy_civilian = ki_energy_tier_shortage }
+		}
+		if = {
+			limit = {
+				check_variable = { energy_military = 2 }
+				check_variable = { energy_cost@energy_military > 0 }
+			}
+			set_variable = { lack_of_energy@energy_military = ki_energy_tier_shortage }
+		}
+		if = {
+			limit = {
+				check_variable = { energy_naval = 2 }
+				check_variable = { energy_cost@energy_naval > 0 }
+			}
+			set_variable = { lack_of_energy@energy_naval = ki_energy_tier_shortage }
+		}
+		if = {
+			limit = {
+				check_variable = { energy_conversion = 2 }
+				check_variable = { energy_cost@energy_conversion > 0 }
+			}
+			set_variable = { lack_of_energy@energy_conversion = ki_energy_tier_shortage }
+		}
+	}
+
+	# Priority 1
+	set_temp_variable = { ki_energy_tier_cost = 0 }
+	if = {
+		limit = { check_variable = { energy_civilian = 1 } }
+		add_to_temp_variable = { ki_energy_tier_cost = energy_cost@energy_civilian }
+	}
+	if = {
+		limit = { check_variable = { energy_military = 1 } }
+		add_to_temp_variable = { ki_energy_tier_cost = energy_cost@energy_military }
+	}
+	if = {
+		limit = { check_variable = { energy_naval = 1 } }
+		add_to_temp_variable = { ki_energy_tier_cost = energy_cost@energy_naval }
+	}
+	if = {
+		limit = { check_variable = { energy_conversion = 1 } }
+		add_to_temp_variable = { ki_energy_tier_cost = energy_cost@energy_conversion }
+	}
+	if = {
+		limit = { check_variable = { ki_energy_tier_cost > 0 } }
+		set_temp_variable = { ki_energy_tier_supplied = energy_available }
+		clamp_temp_variable = { var = ki_energy_tier_supplied min = 0 max = ki_energy_tier_cost }
+		subtract_from_temp_variable = { energy_available = ki_energy_tier_supplied }
+		set_temp_variable = { ki_energy_tier_shortage = ki_energy_tier_supplied }
+		divide_temp_variable = { ki_energy_tier_shortage = ki_energy_tier_cost }
+		subtract_from_temp_variable = { ki_energy_tier_shortage = 1 }
+		if = {
+			limit = {
+				check_variable = { energy_civilian = 1 }
+				check_variable = { energy_cost@energy_civilian > 0 }
+			}
+			set_variable = { lack_of_energy@energy_civilian = ki_energy_tier_shortage }
+		}
+		if = {
+			limit = {
+				check_variable = { energy_military = 1 }
+				check_variable = { energy_cost@energy_military > 0 }
+			}
+			set_variable = { lack_of_energy@energy_military = ki_energy_tier_shortage }
+		}
+		if = {
+			limit = {
+				check_variable = { energy_naval = 1 }
+				check_variable = { energy_cost@energy_naval > 0 }
+			}
+			set_variable = { lack_of_energy@energy_naval = ki_energy_tier_shortage }
+		}
+		if = {
+			limit = {
+				check_variable = { energy_conversion = 1 }
+				check_variable = { energy_cost@energy_conversion > 0 }
+			}
+			set_variable = { lack_of_energy@energy_conversion = ki_energy_tier_shortage }
+		}
+	}
+}
+
+# Recalculate once after all requested conversion categories have settled.
+ki_update_refinery_energy_total = {
+	clear_variable = energy_cost@energy_conversion
+	add_to_variable = { energy_cost@energy_conversion = energy_cost_@steel?0 }
+	add_to_variable = { energy_cost@energy_conversion = energy_cost_@aluminium?0 }
+	add_to_variable = { energy_cost@energy_conversion = energy_cost_@fuel?0 }
+	add_to_variable = { energy_cost@energy_conversion = energy_cost_@rubber?0 }
+}
